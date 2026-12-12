@@ -121,6 +121,100 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
+        /// Crew quarters: the people living here were in their bunks when it came down. Some are dead; the rest
+        /// are badly hurt and need rescuing.
+        /// </summary>
+        public static void Habitat(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction)
+        {
+            if (floor.Count == 0)
+                return;
+            List<IntVec3> beds = new List<IntVec3>();
+            foreach (Thing t in spawned)
+                if (t is Building_Bed && !t.Destroyed)
+                    beds.Add(t.Position);
+            List<Pawn> people = CrewMaker.Generate(3, 6, Math.Max(2, beds.Count), shipFaction);
+            List<Thing> bodies = new List<Thing>();
+            for (int i = 0; i < people.Count; i++)
+            {
+                Pawn p = people[i];
+                IntVec3 at = i < beds.Count ? beds[i] : floor.RandomElement();
+                if (Rand.Chance(0.35f))
+                {
+                    CrewMaker.SpawnDead(p, at, map, bodies);
+                    continue;
+                }
+                HealthUtility.DamageUntilDowned(p, true);
+                CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 6);
+                if (p.Dead)
+                    continue;
+                CrewMaker.Spawn(p, at, map);
+                lookAt.Add(p);
+            }
+            if (lookAt.Count == 0 && bodies.Count > 0)
+                lookAt.Add(bodies[0]);
+        }
+
+        /// <summary>
+        /// A cryptosleep bay: most sleepers are still in their caskets, alive and only knocked about. Some
+        /// caskets broke open on impact and threw their sleeper out: hurt, sometimes badly, now and then killed,
+        /// but better off than anyone awake in the habitat.
+        /// </summary>
+        public static void Cryptosleep(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction)
+        {
+            if (floor.Count == 0)
+                return;
+            List<Building_CryptosleepCasket> caskets = new List<Building_CryptosleepCasket>();
+            foreach (Thing t in spawned)
+            {
+                Building_CryptosleepCasket c = t as Building_CryptosleepCasket;
+                if (c != null && !c.Destroyed)
+                {
+                    c.SetFaction(Faction.OfPlayer);
+                    caskets.Add(c);
+                }
+            }
+            caskets.Shuffle();
+            List<Pawn> people = CrewMaker.Generate(3, 6, Math.Max(3, caskets.Count), shipFaction);
+            List<Thing> bodies = new List<Thing>();
+            for (int i = 0; i < people.Count; i++)
+            {
+                Pawn p = people[i];
+                Building_CryptosleepCasket casket = i < caskets.Count ? caskets[i] : null;
+                if (casket != null && Rand.Chance(0.65f))
+                {
+                    CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 5);
+                    if (!p.Dead && casket.TryAcceptThing(p, false))
+                    {
+                        if (lookAt.Count < 1)
+                            lookAt.Add(casket);
+                        continue;
+                    }
+                }
+                // Thrown out: the casket is wrecked.
+                IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
+                if (casket != null && !casket.Destroyed && !casket.HasAnyContents)
+                    casket.Destroy(DestroyMode.KillFinalize);
+                if (p.Spawned || p.Dead)
+                    continue;
+                if (Rand.Chance(0.1f))
+                {
+                    CrewMaker.SpawnDead(p, at, map, bodies);
+                    continue;
+                }
+                if (Rand.Chance(0.5f))
+                    HealthUtility.DamageUntilDowned(p, true);
+                else
+                    CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 6);
+                if (p.Dead)
+                    continue;
+                CrewMaker.Spawn(p, at, map);
+                lookAt.Add(p);
+            }
+            if (lookAt.Count == 0 && bodies.Count > 0)
+                lookAt.Add(bodies[0]);
+        }
+
+        /// <summary>
         /// A reactor room: Crash Landing's crashed reactor, cracked (a quarter to half health) and nearly out of
         /// uranium. With Odyssey it landed with the room; otherwise it is set down where the room would have been.
         /// </summary>

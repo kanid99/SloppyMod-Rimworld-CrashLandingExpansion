@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace CrashLandingExpansion
+{
+    /// <summary>
+    /// The people aboard a crashed module: sometimes a whole family (a couple and their children, one surname, one
+    /// xenotype, the children's genes inherited from both parents), otherwise unrelated crew. Survivors are
+    /// factionless and join the colony when rescued, like refugee pod survivors; if Crash Landing puts the whole
+    /// ship in the player's faction, they are the player's already.
+    /// </summary>
+    public static class CrewMaker
+    {
+        const float FamilyChance = 0.4f;
+
+        public static List<Pawn> Generate(int crewMin, int crewMax, int maxPeople, Faction shipFaction)
+        {
+            List<Pawn> people = null;
+            if (Rand.Chance(FamilyChance))
+            {
+                try
+                {
+                    people = Family(maxPeople);
+                }
+                catch (Exception e)
+                {
+                    Log.Warning("[Crash Landing Expansion] Couldn't generate a family, using unrelated crew: " + e.Message);
+                    people = null;
+                }
+            }
+            if (people == null)
+            {
+                people = new List<Pawn>();
+                int n = Math.Min(maxPeople, Rand.RangeInclusive(crewMin, crewMax));
+                for (int i = 0; i < n; i++)
+                    people.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null)));
+            }
+            foreach (Pawn p in people)
+                Prepare(p, shipFaction);
+            return people;
+        }
+
+        static void Prepare(Pawn p, Faction shipFaction)
+        {
+            if (shipFaction == Faction.OfPlayer)
+            {
+                if (p.Faction != Faction.OfPlayer)
+                    p.SetFaction(Faction.OfPlayer);
+                return;
+            }
+            if (p.Faction != null)
+                p.SetFaction(null);
+            if (p.guest != null)
+                p.guest.Recruitable = true;
+            if (p.mindState != null)
+                p.mindState.WillJoinColonyIfRescued = true;
+        }
+
+        static PawnGenerationRequest Request(Gender gender, float age, string lastName)
+        {
+            PawnGenerationRequest r = new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null);
+            r.CanGeneratePawnRelations = false;
+            r.FixedGender = gender;
+            r.FixedBiologicalAge = age;
+            r.FixedChronologicalAge = age;
+            if (lastName != null)
+                r.FixedLastName = lastName;
+            return r;
+        }
+
+        static string LastName(Pawn p)
+        {
+            NameTriple n = p.Name as NameTriple;
+            return n != null ? n.Last : null;
+        }
+
+        static List<Pawn> Family(int maxPeople)
+        {
+            List<Pawn> family = new List<Pawn>();
+            float fatherAge = Rand.Range(28f, 46f);
+            Pawn father = PawnGenerator.GeneratePawn(Request(Gender.Male, fatherAge, null));
+            string surname = LastName(father);
+
+            float motherAge = Mathf.Clamp(fatherAge + Rand.Range(-6f, 4f), 26f, 45f);
+            PawnGenerationRequest mr = Request(Gender.Female, motherAge, surname);
+            XenotypeDef xeno = ModsConfig.BiotechActive && father.genes != null ? father.genes.Xenotype : null;
+            if (xeno != null)
+                mr.ForcedXenotype = xeno;          // a couple of the same people
+            Pawn mother = PawnGenerator.GeneratePawn(mr);
+            father.relations.AddDirectRelation(PawnRelationDefOf.Spouse, mother);
+            family.Add(father);
+            family.Add(mother);
+
+            // Without Biotech there are no children under 13, so only teenagers, and only for older parents.
+            float youngerParent = Mathf.Min(fatherAge, motherAge);
+            float minChild = ModsConfig.BiotechActive ? 3f : 13f;
+            float maxChild = Mathf.Min(17.5f, youngerParent - 18f);
+            int kids = maxChild > minChild ? Rand.RangeInclusive(1, 3) : 0;
+            kids = Math.Min(kids, maxPeople - family.Count);
+            for (int i = 0; i < kids; i++)
+            {
+                PawnGenerationRequest cr = Request(Rand.Bool ? Gender.Male : Gender.Female, Rand.Range(minChild, maxChild), surname);
+                cr.AllowedDevelopmentalStages = DevelopmentalStage.Child | DevelopmentalStage.Adult;
+                XenotypeDef childXeno = null;
+                if (ModsConfig.BiotechActive && father.genes != null && mother.genes != null)
+                {
+                    // The children carry what their parents pass on: the xenotype itself when it breeds true,
+                    // otherwise just the parents' inheritable genes (skin, hair and the like) on a baseliner.
+                    XenotypeDef fx = father.genes.Xenotype;
+                    XenotypeDef mx = mother.genes.Xenotype;
+                    if (fx != null && fx == mx && fx.inheritable)
+                        childXeno = fx;
+                    cr.ForcedXenotype = childXeno ?? XenotypeDefOf.Baseliner;
+                    if (childXeno == null)
+                        cr.ForcedEndogenes = PregnancyUtility.GetInheritedGenes(father, mother);
+                }
+                Pawn child = PawnGenerator.GeneratePawn(cr);
+                child.relations.AddDirectRelation(PawnRelationDefOf.Parent, father);
+                child.relations.AddDirectRelation(PawnRelationDefOf.Parent, mother);
+                family.Add(child);
+            }
+            return family;
+        }
+
+        static readonly DamageDef[] Hits = { DamageDefOf.Blunt, DamageDefOf.Blunt, DamageDefOf.Crush, DamageDefOf.Cut, DamageDefOf.Scratch };
+
+        /// <summary>A few knocks: bruises, cuts, maybe a cracked bone.</summary>
+        public static void Hurt(Pawn p, int hits, int maxDamage)
+        {
+            for (int i = 0; i < hits && !p.Dead; i++)
+                p.TakeDamage(new DamageInfo(Hits.RandomElement(), Rand.RangeInclusive(2, maxDamage)));
+        }
+
+        public static void Spawn(Pawn p, IntVec3 near, Map map)
+        {
+            GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(near, map, 2), map);
+        }
+
+        /// <summary>Dead in the crash: the body is left where they fell.</summary>
+        public static void SpawnDead(Pawn p, IntVec3 near, Map map, List<Thing> bodies)
+        {
+            Spawn(p, near, map);
+            Hurt(p, 3, 12);
+            if (!p.Dead)
+                p.Kill(null);
+            if (p.Corpse != null)
+                bodies.Add(p.Corpse);
+        }
+    }
+}

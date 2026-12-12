@@ -200,6 +200,54 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_HabitatCrashIncident</defName>
+    <label>habitat module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Habitat</prefab>
+        <size>(11, 9)</size>
+        <contents>Habitat</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_HabitatLabel</letterLabel>
+        <letterText>CLE_HabitatText</letterText>
+        <letterDef>ThreatSmall</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_CryptosleepBayCrashIncident</defName>
+    <label>cryptosleep bay crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CryptosleepBay</prefab>
+        <size>(11, 9)</size>
+        <contents>Cryptosleep</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_CryptosleepBayLabel</letterLabel>
+        <letterText>CLE_CryptosleepBayText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -443,6 +491,94 @@
       <Substructure>
         <rects>
           <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Crew quarters: six bunks along the back wall, two dressers by the door. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Habitat</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <Bed>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(1,0,6)</li>
+          <li>(2,0,6)</li>
+          <li>(4,0,6)</li>
+          <li>(6,0,6)</li>
+          <li>(8,0,6)</li>
+          <li>(9,0,6)</li>
+        </positions>
+      </Bed>
+      <Dresser>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(1,0,1)</li>
+          <li>(8,0,1)</li>
+        </positions>
+      </Dresser>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A cryptosleep bay: two rows of four caskets either side of a central aisle. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_CryptosleepBay</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <CryptosleepCasket>
+        <positions>
+          <li>(1,0,6)</li>
+          <li>(3,0,6)</li>
+          <li>(7,0,6)</li>
+          <li>(9,0,6)</li>
+          <li>(1,0,2)</li>
+          <li>(3,0,2)</li>
+          <li>(7,0,2)</li>
+          <li>(9,0,2)</li>
+        </positions>
+      </CryptosleepCasket>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
         </rects>
       </Substructure>
     </terrain>

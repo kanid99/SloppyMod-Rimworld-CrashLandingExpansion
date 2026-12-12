@@ -49,6 +49,10 @@
   <CLE_CargoHoldText>One of the ship's cargo holds has crashed. Its shelves held a bit of everything the ship was carrying, and some of it survived.\n\nGet in there and see what's left before the fire does.</CLE_CargoHoldText>
   <CLE_DiningModuleLabel>Mess hall</CLE_DiningModuleLabel>
   <CLE_DiningModuleText>The crew's mess hall has come down: galley stove, tables, chairs and the last of the ship's food stores.\n\nPut out the fires and you have a dining room, and a few days' food, already built.</CLE_DiningModuleText>
+  <CLE_HabitatLabel>Habitat module</CLE_HabitatLabel>
+  <CLE_HabitatText>The crew quarters have crashed. The people inside were awake when it hit, and not all of them survived.\n\nThe survivors are badly hurt. Get them out and into bed before they bleed out; rescued, they'll join you.</CLE_HabitatText>
+  <CLE_CryptosleepBayLabel>Cryptosleep bay</CLE_CryptosleepBayLabel>
+  <CLE_CryptosleepBayText>A cryptosleep bay has come down. Most of the caskets held, and the sleepers inside are alive. Open them when you're ready.\n\nSome caskets burst on impact and threw their sleepers clear. They're hurt; rescue them and they'll join you.</CLE_CryptosleepBayText>
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>

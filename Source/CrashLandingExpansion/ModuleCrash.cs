@@ -15,7 +15,9 @@ namespace CrashLandingExpansion
         Fuel,
         Reactor,
         Cargo,
-        Dining
+        Dining,
+        Habitat,
+        Cryptosleep
     }
 
     /// <summary>
@@ -177,6 +179,12 @@ namespace CrashLandingExpansion
                     break;
                 case ModuleContents.Dining:
                     ModuleContentsMaker.Dining(map, floor, lookAt);
+                    break;
+                case ModuleContents.Habitat:
+                    ModuleContentsMaker.Habitat(map, spawned, floor, lookAt, shipFaction);
+                    break;
+                case ModuleContents.Cryptosleep:
+                    ModuleContentsMaker.Cryptosleep(map, spawned, floor, lookAt, shipFaction);
                     break;
                 case ModuleContents.Reactor:
                     ModuleContentsMaker.Reactor(map, center, spawned, lookAt);

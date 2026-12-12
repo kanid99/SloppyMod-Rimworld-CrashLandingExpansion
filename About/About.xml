@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.7</modVersion>
+  <modVersion>0.9.8</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.7
+  <description>Build 0.9.8
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -40,6 +40,8 @@ Scenarios:
 
 New ship modules (they can fall in any crash, including Crash Landing's own random ship crashes; with Odyssey they land as real structures - gravship deck, hull and door - with their contents inside):
 - Reactor room - the ship's reactor in its own hull room, cracked and nearly empty; repair and fuel it for 4000 W. It replaces the bare reactor in the starting crash.
+- Habitat module - crew quarters; its people are dead or badly hurt.
+- Cryptosleep bay - most sleepers still in their caskets, alive; some thrown clear and hurt.
 - Cargo hold - shelves of random goods worth 1,500-4,000 silver.
 - Mess hall - galley stove, two tables and eight chairs, plus meals, survival packs and beer.
 - Fuel module - two large chemfuel tanks, part full, on a gravship deck you can build a ship around (without Odyssey: barrels of chemfuel).
