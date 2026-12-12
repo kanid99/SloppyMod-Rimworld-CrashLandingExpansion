@@ -1,0 +1,205 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace CrashLandingExpansion
+{
+    /// <summary>What lands inside each kind of module.</summary>
+    public static class ModuleContentsMaker
+    {
+        const string Tag = "[Crash Landing Expansion] ";
+
+        static void Drop(ThingDef def, int count, Map map, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            if (def == null || count <= 0 || floor.Count == 0)
+                return;
+            while (count > 0)
+            {
+                Thing t = ThingMaker.MakeThing(def);
+                t.stackCount = Math.Min(count, def.stackLimit);
+                count -= t.stackCount;
+                Thing placed;
+                if (GenPlace.TryPlaceThing(t, floor.RandomElement(), map, ThingPlaceMode.Near, out placed))
+                {
+                    placed.SetForbidden(true, false);
+                    if (lookAt.Count < 1)
+                        lookAt.Add(placed);
+                }
+            }
+        }
+
+        /// <summary>A ship's strongroom: a great deal of gold and silver, and a little jade.</summary>
+        public static void Treasure(Map map, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            Drop(ThingDefOf.Gold, Rand.RangeInclusive(300, 900), map, floor, lookAt);
+            Drop(ThingDefOf.Silver, Rand.RangeInclusive(2500, 8000), map, floor, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Jade"), Rand.RangeInclusive(0, 60), map, floor, lookAt);
+        }
+
+        /// <summary>
+        /// A containment module: bioferrite and shards, and the bodies of the crew who ran it. Some time after the
+        /// crash, the dead rise as shamblers.
+        /// </summary>
+        public static void Anomaly(Map map, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Bioferrite"), Rand.RangeInclusive(40, 100), map, floor, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Shard"), Rand.RangeInclusive(1, 3), map, floor, lookAt);
+            if (!ModsConfig.AnomalyActive || floor.Count == 0)
+                return;
+            List<Corpse> dead = new List<Corpse>();
+            int crew = Rand.RangeInclusive(2, 4);
+            for (int i = 0; i < crew; i++)
+            {
+                Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, null));
+                GenSpawn.Spawn(pawn, floor.RandomElement(), map);
+                pawn.Kill(null);
+                if (pawn.Corpse != null)
+                {
+                    dead.Add(pawn.Corpse);
+                    pawn.Corpse.SetForbidden(true, false);
+                }
+            }
+            if (dead.Count == 0)
+                return;
+            lookAt.Add(dead[0]);
+            ThingDef riserDef = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_DelayedRise");
+            if (riserDef == null)
+                return;
+            DelayedRise riser = (DelayedRise)ThingMaker.MakeThing(riserDef);
+            riser.corpses = dead;
+            riser.ticksLeft = Rand.RangeInclusive(2500, 10000);
+            GenSpawn.Spawn(riser, dead[0].Position, map);
+        }
+
+        /// <summary>A vehicle bay: one or two Vehicle Framework vehicles that fit, battered and half-fuelled.</summary>
+        public static void Vehicles(Map map, List<IntVec3> deck, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            Type vehicleDefType = AccessTools.TypeByName("Vehicles.VehicleDef");
+            Type spawner = AccessTools.TypeByName("Vehicles.VehicleSpawner");
+            MethodInfo spawn = spawner != null ? AccessTools.Method(spawner, "SpawnVehicleRandomized") : null;
+            if (vehicleDefType == null || spawn == null)
+                return;
+            FieldInfo typeField = AccessTools.Field(vehicleDefType, "type");
+            FieldInfo buildField = AccessTools.Field(vehicleDefType, "buildDef");
+            HashSet<IntVec3> space = new HashSet<IntVec3>(floor);
+            List<ThingDef> candidates = new List<ThingDef>();
+            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (!vehicleDefType.IsInstanceOfType(def))
+                    continue;
+                if (buildField != null && buildField.GetValue(def) == null)
+                    continue;   // not a buildable vehicle (event-only, abstract helpers)
+                string kind = typeField != null ? Convert.ToString(typeField.GetValue(def)) : "Land";
+                if (kind == "Sea")
+                    continue;
+                if (def.size.x > 8 || def.size.z > 8)
+                    continue;
+                candidates.Add(def);
+            }
+            int wanted = Rand.RangeInclusive(1, 2);
+            for (int n = 0; n < wanted && candidates.Count > 0; n++)
+            {
+                ThingDef pick = candidates.RandomElement();
+                IntVec3 at;
+                Rot4 rot;
+                if (!TryFindVehicleSpot(map, pick, space, out at, out rot))
+                    continue;
+                try
+                {
+                    Thing vehicle = (Thing)spawn.Invoke(null, new object[] { pick, at, map, Faction.OfPlayer, (Rot4?)rot, false });
+                    if (vehicle == null)
+                        continue;
+                    foreach (IntVec3 c in vehicle.OccupiedRect())
+                        space.Remove(c);
+                    for (int i = 0; i < 3; i++)
+                        vehicle.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(10, 40)));
+                    lookAt.Add(vehicle);
+                }
+                catch (Exception e)
+                {
+                    Log.Warning(Tag + "Couldn't land a " + pick.defName + " in the vehicle bay: " + (e.InnerException ?? e).Message);
+                }
+            }
+        }
+
+        static bool TryFindVehicleSpot(Map map, ThingDef def, HashSet<IntVec3> space, out IntVec3 at, out Rot4 rot)
+        {
+            Rot4[] rots = { Rot4.North, Rot4.East, Rot4.South, Rot4.West };
+            foreach (IntVec3 c in space.InRandomOrder())
+            {
+                foreach (Rot4 r in rots)
+                {
+                    bool ok = true;
+                    foreach (IntVec3 x in GenAdj.OccupiedRect(c, r, def.size))
+                    {
+                        if (!space.Contains(x) || !x.Standable(map))
+                        {
+                            ok = false;
+                            break;
+                        }
+                    }
+                    if (ok)
+                    {
+                        at = c;
+                        rot = r;
+                        return true;
+                    }
+                }
+            }
+            at = IntVec3.Invalid;
+            rot = Rot4.North;
+            return false;
+        }
+    }
+
+    /// <summary>Holds the dead crew of a crashed containment module until they rise as shamblers.</summary>
+    public class DelayedRise : Thing
+    {
+        public List<Corpse> corpses = new List<Corpse>();
+        public int ticksLeft = 5000;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Collections.Look(ref corpses, "corpses", LookMode.Reference);
+            Scribe_Values.Look(ref ticksLeft, "ticksLeft", 5000);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && corpses == null)
+                corpses = new List<Corpse>();
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (--ticksLeft > 0)
+                return;
+            List<Thing> risen = new List<Thing>();
+            if (ModsConfig.AnomalyActive)
+            {
+                foreach (Corpse corpse in corpses)
+                {
+                    if (corpse == null || corpse.Destroyed || !corpse.Spawned || corpse.InnerPawn == null)
+                        continue;
+                    Pawn pawn = corpse.InnerPawn;
+                    try
+                    {
+                        MutantUtility.ResurrectAsShambler(pawn, -1, Faction.OfEntities);
+                        if (pawn.Spawned)
+                            risen.Add(pawn);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Warning("[Crash Landing Expansion] A crew corpse couldn't rise: " + e.Message);
+                    }
+                }
+            }
+            if (risen.Count > 0)
+                Find.LetterStack.ReceiveLetter("CLE_ShamblersRiseLabel".Translate(), "CLE_ShamblersRiseText".Translate(risen.Count),
+                    LetterDefOf.ThreatSmall, new LookTargets(risen));
+            Destroy();
+        }
+    }
+}

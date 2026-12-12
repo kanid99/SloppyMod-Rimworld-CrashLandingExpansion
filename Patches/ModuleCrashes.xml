@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adds this mod's modules to Crash Landing's own crash templates: the starting crash and the random ship
+     crashes later in the game. Each only when the mod it needs is active, since Crash Landing errors on a
+     part it can't find. -->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Crash Landing</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_TreasureVaultCrashIncident</partEventDef>
+            <partWeightCoefficient>10</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="SmallTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_TreasureVaultCrashIncident</partEventDef>
+            <partWeightCoefficient>5</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_TreasureVaultCrashIncident</partEventDef>
+            <partWeightCoefficient>10</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      </operations>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Anomaly</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_AnomalyModuleCrashIncident</partEventDef>
+            <partWeightCoefficient>8</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="SmallTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_AnomalyModuleCrashIncident</partEventDef>
+            <partWeightCoefficient>5</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_AnomalyModuleCrashIncident</partEventDef>
+            <partWeightCoefficient>8</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      </operations>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Vehicle Framework</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_VehicleBayCrashIncident</partEventDef>
+            <partWeightCoefficient>15</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="SmallTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_VehicleBayCrashIncident</partEventDef>
+            <partWeightCoefficient>5</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_VehicleBayCrashIncident</partEventDef>
+            <partWeightCoefficient>15</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

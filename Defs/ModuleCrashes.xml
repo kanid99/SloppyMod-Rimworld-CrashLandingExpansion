@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ship modules that land as structures (with Odyssey: gravship deck, hull and door) with their contents inside.
+     They are Crash Landing crash parts like any other: list them in a crash plan by defName. -->
+<Defs>
+
+  <!-- What falls: a burning ship module, drawn as a ship chunk. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_ModuleIncoming</defName>
+    <label>ship module (incoming)</label>
+    <thingClass>CrashLandingExpansion.ModuleSkyfaller</thingClass>
+    <size>(3, 3)</size>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(5, 5)</shadowSize>
+      <explosionRadius>4</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.4</explosionDamageFactor>
+      <cameraShake>1</cameraShake>
+      <metalShrapnelCountRange>2~5</metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>150~250</rubbleShrapnelCountRange>
+      <ticksToImpactRange>90~140</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <!-- Holds a containment module's dead crew until they rise. Never seen. -->
+  <ThingDef>
+    <defName>CLE_DelayedRise</defName>
+    <label>restless dead</label>
+    <thingClass>CrashLandingExpansion.DelayedRise</thingClass>
+    <category>Ethereal</category>
+    <tickerType>Normal</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <selectable>false</selectable>
+    <drawerType>None</drawerType>
+    <altitudeLayer>MetaOverlays</altitudeLayer>
+    <rotatable>false</rotatable>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>CLE_TreasureVaultCrashIncident</defName>
+    <label>treasure vault crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_TreasureVault</prefab>
+        <size>(7, 7)</size>
+        <contents>Treasure</contents>
+        <fires>2</fires>
+        <letterLabel>CLE_TreasureVaultLabel</letterLabel>
+        <letterText>CLE_TreasureVaultText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>CLE_AnomalyModuleCrashIncident</defName>
+    <label>containment module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_ContainmentModule</prefab>
+        <size>(9, 7)</size>
+        <contents>Anomaly</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_AnomalyModuleLabel</letterLabel>
+        <letterText>CLE_AnomalyModuleText</letterText>
+        <letterDef>ThreatSmall</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef MayRequire="SmashPhil.VehicleFramework">
+    <defName>CLE_VehicleBayCrashIncident</defName>
+    <label>vehicle bay crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_VehicleBay</prefab>
+        <size>(11, 9)</size>
+        <contents>Vehicles</contents>
+        <fires>3</fires>
+        <wallBreakChance>0.1</wallBreakChance>
+        <letterLabel>CLE_VehicleBayLabel</letterLabel>
+        <letterText>CLE_VehicleBayText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_TreasureVault</defName>
+    <size>(7,7)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,2,0)</li>
+          <li>(4,0,6,0)</li>
+          <li>(0,6,6,6)</li>
+          <li>(0,1,0,5)</li>
+          <li>(6,1,6,5)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(3,0,0)</position>
+      </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,6,6)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_ContainmentModule</defName>
+    <size>(9,7)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,6,8,6)</li>
+          <li>(0,1,0,5)</li>
+          <li>(8,1,8,5)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,6)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Open at the front, so the vehicles can drive out. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_VehicleBay</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,8,10,8)</li>
+          <li>(0,0,0,7)</li>
+          <li>(10,0,10,7)</li>
+        </rects>
+      </GravshipHull>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+</Defs>

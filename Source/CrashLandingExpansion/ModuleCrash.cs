@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace CrashLandingExpansion
+{
+    public enum ModuleContents
+    {
+        None,
+        Treasure,
+        Anomaly,
+        Vehicles
+    }
+
+    /// <summary>
+    /// Describes a crashing ship module, on its IncidentDef: what falls (a skyfaller), the structure it lands as
+    /// (a prefab, with Odyssey), what is inside, and the letter. The IncidentDef can then be listed in Crash Landing's
+    /// crash templates and this mod's crash plans like any of Crash Landing's own parts.
+    /// </summary>
+    public class ModuleCrashExtension : DefModExtension
+    {
+        public ThingDef skyfaller;
+        public string prefab;                 // a PrefabDef, used with Odyssey; without it the contents land in a pile of wreckage
+        public IntVec2 size = new IntVec2(7, 7);
+        public ModuleContents contents = ModuleContents.None;
+        public int fires = 4;
+        public float wallBreakChance = 0.15f;
+        public string letterLabel;
+        public string letterText;
+        public LetterDef letterDef;
+    }
+
+    /// <summary>Drops one module: finds room for its structure near where the crash is happening and sends it down.</summary>
+    public class IncidentWorker_ModuleCrash : IncidentWorker
+    {
+        protected override bool TryExecuteWorker(IncidentParms parms)
+        {
+            Map map = parms.target as Map;
+            ModuleCrashExtension ext = def.GetModExtension<ModuleCrashExtension>();
+            if (map == null || ext == null || ext.skyfaller == null)
+                return false;
+            IntVec3 cell;
+            if (!ModuleLanding.TryFindSite(map, parms.spawnCenter, ext.size, out cell))
+                return false;
+            ModuleSkyfaller faller = (ModuleSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
+            faller.module = def;
+            faller.shipFaction = parms.faction;
+            GenSpawn.Spawn(faller, cell, map);
+            return true;
+        }
+    }
+
+    /// <summary>The falling module. It explodes on impact like any skyfaller, then the module lands in its place.</summary>
+    public class ModuleSkyfaller : Skyfaller
+    {
+        public IncidentDef module;
+        public Faction shipFaction;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Defs.Look(ref module, "module");
+            Scribe_References.Look(ref shipFaction, "shipFaction");
+        }
+
+        // The ship chunk it carries is only for looks while falling; the module lands in its place.
+        protected override void SpawnThings()
+        {
+            innerContainer.ClearAndDestroyContents();
+        }
+
+        protected override void Impact()
+        {
+            Map map = Map;
+            IntVec3 cell = Position;
+            IncidentDef landed = module;
+            Faction faction = shipFaction;
+            base.Impact();
+            if (map != null && landed != null)
+                ModuleLanding.Land(landed, map, cell, faction);
+        }
+    }
+
+    public static class ModuleLanding
+    {
+        public static bool TryFindSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
+        {
+            Predicate<IntVec3> fits = delegate (IntVec3 c)
+            {
+                int m = Math.Max(size.x, size.z) + 2;   // the structure lands turned any way
+                CellRect rect = CellRect.CenteredOn(c, m / 2 + 1);
+                if (!rect.InBounds(map))
+                    return false;
+                foreach (IntVec3 x in rect)
+                {
+                    if (x.Fogged(map) || !x.Standable(map) || x.GetTerrain(map).IsWater)
+                        return false;
+                    RoofDef roof = x.GetRoof(map);
+                    if (roof != null && roof.isThickRoof)
+                        return false;
+                    Building b = x.GetEdifice(map);
+                    if (b != null && b.Faction == Faction.OfPlayer)
+                        return false;
+                }
+                return true;
+            };
+            if (near.IsValid && near.InBounds(map) && CellFinder.TryFindRandomCellNear(near, map, 25, fits, out result))
+                return true;
+            return CellFinderLoose.TryFindRandomNotEdgeCellWith(Math.Max(size.x, size.z) + 4, fits, map, out result);
+        }
+
+        public static void Land(IncidentDef module, Map map, IntVec3 center, Faction shipFaction)
+        {
+            ModuleCrashExtension ext = module.GetModExtension<ModuleCrashExtension>();
+            if (ext == null)
+                return;
+            int radius = Math.Max(ext.size.x, ext.size.z);
+            HashSet<IntVec3> before = new HashSet<IntVec3>();
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
+            {
+                if (c.InBounds(map) && c.GetTerrain(map).IsSubstructure)
+                    before.Add(c);
+            }
+
+            List<Thing> spawned = new List<Thing>();
+            List<IntVec3> deck = new List<IntVec3>();
+            PrefabDef prefab = ModsConfig.OdysseyActive && !ext.prefab.NullOrEmpty() ? DefDatabase<PrefabDef>.GetNamedSilentFail(ext.prefab) : null;
+            if (prefab != null)
+            {
+                PrefabUtility.SpawnPrefab(prefab, map, center, Rot4.Random, null, spawned);
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
+                {
+                    if (c.InBounds(map) && !before.Contains(c) && c.GetTerrain(map).IsSubstructure)
+                        deck.Add(c);
+                }
+                BreakUp(spawned, ext.wallBreakChance);
+            }
+            if (deck.Count == 0)
+            {
+                // No Odyssey (or the structure didn't fit): the contents land in a pile of wreckage.
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(center, 2.9f, true))
+                    if (c.InBounds(map) && c.Standable(map))
+                        deck.Add(c);
+                ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
+                GenPlace.TryPlaceThing(ThingMaker.MakeThing(ThingDefOf.ShipChunk), center, map, ThingPlaceMode.Near);
+                for (int i = 0; slag != null && i < 5; i++)
+                    GenPlace.TryPlaceThing(ThingMaker.MakeThing(slag), center, map, ThingPlaceMode.Near);
+            }
+
+            List<IntVec3> floor = deck.FindAll(delegate (IntVec3 c) { return c.Standable(map) && c.GetEdifice(map) == null; });
+            if (floor.Count == 0)
+                floor = deck;
+            List<Thing> lookAt = new List<Thing>();
+            switch (ext.contents)
+            {
+                case ModuleContents.Treasure:
+                    ModuleContentsMaker.Treasure(map, floor, lookAt);
+                    break;
+                case ModuleContents.Anomaly:
+                    ModuleContentsMaker.Anomaly(map, floor, lookAt);
+                    break;
+                case ModuleContents.Vehicles:
+                    ModuleContentsMaker.Vehicles(map, deck, floor, lookAt);
+                    break;
+            }
+
+            for (int i = 0; i < ext.fires && deck.Count > 0; i++)
+                FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
+
+            if (!ext.letterLabel.NullOrEmpty())
+            {
+                LookTargets targets = lookAt.Count > 0 ? new LookTargets(lookAt) : new LookTargets(new TargetInfo(center, map));
+                Find.LetterStack.ReceiveLetter(ext.letterLabel.Translate(), ext.letterText.Translate(), ext.letterDef ?? LetterDefOf.NeutralEvent, targets);
+            }
+        }
+
+        /// <summary>Breaks the structure up: some walls and fittings are torn away, the rest is damaged.</summary>
+        static void BreakUp(List<Thing> spawned, float breakChance)
+        {
+            foreach (Thing t in spawned)
+            {
+                if (t.Destroyed || !t.def.useHitPoints || !(t is Building))
+                    continue;
+                if (Rand.Chance(breakChance))
+                {
+                    t.Destroy(DestroyMode.KillFinalize);
+                    continue;
+                }
+                t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.3f, 0.9f)));
+            }
+        }
+    }
+}

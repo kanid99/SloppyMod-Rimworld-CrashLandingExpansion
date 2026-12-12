@@ -26,6 +26,14 @@ Always:
 
 Without Biotech, the reactor keeps Crash Landing's original radiation.
 
+## Ship modules
+
+`Defs/ModuleCrashes.xml` defines crash parts that land as structures. Each is an IncidentDef run by
+`IncidentWorker_ModuleCrash`, with a `ModuleCrashExtension` naming the falling skyfaller, the PrefabDef it
+lands as (Odyssey only; otherwise a pile of wreckage) and its contents (`ModuleContentsMaker`). The defNames
+end in `CrashIncident`, so the Custom scenario lists them, and `Patches/ModuleCrashes.xml` adds them to Crash
+Landing's own crash templates when the mods they need are active.
+
 ## Building
 
     bash .github/release.sh --no-release

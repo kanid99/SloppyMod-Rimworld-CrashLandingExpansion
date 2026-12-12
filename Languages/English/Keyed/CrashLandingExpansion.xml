@@ -33,6 +33,16 @@
   <CLE_GravshipDownLabel>Gravship down</CLE_GravshipDownLabel>
   <CLE_GravshipDownText>Your gravship hit the ground hard. {0} parts were torn off and need rebuilding, the hull is breached, fuel is spilling and fires are spreading across the deck.\n\nThe grav engine survived. Put out the fires, tend the wounded, and repair the ship until it can fly again.</CLE_GravshipDownText>
 
+  <!-- Modules -->
+  <CLE_TreasureVaultLabel>Treasure vault</CLE_TreasureVaultLabel>
+  <CLE_TreasureVaultText>The ship's strongroom has come down in one piece, or near enough. Inside: gold, silver and whatever else the crew thought worth locking away.\n\nIt's yours if you can get to it before anyone else does.</CLE_TreasureVaultText>
+  <CLE_AnomalyModuleLabel>Containment module</CLE_AnomalyModuleLabel>
+  <CLE_AnomalyModuleText>A sealed module has crashed. It held something the ship's crew was studying, and the crew is still inside: dead, for now.\n\nThe air around it feels wrong. Salvage the bioferrite quickly, or burn the bodies before something gets up.</CLE_AnomalyModuleText>
+  <CLE_ShamblersRiseLabel>The dead rise</CLE_ShamblersRiseLabel>
+  <CLE_ShamblersRiseText>{0} of the containment module's dead crew have risen as shamblers.</CLE_ShamblersRiseText>
+  <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>
+  <CLE_VehicleBayText>The ship's vehicle bay has crashed. Whatever was strapped down inside came through battered but whole.\n\nRepair them and they're yours.</CLE_VehicleBayText>
+
   <!-- Game start dialogs -->
   <CLE_EasyStartDialog>Your escape pods come down safely, but the sky is full of burning wreckage.\n\nThe rest of your crew is still in cryptosleep blocks falling hard nearby, and cargo is coming down with them. Get to the survivors and the supplies before the fires do.</CLE_EasyStartDialog>
   <CLE_HardStartDialog>The cryptosleep block slams into the ground. Some of your crew may not wake up.\n\nThe ship's engines and reactor are coming down too. Drag the wounded clear, fight the fires and grab what you can.</CLE_HardStartDialog>
