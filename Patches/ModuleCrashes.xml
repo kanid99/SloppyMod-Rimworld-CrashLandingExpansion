@@ -76,6 +76,56 @@
           <partEventDef>CLE_ReactorRoomCrashIncident</partEventDef>
         </value>
       </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_CargoHoldCrashIncident</partEventDef>
+            <partWeightCoefficient>60</partWeightCoefficient>
+            <partsCountLimit>2</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="SmallTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_CargoHoldCrashIncident</partEventDef>
+            <partWeightCoefficient>60</partWeightCoefficient>
+            <partsCountLimit>2</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_CargoHoldCrashIncident</partEventDef>
+            <partWeightCoefficient>60</partWeightCoefficient>
+            <partsCountLimit>2</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_DiningModuleCrashIncident</partEventDef>
+            <partWeightCoefficient>30</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_DiningModuleCrashIncident</partEventDef>
+            <partWeightCoefficient>20</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
       </operations>
     </match>
   </Operation>

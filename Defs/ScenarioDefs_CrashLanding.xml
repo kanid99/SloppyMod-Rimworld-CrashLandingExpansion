@@ -48,6 +48,8 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
           <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
@@ -121,6 +123,8 @@
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
           <li><part>AlienNestCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
           <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
@@ -193,6 +197,8 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
           <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
@@ -322,6 +328,8 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>2</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>4</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>2</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
           <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
@@ -393,6 +401,8 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
           <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
@@ -452,6 +462,8 @@
           <li><part>MedicineCargoContainerCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>SimpleShipPartCrashIncident</part><weight>40</weight><limit>-1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
           <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>

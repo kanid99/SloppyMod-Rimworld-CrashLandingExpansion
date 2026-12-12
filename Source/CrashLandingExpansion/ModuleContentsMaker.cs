@@ -69,6 +69,58 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
+        /// A cargo hold: a random mix of goods worth 1,500-4,000 silver, stacked on the hold's shelves where they
+        /// survived (on the floor otherwise).
+        /// </summary>
+        public static void Cargo(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            List<IntVec3> shelves = new List<IntVec3>();
+            foreach (Thing t in spawned)
+            {
+                Building_Storage shelf = t as Building_Storage;
+                if (shelf == null || shelf.Destroyed)
+                    continue;
+                foreach (IntVec3 c in shelf.OccupiedRect())
+                    shelves.Add(c);
+            }
+            List<IntVec3> spots = shelves.Count > 0 ? shelves : floor;
+            if (spots.Count == 0)
+                return;
+            ThingSetMakerParams parms = default(ThingSetMakerParams);
+            parms.totalMarketValueRange = new FloatRange(1500f, 4000f);
+            parms.countRange = new IntRange(6, 14);
+            List<Thing> goods;
+            try
+            {
+                goods = ThingSetMakerDefOf.Reward_ItemsStandard.root.Generate(parms);
+            }
+            catch (Exception e)
+            {
+                Log.Warning(Tag + "Couldn't generate cargo: " + e.Message);
+                return;
+            }
+            foreach (Thing t in goods)
+            {
+                Thing placed;
+                if (GenPlace.TryPlaceThing(t, spots.RandomElement(), map, ThingPlaceMode.Near, out placed))
+                {
+                    placed.SetForbidden(true, false);
+                    if (lookAt.Count < 1)
+                        lookAt.Add(placed);
+                }
+            }
+        }
+
+        /// <summary>The galley's stores: meals, packaged survival meals and a little beer.</summary>
+        public static void Dining(Map map, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            Drop(ThingDefOf.MealSimple, Rand.RangeInclusive(6, 16), map, floor, lookAt);
+            Drop(ThingDefOf.MealFine, Rand.RangeInclusive(0, 8), map, floor, lookAt);
+            Drop(ThingDefOf.MealSurvivalPack, Rand.RangeInclusive(10, 25), map, floor, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Beer"), Rand.RangeInclusive(0, 15), map, floor, lookAt);
+        }
+
+        /// <summary>
         /// A reactor room: Crash Landing's crashed reactor, cracked (a quarter to half health) and nearly out of
         /// uranium. With Odyssey it landed with the room; otherwise it is set down where the room would have been.
         /// </summary>

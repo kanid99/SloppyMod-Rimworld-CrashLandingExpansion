@@ -45,6 +45,10 @@
   <CLE_ReactorRoomLabel>Reactor room</CLE_ReactorRoomLabel>
   <CLE_ReactorRoomText>The ship's reactor room has come down still in one piece, walls and all. The reactor inside is cracked, nearly out of fuel and leaking.\n\nClaim it, put out the fires and repair it: once it's sealed it stops leaking, and with uranium it will power a whole colony (4000 W). Run a conduit to it.</CLE_ReactorRoomText>
   <CLE_ReactorRoomTextNoBiotech>The ship's reactor room has come down still in one piece, walls and all. The reactor inside is cracked, nearly out of fuel and radiating.\n\nClaim it and run a conduit to it: with uranium it will power a whole colony (4000 W).</CLE_ReactorRoomTextNoBiotech>
+  <CLE_CargoHoldLabel>Cargo hold</CLE_CargoHoldLabel>
+  <CLE_CargoHoldText>One of the ship's cargo holds has crashed. Its shelves held a bit of everything the ship was carrying, and some of it survived.\n\nGet in there and see what's left before the fire does.</CLE_CargoHoldText>
+  <CLE_DiningModuleLabel>Mess hall</CLE_DiningModuleLabel>
+  <CLE_DiningModuleText>The crew's mess hall has come down: galley stove, tables, chairs and the last of the ship's food stores.\n\nPut out the fires and you have a dining room, and a few days' food, already built.</CLE_DiningModuleText>
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>

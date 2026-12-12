@@ -154,6 +154,52 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_CargoHoldCrashIncident</defName>
+    <label>cargo hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>Cargo</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_CargoHoldLabel</letterLabel>
+        <letterText>CLE_CargoHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_DiningModuleCrashIncident</defName>
+    <label>dining module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_DiningModule</prefab>
+        <size>(9, 9)</size>
+        <contents>Dining</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_DiningModuleLabel</letterLabel>
+        <letterText>CLE_DiningModuleText</letterText>
+        <letterDef>NeutralEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -296,6 +342,107 @@
       <Substructure>
         <rects>
           <li>(0,0,9,10)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Three rows of shelves, with walkways between them and down the right side. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_CargoHold</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,8,8,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(8,1,8,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(1,0,7)</li>
+          <li>(3,0,7)</li>
+          <li>(5,0,7)</li>
+          <li>(1,0,5)</li>
+          <li>(3,0,5)</li>
+          <li>(5,0,5)</li>
+          <li>(1,0,3)</li>
+          <li>(3,0,3)</li>
+          <li>(5,0,3)</li>
+        </positions>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A mess hall: a stove against the back wall, two long tables and eight chairs. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_DiningModule</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,8,8,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(8,1,8,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <ElectricStove>
+        <position>(4,0,7)</position>
+      </ElectricStove>
+      <Table2x4c>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(2,0,3)</li>
+          <li>(5,0,3)</li>
+        </positions>
+      </Table2x4c>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(2,0,1)</li>
+          <li>(3,0,1)</li>
+          <li>(5,0,1)</li>
+          <li>(6,0,1)</li>
+        </positions>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <relativeRotation>Opposite</relativeRotation>
+        <positions>
+          <li>(2,0,6)</li>
+          <li>(3,0,6)</li>
+          <li>(5,0,6)</li>
+          <li>(6,0,6)</li>
+        </positions>
+      </DiningChair>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
         </rects>
       </Substructure>
     </terrain>

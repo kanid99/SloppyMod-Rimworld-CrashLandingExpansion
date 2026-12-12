@@ -13,7 +13,9 @@ namespace CrashLandingExpansion
         Anomaly,
         Vehicles,
         Fuel,
-        Reactor
+        Reactor,
+        Cargo,
+        Dining
     }
 
     /// <summary>
@@ -169,6 +171,12 @@ namespace CrashLandingExpansion
                     break;
                 case ModuleContents.Fuel:
                     ModuleContentsMaker.Fuel(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.Cargo:
+                    ModuleContentsMaker.Cargo(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.Dining:
+                    ModuleContentsMaker.Dining(map, floor, lookAt);
                     break;
                 case ModuleContents.Reactor:
                     ModuleContentsMaker.Reactor(map, center, spawned, lookAt);
