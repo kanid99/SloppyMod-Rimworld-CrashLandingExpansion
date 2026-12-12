@@ -57,6 +57,41 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- A whole Save Our Ship 2 starship design, wrecked. -->
+  <ThingDef ParentName="SkyfallerBase" MayRequire="kentington.saveourship2">
+    <defName>CLE_StarshipIncoming</defName>
+    <label>starship (incoming)</label>
+    <thingClass>CrashLandingExpansion.StarshipSkyfaller</thingClass>
+    <size>(7, 7)</size>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(20, 20)</shadowSize>
+      <explosionRadius>9</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.4</explosionDamageFactor>
+      <cameraShake>4</cameraShake>
+      <metalShrapnelCountRange>10~20</metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>600~900</rubbleShrapnelCountRange>
+      <ticksToImpactRange>150~220</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <IncidentDef MayRequire="kentington.saveourship2">
+    <defName>CLE_StarshipCrashIncident</defName>
+    <label>starship wreck crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_StarshipCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.SectionCrashExtension">
+        <skyfaller>CLE_StarshipIncoming</skyfaller>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <CrashLandingExpansion.ShipTypeDef>
     <defName>CLE_Ship_ColonyTransport</defName>
     <label>colony transport</label>
@@ -68,6 +103,7 @@
       <li><module>CLE_CargoHoldCrashIncident</module><weight>2</weight></li>
       <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_FuelModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -82,6 +118,7 @@
       <li><module>CLE_HabitatCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_DiningModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -95,6 +132,7 @@
       <li><module>CLE_ArmoryCrashIncident</module><weight>2</weight><limit>1</limit></li>
       <li><module>CLE_HabitatCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -110,6 +148,7 @@
       <li><module>CLE_FuelModuleCrashIncident</module><weight>2</weight><limit>1</limit></li>
       <li><module>CLE_VehicleBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_DiningModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 

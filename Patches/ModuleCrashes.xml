@@ -306,6 +306,26 @@
           </li>
         </value>
       </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_EngineSectionCrashIncident</partEventDef>
+            <partWeightCoefficient>25</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_EngineSectionCrashIncident</partEventDef>
+            <partWeightCoefficient>25</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
       </operations>
     </match>
   </Operation>
@@ -382,6 +402,26 @@
           <li>
             <partEventDef>CLE_VehicleBayCrashIncident</partEventDef>
             <partWeightCoefficient>15</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      </operations>
+    </match>
+  </Operation>
+
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Save Our Ship 2</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_StarshipCrashIncident</partEventDef>
+            <partWeightCoefficient>5</partWeightCoefficient>
             <partsCountLimit>1</partsCountLimit>
           </li>
         </value>

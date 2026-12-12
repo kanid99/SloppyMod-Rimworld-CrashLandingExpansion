@@ -309,6 +309,13 @@ namespace CrashLandingExpansion
             }
         }
 
+        static readonly string[] VgeDebris =
+        {
+            "VQEA_DestroyedSmallThruster", "VQEA_DestroyedLargeThruster", "VQEA_DestroyedSmallAstrofuelTank",
+            "VQEA_DestroyedSmallOxygenTank", "VGE_DestroyedLargeOxygenTank", "VGE_DestroyedAstrofuelGenerator",
+            "VGE_DestroyedSmallElectricThruster", "VGE_DestroyedLargeElectricThruster"
+        };
+
         /// <summary>A debris field around the section: hull chunks and slag thrown clear on impact.</summary>
         static void Debris(Map map, CellRect rect)
         {
@@ -322,8 +329,16 @@ namespace CrashLandingExpansion
                     continue;
                 if (i < chunks)
                 {
-                    if (GenSpawn.CanSpawnAt(ThingDefOf.ShipChunk, c, map, Rot4.North))
-                        GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.ShipChunk), c, map);
+                    // With Vanilla Gravship Expanded, some of the debris is recognisable: wrecked thrusters and tanks.
+                    ThingDef def = ThingDefOf.ShipChunk;
+                    if (Rand.Chance(0.5f))
+                    {
+                        ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail(VgeDebris.RandomElement());
+                        if (wreck != null)
+                            def = wreck;
+                    }
+                    if (GenSpawn.CanSpawnAt(def, c, map, Rot4.North))
+                        GenSpawn.Spawn(ThingMaker.MakeThing(def), c, map);
                 }
                 else if (slag != null)
                 {

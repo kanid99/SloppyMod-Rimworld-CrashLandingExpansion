@@ -40,6 +40,16 @@ namespace CrashLandingExpansion
         public string letterText;
         public string letterTextNoBiotech;     // optional, for modules that behave differently without Biotech
         public LetterDef letterDef;
+        /// <summary>Optional fittings from other mods, set down on free deck if their def exists.</summary>
+        public List<ModuleExtra> extras;
+    }
+
+    public class ModuleExtra
+    {
+        public string def;
+        public string stuff;
+        public int count = 1;
+        public float chance = 1f;
     }
 
     /// <summary>Drops one module: finds room for its structure near where the crash is happening and sends it down.</summary>
@@ -215,6 +225,9 @@ namespace CrashLandingExpansion
                     break;
             }
 
+            if (ext.extras != null && prefab != null)
+                PlaceExtras(map, ext.extras, deck);
+
             for (int i = 0; i < ext.fires && deck.Count > 0; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
 
@@ -228,6 +241,71 @@ namespace CrashLandingExpansion
             return true;
         }
 
+        static void PlaceExtras(Map map, List<ModuleExtra> extras, List<IntVec3> deck)
+        {
+            foreach (ModuleExtra x in extras)
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(x.def);
+                if (def == null || !Rand.Chance(x.chance))
+                    continue;
+                ThingDef stuff = x.stuff.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(x.stuff);
+                if (def.MadeFromStuff && stuff == null)
+                    stuff = GenStuff.DefaultStuffFor(def);
+                for (int n = 0; n < x.count; n++)
+                {
+                    foreach (IntVec3 c in deck.InRandomOrder())
+                    {
+                        Rot4 rot = def.rotatable ? Rot4.Random : Rot4.North;
+                        bool clear = true;
+                        foreach (IntVec3 o in GenAdj.OccupiedRect(c, rot, def.size))
+                        {
+                            if (!deck.Contains(o) || !o.Standable(map) || o.GetEdifice(map) != null)
+                            {
+                                clear = false;
+                                break;
+                            }
+                        }
+                        if (!clear)
+                            continue;
+                        Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuff : null);
+                        if (t.def.useHitPoints)
+                            t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.4f, 0.9f)));
+                        GenSpawn.Spawn(t, c, map, rot);
+                        break;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gravship parts that, torn away, leave a wrecked hulk behind (Vanilla Gravship Expanded's destroyed
+        /// buildings, scrap to deconstruct) instead of vanishing. Only used when that mod is active.
+        /// </summary>
+        static readonly Dictionary<string, string> Wrecked = new Dictionary<string, string>
+        {
+            { "GravEngine", "VGE_DestroyedGravEngine" },
+            { "LargeChemfuelTank", "VGE_DestroyedLargeChemfuelTank" },
+            { "ChemfuelTank", "VQEA_DestroyedSmallAstrofuelTank" },
+            { "SmallThruster", "VQEA_DestroyedSmallThruster" },
+            { "LargeThruster", "VQEA_DestroyedLargeThruster" },
+            { "GravcorePowerCell", "VGE_DestroyedGravcorePowerCell" },
+            { "VGE_SmallOxygenTank", "VQEA_DestroyedSmallOxygenTank" },
+            { "VGE_LargeOxygenTank", "VGE_DestroyedLargeOxygenTank" },
+            { "VGE_LifeSupportSystem", "VGE_DestroyedLifeSupportSystem" },
+            { "VGE_EngineeringConsole", "VGE_DestroyedEngineeringConsole" },
+            { "VGE_AstrofuelGenerator", "VGE_DestroyedAstrofuelGenerator" },
+            { "VGE_GiantAstrofuelTank", "VGE_DestroyedGiantAstrofuelTank" },
+            { "VGE_SmallElectricThruster", "VGE_DestroyedSmallElectricThruster" },
+            { "VGE_LargeElectricThruster", "VGE_DestroyedLargeElectricThruster" },
+            { "VGE_GiantElectricThruster", "VGE_DestroyedGiantElectricThruster" },
+        };
+
+        public static ThingDef WreckOf(ThingDef def)
+        {
+            string name;
+            return def != null && Wrecked.TryGetValue(def.defName, out name) ? DefDatabase<ThingDef>.GetNamedSilentFail(name) : null;
+        }
+
         /// <summary>Breaks the structure up: some walls and fittings are torn away, the rest is damaged.</summary>
         static void BreakUp(List<Thing> spawned, float breakChance)
         {
@@ -235,6 +313,17 @@ namespace CrashLandingExpansion
             {
                 if (t.Destroyed || !t.def.useHitPoints || !(t is Building))
                     continue;
+                ThingDef wreck = WreckOf(t.def);
+                if (wreck != null && Rand.Chance(breakChance * 2f))
+                {
+                    // Wrecked outright: a scrap hulk where the part stood.
+                    IntVec3 at = t.Position;
+                    Rot4 rot = t.Rotation;
+                    Map map = t.Map;
+                    t.Destroy(DestroyMode.Vanish);
+                    GenSpawn.Spawn(ThingMaker.MakeThing(wreck), at, map, wreck.rotatable ? rot : Rot4.North);
+                    continue;
+                }
                 if (t.TryGetComp<CompExplosive>() != null || t.TryGetComp<CompRefuelable>() != null)
                 {
                     // Fuel tanks, reactors and the like: the point of the module. Battered, never torn away.

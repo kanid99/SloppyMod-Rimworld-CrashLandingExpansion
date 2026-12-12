@@ -334,6 +334,36 @@
     </thinkNode>
   </DutyDef>
 
+  <IncidentDef>
+    <defName>CLE_EngineSectionCrashIncident</defName>
+    <label>engine section crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_EngineSection</prefab>
+        <size>(9, 9)</size>
+        <contents>Fuel</contents>
+        <fires>5</fires>
+        <wallBreakChance>0.15</wallBreakChance>
+        <letterLabel>CLE_EngineSectionLabel</letterLabel>
+        <letterText>CLE_EngineSectionText</letterText>
+        <letterDef>NeutralEvent</letterDef>
+        <!-- With Vanilla Gravship Expanded: the wrecked grav engine, and maybe an engineering console. -->
+        <extras>
+          <li><def>VGE_DestroyedGravEngine</def></li>
+          <li><def>VGE_EngineeringConsole</def><chance>0.4</chance></li>
+          <li><def>VGE_SmallOxygenTank</def><chance>0.5</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -758,6 +788,49 @@
       <Substructure>
         <rects>
           <li>(0,0,6,6)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- An engine section: two large thrusters set into the back wall, two fuel tanks either side of the walkway. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_EngineSection</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,1,0,8)</li>
+          <li>(8,1,8,8)</li>
+          <li>(1,8,1,8)</li>
+          <li>(4,8,4,8)</li>
+          <li>(7,8,7,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <LargeThruster>
+        <positions>
+          <li>(2,0,7)</li>
+          <li>(5,0,7)</li>
+        </positions>
+      </LargeThruster>
+      <ChemfuelTank>
+        <positions>
+          <li>(1,0,2)</li>
+          <li>(6,0,2)</li>
+        </positions>
+      </ChemfuelTank>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
         </rects>
       </Substructure>
     </terrain>

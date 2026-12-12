@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.10</modVersion>
+  <modVersion>0.9.11</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.10
+  <description>Build 0.9.11
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -44,6 +44,7 @@ New ship modules (they can fall in any crash, including Crash Landing's own rand
 - Cryptosleep bay - most sleepers still in their caskets, alive; some thrown clear and hurt.
 - Prison block and prisoner transport - hostile, unarmed convicts who go looking for weapons.
 - Armory - weapon racks worth racing for.
+- Engine section - thrusters and fuel tanks set into the hull.
 - Cargo hold - shelves of random goods worth 1,500-4,000 silver.
 - Mess hall - galley stove, two tables and eight chairs, plus meals, survival packs and beer.
 - Fuel module - two large chemfuel tanks, part full, on a gravship deck you can build a ship around (without Odyssey: barrels of chemfuel).
@@ -52,6 +53,10 @@ New ship modules (they can fall in any crash, including Crash Landing's own rand
 - Vehicle bay (Vehicle Framework) - one or two vehicles, battered but whole.
 
 Ship sections: large (3-4 modules) and huge (5-6 modules) pieces of a whole ship - colony transport, freighter, prison transport, patrol ship, research vessel (Anomaly) or luxury liner - built from that ship's modules either side of a burning corridor, with a debris field around them.
+
+Optional mods:
+- Save Our Ship 2: whole starships, from its own ship designs, crash as wrecks.
+- Vanilla Gravship Expanded: gravship parts torn off in a crash leave its wrecked versions behind (scrap to salvage), its wrecks show up in debris fields, and engine sections carry a wrecked grav engine.
 
 With Biotech:
 - A crashed ship reactor no longer runs Crash Landing's own radiation system. Instead it leaks toxic gas around itself and slowly pollutes the ground, using the game's own pollution and toxic gas: gas masks, tox resistance and genes protect as usual, and you clear the ground with the normal clear-pollution area. Claim and repair the reactor almost fully to seal it: the leak stops and it becomes a uranium-fuelled 4000 W generator.

@@ -63,6 +63,10 @@
   <CLE_SectionHuge>A huge section</CLE_SectionHuge>
   <CLE_SectionLabel>{0} section down</CLE_SectionLabel>
   <CLE_SectionText>{0} of a {1} has crashed, several compartments still joined by a burning corridor:{2}\n\nCheck every room. There may be survivors, cargo, or trouble.</CLE_SectionText>
+  <CLE_EngineSectionLabel>Engine section</CLE_EngineSectionLabel>
+  <CLE_EngineSectionText>The ship's engine section has come down: thrusters, fuel tanks and whatever's left of the drive. It's burning, and the tanks aren't empty.\n\nPut out the fires before they reach the fuel. What survived can be salvaged, or built into a gravship of your own.</CLE_EngineSectionText>
+  <CLE_StarshipLabel>Starship down: {0}</CLE_StarshipLabel>
+  <CLE_StarshipText>A whole starship, a {0}, has fallen out of the sky and broken up on impact.\n\nWhat's left of it is lying across the landing site: hull, machinery, cargo and perhaps people. Some of it is still burning.</CLE_StarshipText>
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>

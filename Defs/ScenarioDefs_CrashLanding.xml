@@ -52,6 +52,8 @@
           <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
@@ -134,6 +136,8 @@
           <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
@@ -215,6 +219,8 @@
           <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
@@ -353,6 +359,8 @@
           <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
@@ -433,6 +441,8 @@
           <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
@@ -501,6 +511,8 @@
           <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
