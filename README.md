@@ -4,6 +4,12 @@ An add-on for [Crash Landing](https://steamcommunity.com/sharedfiles/filedetails
 and Katavrik) for RimWorld 1.6 and 1.7. Load it after Crash Landing. It patches Crash Landing and never edits its
 files.
 
+Scenarios (each one is a single "crash landing" scenario part, editable in the scenario editor):
+
+- **Crash Landing: Easy / Hard / Custom** (Easy and Hard replace Crash Landing's own).
+- **Lone Survivor**, **Colony Ship**, **Shot Down** (a follow-up attack on the wreck) and **Gravship Down**
+  (Odyssey: your gravship lands wrecked, using the game's own gravship start).
+
 With Biotech:
 
 - A crashed ship reactor leaks toxic gas around itself (further when it holds more fuel) and slowly pollutes the

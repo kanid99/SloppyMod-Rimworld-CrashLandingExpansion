@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.1</modVersion>
+  <modVersion>0.9.2</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,9 +25,18 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.1
+  <description>Build 0.9.2
 
-An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7 and trims it down. Load it after Crash Landing.
+An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
+
+Scenarios:
+- Crash Landing: Easy - three survivors land safely by pod; plenty of cargo, few hazards.
+- Crash Landing: Hard - everyone crashes hard; the reactor and engines come down with you.
+- Crash Landing: Custom - every setting open in the scenario editor: how you arrive, how badly you are hurt, which ship parts fall and how many, and whether someone comes for the wreck.
+- Lone Survivor - one colonist and a few scraps.
+- Colony Ship - a big crew, a huge debris field and fire everywhere.
+- Shot Down - whoever shot you down comes to strip the wreck a few days later.
+- Gravship Down (Odyssey) - your gravship crash-lands wrecked and burning; repair it and fly again.
 
 With Biotech:
 - A crashed ship reactor no longer runs Crash Landing's own radiation system. Instead it leaks toxic gas around itself and slowly pollutes the ground, using the game's own pollution and toxic gas: gas masks, tox resistance and genes protect as usual, and you clear the ground with the normal clear-pollution area. Deconstruct the reactor to stop it.

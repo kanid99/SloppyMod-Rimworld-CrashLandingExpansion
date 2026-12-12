@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The crash landing scenarios. Each one is a ScenPart_CrashLanding with its own crash plan; parts are Crash Landing IncidentDefs. -->
+<Defs>
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <defName>CLE_CrashLanding_Easy</defName>
+    <label>Crash Landing: Easy</label>
+    <description>Your colonists woke to blaring sirens and reached the escape pods just before the ship tore itself apart. They come down safely; the rest of the ship does not.\n\nThe other crew are still in cryptosleep blocks falling hard nearby, and the cargo is raining down with them. Get to them before the fires do.</description>
+    <scenario>
+      <summary>Three survivors land safely by pod. Plenty of cargo, few hazards.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>3</pawnCount>
+          <pawnChoiceCount>12</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>DropPods</arrival>
+          <injury>20</injury>
+          <randomParts>8~14</randomParts>
+          <guaranteed>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>2</count></li>
+          <li><part>FoodCargoContainerCrashIncident</part><count>2</count></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>1</count></li>
+          </guaranteed>
+          <random>
+          <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>90</weight><limit>3</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>90</weight><limit>2</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ArtCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>FurnitureCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>MixedCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>WeaponSafeCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>AnimalPensDomesticCrashIncident</part><weight>40</weight><limit>1</limit></li>
+          <li><part>ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          </random>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_EasyStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <defName>CLE_CrashLanding_Hard</defName>
+    <label>Crash Landing: Hard</label>
+    <description>Nobody reached the escape pods. Your whole crew comes down inside a cryptosleep block that hits the ground hard.\n\nSome of you may not survive the landing. The reactor and engines are coming down too, and there is little time to save what you can.</description>
+    <scenario>
+      <summary>Everyone crashes hard. Hazards fall with the cargo.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>5</pawnCount>
+          <pawnChoiceCount>30</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>Crash</arrival>
+          <injury>35</injury>
+          <randomParts>5~10</randomParts>
+          <guaranteed>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>1</count></li>
+          <li><part>FoodCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>2</count></li>
+          <li><part>ShipReactorCrashIncident</part><count>1</count></li>
+          </guaranteed>
+          <random>
+          <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>90</weight><limit>3</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>90</weight><limit>2</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ContrabandCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>ArtCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>FurnitureCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>MixedCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>WeaponSafeCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>AnimalPensDomesticCrashIncident</part><weight>40</weight><limit>1</limit></li>
+          <li><part>PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>AlienNestCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          </random>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_HardStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <defName>CLE_CrashLanding_Custom</defName>
+    <label>Crash Landing: Custom</label>
+    <description>A crash landing built your way. Before starting, choose Edit scenario: the crash landing part sets how your colonists arrive, how badly they are hurt, which ship parts come down and how many, and whether whoever shot you down comes for the wreck.\n\nAs it comes, this is Crash Landing's standard crash.</description>
+    <scenario>
+      <summary>Crash Landing's standard crash, with every setting open in the scenario editor.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>5</pawnCount>
+          <pawnChoiceCount>30</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>Crash</arrival>
+          <injury>20</injury>
+          <randomParts>7~15</randomParts>
+          <guaranteed>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>1</count></li>
+          <li><part>FoodCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>2</count></li>
+          <li><part>ShipReactorCrashIncident</part><count>1</count></li>
+          </guaranteed>
+          <random>
+          <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>90</weight><limit>3</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>90</weight><limit>2</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ContrabandCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>ArtCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>FurnitureCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>MixedCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>WeaponSafeCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>AnimalPensDomesticCrashIncident</part><weight>40</weight><limit>1</limit></li>
+          <li><part>PrisonBlockCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          </random>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_CustomStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <defName>CLE_CrashLanding_LoneSurvivor</defName>
+    <label>Crash Landing: Lone Survivor</label>
+    <description>One cryptosleep block survived the breakup. Its occupant wakes in the wreck, alone, with whatever scraps fell nearby.</description>
+    <scenario>
+      <summary>One colonist, a burning wreck and very little else.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>1</pawnCount>
+          <pawnChoiceCount>8</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>Crash</arrival>
+          <injury>20</injury>
+          <randomParts>2~5</randomParts>
+          <guaranteed>
+          <li><part>FoodCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>1</count></li>
+          </guaranteed>
+          <random>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>80</weight><limit>2</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>60</weight><limit>1</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>40</weight><limit>1</limit></li>
+          <li><part>WeaponSafeCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>MixedCargoContainerCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          </random>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_LoneStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <defName>CLE_CrashLanding_ColonyShip</defName>
+    <label>Crash Landing: Colony Ship</label>
+    <description>A colony ship, packed with settlers and everything they need to start a new world, broke apart on the way down. Settlers, livestock, machinery and supplies are scattered across the landing site, and much of it is on fire.</description>
+    <scenario>
+      <summary>A big crew, a huge debris field, and fire everywhere.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>8</pawnCount>
+          <pawnChoiceCount>30</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>Crash</arrival>
+          <injury>25</injury>
+          <randomParts>15~25</randomParts>
+          <guaranteed>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>3</count></li>
+          <li><part>FoodCargoContainerCrashIncident</part><count>3</count></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><count>2</count></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><count>2</count></li>
+          <li><part>ProductionModuleCrashIncident</part><count>1</count></li>
+          <li><part>FurnitureCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>AnimalPensDomesticCrashIncident</part><count>1</count></li>
+          <li><part>BatteriesModuleCrashIncident</part><count>2</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>3</count></li>
+          <li><part>ShipReactorCrashIncident</part><count>1</count></li>
+          </guaranteed>
+          <random>
+          <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>4</limit></li>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>90</weight><limit>6</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>90</weight><limit>4</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>50</weight><limit>4</limit></li>
+          <li><part>ContrabandCargoContainerCrashIncident</part><weight>5</weight><limit>2</limit></li>
+          <li><part>ArtCargoContainerCrashIncident</part><weight>5</weight><limit>2</limit></li>
+          <li><part>FurnitureCargoContainerCrashIncident</part><weight>20</weight><limit>4</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>4</limit></li>
+          <li><part>MixedCargoContainerCrashIncident</part><weight>20</weight><limit>4</limit></li>
+          <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>2</limit></li>
+          <li><part>WeaponSafeCrashIncident</part><weight>30</weight><limit>4</limit></li>
+          <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>AnimalPensDomesticCrashIncident</part><weight>40</weight><limit>2</limit></li>
+          <li><part>PrisonBlockCrashIncident</part><weight>10</weight><limit>2</limit></li>
+          <li><part>ProductionModuleCrashIncident</part><weight>30</weight><limit>4</limit></li>
+          <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>2</limit></li>
+          <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>4</limit></li>
+          <li><part>ShipAICoreIncident</part><weight>5</weight><limit>2</limit></li>
+          </random>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_ColonyStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <defName>CLE_CrashLanding_ShotDown</defName>
+    <label>Crash Landing: Shot Down</label>
+    <description>Your ship didn't fail. It was shot down. Your crew crashed with the wreckage, and whoever fired on you saw where it came down.\n\nThey will come to pick over the wreck in a few days. Salvage what you can and be ready.</description>
+    <scenario>
+      <summary>Crash, then the people who shot you down come for the wreck.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>5</pawnCount>
+          <pawnChoiceCount>30</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>Crash</arrival>
+          <injury>25</injury>
+          <randomParts>6~12</randomParts>
+          <guaranteed>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>1</count></li>
+          <li><part>FoodCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>WeaponSafeCrashIncident</part><count>1</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>2</count></li>
+          </guaranteed>
+          <random>
+          <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>90</weight><limit>3</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>90</weight><limit>2</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ContrabandCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>ArtCargoContainerCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>FurnitureCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>MixedCargoContainerCrashIncident</part><weight>20</weight><limit>2</limit></li>
+          <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>WeaponSafeCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>AnimalPensDomesticCrashIncident</part><weight>40</weight><limit>1</limit></li>
+          <li><part>PrisonBlockCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
+          </random>
+          <followUpAttack>true</followUpAttack>
+          <attackDelayDays>2~4</attackDelayDays>
+          <attacker>Either</attacker>
+          <attackStrength>1.3</attackStrength>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_ShotDownStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+
+  <ScenarioDef ParentName="CrashLandingScenarioBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_CrashLanding_GravshipDown</defName>
+    <label>Crash Landing: Gravship Down</label>
+    <description>Your gravship lost power on its descent and came down hard. It is wrecked: parts torn off, the hull breached, fuel spilling and fires spreading through the deck. Your crew is hurt.\n\nThe grav engine survived. Put out the fires, gather what fell from the hold, and repair the ship until it can fly again.</description>
+    <scenario>
+      <summary>Your gravship crash-lands. Repair it and fly again.</summary>
+      <playerFaction>
+        <def>PlayerFaction</def>
+        <factionDef>PlayerColony</factionDef>
+      </playerFaction>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>3</pawnCount>
+          <pawnChoiceCount>10</pawnChoiceCount>
+        </li>
+        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <def>CLE_CrashLanding</def>
+          <arrival>Gravship</arrival>
+          <injury>15</injury>
+          <randomParts>2~4</randomParts>
+          <guaranteed>
+          <li><part>FoodCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><count>1</count></li>
+          </guaranteed>
+          <random>
+          <li><part>FoodCargoContainerCrashIncident</part><weight>60</weight><limit>1</limit></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><weight>60</weight><limit>1</limit></li>
+          <li><part>MedicineCargoContainerCrashIncident</part><weight>40</weight><limit>1</limit></li>
+          <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>SimpleShipPartCrashIncident</part><weight>40</weight><limit>-1</limit></li>
+          </random>
+          <wreckGravship>true</wreckGravship>
+        </li>
+        <li Class="ScenPart_ForcedHediff">
+          <def>ForcedHediff</def>
+          <visible>false</visible>
+          <context>PlayerStarter</context>
+          <chance>0.5</chance>
+          <hediff>CryptosleepSickness</hediff>
+          <severityRange>1~1</severityRange>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>CLE_GravshipStartDialog</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+        <li Class="ScenPart_StartingResearch">
+          <def>StartingResearch</def>
+          <project>BasicGravtech</project>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+</Defs>

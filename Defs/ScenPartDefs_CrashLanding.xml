@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ScenPartDef>
+    <defName>CLE_CrashLanding</defName>
+    <label>crash landing</label>
+    <category>StartingImportant</category>
+    <scenPartClass>CrashLandingExpansion.ScenPart_CrashLanding</scenPartClass>
+    <summaryPriority>500</summaryPriority>
+    <maxUses>1</maxUses>
+    <canBeRandomlyAdded>false</canBeRandomlyAdded>
+  </ScenPartDef>
+</Defs>
