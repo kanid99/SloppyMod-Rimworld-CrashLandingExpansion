@@ -41,6 +41,34 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
+        /// A fuel module: with Odyssey its chemfuel tanks landed with the structure, so they are left part full;
+        /// otherwise (or if every tank was torn away) the fuel lands as barrels of chemfuel.
+        /// </summary>
+        public static void Fuel(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            bool anyTank = false;
+            foreach (Thing t in spawned)
+            {
+                ThingWithComps tank = t as ThingWithComps;
+                if (tank == null || tank.Destroyed)
+                    continue;
+                CompRefuelable fuel = tank.GetComp<CompRefuelable>();
+                if (fuel == null)
+                    continue;
+                float add = fuel.Props.fuelCapacity * Rand.Range(0.2f, 0.7f) - fuel.Fuel;
+                if (add > 0f)
+                    fuel.Refuel(add);
+                anyTank = true;
+                if (lookAt.Count < 1)
+                    lookAt.Add(tank);
+            }
+            if (!anyTank)
+                Drop(ThingDefOf.Chemfuel, Rand.RangeInclusive(150, 400), map, floor, lookAt);
+            else
+                Drop(ThingDefOf.Chemfuel, Rand.RangeInclusive(0, 60), map, floor, lookAt);
+        }
+
+        /// <summary>
         /// A containment module: bioferrite and shards, and the bodies of the crew who ran it. Some time after the
         /// crash, the dead rise as shamblers.
         /// </summary>

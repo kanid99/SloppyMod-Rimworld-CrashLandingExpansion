@@ -11,7 +11,8 @@ namespace CrashLandingExpansion
         None,
         Treasure,
         Anomaly,
-        Vehicles
+        Vehicles,
+        Fuel
     }
 
     /// <summary>
@@ -164,6 +165,9 @@ namespace CrashLandingExpansion
                 case ModuleContents.Vehicles:
                     ModuleContentsMaker.Vehicles(map, deck, floor, lookAt);
                     break;
+                case ModuleContents.Fuel:
+                    ModuleContentsMaker.Fuel(map, spawned, floor, lookAt);
+                    break;
             }
 
             for (int i = 0; i < ext.fires && deck.Count > 0; i++)
@@ -183,6 +187,12 @@ namespace CrashLandingExpansion
             {
                 if (t.Destroyed || !t.def.useHitPoints || !(t is Building))
                     continue;
+                if (t.TryGetComp<CompExplosive>() != null)
+                {
+                    // Fuel tanks and the like: battered, but not left to blow up the moment they land.
+                    t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.5f, 0.9f)));
+                    continue;
+                }
                 if (Rand.Chance(breakChance))
                 {
                     t.Destroy(DestroyMode.KillFinalize);

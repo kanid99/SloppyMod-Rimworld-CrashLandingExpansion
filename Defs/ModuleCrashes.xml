@@ -106,6 +106,29 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_FuelModuleCrashIncident</defName>
+    <label>fuel module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_FuelModule</prefab>
+        <size>(9, 7)</size>
+        <contents>Fuel</contents>
+        <fires>4</fires>
+        <letterLabel>CLE_FuelModuleLabel</letterLabel>
+        <letterText>CLE_FuelModuleText</letterText>
+        <letterDef>NeutralEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -181,6 +204,41 @@
       <Substructure>
         <rects>
           <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Two large chemfuel tanks either side of a walkway from the door. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_FuelModule</defName>
+    <size>(9,7)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,6,8,6)</li>
+          <li>(0,1,0,5)</li>
+          <li>(8,1,8,5)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <LargeChemfuelTank>
+        <positions>
+          <li>(2,0,3)</li>
+          <li>(6,0,3)</li>
+        </positions>
+      </LargeChemfuelTank>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,6)</li>
         </rects>
       </Substructure>
     </terrain>
