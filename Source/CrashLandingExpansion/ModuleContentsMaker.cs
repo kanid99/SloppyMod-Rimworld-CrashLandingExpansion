@@ -214,6 +214,152 @@ namespace CrashLandingExpansion
                 lookAt.Add(bodies[0]);
         }
 
+        static List<IntVec3> ShelfCells(List<Thing> spawned)
+        {
+            List<IntVec3> cells = new List<IntVec3>();
+            foreach (Thing t in spawned)
+            {
+                Building_Storage shelf = t as Building_Storage;
+                if (shelf != null && !shelf.Destroyed)
+                    foreach (IntVec3 c in shelf.OccupiedRect())
+                        cells.Add(c);
+            }
+            return cells;
+        }
+
+        /// <summary>
+        /// A prison block: convicts awake in their cells when it hit. Some died; some are down; the rest are on
+        /// their feet, hurt, hostile and looking for weapons.
+        /// </summary>
+        public static void PrisonBlock(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            if (floor.Count == 0)
+                return;
+            List<IntVec3> beds = new List<IntVec3>();
+            foreach (Thing t in spawned)
+                if (t is Building_Bed && !t.Destroyed)
+                    beds.Add(t.Position);
+            List<Pawn> convicts = Convicts.Generate(3, 6, 6);
+            List<Thing> bodies = new List<Thing>();
+            for (int i = 0; i < convicts.Count; i++)
+            {
+                Pawn p = convicts[i];
+                IntVec3 at = i < beds.Count ? beds[i] : floor.RandomElement();
+                float roll = Rand.Value;
+                if (roll < 0.25f)
+                {
+                    CrewMaker.SpawnDead(p, at, map, bodies);
+                    continue;
+                }
+                if (roll < 0.6f)
+                    HealthUtility.DamageUntilDowned(p, true);
+                else
+                    CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 6);
+                if (p.Dead)
+                    continue;
+                CrewMaker.Spawn(p, at, map);
+                MapComponent_Convicts.Track(map, p);
+                lookAt.Add(p);
+            }
+            if (lookAt.Count == 0 && bodies.Count > 0)
+                lookAt.Add(bodies[0]);
+        }
+
+        /// <summary>
+        /// A prisoner transport's cryptosleep bay: most convicts are still asleep in their caskets (open one and
+        /// you have a hostile convict on your hands). Those thrown clear are awake, hurt and hostile.
+        /// </summary>
+        public static void PrisonCryptosleep(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            if (floor.Count == 0)
+                return;
+            List<Building_CryptosleepCasket> caskets = new List<Building_CryptosleepCasket>();
+            foreach (Thing t in spawned)
+            {
+                Building_CryptosleepCasket c = t as Building_CryptosleepCasket;
+                if (c != null && !c.Destroyed)
+                {
+                    c.SetFaction(Faction.OfPlayer);
+                    caskets.Add(c);
+                }
+            }
+            caskets.Shuffle();
+            List<Pawn> convicts = Convicts.Generate(3, 6, Math.Max(3, caskets.Count));
+            List<Thing> bodies = new List<Thing>();
+            for (int i = 0; i < convicts.Count; i++)
+            {
+                Pawn p = convicts[i];
+                Building_CryptosleepCasket casket = i < caskets.Count ? caskets[i] : null;
+                if (casket != null && Rand.Chance(0.65f))
+                {
+                    CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 5);
+                    if (!p.Dead && casket.TryAcceptThing(p, false))
+                    {
+                        MapComponent_Convicts.Track(map, p);
+                        if (lookAt.Count < 1)
+                            lookAt.Add(casket);
+                        continue;
+                    }
+                }
+                IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
+                if (casket != null && !casket.Destroyed && !casket.HasAnyContents)
+                    casket.Destroy(DestroyMode.KillFinalize);
+                if (p.Spawned || p.Dead)
+                    continue;
+                float roll = Rand.Value;
+                if (roll < 0.1f)
+                {
+                    CrewMaker.SpawnDead(p, at, map, bodies);
+                    continue;
+                }
+                if (roll < 0.4f)
+                    HealthUtility.DamageUntilDowned(p, true);
+                else
+                    CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 6);
+                if (p.Dead)
+                    continue;
+                CrewMaker.Spawn(p, at, map);
+                MapComponent_Convicts.Track(map, p);
+                lookAt.Add(p);
+            }
+            if (lookAt.Count == 0 && bodies.Count > 0)
+                lookAt.Add(bodies[0]);
+        }
+
+        /// <summary>The ship's armory: a rack of guns and blades, industrial to spacer, on the shelves.</summary>
+        public static void Armory(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            List<IntVec3> spots = ShelfCells(spawned);
+            if (spots.Count == 0)
+                spots = floor;
+            if (spots.Count == 0)
+                return;
+            List<ThingDef> weapons = DefDatabase<ThingDef>.AllDefsListForReading.FindAll(delegate (ThingDef d)
+            {
+                return d.IsWeapon && !d.IsStuff && d.category == ThingCategory.Item && d.tradeability.TraderCanSell()
+                    && d.techLevel >= TechLevel.Industrial && d.techLevel <= TechLevel.Spacer && !d.destroyOnDrop
+                    && d.BaseMarketValue < 1500f && d.equipmentType == EquipmentType.Primary;
+            });
+            if (weapons.Count == 0)
+                return;
+            int n = Rand.RangeInclusive(4, 8);
+            for (int i = 0; i < n; i++)
+            {
+                ThingDef def = weapons.RandomElement();
+                Thing w = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.RandomStuffFor(def) : null);
+                CompQuality q = w.TryGetComp<CompQuality>();
+                if (q != null)
+                    q.SetQuality(QualityUtility.GenerateQualityTraderItem(), ArtGenerationContext.Outsider);
+                Thing placed;
+                if (GenPlace.TryPlaceThing(w, spots.RandomElement(), map, ThingPlaceMode.Near, out placed))
+                {
+                    placed.SetForbidden(true, false);
+                    if (lookAt.Count < 1)
+                        lookAt.Add(placed);
+                }
+            }
+        }
+
         /// <summary>
         /// A reactor room: Crash Landing's crashed reactor, cracked (a quarter to half health) and nearly out of
         /// uranium. With Odyssey it landed with the room; otherwise it is set down where the room would have been.

@@ -17,7 +17,10 @@ namespace CrashLandingExpansion
         Cargo,
         Dining,
         Habitat,
-        Cryptosleep
+        Cryptosleep,
+        PrisonBlock,
+        PrisonCryptosleep,
+        Armory
     }
 
     /// <summary>
@@ -185,6 +188,15 @@ namespace CrashLandingExpansion
                     break;
                 case ModuleContents.Cryptosleep:
                     ModuleContentsMaker.Cryptosleep(map, spawned, floor, lookAt, shipFaction);
+                    break;
+                case ModuleContents.PrisonBlock:
+                    ModuleContentsMaker.PrisonBlock(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.PrisonCryptosleep:
+                    ModuleContentsMaker.PrisonCryptosleep(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.Armory:
+                    ModuleContentsMaker.Armory(map, spawned, floor, lookAt);
                     break;
                 case ModuleContents.Reactor:
                     ModuleContentsMaker.Reactor(map, center, spawned, lookAt);

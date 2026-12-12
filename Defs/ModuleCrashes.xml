@@ -248,6 +248,92 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_PrisonBlockCrashIncident</defName>
+    <label>prison block crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_PrisonBlock</prefab>
+        <size>(11, 9)</size>
+        <contents>PrisonBlock</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_PrisonBlockLabel</letterLabel>
+        <letterText>CLE_PrisonBlockText</letterText>
+        <letterDef>ThreatBig</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_PrisonCryptosleepCrashIncident</defName>
+    <label>prisoner cryptosleep bay crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CryptosleepBay</prefab>
+        <size>(11, 9)</size>
+        <contents>PrisonCryptosleep</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_PrisonCryptosleepLabel</letterLabel>
+        <letterText>CLE_PrisonCryptosleepText</letterText>
+        <letterDef>ThreatSmall</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_ArmoryCrashIncident</defName>
+    <label>armory crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Armory</prefab>
+        <size>(7, 7)</size>
+        <contents>Armory</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_ArmoryLabel</letterLabel>
+        <letterText>CLE_ArmoryText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- Convicts from a crashed prison module: go for the nearest weapon. -->
+  <DutyDef>
+    <defName>CLE_ArmUp</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="CrashLandingExpansion.JobGiver_ArmUp" />
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Deadly</maxDanger>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -579,6 +665,99 @@
       <Substructure>
         <rects>
           <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A cell block: three cells along the back behind a cell wall, with a corridor to the door. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_PrisonBlock</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(2,4,4,4)</li>
+          <li>(6,4,8,4)</li>
+          <li>(3,5,3,7)</li>
+          <li>(7,5,7,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <positions>
+          <li>(1,0,4)</li>
+          <li>(5,0,4)</li>
+          <li>(9,0,4)</li>
+        </positions>
+      </Door>
+      <Bed>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(2,0,6)</li>
+          <li>(4,0,6)</li>
+          <li>(6,0,6)</li>
+          <li>(8,0,6)</li>
+        </positions>
+      </Bed>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- An armory: four weapon shelves. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Armory</defName>
+    <size>(7,7)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,2,0)</li>
+          <li>(4,0,6,0)</li>
+          <li>(0,6,6,6)</li>
+          <li>(0,1,0,5)</li>
+          <li>(6,1,6,5)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(3,0,0)</position>
+      </Door>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(1,0,5)</li>
+          <li>(4,0,5)</li>
+          <li>(1,0,3)</li>
+          <li>(4,0,3)</li>
+        </positions>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,6,6)</li>
         </rects>
       </Substructure>
     </terrain>
