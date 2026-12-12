@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.9</modVersion>
+  <modVersion>0.9.10</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.9
+  <description>Build 0.9.10
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -50,6 +50,8 @@ New ship modules (they can fall in any crash, including Crash Landing's own rand
 - Treasure vault - gold and silver, a lot of it.
 - Containment module (Anomaly) - bioferrite and shards, and a dead crew who don't stay dead.
 - Vehicle bay (Vehicle Framework) - one or two vehicles, battered but whole.
+
+Ship sections: large (3-4 modules) and huge (5-6 modules) pieces of a whole ship - colony transport, freighter, prison transport, patrol ship, research vessel (Anomaly) or luxury liner - built from that ship's modules either side of a burning corridor, with a debris field around them.
 
 With Biotech:
 - A crashed ship reactor no longer runs Crash Landing's own radiation system. Instead it leaks toxic gas around itself and slowly pollutes the ground, using the game's own pollution and toxic gas: gas masks, tox resistance and genes protect as usual, and you clear the ground with the normal clear-pollution area. Claim and repair the reactor almost fully to seal it: the leak stops and it becomes a uranium-fuelled 4000 W generator.

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large and very large ship sections: several modules from one kind of ship, either side of a corridor.
+     Each ship type lists the modules a section of it is built from; modules whose mod isn't active are skipped. -->
+<Defs>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_SectionIncoming</defName>
+    <label>ship section (incoming)</label>
+    <thingClass>CrashLandingExpansion.SectionSkyfaller</thingClass>
+    <size>(5, 5)</size>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(12, 12)</shadowSize>
+      <explosionRadius>7</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.4</explosionDamageFactor>
+      <cameraShake>3</cameraShake>
+      <metalShrapnelCountRange>6~12</metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>400~600</rubbleShrapnelCountRange>
+      <ticksToImpactRange>120~180</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>CLE_LargeSectionCrashIncident</defName>
+    <label>large ship section crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_SectionCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.SectionCrashExtension">
+        <skyfaller>CLE_SectionIncoming</skyfaller>
+        <moduleCount>3~4</moduleCount>
+        <sizeLabel>CLE_SectionLarge</sizeLabel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_HugeSectionCrashIncident</defName>
+    <label>huge ship section crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_SectionCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.SectionCrashExtension">
+        <skyfaller>CLE_SectionIncoming</skyfaller>
+        <moduleCount>5~6</moduleCount>
+        <sizeLabel>CLE_SectionHuge</sizeLabel>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_ColonyTransport</defName>
+    <label>colony transport</label>
+    <selectionWeight>3</selectionWeight>
+    <modules>
+      <li><module>CLE_HabitatCrashIncident</module><weight>2</weight></li>
+      <li><module>CLE_CryptosleepBayCrashIncident</module><weight>3</weight></li>
+      <li><module>CLE_DiningModuleCrashIncident</module><weight>2</weight><limit>1</limit></li>
+      <li><module>CLE_CargoHoldCrashIncident</module><weight>2</weight></li>
+      <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FuelModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_Freighter</defName>
+    <label>freighter</label>
+    <selectionWeight>3</selectionWeight>
+    <modules>
+      <li><module>CLE_CargoHoldCrashIncident</module><weight>4</weight></li>
+      <li><module>CLE_FuelModuleCrashIncident</module><weight>2</weight><limit>2</limit></li>
+      <li><module>CLE_VehicleBayCrashIncident</module><weight>2</weight><limit>2</limit></li>
+      <li><module>CLE_HabitatCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_DiningModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_PrisonTransport</defName>
+    <label>prison transport</label>
+    <signature>CLE_PrisonBlockCrashIncident</signature>
+    <modules>
+      <li><module>CLE_PrisonBlockCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_PrisonCryptosleepCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_ArmoryCrashIncident</module><weight>2</weight><limit>1</limit></li>
+      <li><module>CLE_HabitatCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_Patrol</defName>
+    <label>patrol ship</label>
+    <signature>CLE_ArmoryCrashIncident</signature>
+    <selectionWeight>2</selectionWeight>
+    <modules>
+      <li><module>CLE_ArmoryCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_HabitatCrashIncident</module><weight>2</weight><limit>2</limit></li>
+      <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FuelModuleCrashIncident</module><weight>2</weight><limit>1</limit></li>
+      <li><module>CLE_VehicleBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_DiningModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_Research</defName>
+    <label>research vessel</label>
+    <signature>CLE_AnomalyModuleCrashIncident</signature>
+    <modules>
+      <li><module>CLE_AnomalyModuleCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_HabitatCrashIncident</module><weight>2</weight><limit>2</limit></li>
+      <li><module>CLE_CargoHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_CryptosleepBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_Liner</defName>
+    <label>luxury liner</label>
+    <modules>
+      <li><module>CLE_TreasureVaultCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_DiningModuleCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_HabitatCrashIncident</module><weight>3</weight></li>
+      <li><module>CLE_CryptosleepBayCrashIncident</module><weight>2</weight></li>
+      <li><module>CLE_CargoHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
+</Defs>

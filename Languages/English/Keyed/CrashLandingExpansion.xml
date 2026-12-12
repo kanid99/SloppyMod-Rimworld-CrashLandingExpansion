@@ -59,6 +59,10 @@
   <CLE_PrisonCryptosleepText>A prisoner transport's cryptosleep bay has come down. Most of the convicts are still asleep in their caskets; think before you open one.\n\nThe ones thrown clear are awake, hostile and looking for weapons.</CLE_PrisonCryptosleepText>
   <CLE_ArmoryLabel>Armory</CLE_ArmoryLabel>
   <CLE_ArmoryText>The ship's armory has crashed with its weapons racks intact. Get there before anyone else does.</CLE_ArmoryText>
+  <CLE_SectionLarge>A large section</CLE_SectionLarge>
+  <CLE_SectionHuge>A huge section</CLE_SectionHuge>
+  <CLE_SectionLabel>{0} section down</CLE_SectionLabel>
+  <CLE_SectionText>{0} of a {1} has crashed, several compartments still joined by a burning corridor:{2}\n\nCheck every room. There may be survivors, cargo, or trouble.</CLE_SectionText>
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>

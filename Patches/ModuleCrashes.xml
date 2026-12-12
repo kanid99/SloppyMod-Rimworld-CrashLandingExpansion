@@ -276,6 +276,36 @@
           </li>
         </value>
       </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_LargeSectionCrashIncident</partEventDef>
+            <partWeightCoefficient>15</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_LargeSectionCrashIncident</partEventDef>
+            <partWeightCoefficient>20</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="MediumTransportCrashTemplate"]/randomPartsList</xpath>
+        <value>
+          <li>
+            <partEventDef>CLE_HugeSectionCrashIncident</partEventDef>
+            <partWeightCoefficient>8</partWeightCoefficient>
+            <partsCountLimit>1</partsCountLimit>
+          </li>
+        </value>
+      </li>
       </operations>
     </match>
   </Operation>

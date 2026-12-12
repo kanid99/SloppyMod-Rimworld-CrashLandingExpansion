@@ -123,9 +123,22 @@ namespace CrashLandingExpansion
 
         public static void Land(IncidentDef module, Map map, IntVec3 center, Faction shipFaction)
         {
+            List<Thing> lookAt = new List<Thing>();
+            if (!LandModule(module, map, center, Rot4.Random, shipFaction, lookAt, true))
+                return;
+        }
+
+        /// <summary>
+        /// Lands one module at <paramref name="center"/> turned to <paramref name="rot"/>: the structure (with
+        /// Odyssey), its contents and fires. Adds what's worth looking at to <paramref name="lookAt"/>, and sends
+        /// the module's own letter if asked (a ship section sends one letter for all its modules).
+        /// </summary>
+        public static bool LandModule(IncidentDef module, Map map, IntVec3 center, Rot4 rot, Faction shipFaction, List<Thing> lookAt, bool sendLetter)
+        {
             ModuleCrashExtension ext = module.GetModExtension<ModuleCrashExtension>();
             if (ext == null)
-                return;
+                return false;
+            int firstLook = lookAt.Count;
             int radius = Math.Max(ext.size.x, ext.size.z);
             HashSet<IntVec3> before = new HashSet<IntVec3>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
@@ -139,7 +152,7 @@ namespace CrashLandingExpansion
             PrefabDef prefab = ModsConfig.OdysseyActive && !ext.prefab.NullOrEmpty() ? DefDatabase<PrefabDef>.GetNamedSilentFail(ext.prefab) : null;
             if (prefab != null)
             {
-                PrefabUtility.SpawnPrefab(prefab, map, center, Rot4.Random, null, spawned);
+                PrefabUtility.SpawnPrefab(prefab, map, center, rot, null, spawned);
                 foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
                 {
                     if (c.InBounds(map) && !before.Contains(c) && c.GetTerrain(map).IsSubstructure)
@@ -162,7 +175,6 @@ namespace CrashLandingExpansion
             List<IntVec3> floor = deck.FindAll(delegate (IntVec3 c) { return c.Standable(map) && c.GetEdifice(map) == null; });
             if (floor.Count == 0)
                 floor = deck;
-            List<Thing> lookAt = new List<Thing>();
             switch (ext.contents)
             {
                 case ModuleContents.Treasure:
@@ -206,12 +218,14 @@ namespace CrashLandingExpansion
             for (int i = 0; i < ext.fires && deck.Count > 0; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
 
-            if (!ext.letterLabel.NullOrEmpty())
+            if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {
-                LookTargets targets = lookAt.Count > 0 ? new LookTargets(lookAt) : new LookTargets(new TargetInfo(center, map));
+                List<Thing> mine = lookAt.GetRange(firstLook, lookAt.Count - firstLook);
+                LookTargets targets = mine.Count > 0 ? new LookTargets(mine) : new LookTargets(new TargetInfo(center, map));
                 string text = !ModsConfig.BiotechActive && !ext.letterTextNoBiotech.NullOrEmpty() ? ext.letterTextNoBiotech : ext.letterText;
                 Find.LetterStack.ReceiveLetter(ext.letterLabel.Translate(), text.Translate(), ext.letterDef ?? LetterDefOf.NeutralEvent, targets);
             }
+            return true;
         }
 
         /// <summary>Breaks the structure up: some walls and fittings are torn away, the rest is damaged.</summary>
