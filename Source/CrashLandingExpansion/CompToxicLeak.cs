@@ -51,6 +51,14 @@ namespace CrashLandingExpansion
             get { return parent.def.useHitPoints && parent.HitPoints >= parent.MaxHitPoints * Props.sealedAtHealth; }
         }
 
+        // Crash Landing sets its reactor down at full health; a crashed reactor is always cracked when it lands.
+        public override void PostSpawnSetup(bool respawningAfterLoad)
+        {
+            base.PostSpawnSetup(respawningAfterLoad);
+            if (!respawningAfterLoad && Sealed)
+                parent.HitPoints = Mathf.Max(1, Mathf.RoundToInt(parent.MaxHitPoints * Rand.Range(0.4f, 0.7f)));
+        }
+
         int PolluteInterval
         {
             get { return Props.cellsToPollutePerDay > 0f ? Mathf.Max(60, Mathf.RoundToInt(GenDate.TicksPerDay / Props.cellsToPollutePerDay)) : -1; }
