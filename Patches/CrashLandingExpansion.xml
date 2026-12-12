@@ -12,25 +12,26 @@
       </mods>
       <match Class="PatchOperationSequence">
         <operations>
-          <!-- The crashed reactor pollutes the ground and leaks toxic gas instead of radiating. -->
+          <!-- The crashed reactor pollutes the ground and leaks toxic gas instead of radiating, until it is repaired. -->
           <li Class="PatchOperationAdd">
             <xpath>/Defs/ThingDef[defName="Ship_Reactor_CrashLanded"]/comps</xpath>
             <value>
-              <li Class="CompProperties_PolluteOverTime">
-                <cellsToPollutePerDay>8</cellsToPollutePerDay>
-              </li>
               <li Class="CrashLandingExpansion.CompProperties_ToxicLeak">
                 <minRadius>5</minRadius>
                 <maxRadius>10</maxRadius>
                 <intervalTicks>120</intervalTicks>
                 <gasAmount>90</gasAmount>
+                <cellsToPollutePerDay>8</cellsToPollutePerDay>
+                <sealedAtHealth>0.95</sealedAtHealth>
               </li>
             </value>
           </li>
           <li Class="PatchOperationReplace">
             <xpath>/Defs/ThingDef[defName="Ship_Reactor_CrashLanded"]/description</xpath>
             <value>
-              <description>A ship reactor that crashed from the sky, cracked open. It leaks toxic gas around itself and slowly pollutes the ground nearby; the more fuel it holds, the further the gas reaches.\n\nGas masks and tox resistance protect against the gas, and polluted ground can be cleared as usual. Deconstruct the reactor to stop the leak, or run a power conduit to it and use its power while you deal with the mess.</description>
+              <description>A ship reactor that crashed from the sky, cracked open. While it is damaged it leaks toxic gas around itself and slowly pollutes the ground nearby; the more fuel it holds, the further the gas reaches.
+
+Claim it and repair it almost fully to seal it: the leak stops and it becomes a 4000 W uranium-fuelled generator. Connect a power conduit and keep it supplied with uranium. Gas masks and tox resistance protect against the gas, and polluted ground can be cleared as usual.</description>
             </value>
           </li>
           <!-- Radiation shielding and wasteland cleanup have nothing left to do. -->

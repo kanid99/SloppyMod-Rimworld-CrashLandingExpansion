@@ -129,6 +129,31 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_ReactorRoomCrashIncident</defName>
+    <label>reactor room crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_ReactorRoom</prefab>
+        <size>(10, 11)</size>
+        <contents>Reactor</contents>
+        <fires>4</fires>
+        <wallBreakChance>0.1</wallBreakChance>
+        <letterLabel>CLE_ReactorRoomLabel</letterLabel>
+        <letterText>CLE_ReactorRoomText</letterText>
+        <letterTextNoBiotech>CLE_ReactorRoomTextNoBiotech</letterTextNoBiotech>
+        <letterDef>NeutralEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -239,6 +264,38 @@
       <Substructure>
         <rects>
           <li>(0,0,8,6)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Crash Landing's reactor (6x7) in a hull room, with a walkway from the door. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_ReactorRoom</defName>
+    <size>(10,11)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,9,0)</li>
+          <li>(0,10,9,10)</li>
+          <li>(0,1,0,9)</li>
+          <li>(9,1,9,9)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <Ship_Reactor_CrashLanded>
+        <position>(4,0,6)</position>
+      </Ship_Reactor_CrashLanded>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,9,10)</li>
         </rects>
       </Substructure>
     </terrain>

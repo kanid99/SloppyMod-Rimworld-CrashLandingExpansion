@@ -12,7 +12,8 @@ namespace CrashLandingExpansion
         Treasure,
         Anomaly,
         Vehicles,
-        Fuel
+        Fuel,
+        Reactor
     }
 
     /// <summary>
@@ -30,6 +31,7 @@ namespace CrashLandingExpansion
         public float wallBreakChance = 0.15f;
         public string letterLabel;
         public string letterText;
+        public string letterTextNoBiotech;     // optional, for modules that behave differently without Biotech
         public LetterDef letterDef;
     }
 
@@ -168,6 +170,9 @@ namespace CrashLandingExpansion
                 case ModuleContents.Fuel:
                     ModuleContentsMaker.Fuel(map, spawned, floor, lookAt);
                     break;
+                case ModuleContents.Reactor:
+                    ModuleContentsMaker.Reactor(map, center, spawned, lookAt);
+                    break;
             }
 
             for (int i = 0; i < ext.fires && deck.Count > 0; i++)
@@ -176,7 +181,8 @@ namespace CrashLandingExpansion
             if (!ext.letterLabel.NullOrEmpty())
             {
                 LookTargets targets = lookAt.Count > 0 ? new LookTargets(lookAt) : new LookTargets(new TargetInfo(center, map));
-                Find.LetterStack.ReceiveLetter(ext.letterLabel.Translate(), ext.letterText.Translate(), ext.letterDef ?? LetterDefOf.NeutralEvent, targets);
+                string text = !ModsConfig.BiotechActive && !ext.letterTextNoBiotech.NullOrEmpty() ? ext.letterTextNoBiotech : ext.letterText;
+                Find.LetterStack.ReceiveLetter(ext.letterLabel.Translate(), text.Translate(), ext.letterDef ?? LetterDefOf.NeutralEvent, targets);
             }
         }
 
@@ -187,9 +193,9 @@ namespace CrashLandingExpansion
             {
                 if (t.Destroyed || !t.def.useHitPoints || !(t is Building))
                     continue;
-                if (t.TryGetComp<CompExplosive>() != null)
+                if (t.TryGetComp<CompExplosive>() != null || t.TryGetComp<CompRefuelable>() != null)
                 {
-                    // Fuel tanks and the like: battered, but not left to blow up the moment they land.
+                    // Fuel tanks, reactors and the like: the point of the module. Battered, never torn away.
                     t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.5f, 0.9f)));
                     continue;
                 }

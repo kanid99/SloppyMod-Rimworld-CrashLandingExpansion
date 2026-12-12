@@ -99,7 +99,7 @@
           <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
           <li><part>ShipEngineCrashIncident</part><count>2</count></li>
-          <li><part>ShipReactorCrashIncident</part><count>1</count></li>
+          <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
@@ -172,7 +172,7 @@
           <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
           <li><part>ShipEngineCrashIncident</part><count>2</count></li>
-          <li><part>ShipReactorCrashIncident</part><count>1</count></li>
+          <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
@@ -301,7 +301,7 @@
           <li><part>AnimalPensDomesticCrashIncident</part><count>1</count></li>
           <li><part>BatteriesModuleCrashIncident</part><count>2</count></li>
           <li><part>ShipEngineCrashIncident</part><count>3</count></li>
-          <li><part>ShipReactorCrashIncident</part><count>1</count></li>
+          <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>4</limit></li>

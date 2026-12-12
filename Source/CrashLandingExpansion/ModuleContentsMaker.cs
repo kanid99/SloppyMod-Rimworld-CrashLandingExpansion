@@ -69,6 +69,39 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
+        /// A reactor room: Crash Landing's crashed reactor, cracked (a quarter to half health) and nearly out of
+        /// uranium. With Odyssey it landed with the room; otherwise it is set down where the room would have been.
+        /// </summary>
+        public static void Reactor(Map map, IntVec3 center, List<Thing> spawned, List<Thing> lookAt)
+        {
+            ThingDef reactorDef = DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Reactor_CrashLanded");
+            if (reactorDef == null)
+                return;
+            Thing reactor = null;
+            foreach (Thing t in spawned)
+            {
+                if (t.def == reactorDef && !t.Destroyed)
+                {
+                    reactor = t;
+                    break;
+                }
+            }
+            if (reactor == null)
+                reactor = GenSpawn.Spawn(ThingMaker.MakeThing(reactorDef), center, map, Rot4.Random, WipeMode.VanishOrMoveAside);
+            if (reactor == null || reactor.Destroyed)
+                return;
+            reactor.HitPoints = Mathf.Max(1, Mathf.RoundToInt(reactor.MaxHitPoints * Rand.Range(0.25f, 0.5f)));
+            CompRefuelable fuel = reactor.TryGetComp<CompRefuelable>();
+            if (fuel != null)
+            {
+                float keep = Rand.Range(3f, 10f);
+                if (fuel.Fuel > keep)
+                    fuel.ConsumeFuel(fuel.Fuel - keep);
+            }
+            lookAt.Insert(0, reactor);
+        }
+
+        /// <summary>
         /// A containment module: bioferrite and shards, and the bodies of the crew who ran it. Some time after the
         /// crash, the dead rise as shamblers.
         /// </summary>

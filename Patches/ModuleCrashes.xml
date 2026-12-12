@@ -69,6 +69,13 @@
           </li>
         </value>
       </li>
+      <!-- The starting crash's reactor comes down as a whole reactor room. -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/CrashLanding.CrashTemplateDef[defName="StartingCrashTemplate"]/guaranteedPartsList/li[partEventDef="ShipReactorCrashIncident"]/partEventDef</xpath>
+        <value>
+          <partEventDef>CLE_ReactorRoomCrashIncident</partEventDef>
+        </value>
+      </li>
       </operations>
     </match>
   </Operation>

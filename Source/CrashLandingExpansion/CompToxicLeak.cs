@@ -12,6 +12,10 @@ namespace CrashLandingExpansion
         public int intervalTicks = 120;
         /// <summary>Gas density put into one cell per leak (0-255; the game spreads and thins it out).</summary>
         public int gasAmount = 90;
+        /// <summary>Ground polluted per day while leaking, nearest first (replaces vanilla's CompPolluteOverTime).</summary>
+        public float cellsToPollutePerDay = 8f;
+        /// <summary>Repaired to this share of its hit points, the reactor is sealed and stops leaking.</summary>
+        public float sealedAtHealth = 0.95f;
 
         public CompProperties_ToxicLeak()
         {
@@ -22,7 +26,8 @@ namespace CrashLandingExpansion
     /// <summary>
     /// A cracked reactor leaking the game's own toxic gas into a random cell around it. The gas gives toxic
     /// buildup and lung rot by the game's own rules, so gas masks, tox resistance and genes protect as usual.
-    /// The fuller the reactor, the further the gas reaches. Needs Biotech (toxic gas does nothing without it).
+    /// The fuller the reactor, the further the gas reaches. While it leaks it also pollutes the ground around it.
+    /// Repair it (nearly) fully and it is sealed: no gas, no pollution, just power. Needs Biotech.
     /// </summary>
     public class CompToxicLeak : ThingComp
     {
@@ -41,9 +46,24 @@ namespace CrashLandingExpansion
             }
         }
 
+        public bool Sealed
+        {
+            get { return parent.def.useHitPoints && parent.HitPoints >= parent.MaxHitPoints * Props.sealedAtHealth; }
+        }
+
+        int PolluteInterval
+        {
+            get { return Props.cellsToPollutePerDay > 0f ? Mathf.Max(60, Mathf.RoundToInt(GenDate.TicksPerDay / Props.cellsToPollutePerDay)) : -1; }
+        }
+
         public override void CompTick()
         {
-            if (!ModsConfig.BiotechActive || !parent.Spawned || !parent.IsHashIntervalTick(Props.intervalTicks))
+            if (!ModsConfig.BiotechActive || !parent.Spawned || Sealed)
+                return;
+            int pollute = PolluteInterval;
+            if (pollute > 0 && parent.IsHashIntervalTick(pollute))
+                Pollute();
+            if (!parent.IsHashIntervalTick(Props.intervalTicks))
                 return;
             Map map = parent.Map;
             CellRect body = parent.OccupiedRect();
@@ -59,9 +79,24 @@ namespace CrashLandingExpansion
             }
         }
 
+        void Pollute()
+        {
+            Map map = parent.Map;
+            int cells = GenRadial.NumCellsInRadius(GenRadial.MaxRadialPatternRadius - 1f);
+            for (int i = 0; i < cells; i++)
+            {
+                IntVec3 c = parent.Position + GenRadial.RadialPattern[i];
+                if (c.InBounds(map) && !c.IsPolluted(map) && c.CanPollute(map))
+                {
+                    c.Pollute(map);
+                    return;
+                }
+            }
+        }
+
         public override void PostDrawExtraSelectionOverlays()
         {
-            if (ModsConfig.BiotechActive)
+            if (ModsConfig.BiotechActive && !Sealed)
                 GenDraw.DrawRadiusRing(parent.Position, Radius);
         }
 
@@ -69,7 +104,9 @@ namespace CrashLandingExpansion
         {
             if (!ModsConfig.BiotechActive)
                 return null;
-            return "CLE_LeakingToxGas".Translate(Radius.ToString("0"));
+            if (Sealed)
+                return "CLE_ReactorSealed".Translate();
+            return "CLE_LeakingToxGas".Translate(Radius.ToString("0")) + "\n" + "CLE_RepairToSeal".Translate(Props.sealedAtHealth.ToStringPercent());
         }
     }
 }

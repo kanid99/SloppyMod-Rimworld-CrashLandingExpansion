@@ -40,6 +40,11 @@
   <CLE_AnomalyModuleText>A sealed module has crashed. It held something the ship's crew was studying, and the crew is still inside: dead, for now.\n\nThe air around it feels wrong. Salvage the bioferrite quickly, or burn the bodies before something gets up.</CLE_AnomalyModuleText>
   <CLE_ShamblersRiseLabel>The dead rise</CLE_ShamblersRiseLabel>
   <CLE_ShamblersRiseText>{0} of the containment module's dead crew have risen as shamblers.</CLE_ShamblersRiseText>
+  <CLE_ReactorSealed>Sealed: no longer leaking.</CLE_ReactorSealed>
+  <CLE_RepairToSeal>Repair to {0} health to seal it.</CLE_RepairToSeal>
+  <CLE_ReactorRoomLabel>Reactor room</CLE_ReactorRoomLabel>
+  <CLE_ReactorRoomText>The ship's reactor room has come down still in one piece, walls and all. The reactor inside is cracked, nearly out of fuel and leaking.\n\nClaim it, put out the fires and repair it: once it's sealed it stops leaking, and with uranium it will power a whole colony (4000 W). Run a conduit to it.</CLE_ReactorRoomText>
+  <CLE_ReactorRoomTextNoBiotech>The ship's reactor room has come down still in one piece, walls and all. The reactor inside is cracked, nearly out of fuel and radiating.\n\nClaim it and run a conduit to it: with uranium it will power a whole colony (4000 W).</CLE_ReactorRoomTextNoBiotech>
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>
