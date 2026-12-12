@@ -1,0 +1,6 @@
+Assemblies/*
+!Assemblies/CrashLandingExpansion.dll
+dist/
+obj/
+bin/
+*.user

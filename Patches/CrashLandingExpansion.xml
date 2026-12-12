@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Replaces Crash Landing's radiation and wasteland with the game's own pollution and toxic gas. Biotech only:
+     without it the reactor keeps Crash Landing's radiation (the C# side checks the same). -->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Crash Landing</li>
+    </mods>
+    <match Class="PatchOperationFindMod">
+      <mods>
+        <li>Biotech</li>
+      </mods>
+      <match Class="PatchOperationSequence">
+        <operations>
+          <!-- The crashed reactor pollutes the ground and leaks toxic gas instead of radiating. -->
+          <li Class="PatchOperationAdd">
+            <xpath>/Defs/ThingDef[defName="Ship_Reactor_CrashLanded"]/comps</xpath>
+            <value>
+              <li Class="CompProperties_PolluteOverTime">
+                <cellsToPollutePerDay>8</cellsToPollutePerDay>
+              </li>
+              <li Class="CrashLandingExpansion.CompProperties_ToxicLeak">
+                <minRadius>5</minRadius>
+                <maxRadius>10</maxRadius>
+                <intervalTicks>120</intervalTicks>
+                <gasAmount>90</gasAmount>
+              </li>
+            </value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <xpath>/Defs/ThingDef[defName="Ship_Reactor_CrashLanded"]/description</xpath>
+            <value>
+              <description>A ship reactor that crashed from the sky, cracked open. It leaks toxic gas around itself and slowly pollutes the ground nearby; the more fuel it holds, the further the gas reaches.\n\nGas masks and tox resistance protect against the gas, and polluted ground can be cleared as usual. Deconstruct the reactor to stop the leak, or run a power conduit to it and use its power while you deal with the mess.</description>
+            </value>
+          </li>
+          <!-- Radiation shielding and wasteland cleanup have nothing left to do. -->
+          <li Class="PatchOperationRemove">
+            <xpath>/Defs/WorkGiverDef[defName="CrashLanding_FixRadiationShielding"]</xpath>
+          </li>
+          <li Class="PatchOperationRemove">
+            <xpath>/Defs/WorkGiverDef[defName="CrashLanding_WastelandCleanupWorkGiver"]</xpath>
+          </li>
+          <li Class="PatchOperationRemove">
+            <xpath>/Defs/DesignationCategoryDef[defName="Orders"]/specialDesignatorClasses/li[text()="CrashLanding.WastelandCleanupDesignator"]</xpath>
+          </li>
+        </operations>
+      </match>
+    </match>
+  </Operation>
+</Patch>
