@@ -364,9 +364,14 @@ namespace CrashLandingExpansion
         /// A reactor room: Crash Landing's crashed reactor, cracked (a quarter to half health) and nearly out of
         /// uranium. With Odyssey it landed with the room; otherwise it is set down where the room would have been.
         /// </summary>
-        public static void Reactor(Map map, IntVec3 center, List<Thing> spawned, List<Thing> lookAt)
+        public const string SaveOurShip = "kentington.saveourship2";
+
+        public static void Reactor(Map map, IntVec3 center, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
         {
-            ThingDef reactorDef = DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Reactor_CrashLanded");
+            // With Save Our Ship 2 the room holds its fission reactor (10,000 W, burns uranium fuel pods);
+            // otherwise Crash Landing's own crashed reactor (4,000 W, burns uranium).
+            bool sos = ModsConfig.IsActive(SaveOurShip) && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Reactor") != null;
+            ThingDef reactorDef = DefDatabase<ThingDef>.GetNamedSilentFail(sos ? "Ship_Reactor" : "Ship_Reactor_CrashLanded");
             if (reactorDef == null)
                 return;
             Thing reactor = null;
@@ -379,17 +384,23 @@ namespace CrashLandingExpansion
                 }
             }
             if (reactor == null)
-                reactor = GenSpawn.Spawn(ThingMaker.MakeThing(reactorDef), center, map, Rot4.Random, WipeMode.VanishOrMoveAside);
+                reactor = GenSpawn.Spawn(ThingMaker.MakeThing(reactorDef), center, map, reactorDef.rotatable ? Rot4.Random : Rot4.North, WipeMode.VanishOrMoveAside);
             if (reactor == null || reactor.Destroyed)
                 return;
-            reactor.HitPoints = Mathf.Max(1, Mathf.RoundToInt(reactor.MaxHitPoints * Rand.Range(0.25f, 0.5f)));
+            // Save Our Ship 2's reactor can blow if badly damaged, so it lands battered but above its wick.
+            FloatRange health = sos ? new FloatRange(0.35f, 0.6f) : new FloatRange(0.25f, 0.5f);
+            reactor.HitPoints = Mathf.Max(1, Mathf.RoundToInt(reactor.MaxHitPoints * health.RandomInRange));
             CompRefuelable fuel = reactor.TryGetComp<CompRefuelable>();
             if (fuel != null)
             {
-                float keep = Rand.Range(3f, 10f);
+                float keep = sos ? Rand.Range(40f, 120f) : Rand.Range(3f, 10f);
                 if (fuel.Fuel > keep)
                     fuel.ConsumeFuel(fuel.Fuel - keep);
+                else if (fuel.Fuel < keep)
+                    fuel.Refuel(keep - fuel.Fuel);
             }
+            if (sos)
+                Drop(DefDatabase<ThingDef>.GetNamedSilentFail("ShuttleFuelPods"), Rand.RangeInclusive(0, 30), map, floor, new List<Thing>());
             lookAt.Insert(0, reactor);
         }
 

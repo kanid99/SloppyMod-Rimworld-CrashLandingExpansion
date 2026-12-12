@@ -67,6 +67,7 @@
   <CLE_EngineSectionText>The ship's engine section has come down: thrusters, fuel tanks and whatever's left of the drive. It's burning, and the tanks aren't empty.\n\nPut out the fires before they reach the fuel. What survived can be salvaged, or built into a gravship of your own.</CLE_EngineSectionText>
   <CLE_StarshipLabel>Starship down: {0}</CLE_StarshipLabel>
   <CLE_StarshipText>A whole starship, a {0}, has fallen out of the sky and broken up on impact.\n\nWhat's left of it is lying across the landing site: hull, machinery, cargo and perhaps people. Some of it is still burning.</CLE_StarshipText>
+  <CLE_ReactorRoomTextSOS2>The ship's reactor room has come down still in one piece, walls and all. Inside is a fission reactor: cracked, almost out of fuel pods, but intact.\n\nClaim it, put out the fires and repair it. Run a conduit to it and keep it fed with uranium fuel pods and it will put out 10,000 W. It runs hot: give it ventilation, and keep it from being damaged further, or it may go up.</CLE_ReactorRoomTextSOS2>
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>

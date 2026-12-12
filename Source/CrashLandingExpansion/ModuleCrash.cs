@@ -42,6 +42,27 @@ namespace CrashLandingExpansion
         public LetterDef letterDef;
         /// <summary>Optional fittings from other mods, set down on free deck if their def exists.</summary>
         public List<ModuleExtra> extras;
+        /// <summary>Versions of the module used instead when another mod is active (first match wins).</summary>
+        public List<ModuleVariant> modVariants;
+
+        public ModuleVariant ActiveVariant
+        {
+            get
+            {
+                if (modVariants != null)
+                    foreach (ModuleVariant v in modVariants)
+                        if (!v.mod.NullOrEmpty() && ModsConfig.IsActive(v.mod))
+                            return v;
+                return null;
+            }
+        }
+    }
+
+    public class ModuleVariant
+    {
+        public string mod;           // packageId
+        public string prefab;
+        public string letterText;
     }
 
     public class ModuleExtra
@@ -159,7 +180,9 @@ namespace CrashLandingExpansion
 
             List<Thing> spawned = new List<Thing>();
             List<IntVec3> deck = new List<IntVec3>();
-            PrefabDef prefab = ModsConfig.OdysseyActive && !ext.prefab.NullOrEmpty() ? DefDatabase<PrefabDef>.GetNamedSilentFail(ext.prefab) : null;
+            ModuleVariant variant = ext.ActiveVariant;
+            string prefabName = variant != null && !variant.prefab.NullOrEmpty() ? variant.prefab : ext.prefab;
+            PrefabDef prefab = ModsConfig.OdysseyActive && !prefabName.NullOrEmpty() ? DefDatabase<PrefabDef>.GetNamedSilentFail(prefabName) : null;
             if (prefab != null)
             {
                 PrefabUtility.SpawnPrefab(prefab, map, center, rot, null, spawned);
@@ -221,7 +244,7 @@ namespace CrashLandingExpansion
                     ModuleContentsMaker.Armory(map, spawned, floor, lookAt);
                     break;
                 case ModuleContents.Reactor:
-                    ModuleContentsMaker.Reactor(map, center, spawned, lookAt);
+                    ModuleContentsMaker.Reactor(map, center, spawned, floor, lookAt);
                     break;
             }
 
@@ -236,6 +259,8 @@ namespace CrashLandingExpansion
                 List<Thing> mine = lookAt.GetRange(firstLook, lookAt.Count - firstLook);
                 LookTargets targets = mine.Count > 0 ? new LookTargets(mine) : new LookTargets(new TargetInfo(center, map));
                 string text = !ModsConfig.BiotechActive && !ext.letterTextNoBiotech.NullOrEmpty() ? ext.letterTextNoBiotech : ext.letterText;
+                if (variant != null && !variant.letterText.NullOrEmpty())
+                    text = variant.letterText;
                 Find.LetterStack.ReceiveLetter(ext.letterLabel.Translate(), text.Translate(), ext.letterDef ?? LetterDefOf.NeutralEvent, targets);
             }
             return true;
