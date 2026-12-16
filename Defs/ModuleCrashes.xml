@@ -372,6 +372,32 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- Filler between the big parts: a broken stretch of deck and hull (Odyssey). No letter. -->
+  <IncidentDef>
+    <defName>CLE_HullFragmentCrashIncident</defName>
+    <label>hull fragment crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefabs>
+          <li>CLE_Prefab_HullFragmentA</li>
+          <li>CLE_Prefab_HullFragmentB</li>
+          <li>CLE_Prefab_HullFragmentC</li>
+          <li>CLE_Prefab_HullFragmentD</li>
+        </prefabs>
+        <size>(6, 6)</size>
+        <fires>2</fires>
+        <wallBreakChance>0.3</wallBreakChance>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -871,6 +897,96 @@
       <Substructure>
         <rects>
           <li>(0,0,9,10)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Hull fragments: torn-off corners and wall sections. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_HullFragmentA</defName>
+    <size>(5,4)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(0,1,0,3)</li>
+        </rects>
+      </GravshipHull>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,4,3)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_HullFragmentB</defName>
+    <size>(6,3)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,2,1,2)</li>
+          <li>(3,2,5,2)</li>
+        </rects>
+      </GravshipHull>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,5,2)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_HullFragmentC</defName>
+    <size>(4,4)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,0,3)</li>
+          <li>(3,0,3,1)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(3,0,2)</position>
+      </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,3,3)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_HullFragmentD</defName>
+    <size>(6,5)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,4,5,4)</li>
+          <li>(0,0,0,3)</li>
+          <li>(5,0,5,1)</li>
+        </rects>
+      </GravshipHull>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,5,4)</li>
         </rects>
       </Substructure>
     </terrain>

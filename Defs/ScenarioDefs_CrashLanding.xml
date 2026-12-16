@@ -24,12 +24,15 @@
           <injury>20</injury>
           <randomParts>8~14</randomParts>
           <guaranteed>
-          <li><part>CryptoSleepBlockCrashIncident</part><count>2</count></li>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>1</count></li>
           <li><part>FoodCargoContainerCrashIncident</part><count>2</count></li>
           <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>ResourcesCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
           <li><part>ShipEngineCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
@@ -48,21 +51,21 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>100</weight><limit>1</limit></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
         </li>
         <li Class="ScenPart_ForcedHediff">
@@ -111,6 +114,8 @@
           <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
           <li><part>ShipEngineCrashIncident</part><count>2</count></li>
           <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
+          <li><part>CLE_HabitatCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
@@ -132,21 +137,21 @@
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
           <li><part>AlienNestCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>100</weight><limit>1</limit></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
         </li>
         <li Class="ScenPart_ForcedHediff">
@@ -195,6 +200,8 @@
           <li><part>BatteriesModuleCrashIncident</part><count>1</count></li>
           <li><part>ShipEngineCrashIncident</part><count>2</count></li>
           <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
@@ -215,21 +222,21 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>100</weight><limit>1</limit></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
         </li>
         <li Class="ScenPart_ForcedHediff">
@@ -325,16 +332,23 @@
           <injury>25</injury>
           <randomParts>15~25</randomParts>
           <guaranteed>
-          <li><part>CryptoSleepBlockCrashIncident</part><count>3</count></li>
-          <li><part>FoodCargoContainerCrashIncident</part><count>3</count></li>
-          <li><part>ResourcesCargoContainerCrashIncident</part><count>2</count></li>
+          <li><part>CryptoSleepBlockCrashIncident</part><count>1</count></li>
+          <li><part>FoodCargoContainerCrashIncident</part><count>2</count></li>
+          <li><part>ResourcesCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>MedicineCargoContainerCrashIncident</part><count>2</count></li>
           <li><part>ProductionModuleCrashIncident</part><count>1</count></li>
           <li><part>FurnitureCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>AnimalPensDomesticCrashIncident</part><count>1</count></li>
           <li><part>BatteriesModuleCrashIncident</part><count>2</count></li>
-          <li><part>ShipEngineCrashIncident</part><count>3</count></li>
+          <li><part>ShipEngineCrashIncident</part><count>1</count></li>
           <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><count>2</count></li>
+          <li><part>CLE_HabitatCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>2</count></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><count>1</count></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><count>1</count></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><count>1</count></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>4</limit></li>
@@ -355,21 +369,21 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>2</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>4</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>2</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>100</weight><limit>1</limit></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
         </li>
         <li Class="ScenPart_ForcedHediff">
@@ -417,6 +431,7 @@
           <li><part>MedicineCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>WeaponSafeCrashIncident</part><count>1</count></li>
           <li><part>ShipEngineCrashIncident</part><count>2</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>CryptoSleepBlockCrashIncident</part><weight>150</weight><limit>2</limit></li>
@@ -437,21 +452,21 @@
           <li><part>HighTechModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>NutrientDispenserCrashIncident</part><weight>50</weight><limit>2</limit></li>
           <li><part>ShipAICoreIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>100</weight><limit>1</limit></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
           <followUpAttack>true</followUpAttack>
           <attackDelayDays>2~4</attackDelayDays>
@@ -500,6 +515,7 @@
           <guaranteed>
           <li><part>FoodCargoContainerCrashIncident</part><count>1</count></li>
           <li><part>ResourcesCargoContainerCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
           <li><part>FoodCargoContainerCrashIncident</part><weight>60</weight><limit>1</limit></li>
@@ -507,21 +523,21 @@
           <li><part>MedicineCargoContainerCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>ApparelCargoContainerCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>SimpleShipPartCrashIncident</part><weight>40</weight><limit>-1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>25</weight><limit>1</limit></li>
+          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
+          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>100</weight><limit>1</limit></li>
+          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>8</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
+          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
+          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
           <wreckGravship>true</wreckGravship>
         </li>

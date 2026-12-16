@@ -31,7 +31,9 @@ namespace CrashLandingExpansion
     public class ModuleCrashExtension : DefModExtension
     {
         public ThingDef skyfaller;
-        public string prefab;                 // a PrefabDef, used with Odyssey; without it the contents land in a pile of wreckage
+        public string prefab;
+        /// <summary>Alternative structures; one is picked at random when <see cref="prefab"/> is empty.</summary>
+        public List<string> prefabs;                 // a PrefabDef, used with Odyssey; without it the contents land in a pile of wreckage
         public IntVec2 size = new IntVec2(7, 7);
         public ModuleContents contents = ModuleContents.None;
         public int fires = 4;
@@ -182,6 +184,8 @@ namespace CrashLandingExpansion
             List<IntVec3> deck = new List<IntVec3>();
             ModuleVariant variant = ext.ActiveVariant;
             string prefabName = variant != null && !variant.prefab.NullOrEmpty() ? variant.prefab : ext.prefab;
+            if (prefabName.NullOrEmpty() && ext.prefabs != null && ext.prefabs.Count > 0)
+                prefabName = ext.prefabs.RandomElement();
             PrefabDef prefab = ModsConfig.OdysseyActive && !prefabName.NullOrEmpty() ? DefDatabase<PrefabDef>.GetNamedSilentFail(prefabName) : null;
             if (prefab != null)
             {

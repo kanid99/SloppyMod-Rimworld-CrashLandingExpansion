@@ -180,8 +180,7 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
-        /// The parts that fall, in Crash Landing's order: the guaranteed parts first (reversed, as Crash Landing
-        /// does), then the random ones shuffled, each followed by a simple hull fragment.
+        /// The parts that fall: the guaranteed and random ones shuffled together, each followed by a hull fragment.
         /// </summary>
         public List<IncidentDef> BuildPartList()
         {
@@ -217,16 +216,18 @@ namespace CrashLandingExpansion
                 used[pick] = c + 1;
                 randomParts.Add(DefDatabase<IncidentDef>.GetNamed(pick.part));
             }
-            randomParts.Shuffle();
+            // Guaranteed and random parts fall mixed together, so the modules don't all wait until the end.
+            List<IncidentDef> all = new List<IncidentDef>(fixedParts);
+            all.AddRange(randomParts);
+            all.Shuffle();
 
-            IncidentDef simple = DefDatabase<IncidentDef>.GetNamedSilentFail(CrashLandingBridge.SimplePart);
+            // Each part is followed by a smaller piece of hull, as in Crash Landing. With Odyssey it is one of
+            // this mod's hull fragments (a broken stretch of deck and wall); otherwise Crash Landing's own chunk.
+            IncidentDef simple = ModsConfig.OdysseyActive ? DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_HullFragmentCrashIncident") : null;
+            if (simple == null)
+                simple = DefDatabase<IncidentDef>.GetNamedSilentFail(CrashLandingBridge.SimplePart);
             List<IncidentDef> list = new List<IncidentDef>();
-            foreach (IncidentDef def in fixedParts)
-            {
-                list.Add(def);
-                if (simple != null) list.Add(simple);
-            }
-            foreach (IncidentDef def in randomParts)
+            foreach (IncidentDef def in all)
             {
                 list.Add(def);
                 if (simple != null) list.Add(simple);
