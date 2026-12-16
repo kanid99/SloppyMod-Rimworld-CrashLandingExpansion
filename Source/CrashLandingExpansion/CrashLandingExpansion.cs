@@ -29,6 +29,7 @@ namespace CrashLandingExpansion
         {
             Harmony harmony = new Harmony("sloppymod.crashlandingexpansion");
             RemoveBulletPatch(harmony);
+            CrashSequenceTargeting.Apply(harmony);
             if (ModsConfig.BiotechActive)
                 ReplaceRadiation(harmony);
             else
