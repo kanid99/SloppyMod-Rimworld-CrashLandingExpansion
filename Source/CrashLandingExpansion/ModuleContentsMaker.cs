@@ -189,11 +189,14 @@ namespace CrashLandingExpansion
         static void StartingBay(Map map, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, List<Thing> lookAt, StartingCrew crew)
         {
             float severity = Mathf.Clamp01(crew.injury / 100f);
+            // Most caskets held: about half the colonists are still asleep, never fewer than one in three.
+            int n = crew.colonists.Count;
+            int sleepers = Mathf.Clamp(Mathf.RoundToInt(n * Rand.Range(0.4f, 0.65f)), n >= 2 ? Mathf.CeilToInt(n / 3f) : 0, Math.Min(n, caskets.Count));
             for (int i = 0; i < crew.colonists.Count; i++)
             {
                 Pawn p = crew.colonists[i];
                 Building_CryptosleepCasket casket = i < caskets.Count ? caskets[i] : null;
-                if (casket != null && Rand.Chance(0.4f) && casket.TryAcceptThing(p, false))
+                if (casket != null && i < sleepers && casket.TryAcceptThing(p, false))
                     continue;
                 // Thrown out: the casket burst open and is wrecked. One casket per sleeper, so the bay shows
                 // exactly who was in it: a sealed casket for each sleeper, wreckage for each one thrown clear.

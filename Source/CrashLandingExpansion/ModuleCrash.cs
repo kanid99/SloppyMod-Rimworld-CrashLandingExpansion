@@ -316,12 +316,29 @@ namespace CrashLandingExpansion
             return true;
         }
 
+        /// <summary>
+        /// A fitting from a ship mod only goes in that mod's kind of ship: Save Our Ship 2's parts in its ships,
+        /// Vanilla Gravship Expanded's in gravships. Everything else (vanilla furniture) goes in either.
+        /// </summary>
+        static bool FitsShip(ThingDef def)
+        {
+            string pkg = def.modContentPack != null ? def.modContentPack.PackageId : null;
+            if (pkg.NullOrEmpty())
+                return true;
+            pkg = pkg.ToLowerInvariant();
+            if (pkg == ShipStyle.SaveOurShip)
+                return ShipStyle.SosActive;
+            if (pkg.StartsWith("vanillaexpanded.gravship"))
+                return ShipStyle.GravshipActive;
+            return true;
+        }
+
         static void PlaceExtras(Map map, List<ModuleExtra> extras, List<IntVec3> deck)
         {
             foreach (ModuleExtra x in extras)
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(x.def);
-                if (def == null || !Rand.Chance(x.chance))
+                if (def == null || !FitsShip(def) || !Rand.Chance(x.chance))
                     continue;
                 ThingDef stuff = x.stuff.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(x.stuff);
                 if (def.MadeFromStuff && stuff == null)
