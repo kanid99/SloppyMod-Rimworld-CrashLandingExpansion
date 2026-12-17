@@ -66,6 +66,26 @@
   <CLE_PrisonBlockText>The ship's prison block has crashed, and the cell doors didn't hold. The convicts who walked away from it are hostile.\n\nThey have no weapons, but they will go looking for some: a crashed armory, your stockpile, anything they can get their hands on. With nothing to arm themselves, they'll run. The ones who are down can be captured.</CLE_PrisonBlockText>
   <CLE_PrisonCryptosleepLabel>Prisoner transport</CLE_PrisonCryptosleepLabel>
   <CLE_PrisonCryptosleepText>A prisoner transport's cryptosleep bay has come down. Most of the convicts are still asleep in their caskets; think before you open one.\n\nThe ones thrown clear are awake, hostile and looking for weapons.</CLE_PrisonCryptosleepText>
+  <CLE_ApparelHoldLabel>Apparel hold</CLE_ApparelHoldLabel>
+  <CLE_ApparelHoldText>A hold of clothing and armour has come down, much of it still on the racks.\n\nGet it inside before the weather does.</CLE_ApparelHoldText>
+  <CLE_ArtHoldLabel>Art hold</CLE_ArtHoldLabel>
+  <CLE_ArtHoldText>A hold of crated sculptures has come down. Someone was shipping art across the stars, and some of it survived the fall.</CLE_ArtHoldText>
+  <CLE_ContrabandHoldLabel>Contraband hold</CLE_ContrabandHoldLabel>
+  <CLE_ContrabandHoldText>A hold that wasn't on the manifest has come down: drugs, stowed out of sight. Whoever owned them won't be collecting.</CLE_ContrabandHoldText>
+  <CLE_FurnitureHoldLabel>Furniture hold</CLE_FurnitureHoldLabel>
+  <CLE_FurnitureHoldText>A hold of crated furniture has come down. Uncrate it and it's yours.</CLE_FurnitureHoldText>
+  <CLE_NeuroVaultLabel>Neurotrainer vault</CLE_NeuroVaultLabel>
+  <CLE_NeuroVaultText>A sealed vault has come down. Inside: neurotrainers, packed for transport and mostly intact.</CLE_NeuroVaultText>
+  <CLE_FabricationModuleLabel>Fabrication module</CLE_FabricationModuleLabel>
+  <CLE_FabricationModuleText>The ship's fabrication bay has come down with its benches still bolted to the deck. Battered, but they can be put back to work.</CLE_FabricationModuleText>
+  <CLE_ProductionModuleLabel>Production module</CLE_ProductionModuleLabel>
+  <CLE_ProductionModuleText>The ship's machine shop has come down, its machining table and smelter still bolted to the deck.</CLE_ProductionModuleText>
+  <CLE_GalleyLabel>Galley</CLE_GalleyLabel>
+  <CLE_GalleyText>The ship's galley has come down: its nutrient paste dispenser, hoppers, and the meals that were ready to serve.</CLE_GalleyText>
+  <CLE_AICoreLabel>AI core vault</CLE_AICoreLabel>
+  <CLE_AICoreText>The armoured housing of the ship's AI has come down. The persona core inside came through intact.</CLE_AICoreText>
+  <CLE_InfestedHoldLabel>Infested hold</CLE_InfestedHoldLabel>
+  <CLE_InfestedHoldText>A food hold has come down, and something was living in it. Insects had built hives among the cargo long before the ship fell, and they've survived the landing.\n\nDeal with them before they spread.</CLE_InfestedHoldText>
   <CLE_PowerModuleLabel>Power module</CLE_PowerModuleLabel>
   <CLE_PowerModuleText>The ship's power module has come down with its battery banks mostly intact, and they still hold some of their charge.\n\nWire them into your grid and they're yours. Watch the fires: damaged batteries don't take kindly to heat.</CLE_PowerModuleText>
   <CLE_PowerModuleTextSOS2>The starship's power module has come down with its capacitor banks mostly intact, and they still hold some of their charge.\n\nWire them into your grid and they're yours. Watch the fires: damaged capacitors don't take kindly to heat.</CLE_PowerModuleTextSOS2>

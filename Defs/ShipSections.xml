@@ -109,6 +109,9 @@
       <li><module>CLE_LivestockHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_PowerModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_GalleyCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FabricationModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ProductionModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -128,6 +131,10 @@
       <li><module>CLE_FoodStoreCrashIncident</module><weight>2</weight></li>
       <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_PowerModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ApparelHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FurnitureHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ArtHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_InfestedHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -143,6 +150,8 @@
       <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ContrabandHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_GalleyCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -162,6 +171,8 @@
       <li><module>CLE_MedicalBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_PowerModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_AICoreCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ContrabandHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -177,6 +188,9 @@
       <li><module>CLE_CryptosleepBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_PowerModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FabricationModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_AICoreCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_NeuroVaultCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -190,6 +204,9 @@
       <li><module>CLE_CryptosleepBayCrashIncident</module><weight>2</weight></li>
       <li><module>CLE_CargoHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ArtHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_GalleyCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FurnitureHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 

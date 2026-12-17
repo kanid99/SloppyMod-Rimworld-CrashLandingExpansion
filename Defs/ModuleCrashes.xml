@@ -657,6 +657,320 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- In place of Crash Landing's apparel container: a hold of clothing and armour on its shelves. -->
+  <IncidentDef>
+    <defName>CLE_ApparelHoldCrashIncident</defName>
+    <label>apparel hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>Goods</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_ApparelHoldLabel</letterLabel>
+        <letterText>CLE_ApparelHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <goodsCategories>
+          <li>Apparel</li>
+        </goodsCategories>
+        <goodsValue>1500~3500</goodsValue>
+        <goodsCount>6~12</goodsCount>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's art container: crated sculptures. -->
+  <IncidentDef>
+    <defName>CLE_ArtHoldCrashIncident</defName>
+    <label>art hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>Goods</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_ArtHoldLabel</letterLabel>
+        <letterText>CLE_ArtHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <goodsCategories>
+          <li>BuildingsArt</li>
+        </goodsCategories>
+        <goodsValue>1500~4000</goodsValue>
+        <goodsCount>3~6</goodsCount>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's contraband container: drugs, stowed out of sight. -->
+  <IncidentDef>
+    <defName>CLE_ContrabandHoldCrashIncident</defName>
+    <label>contraband hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>Goods</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_ContrabandHoldLabel</letterLabel>
+        <letterText>CLE_ContrabandHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <goodsCategories>
+          <li>Drugs</li>
+        </goodsCategories>
+        <goodsValue>1200~3000</goodsValue>
+        <goodsCount>4~8</goodsCount>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's furniture container: crated furniture. -->
+  <IncidentDef>
+    <defName>CLE_FurnitureHoldCrashIncident</defName>
+    <label>furniture hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>Goods</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_FurnitureHoldLabel</letterLabel>
+        <letterText>CLE_FurnitureHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <goodsCategories>
+          <li>BuildingsFurniture</li>
+        </goodsCategories>
+        <goodsValue>1200~3000</goodsValue>
+        <goodsCount>4~8</goodsCount>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's neurotrainer container: a sealed vault of neurotrainers. -->
+  <IncidentDef>
+    <defName>CLE_NeuroVaultCrashIncident</defName>
+    <label>neurotrainer vault crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_TreasureVault</prefab>
+        <size>(7, 7)</size>
+        <contents>Goods</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_NeuroVaultLabel</letterLabel>
+        <letterText>CLE_NeuroVaultText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <goodsCategories>
+          <li>Neurotrainers</li>
+        </goodsCategories>
+        <goodsValue>1500~3500</goodsValue>
+        <goodsCount>2~4</goodsCount>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's high-tech module: the ship's fabrication bay, benches built in. -->
+  <IncidentDef>
+    <defName>CLE_FabricationModuleCrashIncident</defName>
+    <label>fabrication module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Workshop</prefab>
+        <size>(11, 9)</size>
+        <contents>None</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_FabricationModuleLabel</letterLabel>
+        <letterText>CLE_FabricationModuleText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <extras>
+          <li><def>FabricationBench</def></li>
+          <li><def>HiTechResearchBench</def><stuff>Steel</stuff></li>
+          <li><def>ToolCabinet</def><chance>0.5</chance></li>
+        </extras>
+        <loot>
+          <li><def>ComponentIndustrial</def><count>4~10</count></li>
+          <li><def>ComponentSpacer</def><count>1~3</count><chance>0.6</chance></li>
+        </loot>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's production module: the ship's machine shop. -->
+  <IncidentDef>
+    <defName>CLE_ProductionModuleCrashIncident</defName>
+    <label>production module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Workshop</prefab>
+        <size>(11, 9)</size>
+        <contents>None</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_ProductionModuleLabel</letterLabel>
+        <letterText>CLE_ProductionModuleText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <extras>
+          <li><def>TableMachining</def></li>
+          <li><def>ElectricSmelter</def></li>
+          <li><def>ToolCabinet</def><chance>0.5</chance></li>
+        </extras>
+        <loot>
+          <li><def>Steel</def><count>40~120</count><chance>0.6</chance></li>
+          <li><def>ComponentIndustrial</def><count>2~5</count></li>
+        </loot>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's nutrient dispenser: the ship's galley, dispenser and hoppers built in. -->
+  <IncidentDef>
+    <defName>CLE_GalleyCrashIncident</defName>
+    <label>galley crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Workshop</prefab>
+        <size>(11, 9)</size>
+        <contents>None</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_GalleyLabel</letterLabel>
+        <letterText>CLE_GalleyText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <extras>
+          <li><def>NutrientPasteDispenser</def></li>
+          <li><def>Hopper</def><count>2</count></li>
+        </extras>
+        <loot>
+          <li><def>MealNutrientPaste</def><count>20~60</count></li>
+          <li><def>RawRice</def><count>40~120</count><chance>0.6</chance></li>
+        </loot>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's ship AI core: the core's armoured housing, the persona core inside. -->
+  <IncidentDef>
+    <defName>CLE_AICoreCrashIncident</defName>
+    <label>AI core vault crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_TreasureVault</prefab>
+        <size>(7, 7)</size>
+        <contents>None</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_AICoreLabel</letterLabel>
+        <letterText>CLE_AICoreText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <extras>
+          <li><def>Ship_ComputerCore</def><chance>0.8</chance></li>
+          <li><def>VGE_FlightComputer</def><chance>0.8</chance></li>
+        </extras>
+        <loot>
+          <li><def>AIPersonaCore</def><count>1</count></li>
+          <li><def>ComponentSpacer</def><count>1~3</count></li>
+        </loot>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- In place of Crash Landing's alien nest: a food hold that insects took over before the ship fell. -->
+  <IncidentDef>
+    <defName>CLE_InfestedHoldCrashIncident</defName>
+    <label>infested hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>Infested</contents>
+        <fires>1</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_InfestedHoldLabel</letterLabel>
+        <letterText>CLE_InfestedHoldText</letterText>
+        <letterDef>ThreatSmall</letterDef>
+        <goodsCategories>
+          <li>Foods</li>
+        </goodsCategories>
+        <goodsValue>400~1000</goodsValue>
+        <goodsCount>3~6</goodsCount>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -1548,6 +1862,35 @@
       <Substructure>
         <rects>
           <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A plain working deck for built-in benches: the benches go in as extras, where they fit. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Workshop</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
         </rects>
       </Substructure>
     </terrain>

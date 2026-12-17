@@ -26,7 +26,9 @@ namespace CrashLandingExpansion
         Medical,
         Livestock,
         Bridge,
-        Power
+        Power,
+        Goods,
+        Infested
     }
 
     /// <summary>
@@ -52,6 +54,14 @@ namespace CrashLandingExpansion
         public List<ModuleExtra> extras;
         /// <summary>Versions of the module used instead when another mod is active (first match wins).</summary>
         public List<ModuleVariant> modVariants;
+        /// <summary>For Goods: the thing categories the cargo is drawn from, its total value and how many lots.</summary>
+        public List<string> goodsCategories;
+        public FloatRange goodsValue = new FloatRange(1500f, 3500f);
+        public IntRange goodsCount = new IntRange(5, 10);
+        /// <summary>Items set down in the module whatever its contents.</summary>
+        public List<ModuleLoot> loot;
+        /// <summary>For Infested: how many insect hives took the module over.</summary>
+        public IntRange hives = new IntRange(2, 3);
 
         public ModuleVariant ActiveVariant
         {
@@ -72,6 +82,13 @@ namespace CrashLandingExpansion
         public string mod;           // packageId
         public string prefab;
         public string letterText;
+    }
+
+    public class ModuleLoot
+    {
+        public string def;
+        public IntRange count = new IntRange(1, 1);
+        public float chance = 1f;
     }
 
     public class ModuleExtra
@@ -298,6 +315,13 @@ namespace CrashLandingExpansion
                 case ModuleContents.Medical:
                     ModuleContentsMaker.Medical(map, spawned, floor, lookAt, shipFaction);
                     break;
+                case ModuleContents.Goods:
+                    ModuleContentsMaker.Goods(map, spawned, floor, lookAt, ext);
+                    break;
+                case ModuleContents.Infested:
+                    ModuleContentsMaker.Goods(map, spawned, floor, lookAt, ext);
+                    ModuleContentsMaker.Infest(map, floor, lookAt, ext.hives.RandomInRange);
+                    break;
                 case ModuleContents.Power:
                     ModuleContentsMaker.Power(map, deck, floor, lookAt);
                     break;
@@ -312,6 +336,8 @@ namespace CrashLandingExpansion
                     break;
             }
 
+            if (ext.loot != null)
+                ModuleContentsMaker.Loot(map, floor, lookAt, ext.loot);
             }
             finally
             {

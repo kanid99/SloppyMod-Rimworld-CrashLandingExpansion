@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crash Landing's own crashes: its container and module parts (which scatter their contents and wreckage across
+     the map) become this mod's structured modules with the same kind of contents. Only with Crash Landing loaded;
+     a part Crash Landing doesn't list is skipped. -->
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Crash Landing</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="AnimalPensCrashIncident"]</xpath>
+            <value><partEventDef>CLE_LivestockHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ApparelCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ApparelHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ArtCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ArtHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ContrabandCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ContrabandHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="FurnitureCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_FurnitureHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="NeuroCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_NeuroVaultCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="HighTechModuleCrashIncident"]</xpath>
+            <value><partEventDef>CLE_FabricationModuleCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ProductionModuleCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ProductionModuleCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="NutrientDispenserCrashIncident"]</xpath>
+            <value><partEventDef>CLE_GalleyCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ShipAICoreIncident"]</xpath>
+            <value><partEventDef>CLE_AICoreCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="AlienNestCrashIncident"]</xpath>
+            <value><partEventDef>CLE_InfestedHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="SimpleShipPartCrashIncident"]</xpath>
+            <value><partEventDef>CLE_HullFragmentCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="AnimalPensDomesticCrashIncident"]</xpath>
+            <value><partEventDef>CLE_LivestockHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="BatteriesModuleCrashIncident"]</xpath>
+            <value><partEventDef>CLE_PowerModuleCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="CryptoSleepBlockCrashIncident"]</xpath>
+            <value><partEventDef>CLE_CryptosleepBayCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="FoodCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_FoodStoreCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="MedicineCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_MedicalBayCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="MixedCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_CargoHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="PrisonBlockCrashIncident"]</xpath>
+            <value><partEventDef>CLE_PrisonBlockCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ResourcesCargoContainerCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ResourceHoldCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ShipEngineCrashIncident"]</xpath>
+            <value><partEventDef>CLE_EngineSectionCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="ShipReactorCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ReactorRoomCrashIncident</partEventDef></value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <success>Always</success>
+            <xpath>Defs/CrashLanding.CrashTemplateDef//partEventDef[text()="WeaponSafeCrashIncident"]</xpath>
+            <value><partEventDef>CLE_ArmoryCrashIncident</partEventDef></value>
+          </li>
+      </operations>
+    </match>
+  </Operation>
+</Patch>

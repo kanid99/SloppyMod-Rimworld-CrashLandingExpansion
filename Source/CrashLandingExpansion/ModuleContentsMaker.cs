@@ -32,6 +32,97 @@ namespace CrashLandingExpansion
             }
         }
 
+        /// <summary>
+        /// A hold of one kind of cargo: things from the module's categories, about the module's value in all, each
+        /// lot a sensible stack. Furniture and art come crated (minified). On the hold's shelves where they stand.
+        /// </summary>
+        public static void Goods(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, ModuleCrashExtension ext)
+        {
+            if (ext.goodsCategories == null || floor.Count == 0)
+                return;
+            List<ThingDef> pool = new List<ThingDef>();
+            foreach (string name in ext.goodsCategories)
+            {
+                ThingCategoryDef cat = DefDatabase<ThingCategoryDef>.GetNamedSilentFail(name);
+                if (cat == null)
+                    continue;
+                foreach (ThingDef d in cat.DescendantThingDefs)
+                {
+                    if (!pool.Contains(d) && d.tradeability.TraderCanSell() && d.BaseMarketValue > 0f && ThingSetMakerUtility.CanGenerate(d))
+                        pool.Add(d);
+                }
+            }
+            if (pool.Count == 0)
+                return;
+            List<IntVec3> spots = new List<IntVec3>();
+            foreach (Thing t in spawned)
+            {
+                Building_Storage shelf = t as Building_Storage;
+                if (shelf != null && !shelf.Destroyed)
+                    foreach (IntVec3 c in shelf.OccupiedRect())
+                        spots.Add(c);
+            }
+            if (spots.Count == 0)
+                spots = floor;
+            float budget = ext.goodsValue.RandomInRange;
+            int lots = ext.goodsCount.RandomInRange;
+            float each = budget / Math.Max(1, lots);
+            for (int i = 0; i < lots && budget > 0f; i++)
+            {
+                ThingDef def = pool.RandomElement();
+                ThingDef stuff = def.MadeFromStuff ? GenStuff.RandomStuffFor(def) : null;
+                Thing t = ThingMaker.MakeThing(def, stuff);
+                CompQuality q = t.TryGetComp<CompQuality>();
+                if (q != null)
+                    q.SetQuality(QualityUtility.GenerateQualityTraderItem(), ArtGenerationContext.Outsider);
+                float unit = t.MarketValue;
+                if (def.stackLimit > 1 && unit > 0f)
+                    t.stackCount = Mathf.Clamp(Mathf.RoundToInt(each / unit), 1, def.stackLimit);
+                if (def.Minifiable)
+                    t = t.TryMakeMinified();
+                budget -= t.MarketValue * t.stackCount;
+                Thing placed;
+                if (GenPlace.TryPlaceThing(t, spots.RandomElement(), map, ThingPlaceMode.Near, out placed))
+                {
+                    placed.SetForbidden(true, false);
+                    if (lookAt.Count < 1)
+                        lookAt.Add(placed);
+                }
+            }
+        }
+
+        /// <summary>Insects got into the hold before it fell: their hives are in there with the cargo.</summary>
+        public static void Infest(Map map, List<IntVec3> floor, List<Thing> lookAt, int hives)
+        {
+            Faction insects = Find.FactionManager.OfInsects;
+            if (insects == null || floor.Count == 0)
+                return;
+            for (int i = 0; i < hives; i++)
+            {
+                IntVec3 at = floor.RandomElement();
+                if (!at.Standable(map) || at.GetEdifice(map) != null)
+                    continue;
+                Thing hive = ThingMaker.MakeThing(ThingDefOf.Hive);
+                hive.SetFaction(insects);
+                GenSpawn.Spawn(hive, at, map);
+                lookAt.Insert(0, hive);
+            }
+            Drop(ThingDefOf.InsectJelly, Rand.RangeInclusive(20, 60), map, floor, lookAt);
+        }
+
+        /// <summary>A module's fixed loot.</summary>
+        public static void Loot(Map map, List<IntVec3> floor, List<Thing> lookAt, List<ModuleLoot> loot)
+        {
+            foreach (ModuleLoot l in loot)
+            {
+                if (!Rand.Chance(l.chance))
+                    continue;
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(l.def);
+                if (def != null && ModuleLanding.FitsShip(def))
+                    Drop(def, l.count.RandomInRange, map, floor, lookAt);
+            }
+        }
+
         /// <summary>A ship's strongroom: a great deal of gold and silver, and a little jade.</summary>
         public static void Treasure(Map map, List<IntVec3> floor, List<Thing> lookAt)
         {
