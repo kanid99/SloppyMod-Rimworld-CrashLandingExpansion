@@ -239,7 +239,7 @@ namespace CrashLandingExpansion
                 IntVec3 pos = PositionFor(rect, rot, SectionLayout.ModuleSize(modules[i]));
                 if (!pos.InBounds(map))
                     continue;
-                if (ModuleLanding.LandModule(modules[i], map, pos, rot, shipFaction, lookAt, false))
+                if (ModuleLanding.LandModule(modules[i], map, pos, rot, shipFaction, lookAt, false, true))
                 {
                     ModuleCrashExtension ext = modules[i].GetModExtension<ModuleCrashExtension>();
                     if (ext != null && !ext.letterLabel.NullOrEmpty())

@@ -171,6 +171,15 @@ namespace CrashLandingExpansion
             return CellFinderLoose.TryFindRandomNotEdgeCellWith(Math.Max(size.x, size.z) + 4, fits, map, out result);
         }
 
+        static void NewDeck(Map map, IntVec3 center, int radius, HashSet<IntVec3> before, List<IntVec3> deck)
+        {
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
+            {
+                if (c.InBounds(map) && !before.Contains(c) && c.GetTerrain(map).IsSubstructure)
+                    deck.Add(c);
+            }
+        }
+
         public static void Land(IncidentDef module, Map map, IntVec3 center, Faction shipFaction)
         {
             List<Thing> lookAt = new List<Thing>();
@@ -185,11 +194,17 @@ namespace CrashLandingExpansion
         /// </summary>
         public static bool LandModule(IncidentDef module, Map map, IntVec3 center, Rot4 rot, Faction shipFaction, List<Thing> lookAt, bool sendLetter)
         {
+            return LandModule(module, map, center, rot, shipFaction, lookAt, sendLetter, false);
+        }
+
+        /// <param name="inSection">One of several modules of a ship section: only its outer side is reshaped.</param>
+        public static bool LandModule(IncidentDef module, Map map, IntVec3 center, Rot4 rot, Faction shipFaction, List<Thing> lookAt, bool sendLetter, bool inSection)
+        {
             ModuleCrashExtension ext = module.GetModExtension<ModuleCrashExtension>();
             if (ext == null)
                 return false;
             int firstLook = lookAt.Count;
-            int radius = Math.Max(ext.size.x, ext.size.z);
+            int radius = Math.Max(ext.size.x, ext.size.z) + 7;   // room for the hull's pods, nose and struts
             HashSet<IntVec3> before = new HashSet<IntVec3>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
             {
@@ -207,11 +222,11 @@ namespace CrashLandingExpansion
             if (prefab != null)
             {
                 PrefabUtility.SpawnPrefab(prefab, map, center, rot, null, spawned);
-                foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
-                {
-                    if (c.InBounds(map) && !before.Contains(c) && c.GetTerrain(map).IsSubstructure)
-                        deck.Add(c);
-                }
+                NewDeck(map, center, radius, before, deck);
+                // A piece of a ship, not a box: bevelled corners, pods, a nose, a torn-off connector.
+                HullShaper.Reshape(map, spawned, deck, inSection);
+                deck.Clear();
+                NewDeck(map, center, radius, before, deck);
                 spawned = ShipStyle.Restyle(spawned, map);
                 BreakUp(spawned, ext.wallBreakChance);
             }

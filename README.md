@@ -34,6 +34,10 @@ lands as (Odyssey only; otherwise a pile of wreckage) and its contents (`ModuleC
 end in `CrashIncident`, so the Custom scenario lists them, and `Patches/ModuleCrashes.xml` adds them to Crash
 Landing's own crash templates when the mods they need are active.
 
+After a module's PrefabDef is spawned, `HullShaper` reshapes its box of hull into a piece of a ship:
+bevelled corners, side pods, a tapered nose, a connector stub torn open at the end, wing struts. Each change
+is checked cell by cell and skipped if it doesn't fit; in a ship section only the module's outer side changes.
+
 ## Art
 
 `python3 Source/Art/import_caskets.py` (Pillow, numpy) turns the painted wrecked-casket images in
