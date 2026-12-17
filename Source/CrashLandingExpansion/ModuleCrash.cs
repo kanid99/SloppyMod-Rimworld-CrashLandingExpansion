@@ -216,6 +216,9 @@ namespace CrashLandingExpansion
             List<IntVec3> floor = deck.FindAll(delegate (IntVec3 c) { return c.Standable(map) && c.GetEdifice(map) == null; });
             if (floor.Count == 0)
                 floor = deck;
+            CrewMaker.Floor = floor;
+            try
+            {
             switch (ext.contents)
             {
                 case ModuleContents.Treasure:
@@ -266,6 +269,12 @@ namespace CrashLandingExpansion
                 case ModuleContents.Reactor:
                     ModuleContentsMaker.Reactor(map, center, spawned, floor, lookAt);
                     break;
+            }
+
+            }
+            finally
+            {
+                CrewMaker.Floor = null;
             }
 
             if (ext.extras != null && prefab != null)
@@ -369,7 +378,7 @@ namespace CrashLandingExpansion
                     GenSpawn.Spawn(ThingMaker.MakeThing(wreck), at, map, wreck.rotatable ? rot : Rot4.North);
                     continue;
                 }
-                if (t.TryGetComp<CompExplosive>() != null || t.TryGetComp<CompRefuelable>() != null)
+                if (t.TryGetComp<CompExplosive>() != null || t.TryGetComp<CompRefuelable>() != null || t is Building_CryptosleepCasket)
                 {
                     // Fuel tanks, reactors and the like: the point of the module. Battered, never torn away.
                     t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.5f, 0.9f)));

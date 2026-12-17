@@ -134,9 +134,33 @@ namespace CrashLandingExpansion
                 p.TakeDamage(new DamageInfo(Hits.RandomElement(), Rand.RangeInclusive(2, maxDamage)));
         }
 
+        /// <summary>
+        /// The module's deck, while its contents are being placed: people and animals are set down on it, inside
+        /// the walls, rather than anywhere near (which could be outside the hull).
+        /// </summary>
+        public static List<IntVec3> Floor;
+
         public static void Spawn(Pawn p, IntVec3 near, Map map)
         {
-            GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(near, map, 2), map);
+            IntVec3 best = IntVec3.Invalid;
+            if (Floor != null)
+            {
+                float bestDist = float.MaxValue;
+                foreach (IntVec3 c in Floor)
+                {
+                    if (!c.InBounds(map) || !c.Standable(map) || c.GetFirstPawn(map) != null)
+                        continue;
+                    float d = c.DistanceToSquared(near) + Rand.Value;
+                    if (d < bestDist)
+                    {
+                        bestDist = d;
+                        best = c;
+                    }
+                }
+            }
+            if (!best.IsValid)
+                best = CellFinder.RandomClosewalkCellNear(near, map, 2);
+            GenSpawn.Spawn(p, best, map);
         }
 
         /// <summary>Dead in the crash: the body is left where they fell.</summary>

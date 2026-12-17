@@ -159,6 +159,18 @@ namespace CrashLandingExpansion
         /// caskets broke open on impact and threw their sleeper out: hurt, sometimes badly, now and then killed,
         /// but better off than anyone awake in the habitat.
         /// </summary>
+        /// <summary>A casket that burst open on impact: gone, with a lump of slag where it stood.</summary>
+        static void WreckCasket(Building_CryptosleepCasket casket, Map map)
+        {
+            if (casket == null || casket.Destroyed || casket.HasAnyContents)
+                return;
+            IntVec3 at = casket.Position;
+            casket.Destroy(DestroyMode.KillFinalize);
+            ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
+            if (slag != null)
+                GenPlace.TryPlaceThing(ThingMaker.MakeThing(slag), at, map, ThingPlaceMode.Near);
+        }
+
         /// <summary>Set by the scenario when the colonists themselves arrive in a cryptosleep bay.</summary>
         public static StartingCrew Starting;
 
@@ -181,11 +193,12 @@ namespace CrashLandingExpansion
             {
                 Pawn p = crew.colonists[i];
                 Building_CryptosleepCasket casket = i < caskets.Count ? caskets[i] : null;
-                if (casket != null && Rand.Chance(0.35f) && casket.TryAcceptThing(p, false))
+                if (casket != null && Rand.Chance(0.4f) && casket.TryAcceptThing(p, false))
                     continue;
+                // Thrown out: the casket burst open and is wrecked. One casket per sleeper, so the bay shows
+                // exactly who was in it: a sealed casket for each sleeper, wreckage for each one thrown clear.
                 IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
-                if (casket != null && !casket.Destroyed && !casket.HasAnyContents && Rand.Chance(0.5f))
-                    casket.Destroy(DestroyMode.KillFinalize);
+                WreckCasket(casket, map);
                 if (Rand.Chance(severity * 0.6f))
                     HealthUtility.DamageUntilDowned(p, false);
                 else
@@ -246,8 +259,7 @@ namespace CrashLandingExpansion
                 }
                 // Thrown out: the casket is wrecked.
                 IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
-                if (casket != null && !casket.Destroyed && !casket.HasAnyContents)
-                    casket.Destroy(DestroyMode.KillFinalize);
+                WreckCasket(casket, map);
                 if (p.Spawned || p.Dead)
                     continue;
                 if (Rand.Chance(0.1f))
@@ -356,8 +368,7 @@ namespace CrashLandingExpansion
                     }
                 }
                 IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
-                if (casket != null && !casket.Destroyed && !casket.HasAnyContents)
-                    casket.Destroy(DestroyMode.KillFinalize);
+                WreckCasket(casket, map);
                 if (p.Spawned || p.Dead)
                     continue;
                 float roll = Rand.Value;
