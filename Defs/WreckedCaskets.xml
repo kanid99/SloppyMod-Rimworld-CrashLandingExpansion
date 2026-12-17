@@ -8,6 +8,8 @@
     <size>(1,2)</size>
     <rotatable>true</rotatable>
     <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>
     <fillPercent>0.4</fillPercent>
@@ -47,6 +49,16 @@
         <volume>(0.83, 0.3, 1.7)</volume>
       </shadowData>
     </graphicData>
+      <modExtensions>
+      <li Class="CrashLandingExpansion.WreckOverlayExtension">
+        <glow>
+          <texPath>Things/Building/CLE_WreckedCasketGlow/CLE_WreckedCasketGlow</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>MoteGlow</shaderType>
+          <drawSize>(1,2)</drawSize>
+        </glow>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- Save Our Ship 2's sleep pod, wrecked: used for wreckage from Save Our Ship 2 ships. -->
@@ -62,6 +74,16 @@
         <volume>(0.83, 0.3, 1.7)</volume>
       </shadowData>
     </graphicData>
+      <modExtensions>
+      <li Class="CrashLandingExpansion.WreckOverlayExtension">
+        <glow>
+          <texPath>Things/Building/CLE_WreckedShipCasketGlow/CLE_WreckedShipCasketGlow</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>MoteGlow</shaderType>
+          <drawSize>(1,2)</drawSize>
+        </glow>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

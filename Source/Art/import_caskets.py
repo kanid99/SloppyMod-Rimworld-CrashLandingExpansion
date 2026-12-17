@@ -7,7 +7,8 @@ Sources (Source/Art/source/, painted with Gemini from the game's casket art; see
   WreckedShipCasket_gemini.png  Save Our Ship 2's sleep pod, wrecked; on brown
 Each is cut out of its background (flood fill from the edges, then grown back over the casket's own black
 outline), scaled to 128x256 with premultiplied alpha, and written as a Graphic_Multi set: north as painted,
-south turned round, east turned a quarter, west mirrored. Needs Pillow and numpy.
+south turned round, east turned a quarter, west mirrored. Also writes a glow layer for each (the vanilla
+casket's screen glyphs, the Save Our Ship 2 pod's red light) that the game flickers. Needs Pillow and numpy.
 """
 import os
 from collections import deque
@@ -87,17 +88,53 @@ def fit(img, size):
     return canvas
 
 
+def glow_screen(north):
+    """The vanilla casket's screen: its amber glyphs, lit up, for the flicker."""
+    a = np.asarray(north).astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    ys, xs = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+    glyph = (r > 120) & (g > 100) & (b < 120) & (r - b > 45) & (al > 200) & (ys > 35) & (ys < 110) & (xs > 22) & (xs < 108)
+    out = np.zeros_like(a)
+    out[glyph] = [255, 214, 130, 255]
+    img = Image.fromarray(out.astype("uint8"), "RGBA")
+    halo = img.filter(ImageFilter.GaussianBlur(2.5))
+    halo.alpha_composite(img)
+    return halo
+
+
+def glow_light(north):
+    """Save Our Ship 2's pod: its red warning light, lit up, for the blink."""
+    a = np.asarray(north).astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    light = (r > 170) & (g < 90) & (b < 90) & (al > 200)
+    out = np.zeros_like(a)
+    out[light] = [255, 70, 50, 255]
+    img = Image.fromarray(out.astype("uint8"), "RGBA")
+    halo = img.filter(ImageFilter.GaussianBlur(4))
+    halo = Image.fromarray((np.asarray(halo).astype(float) * [1, 1, 1, 3]).clip(0, 255).astype("uint8"), "RGBA")
+    halo.alpha_composite(img)
+    return halo
+
+
+GLOWS = {"CLE_WreckedCasket": glow_screen, "CLE_WreckedShipCasket": glow_light}
+
+
+def save_multi(north, name):
+    out = os.path.join(ROOT, "Textures", "Things", "Building", name)
+    os.makedirs(out, exist_ok=True)
+    north.save(os.path.join(out, name + "_north.png"))
+    north.rotate(180).save(os.path.join(out, name + "_south.png"))
+    east = north.rotate(-90, expand=True)
+    east.save(os.path.join(out, name + "_east.png"))
+    east.transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(out, name + "_west.png"))
+    print("wrote", out)
+
+
 def main():
     for src, name, background, grow in SOURCES:
         north = fit(cut_out(os.path.join(HERE, "source", src), background, grow), SIZE)
-        out = os.path.join(ROOT, "Textures", "Things", "Building", name)
-        os.makedirs(out, exist_ok=True)
-        north.save(os.path.join(out, name + "_north.png"))
-        north.rotate(180).save(os.path.join(out, name + "_south.png"))
-        east = north.rotate(-90, expand=True)
-        east.save(os.path.join(out, name + "_east.png"))
-        east.transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(out, name + "_west.png"))
-        print("wrote", out)
+        save_multi(north, name)
+        save_multi(GLOWS[name](north), name + "Glow")
 
 
 if __name__ == "__main__":
