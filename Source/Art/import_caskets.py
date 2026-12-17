@@ -3,12 +3,15 @@
     python3 Source/Art/import_caskets.py
 
 Sources (Source/Art/source/, painted with Gemini from the game's casket art; see LICENSE-ART.md):
-  WreckedCasket_gemini.png      vanilla ship cryptosleep casket, wrecked; on black
-  WreckedShipCasket_gemini.png  Save Our Ship 2's sleep pod, wrecked; on brown
-Each is cut out of its background (flood fill from the edges, then grown back over the casket's own black
-outline), scaled to 128x256 with premultiplied alpha, and written as a Graphic_Multi set: north as painted,
-south turned round, east turned a quarter, west mirrored. Also writes a glow layer for each (the vanilla
-casket's screen glyphs, the Save Our Ship 2 pod's red light) that the game flickers. Needs Pillow and numpy.
+  WreckedCasket_sheet_gemini.png     vanilla ship cryptosleep casket, wrecked, on dark brown: a 3x2 sheet,
+                                     top row lid on, bottom row lid torn off; columns east, south, north
+  WreckedShipCasket_gemini.png       Save Our Ship 2's sleep pod, wrecked, upright; on brown
+  WreckedShipCasket_east_gemini.png  the same pod lying sideways
+Each view is cut out of its background (flood fill from the edges, then grown back over the casket's own black
+outline), scaled into 128x256 (or 256x128 sideways) with premultiplied alpha, and written as a Graphic_Multi
+set. A view with no painting of its own is made from another: south is north turned round, east is north
+turned a quarter, west is east mirrored. Also writes a glow layer for each (the vanilla casket's amber screen
+glyphs, the Save Our Ship 2 pod's red light) that the game flickers. Needs Pillow and numpy.
 """
 import os
 from collections import deque
@@ -25,24 +28,19 @@ def is_black_bg(a):
     return (a.max(axis=2) < 40) | blue
 
 
+def is_dark_brown_bg(a):
+    r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    return (abs(r - 39) < 10) & (abs(g - 36) < 10) & (abs(b - 30) < 10)
+
+
 def is_brown_bg(a):
     r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
     return (abs(r - 90) < 14) & (abs(g - 72) < 14) & (abs(b - 55) < 14)
 
 
-SOURCES = [
-    ("WreckedCasket_gemini.png", "CLE_WreckedCasket", is_black_bg, 41),
-    ("WreckedShipCasket_gemini.png", "CLE_WreckedShipCasket", is_brown_bg, 3),
-]
-
-# Painted sideways views, where there is one; otherwise the upright view is turned.
-EAST = {
-    "CLE_WreckedShipCasket": ("WreckedShipCasket_east_gemini.png", is_brown_bg, 3),
-}
-
-
-def cut_out(path, background, grow):
-    im = Image.open(path).convert("RGB")
+def cut_out(src, background, grow):
+    im = src if isinstance(src, Image.Image) else Image.open(src)
+    im = im.convert("RGB")
     a = np.asarray(im).astype(int)
     h, w, _ = a.shape
     cand = background(a)
@@ -93,12 +91,14 @@ def fit(img, size):
     return canvas
 
 
-def glow_screen(north):
-    """The vanilla casket's screen: its amber glyphs, lit up, for the flicker."""
-    a = np.asarray(north).astype(int)
+def glow_screen(view):
+    """The vanilla casket's screens: amber glyphs on black glass, lit up, for the flicker. Amber on dark
+    surroundings only, so the brass handles on grey metal stay unlit."""
+    a = np.asarray(view).astype(int)
     r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
-    ys, xs = np.mgrid[0:a.shape[0], 0:a.shape[1]]
-    glyph = (r > 120) & (g > 100) & (b < 120) & (r - b > 45) & (al > 200) & (ys > 35) & (ys < 110) & (xs > 22) & (xs < 108)
+    amber = (r > 120) & (g > 95) & (b < 120) & (r - b > 45) & (al > 200)
+    lum = Image.fromarray(a[..., :3].mean(axis=2).astype("uint8")).filter(ImageFilter.BoxBlur(4))
+    glyph = amber & (np.asarray(lum) < 75)
     out = np.zeros_like(a)
     out[glyph] = [255, 214, 130, 255]
     img = Image.fromarray(out.astype("uint8"), "RGBA")
@@ -107,9 +107,9 @@ def glow_screen(north):
     return halo
 
 
-def glow_light(north):
+def glow_light(view):
     """Save Our Ship 2's pod: its red warning light, lit up, for the blink."""
-    a = np.asarray(north).astype(int)
+    a = np.asarray(view).astype(int)
     r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
     light = (r > 170) & (g < 90) & (b < 90) & (al > 200)
     out = np.zeros_like(a)
@@ -121,30 +121,51 @@ def glow_light(north):
     return halo
 
 
-GLOWS = {"CLE_WreckedCasket": glow_screen, "CLE_WreckedShipCasket": glow_light}
+def source(name):
+    return os.path.join(HERE, "source", name)
 
 
-def save_multi(north, name, east=None):
-    out = os.path.join(ROOT, "Textures", "Things", "Building", name)
-    os.makedirs(out, exist_ok=True)
-    north.save(os.path.join(out, name + "_north.png"))
-    north.rotate(180).save(os.path.join(out, name + "_south.png"))
-    if east is None:
-        east = north.rotate(-90, expand=True)
-    east.save(os.path.join(out, name + "_east.png"))
-    east.transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(out, name + "_west.png"))
-    print("wrote", out)
+def upright(src, background, grow):
+    return fit(cut_out(src, background, grow), SIZE)
+
+
+def sideways(src, background, grow):
+    return fit(cut_out(src, background, grow), (SIZE[1], SIZE[0]))
+
+
+def sheet_cells(path, cols, rows):
+    """Splits a sheet into cells at the given x and y boundaries: cells[row][col]."""
+    im = Image.open(path).convert("RGB")
+    return [[im.crop((cols[c], rows[r], cols[c + 1], rows[r + 1])) for c in range(len(cols) - 1)]
+            for r in range(len(rows) - 1)]
+
+
+def save_set(name, views, glow):
+    """views: north, and optionally south and east. Writes the set and its glow set."""
+    north = views["north"]
+    south = views.get("south") or north.rotate(180)
+    east = views.get("east") or north.rotate(-90, expand=True)
+    for set_name, maker in ((name, None), (name + "Glow", glow)):
+        out = os.path.join(ROOT, "Textures", "Things", "Building", set_name)
+        os.makedirs(out, exist_ok=True)
+        for rot, img in (("north", north), ("south", south), ("east", east)):
+            (maker(img) if maker else img).save(os.path.join(out, set_name + "_" + rot + ".png"))
+        e = maker(east) if maker else east
+        e.transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(out, set_name + "_west.png"))
+        print("wrote", out)
 
 
 def main():
-    for src, name, background, grow in SOURCES:
-        north = fit(cut_out(os.path.join(HERE, "source", src), background, grow), SIZE)
-        east = None
-        if name in EAST:
-            esrc, ebg, egrow = EAST[name]
-            east = fit(cut_out(os.path.join(HERE, "source", esrc), ebg, egrow), (SIZE[1], SIZE[0]))
-        save_multi(north, name, east)
-        save_multi(GLOWS[name](north), name + "Glow", GLOWS[name](east) if east is not None else None)
+    # Vanilla casket: a 3x2 sheet; columns east, south, north; top row lid on, bottom row lid torn off.
+    cells = sheet_cells(source("WreckedCasket_sheet_gemini.png"), (0, 890, 1660, 2496), (0, 850, 1664))
+    for row, name in ((0, "CLE_WreckedCasket"), (1, "CLE_WreckedCasketOpen")):
+        e, s_, n = cells[row]
+        save_set(name, {"east": sideways(e, is_dark_brown_bg, 3), "south": upright(s_, is_dark_brown_bg, 3),
+                        "north": upright(n, is_dark_brown_bg, 3)}, glow_screen)
+    # Save Our Ship 2's pod: upright and sideways paintings.
+    save_set("CLE_WreckedShipCasket", {"north": upright(source("WreckedShipCasket_gemini.png"), is_brown_bg, 3),
+                                       "east": sideways(source("WreckedShipCasket_east_gemini.png"), is_brown_bg, 3)},
+             glow_light)
 
 
 if __name__ == "__main__":

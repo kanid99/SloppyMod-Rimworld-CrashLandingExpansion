@@ -170,7 +170,9 @@ namespace CrashLandingExpansion
             IntVec3 at = casket.Position;
             Rot4 rot = casket.Rotation;
             casket.Destroy(DestroyMode.Vanish);
+            // Vanilla caskets come apart two ways: the lid torn off, or the lid on with its canopy smashed.
             ThingDef wreck = (ShipStyle.SosActive ? DefDatabase<ThingDef>.GetNamedSilentFail("CLE_WreckedShipCasket") : null)
+                ?? (Rand.Chance(0.6f) ? DefDatabase<ThingDef>.GetNamedSilentFail("CLE_WreckedCasketOpen") : null)
                 ?? DefDatabase<ThingDef>.GetNamedSilentFail("CLE_WreckedCasket");
             if (wreck != null)
             {

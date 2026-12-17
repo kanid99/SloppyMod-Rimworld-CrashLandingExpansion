@@ -37,7 +37,7 @@ Landing's own crash templates when the mods they need are active.
 ## Art
 
 `python3 Source/Art/import_caskets.py` (Pillow, numpy) turns the painted wrecked-casket images in
-`Source/Art/source/` into game textures (cut out, scaled to 128x256, all four facings). Those two textures
+`Source/Art/source/` into game textures (cut out, scaled to 128x256, all four facings). Those textures
 are not CC0: see LICENSE-ART.md.
 
 ## Building

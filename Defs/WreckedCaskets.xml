@@ -61,6 +61,31 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Vanilla's ship cryptosleep casket with its lid torn off. -->
+  <ThingDef ParentName="CLE_WreckedCasketBase">
+    <defName>CLE_WreckedCasketOpen</defName>
+    <label>wrecked cryptosleep casket</label>
+    <description>A cryptosleep casket that burst open when its ship came down. The lid was torn off and lies beside the empty tray, the panel still sparking. Beyond repair, but it can be taken apart for steel and components.</description>
+    <graphicData>
+      <texPath>Things/Building/CLE_WreckedCasketOpen/CLE_WreckedCasketOpen</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+      <shadowData>
+        <volume>(0.83, 0.2, 1.7)</volume>
+      </shadowData>
+    </graphicData>
+      <modExtensions>
+      <li Class="CrashLandingExpansion.WreckOverlayExtension">
+        <glow>
+          <texPath>Things/Building/CLE_WreckedCasketOpenGlow/CLE_WreckedCasketOpenGlow</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>MoteGlow</shaderType>
+          <drawSize>(1,2)</drawSize>
+        </glow>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <!-- Save Our Ship 2's sleep pod, wrecked: used for wreckage from Save Our Ship 2 ships. -->
   <ThingDef ParentName="CLE_WreckedCasketBase">
     <defName>CLE_WreckedShipCasket</defName>
