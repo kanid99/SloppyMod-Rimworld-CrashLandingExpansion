@@ -199,6 +199,7 @@ namespace CrashLandingExpansion
                     if (c.InBounds(map) && !before.Contains(c) && c.GetTerrain(map).IsSubstructure)
                         deck.Add(c);
                 }
+                spawned = ShipStyle.Restyle(spawned, map);
                 BreakUp(spawned, ext.wallBreakChance);
             }
             if (deck.Count == 0)
@@ -212,6 +213,10 @@ namespace CrashLandingExpansion
                 for (int i = 0; slag != null && i < 5; i++)
                     GenPlace.TryPlaceThing(ThingMaker.MakeThing(slag), center, map, ThingPlaceMode.Near);
             }
+
+            // Fittings go in before the people and cargo, so nothing is set down underneath them.
+            if (ext.extras != null && prefab != null)
+                PlaceExtras(map, ext.extras, deck);
 
             List<IntVec3> floor = deck.FindAll(delegate (IntVec3 c) { return c.Standable(map) && c.GetEdifice(map) == null; });
             if (floor.Count == 0)
@@ -277,8 +282,11 @@ namespace CrashLandingExpansion
                 CrewMaker.Floor = null;
             }
 
-            if (ext.extras != null && prefab != null)
-                PlaceExtras(map, ext.extras, deck);
+            if (prefab != null)
+            {
+                ShipStyle.Plate(deck, map);
+                ShipStyle.Dress(deck, map);
+            }
 
             for (int i = 0; i < ext.fires && deck.Count > 0; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);

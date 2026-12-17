@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.16</modVersion>
+  <modVersion>0.9.17</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.16
+  <description>Build 0.9.17
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -56,7 +56,7 @@ New ship modules (they can fall in any crash, including Crash Landing's own rand
 Ship sections: large (3-4 modules) and huge (5-6 modules) pieces of a whole ship - colony transport, freighter, prison transport, patrol ship, research vessel (Anomaly) or luxury liner - built from that ship's modules either side of a burning corridor, with a debris field around them.
 
 Optional mods:
-- Save Our Ship 2: whole starships, from its own ship designs, crash as wrecks, and reactor rooms hold its 10,000 W fission reactor.
+- Save Our Ship 2: modules are built from its wreck parts (wrecked hull, damaged airlocks, hull wreckage plating, its cryptosleep caskets, consoles, life support and vents), whole starships from its own ship designs crash as wrecks, and reactor rooms hold its 10,000 W fission reactor.
 - Vanilla Gravship Expanded: gravship parts torn off in a crash leave its wrecked versions behind (scrap to salvage), its wrecks show up in debris fields, and engine sections carry a wrecked grav engine.
 
 With Biotech:
