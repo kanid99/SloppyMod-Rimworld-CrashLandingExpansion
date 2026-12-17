@@ -36,6 +36,12 @@ namespace CrashLandingExpansion
         /// <returns>The cells of the hull it built, which hold the outline: the crash dents them but doesn't tear them away.</returns>
         public static HashSet<IntVec3> Reshape(Map map, List<Thing> spawned, List<IntVec3> newDeck, bool inSection)
         {
+            return Reshape(map, spawned, newDeck, inSection, false);
+        }
+
+        /// <param name="bow">The ship's bow: only a nose, on the side away from the door, and that side's corners.</param>
+        public static HashSet<IntVec3> Reshape(Map map, List<Thing> spawned, List<IntVec3> newDeck, bool inSection, bool bow)
+        {
             HashSet<IntVec3> none = new HashSet<IntVec3>();
             ThingDef hullDef = DefDatabase<ThingDef>.GetNamedSilentFail("GravshipHull");
             TerrainDef deck = DefDatabase<TerrainDef>.GetNamedSilentFail("Substructure");
@@ -61,8 +67,18 @@ namespace CrashLandingExpansion
             }
 
             int doorSide = DoorSide(s);
-            if (inSection && doorSide < 0)
+            if ((inSection || bow) && doorSide < 0)
                 return none;
+            if (bow)
+            {
+                int front = Opposite(doorSide);
+                Corners(s, front);
+                int lo, hi;
+                if (HullRun(s, front, out lo, out hi))
+                    Nose(s, front, lo, hi, true);
+                spawned.RemoveAll(delegate (Thing t) { return t.Destroyed; });
+                return s.built;
+            }
             List<int> sides = new List<int>();
             for (int side = 0; side < 4; side++)
             {
@@ -331,9 +347,15 @@ namespace CrashLandingExpansion
         /// </summary>
         static bool Grow(Shape s, int side, List<int> joint, HashSet<IntVec3> room, HashSet<IntVec3> open)
         {
+            return Grow(s, side, joint, room, open, false);
+        }
+
+        /// <param name="keepWall">Leave the wall standing: the new deck is a sealed compartment behind it.</param>
+        static bool Grow(Shape s, int side, List<int> joint, HashSet<IntVec3> room, HashSet<IntVec3> open, bool keepWall)
+        {
             foreach (int a in joint)
             {
-                if (!IsHull(s, At(s, side, a, 0)) || !IsRoomFloor(s, At(s, side, a, -1)))
+                if (!IsHull(s, At(s, side, a, 0)) || (!keepWall && !IsRoomFloor(s, At(s, side, a, -1))))
                     return false;
             }
             HashSet<IntVec3> jointCells = new HashSet<IntVec3>();
@@ -360,6 +382,7 @@ namespace CrashLandingExpansion
             // Hull only joins up side by side: where two pieces meet only at a corner (along a taper, round
             // a pod's corner), fill the outer cell between them so the hull reads as one wall.
             HashSet<IntVec3> fill = new HashSet<IntVec3>();
+            HashSet<IntVec3> opened = keepWall ? new HashSet<IntVec3>() : jointCells;
             foreach (IntVec3 w in walls)
             {
                 for (int dx = -1; dx <= 1; dx += 2)
@@ -367,10 +390,10 @@ namespace CrashLandingExpansion
                     for (int dz = -1; dz <= 1; dz += 2)
                     {
                         IntVec3 diag = new IntVec3(w.x + dx, 0, w.z + dz);
-                        if (!IsWall(s, diag, walls, fill, jointCells))
+                        if (!IsWall(s, diag, walls, fill, opened))
                             continue;
                         IntVec3 c1 = new IntVec3(w.x + dx, 0, w.z), c2 = new IntVec3(w.x, 0, w.z + dz);
-                        if (IsWall(s, c1, walls, fill, jointCells) || IsWall(s, c2, walls, fill, jointCells))
+                        if (IsWall(s, c1, walls, fill, opened) || IsWall(s, c2, walls, fill, opened))
                             continue;
                         IntVec3[] options = { c1, c2 };
                         foreach (IntVec3 o in options)
@@ -387,7 +410,7 @@ namespace CrashLandingExpansion
                 walls.Add(c);
             foreach (IntVec3 c in jointCells)
             {
-                Building b = c.GetEdifice(s.map);
+                Building b = keepWall ? null : c.GetEdifice(s.map);
                 if (b != null)
                     b.Destroy(DestroyMode.Vanish);
             }
@@ -405,6 +428,11 @@ namespace CrashLandingExpansion
 
         /// <summary>A bow: the side runs out into a stepped taper, like the nose of a ship.</summary>
         static bool Nose(Shape s, int side, int lo, int hi)
+        {
+            return Nose(s, side, lo, hi, false);
+        }
+
+        static bool Nose(Shape s, int side, int lo, int hi, bool keepWall)
         {
             int a0 = lo + 1, a1 = hi - 1;   // interior along the wall
             int width = a1 - a0 + 1;
@@ -425,7 +453,7 @@ namespace CrashLandingExpansion
             List<int> joint = new List<int>();
             for (int a = a0; a <= a1; a++)
                 joint.Add(a);
-            return room.Count > 0 && Grow(s, side, joint, room, null);
+            return room.Count > 0 && Grow(s, side, joint, room, null, keepWall);
         }
 
         /// <summary>One pod, or a matching pair, bulging out of the side: sponsons, airlock bays, sensor blisters.</summary>

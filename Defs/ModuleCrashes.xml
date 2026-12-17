@@ -588,34 +588,26 @@
       <li Class="CrashLandingExpansion.ModuleCrashExtension">
         <skyfaller>CLE_ModuleIncoming</skyfaller>
         <prefab>CLE_Prefab_Bridge</prefab>
-        <size>(11, 9)</size>
+        <size>(13, 11)</size>
         <contents>Bridge</contents>
         <fires>3</fires>
         <wallBreakChance>0.12</wallBreakChance>
         <letterLabel>CLE_BridgeLabel</letterLabel>
         <letterText>CLE_BridgeText</letterText>
         <letterDef>NeutralEvent</letterDef>
-        <!-- With Save Our Ship 2: its pilot console instead of Odyssey's. -->
+        <!-- A set layout for each kind of ship: the helm at the bow, every station against a wall, facing in. -->
         <modVariants>
           <li>
             <mod>kentington.saveourship2</mod>
             <prefab>CLE_Prefab_Bridge_SOS2</prefab>
           </li>
+          <li>
+            <mod>vanillaexpanded.gravship</mod>
+            <prefab>CLE_Prefab_Bridge_VGE</prefab>
+          </li>
         </modVariants>
-        <!-- Stations around the helm: each ship mod's own in its own kind of ship, vanilla consoles in any. -->
-        <extras>
-          <li><def>VGE_CopilotConsole</def><count>2</count><chance>0.7</chance></li>
-          <li><def>VGE_FlightComputer</def><chance>0.6</chance></li>
-          <li><def>VGE_CommsTerminal</def><chance>0.5</chance></li>
-          <li><def>VGE_TargetingConsole</def><chance>0.4</chance></li>
-          <li><def>VGE_GravtechConsole</def><chance>0.3</chance></li>
-          <li><def>ShipConsoleTactical</def><chance>0.7</chance></li>
-          <li><def>ShipConsoleScience</def><chance>0.7</chance></li>
-          <li><def>Ship_ComputerCore</def><chance>0.5</chance></li>
-          <li><def>Ship_SensorCluster</def><count>2</count><chance>0.5</chance></li>
-          <li><def>CommsConsole</def><chance>0.4</chance></li>
-          <li><def>DiningChair</def><stuff>Steel</stuff><count>2</count><chance>0.6</chance></li>
-        </extras>
+        <!-- Shaped as the ship's bow: a tapered nose ahead of the helm, nothing else. -->
+        <bow>true</bow>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -1053,34 +1045,26 @@
         <enemy>true</enemy>
         <hostiles>2~3</hostiles>
         <prefab>CLE_Prefab_Bridge</prefab>
-        <size>(11, 9)</size>
+        <size>(13, 11)</size>
         <contents>None</contents>
         <fires>3</fires>
         <wallBreakChance>0.12</wallBreakChance>
         <letterLabel>CLE_EnemyBridgeLabel</letterLabel>
         <letterText>CLE_EnemyBridgeText</letterText>
         <letterDef>ThreatBig</letterDef>
-        <!-- With Save Our Ship 2: its pilot console instead of Odyssey's. -->
+        <!-- A set layout for each kind of ship: the helm at the bow, every station against a wall, facing in. -->
         <modVariants>
           <li>
             <mod>kentington.saveourship2</mod>
             <prefab>CLE_Prefab_Bridge_SOS2</prefab>
           </li>
+          <li>
+            <mod>vanillaexpanded.gravship</mod>
+            <prefab>CLE_Prefab_Bridge_VGE</prefab>
+          </li>
         </modVariants>
-        <!-- Stations around the helm: each ship mod's own in its own kind of ship, vanilla consoles in any. -->
-        <extras>
-          <li><def>VGE_CopilotConsole</def><count>2</count><chance>0.7</chance></li>
-          <li><def>VGE_FlightComputer</def><chance>0.6</chance></li>
-          <li><def>VGE_CommsTerminal</def><chance>0.5</chance></li>
-          <li><def>VGE_TargetingConsole</def><chance>0.4</chance></li>
-          <li><def>VGE_GravtechConsole</def><chance>0.3</chance></li>
-          <li><def>ShipConsoleTactical</def><chance>0.7</chance></li>
-          <li><def>ShipConsoleScience</def><chance>0.7</chance></li>
-          <li><def>Ship_ComputerCore</def><chance>0.5</chance></li>
-          <li><def>Ship_SensorCluster</def><count>2</count><chance>0.5</chance></li>
-          <li><def>CommsConsole</def><chance>0.4</chance></li>
-          <li><def>DiningChair</def><stuff>Steel</stuff><count>2</count><chance>0.6</chance></li>
-        </extras>
+        <!-- Shaped as the ship's bow: a tapered nose ahead of the helm, nothing else. -->
+        <bow>true</bow>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -1830,70 +1814,6 @@
     </terrain>
   </PrefabDef>
 
-  <!-- The bridge: the helm at the bow, facing aft into the room; the other stations go in as extras. -->
-  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
-    <defName>CLE_Prefab_Bridge</defName>
-    <size>(11,9)</size>
-    <things>
-      <GravshipHull>
-        <stuff>Plasteel</stuff>
-        <rects>
-          <li>(0,0,4,0)</li>
-          <li>(6,0,10,0)</li>
-          <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
-        </rects>
-      </GravshipHull>
-      <Door>
-        <stuff>Plasteel</stuff>
-        <position>(5,0,0)</position>
-      </Door>
-      <PilotConsole>
-        <position>(5,0,6)</position>
-      </PilotConsole>
-    </things>
-    <terrain>
-      <Substructure>
-        <rects>
-          <li>(0,0,10,8)</li>
-        </rects>
-      </Substructure>
-    </terrain>
-  </PrefabDef>
-
-  <!-- Save Our Ship 2's pilot console at the helm. -->
-  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
-    <defName>CLE_Prefab_Bridge_SOS2</defName>
-    <size>(11,9)</size>
-    <things>
-      <GravshipHull>
-        <stuff>Plasteel</stuff>
-        <rects>
-          <li>(0,0,4,0)</li>
-          <li>(6,0,10,0)</li>
-          <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
-        </rects>
-      </GravshipHull>
-      <Door>
-        <stuff>Plasteel</stuff>
-        <position>(5,0,0)</position>
-      </Door>
-      <ShipPilotSeatMini>
-        <position>(5,0,7)</position>
-      </ShipPilotSeatMini>
-    </things>
-    <terrain>
-      <Substructure>
-        <rects>
-          <li>(0,0,10,8)</li>
-        </rects>
-      </Substructure>
-    </terrain>
-  </PrefabDef>
-
   <!-- A power module: banks of batteries either side of the walkway, along the back wall. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_PowerModule</defName>
@@ -2079,6 +1999,217 @@
       <Substructure>
         <rects>
           <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- The bridge: the helm at the bow facing aft into the room, the comms console to port, a chart table to starboard, the captain's chair behind the helm. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Bridge</defName>
+    <size>(13,11)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,5,0)</li>
+          <li>(7,0,12,0)</li>
+          <li>(0,10,12,10)</li>
+          <li>(0,1,0,9)</li>
+          <li>(12,1,12,9)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(6,0,0)</position>
+      </Door>
+      <PilotConsole>
+        <position>(6,0,8)</position>
+      </PilotConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,7)</position>
+      </DiningChair>
+      <CommsConsole>
+        <position>(2,0,5)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </CommsConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(4,0,5)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </DiningChair>
+      <Table2x2c>
+        <stuff>Steel</stuff>
+        <position>(10,0,4)</position>
+      </Table2x2c>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(9,0,4)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(10,0,6)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,4)</position>
+      </DiningChair>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,12,10)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- With Vanilla Gravship Expanded: the helm flanked by copilot consoles, comms to port, a third station to starboard, flight computer and gravtech console aft. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,vanillaexpanded.gravship">
+    <defName>CLE_Prefab_Bridge_VGE</defName>
+    <size>(13,11)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,5,0)</li>
+          <li>(7,0,12,0)</li>
+          <li>(0,10,12,10)</li>
+          <li>(0,1,0,9)</li>
+          <li>(12,1,12,9)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(6,0,0)</position>
+      </Door>
+      <PilotConsole>
+        <position>(6,0,8)</position>
+      </PilotConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,7)</position>
+      </DiningChair>
+      <VGE_CopilotConsole>
+        <position>(2,0,9)</position>
+      </VGE_CopilotConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(2,0,8)</position>
+      </DiningChair>
+      <VGE_CopilotConsole>
+        <position>(10,0,9)</position>
+      </VGE_CopilotConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(10,0,8)</position>
+      </DiningChair>
+      <VGE_CommsTerminal>
+        <position>(1,0,5)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </VGE_CommsTerminal>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(2,0,5)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </DiningChair>
+      <VGE_CopilotConsole>
+        <position>(11,0,5)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </VGE_CopilotConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(10,0,5)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </DiningChair>
+      <VGE_FlightComputer>
+        <position>(2,0,1)</position>
+      </VGE_FlightComputer>
+      <VGE_GravtechConsole>
+        <position>(10,0,1)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </VGE_GravtechConsole>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(10,0,2)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,4)</position>
+      </DiningChair>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,12,10)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Save Our Ship 2's bridge: its pilot seat at the bow, tactical and science consoles either side, the computer core and sensors forward. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
+    <defName>CLE_Prefab_Bridge_SOS2</defName>
+    <size>(13,11)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,5,0)</li>
+          <li>(7,0,12,0)</li>
+          <li>(0,10,12,10)</li>
+          <li>(0,1,0,9)</li>
+          <li>(12,1,12,9)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(6,0,0)</position>
+      </Door>
+      <ShipPilotSeatMini>
+        <position>(6,0,9)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </ShipPilotSeatMini>
+      <ShipConsoleTactical>
+        <position>(1,0,5)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </ShipConsoleTactical>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(2,0,5)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </DiningChair>
+      <ShipConsoleScience>
+        <position>(11,0,5)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </ShipConsoleScience>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(10,0,5)</position>
+        <relativeRotation>Clockwise</relativeRotation>
+      </DiningChair>
+      <Ship_ComputerCore>
+        <position>(2,0,8)</position>
+      </Ship_ComputerCore>
+      <Ship_SensorCluster>
+        <positions>
+          <li>(10,0,9)</li>
+          <li>(11,0,9)</li>
+        </positions>
+      </Ship_SensorCluster>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,4)</position>
+      </DiningChair>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,12,10)</li>
         </rects>
       </Substructure>
     </terrain>

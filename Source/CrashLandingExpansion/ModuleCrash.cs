@@ -72,6 +72,8 @@ namespace CrashLandingExpansion
         /// some of them still fighting.
         /// </summary>
         public bool enemy;
+        /// <summary>The ship's bow (the bridge): shaped only as a tapered nose, on the side away from the door.</summary>
+        public bool bow;
         public IntRange hostiles = new IntRange(2, 4);
 
         public ModuleVariant ActiveVariant
@@ -294,7 +296,7 @@ namespace CrashLandingExpansion
                 PrefabUtility.SpawnPrefab(prefab, map, center, rot, null, spawned);
                 NewDeck(map, center, radius, before, deck);
                 // A piece of a ship, not a box: bevelled corners, pods, a nose, a torn-off connector.
-                HashSet<IntVec3> outline = HullShaper.Reshape(map, spawned, deck, inSection);
+                HashSet<IntVec3> outline = HullShaper.Reshape(map, spawned, deck, inSection, ext.bow);
                 deck.Clear();
                 NewDeck(map, center, radius, before, deck);
                 spawned = ShipStyle.Restyle(spawned, map);
