@@ -159,6 +159,53 @@ namespace CrashLandingExpansion
         /// caskets broke open on impact and threw their sleeper out: hurt, sometimes badly, now and then killed,
         /// but better off than anyone awake in the habitat.
         /// </summary>
+        /// <summary>Set by the scenario when the colonists themselves arrive in a cryptosleep bay.</summary>
+        public static StartingCrew Starting;
+
+        public class StartingCrew
+        {
+            public List<Pawn> colonists = new List<Pawn>();
+            public List<Thing> items = new List<Thing>();
+            public int injury = 20;
+        }
+
+        /// <summary>
+        /// The colonists' own bay: no one dies. Some are still asleep in their caskets (open them to wake them);
+        /// the rest were thrown clear, hurt as badly as the scenario's injury setting says. The starting gear
+        /// landed with them.
+        /// </summary>
+        static void StartingBay(Map map, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, List<Thing> lookAt, StartingCrew crew)
+        {
+            float severity = Mathf.Clamp01(crew.injury / 100f);
+            for (int i = 0; i < crew.colonists.Count; i++)
+            {
+                Pawn p = crew.colonists[i];
+                Building_CryptosleepCasket casket = i < caskets.Count ? caskets[i] : null;
+                if (casket != null && Rand.Chance(0.35f) && casket.TryAcceptThing(p, false))
+                    continue;
+                IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
+                if (casket != null && !casket.Destroyed && !casket.HasAnyContents && Rand.Chance(0.5f))
+                    casket.Destroy(DestroyMode.KillFinalize);
+                if (Rand.Chance(severity * 0.6f))
+                    HealthUtility.DamageUntilDowned(p, false);
+                else
+                    CrewMaker.Hurt(p, Mathf.RoundToInt(severity * 8f) + Rand.RangeInclusive(0, 1), 5);
+                if (p.Dead)
+                    continue;
+                if (!p.Spawned)
+                    CrewMaker.Spawn(p, at, map);
+                if (p.Spawned)
+                    lookAt.Add(p);
+            }
+            foreach (Thing t in crew.items)
+            {
+                if (t.def.CanHaveFaction)
+                    t.SetFactionDirect(Faction.OfPlayer);
+                if (floor.Count > 0)
+                    GenPlace.TryPlaceThing(t, floor.RandomElement(), map, ThingPlaceMode.Near);
+            }
+        }
+
         public static void Cryptosleep(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction)
         {
             if (floor.Count == 0)
@@ -174,6 +221,13 @@ namespace CrashLandingExpansion
                 }
             }
             caskets.Shuffle();
+            if (Starting != null)
+            {
+                StartingCrew crew = Starting;
+                Starting = null;
+                StartingBay(map, caskets, floor, lookAt, crew);
+                return;
+            }
             List<Pawn> people = CrewMaker.Generate(3, 6, Math.Max(3, caskets.Count), shipFaction);
             List<Thing> bodies = new List<Thing>();
             for (int i = 0; i < people.Count; i++)
@@ -358,6 +412,104 @@ namespace CrashLandingExpansion
                         lookAt.Add(placed);
                 }
             }
+        }
+
+        /// <summary>The ship's food stores: survival meals, pemmican and sacks of raw food, on the shelves.</summary>
+        public static void FoodStore(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            List<IntVec3> spots = ShelfCells(spawned);
+            if (spots.Count == 0)
+                spots = floor;
+            Drop(ThingDefOf.MealSurvivalPack, Rand.RangeInclusive(15, 35), map, spots, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Pemmican"), Rand.RangeInclusive(40, 120), map, spots, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("RawRice"), Rand.RangeInclusive(60, 200), map, spots, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("RawPotatoes"), Rand.RangeInclusive(0, 150), map, spots, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("RawCorn"), Rand.RangeInclusive(0, 150), map, spots, lookAt);
+        }
+
+        /// <summary>The ship's resource hold: steel, components, plasteel, cloth and timber, on the shelves.</summary>
+        public static void ResourceHold(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            List<IntVec3> spots = ShelfCells(spawned);
+            if (spots.Count == 0)
+                spots = floor;
+            Drop(ThingDefOf.Steel, Rand.RangeInclusive(150, 400), map, spots, lookAt);
+            Drop(ThingDefOf.ComponentIndustrial, Rand.RangeInclusive(5, 15), map, spots, lookAt);
+            Drop(ThingDefOf.Plasteel, Rand.RangeInclusive(20, 60), map, spots, lookAt);
+            Drop(ThingDefOf.Cloth, Rand.RangeInclusive(50, 150), map, spots, lookAt);
+            Drop(ThingDefOf.WoodLog, Rand.RangeInclusive(100, 250), map, spots, lookAt);
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Uranium"), Rand.RangeInclusive(0, 20), map, spots, lookAt);
+        }
+
+        /// <summary>
+        /// The ship's sickbay: medicine on the shelf, and now and then the ship's doctor or a patient, hurt, in one
+        /// of the beds.
+        /// </summary>
+        public static void Medical(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction)
+        {
+            List<IntVec3> spots = ShelfCells(spawned);
+            if (spots.Count == 0)
+                spots = floor;
+            Drop(ThingDefOf.MedicineIndustrial, Rand.RangeInclusive(10, 25), map, spots, lookAt);
+            Drop(ThingDefOf.MedicineHerbal, Rand.RangeInclusive(5, 20), map, spots, lookAt);
+            Drop(ThingDefOf.MedicineUltratech, Rand.RangeInclusive(0, 3), map, spots, lookAt);
+            if (!Rand.Chance(0.5f))
+                return;
+            List<IntVec3> beds = new List<IntVec3>();
+            foreach (Thing t in spawned)
+                if (t is Building_Bed && !t.Destroyed)
+                    beds.Add(t.Position);
+            List<Pawn> people = CrewMaker.Generate(1, 2, 2, shipFaction);
+            for (int i = 0; i < people.Count; i++)
+            {
+                Pawn p = people[i];
+                HealthUtility.DamageUntilDowned(p, true);
+                if (p.Dead)
+                    continue;
+                CrewMaker.Spawn(p, i < beds.Count ? beds[i] : floor.RandomElement(), map);
+                lookAt.Add(p);
+            }
+        }
+
+        /// <summary>
+        /// The livestock hold: a few farm animals of one or two kinds, already tame, some hurt or killed in the
+        /// crash, and the hay they were eating.
+        /// </summary>
+        public static void Livestock(Map map, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            if (floor.Count == 0)
+                return;
+            List<PawnKindDef> kinds = new List<PawnKindDef>();
+            foreach (string name in new string[] { "Chicken", "Duck", "Cow", "Pig", "Goat", "Sheep", "Alpaca", "Yak" })
+            {
+                PawnKindDef k = DefDatabase<PawnKindDef>.GetNamedSilentFail(name);
+                if (k != null)
+                    kinds.Add(k);
+            }
+            if (kinds.Count == 0)
+                return;
+            List<PawnKindDef> herd = new List<PawnKindDef> { kinds.RandomElement() };
+            if (Rand.Chance(0.5f))
+                herd.Add(kinds.RandomElement());
+            int n = Rand.RangeInclusive(3, 8);
+            List<Thing> bodies = new List<Thing>();
+            for (int i = 0; i < n; i++)
+            {
+                Pawn a = PawnGenerator.GeneratePawn(new PawnGenerationRequest(herd.RandomElement(), Faction.OfPlayer));
+                IntVec3 at = floor.RandomElement();
+                if (Rand.Chance(0.2f))
+                {
+                    CrewMaker.SpawnDead(a, at, map, bodies);
+                    continue;
+                }
+                CrewMaker.Hurt(a, Rand.RangeInclusive(0, 3), 6);
+                if (a.Dead)
+                    continue;
+                CrewMaker.Spawn(a, at, map);
+                if (lookAt.Count < 1)
+                    lookAt.Add(a);
+            }
+            Drop(DefDatabase<ThingDef>.GetNamedSilentFail("Hay"), Rand.RangeInclusive(50, 200), map, floor, lookAt);
         }
 
         /// <summary>

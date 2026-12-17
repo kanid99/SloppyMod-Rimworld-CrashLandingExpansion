@@ -15,7 +15,12 @@ namespace CrashLandingExpansion
         /// <summary>The colonists crash down hard in a cryptosleep block, injured.</summary>
         Crash,
         /// <summary>The colonists crash-land in their gravship (Odyssey), which comes down wrecked.</summary>
-        Gravship
+        Gravship,
+        /// <summary>
+        /// The colonists crash in a cryptosleep bay that lands as a gravship room (Odyssey): some still asleep in
+        /// their caskets, the rest thrown clear and hurt. Without Odyssey, the same as Crash.
+        /// </summary>
+        CryptosleepBay
     }
 
     public enum AttackerKind
@@ -129,7 +134,12 @@ namespace CrashLandingExpansion
             if (Find.GameInitData == null)
                 return;
             IntVec3 center = MapGenerator.PlayerStartSpot;
-            if (arrival == CrashArrival.Crash)
+            bool inBay = arrival == CrashArrival.CryptosleepBay && ModsConfig.OdysseyActive && LandInBay(map, ref center);
+            if (inBay)
+            {
+                // The colonists are already down, in their bay.
+            }
+            else if (arrival == CrashArrival.Crash || arrival == CrashArrival.CryptosleepBay)
             {
                 CrashLandingBridge.MakeTribalsStupidIfTribe(map);
                 foreach (Pawn p in Find.GameInitData.startingAndOptionalPawns)
@@ -156,6 +166,42 @@ namespace CrashLandingExpansion
             List<IncidentDef> parts = BuildPartList();
             if (parts.Count > 0)
                 CrashLandingBridge.StartPartSequence(map, center, parts);
+        }
+
+        /// <summary>The colonists, any extra crew and the starting gear come down together in a cryptosleep bay.</summary>
+        bool LandInBay(Map map, ref IntVec3 center)
+        {
+            IncidentDef bay = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_CryptosleepBayCrashIncident");
+            ModuleCrashExtension ext = bay != null ? bay.GetModExtension<ModuleCrashExtension>() : null;
+            IntVec3 site;
+            if (ext == null || !ModuleLanding.TryFindSite(map, center, ext.size, out site))
+                return false;
+            ModuleContentsMaker.StartingCrew crew = new ModuleContentsMaker.StartingCrew();
+            crew.injury = injury;
+            ThoughtDef survived = DefDatabase<ThoughtDef>.GetNamedSilentFail("CrashLandingSurvive");
+            foreach (Pawn p in Find.GameInitData.startingAndOptionalPawns)
+            {
+                p.SetFactionDirect(Faction.OfPlayer);
+                if (survived != null && p.needs != null && p.needs.mood != null)
+                    p.needs.mood.thoughts.memories.TryGainMemory(survived);
+                crew.colonists.Add(p);
+            }
+            if (extraCrew > 0)
+                crew.colonists.AddRange(CrewMaker.Generate(extraCrew, extraCrew, extraCrew, null));
+            foreach (ScenPart part in Find.Scenario.AllParts)
+                crew.items.AddRange(part.PlayerStartingThings());
+            CrashLandingBridge.MakeTribalsStupidIfTribe(map);
+            ModuleContentsMaker.Starting = crew;
+            try
+            {
+                ModuleLanding.LandModule(bay, map, site, Rot4.Random, Faction.OfPlayer, new List<Thing>(), false);
+            }
+            finally
+            {
+                ModuleContentsMaker.Starting = null;
+            }
+            center = site;
+            return true;
         }
 
         public override void PostMapGenerate(Map map)
@@ -242,6 +288,7 @@ namespace CrashLandingExpansion
             string how;
             if (arrival == CrashArrival.DropPods) how = "CLE_SummaryPods".Translate();
             else if (arrival == CrashArrival.Gravship) how = "CLE_SummaryGravship".Translate();
+            else if (arrival == CrashArrival.CryptosleepBay) how = "CLE_SummaryBay".Translate();
             else how = "CLE_SummaryCrash".Translate();
             int fixedCount = 0;
             foreach (CrashPartCount g in guaranteed)
@@ -268,7 +315,7 @@ namespace CrashLandingExpansion
                 List<FloatMenuOption> options = new List<FloatMenuOption>();
                 foreach (CrashArrival value in Enum.GetValues(typeof(CrashArrival)))
                 {
-                    if (value == CrashArrival.Gravship && !ModsConfig.OdysseyActive)
+                    if ((value == CrashArrival.Gravship || value == CrashArrival.CryptosleepBay) && !ModsConfig.OdysseyActive)
                         continue;
                     CrashArrival local = value;
                     options.Add(new FloatMenuOption(("CLE_Arrival_" + value).Translate(), delegate { arrival = local; }));

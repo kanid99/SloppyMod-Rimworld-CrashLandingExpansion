@@ -398,6 +398,98 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_FoodStoreCrashIncident</defName>
+    <label>food store crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>FoodStore</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_FoodStoreLabel</letterLabel>
+        <letterText>CLE_FoodStoreText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_ResourceHoldCrashIncident</defName>
+    <label>resource hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>ResourceHold</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_ResourceHoldLabel</letterLabel>
+        <letterText>CLE_ResourceHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_MedicalBayCrashIncident</defName>
+    <label>sickbay crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_MedicalBay</prefab>
+        <size>(9, 9)</size>
+        <contents>Medical</contents>
+        <fires>2</fires>
+        <letterLabel>CLE_MedicalBayLabel</letterLabel>
+        <letterText>CLE_MedicalBayText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_LivestockHoldCrashIncident</defName>
+    <label>livestock hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_LivestockHold</prefab>
+        <size>(11, 9)</size>
+        <contents>Livestock</contents>
+        <fires>2</fires>
+        <letterLabel>CLE_LivestockHoldLabel</letterLabel>
+        <letterText>CLE_LivestockHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -987,6 +1079,83 @@
       <Substructure>
         <rects>
           <li>(0,0,5,4)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Sickbay: four hospital beds along the back wall with vitals monitors between them, a medicine shelf. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_MedicalBay</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,8,8,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(8,1,8,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <HospitalBed>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(1,0,6)</li>
+          <li>(3,0,6)</li>
+          <li>(5,0,6)</li>
+          <li>(7,0,6)</li>
+        </positions>
+      </HospitalBed>
+      <VitalsMonitor>
+        <positions>
+          <li>(2,0,7)</li>
+          <li>(6,0,7)</li>
+        </positions>
+      </VitalsMonitor>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(1,0,1)</position>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Livestock hold: an open hull room. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_LivestockHold</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
         </rects>
       </Substructure>
     </terrain>

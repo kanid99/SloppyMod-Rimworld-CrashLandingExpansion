@@ -20,7 +20,11 @@ namespace CrashLandingExpansion
         Cryptosleep,
         PrisonBlock,
         PrisonCryptosleep,
-        Armory
+        Armory,
+        FoodStore,
+        ResourceHold,
+        Medical,
+        Livestock
     }
 
     /// <summary>
@@ -246,6 +250,18 @@ namespace CrashLandingExpansion
                     break;
                 case ModuleContents.Armory:
                     ModuleContentsMaker.Armory(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.FoodStore:
+                    ModuleContentsMaker.FoodStore(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.ResourceHold:
+                    ModuleContentsMaker.ResourceHold(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.Medical:
+                    ModuleContentsMaker.Medical(map, spawned, floor, lookAt, shipFaction);
+                    break;
+                case ModuleContents.Livestock:
+                    ModuleContentsMaker.Livestock(map, floor, lookAt);
                     break;
                 case ModuleContents.Reactor:
                     ModuleContentsMaker.Reactor(map, center, spawned, floor, lookAt);
