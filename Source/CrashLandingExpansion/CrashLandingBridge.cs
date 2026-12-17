@@ -119,6 +119,7 @@ namespace CrashLandingExpansion
                 center = CellFinderLoose.RandomCellWith(delegate (IntVec3 c) { return c.Standable(map); }, map);
             Thing counter = ThingMaker.MakeThing(counterDef);
             GenSpawn.Spawn(counter, center, map);
+            ShipStyle.RegisterSequence(counter, ShipStyle.Decide(ShipKind.Random));   // the starting crash's own ship
             SetField(counter, "randomizedIncidents", parts);
             SetField(counter, "disableRain", SettingBool("disableRain", true) && GenDate.DaysPassed <= 2);
             SetField(counter, "shipFaction", SettingBool("allPawnsBelongToOneFaction", false) ? Faction.OfPlayer : null);

@@ -95,6 +95,7 @@ namespace CrashLandingExpansion
             ModuleSkyfaller faller = (ModuleSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
             faller.module = def;
             faller.shipFaction = parms.faction;
+            faller.kind = ShipStyle.Current;
             GenSpawn.Spawn(faller, cell, map);
             return true;
         }
@@ -105,12 +106,14 @@ namespace CrashLandingExpansion
     {
         public IncidentDef module;
         public Faction shipFaction;
+        public ShipKind kind = ShipKind.Random;   // the ship it fell from
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Defs.Look(ref module, "module");
             Scribe_References.Look(ref shipFaction, "shipFaction");
+            Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
         }
 
         // The ship chunk it carries is only for looks while falling; the module lands in its place.
@@ -126,8 +129,17 @@ namespace CrashLandingExpansion
             IncidentDef landed = module;
             Faction faction = shipFaction;
             base.Impact();
-            if (map != null && landed != null)
+            if (map == null || landed == null)
+                return;
+            ShipStyle.Override = kind == ShipKind.Random ? (ShipKind?)null : kind;
+            try
+            {
                 ModuleLanding.Land(landed, map, cell, faction);
+            }
+            finally
+            {
+                ShipStyle.Override = null;
+            }
         }
     }
 

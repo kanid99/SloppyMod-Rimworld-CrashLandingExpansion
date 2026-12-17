@@ -26,7 +26,10 @@ namespace CrashLandingExpansion
     /// </summary>
     public class GameComponent_ShipKind : GameComponent
     {
+        /// <summary>The ship the colonists crashed in at the start of the game.</summary>
         public ShipKind kind = ShipKind.Random;
+        /// <summary>Each crash sequence (Crash Landing's part ticker, by thing id) and the ship it is dropping.</summary>
+        public Dictionary<int, ShipKind> sequences = new Dictionary<int, ShipKind>();
 
         public GameComponent_ShipKind(Game game)
         {
@@ -35,6 +38,9 @@ namespace CrashLandingExpansion
         public override void ExposeData()
         {
             Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
+            Scribe_Collections.Look(ref sequences, "sequences", LookMode.Value, LookMode.Value);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && sequences == null)
+                sequences = new Dictionary<int, ShipKind>();
         }
     }
 
@@ -57,7 +63,7 @@ namespace CrashLandingExpansion
 
         static GameComponent_ShipKind Component
         {
-            get { return Current.Game != null ? Current.Game.GetComponent<GameComponent_ShipKind>() : null; }
+            get { return Verse.Current.Game != null ? Verse.Current.Game.GetComponent<GameComponent_ShipKind>() : null; }
         }
 
         /// <summary>Fixes this game's kind of ship: the scenario's choice, or a random one if it leaves it open.</summary>
@@ -77,13 +83,57 @@ namespace CrashLandingExpansion
             return k;
         }
 
-        /// <summary>This game's ship is a Save Our Ship 2 ship (deciding at random now if nothing has yet).</summary>
-        public static bool SosActive
+        /// <summary>
+        /// The ship whose wreckage is being placed right now: set while a crash event's parts fall and land, so
+        /// everything from one event matches. Outside any event, the starting crash's ship.
+        /// </summary>
+        public static ShipKind? Override;
+
+        public static ShipKind Current
         {
-            get { return SosAvailable && Decide(ShipKind.Random) == ShipKind.SaveOurShip; }
+            get { return Override.HasValue ? Override.Value : Decide(ShipKind.Random); }
         }
 
-        /// <summary>This game's ship is an Odyssey gravship: Vanilla Gravship Expanded's wrecked parts fit it.</summary>
+        /// <summary>A ship for a new crash event: either kind, at random, among those the active mods allow.</summary>
+        public static ShipKind RandomKind()
+        {
+            if (!SosAvailable)
+                return ShipKind.Gravship;
+            return !ModsConfig.OdysseyActive || Rand.Bool ? ShipKind.SaveOurShip : ShipKind.Gravship;
+        }
+
+        /// <summary>
+        /// The ship a crash sequence is dropping. The starting crash's sequence was registered with the starting
+        /// ship; any other (Crash Landing's random ship crashes) gets its own ship, at random, the first time.
+        /// </summary>
+        public static ShipKind ForSequence(Thing ticker)
+        {
+            GameComponent_ShipKind comp = Component;
+            if (comp == null)
+                return ShipKind.Gravship;
+            ShipKind k;
+            if (!comp.sequences.TryGetValue(ticker.thingIDNumber, out k))
+            {
+                k = RandomKind();
+                comp.sequences[ticker.thingIDNumber] = k;
+            }
+            return k;
+        }
+
+        public static void RegisterSequence(Thing ticker, ShipKind k)
+        {
+            GameComponent_ShipKind comp = Component;
+            if (comp != null && ticker != null)
+                comp.sequences[ticker.thingIDNumber] = k;
+        }
+
+        /// <summary>The wreckage being placed comes from a Save Our Ship 2 ship.</summary>
+        public static bool SosActive
+        {
+            get { return SosAvailable && Current == ShipKind.SaveOurShip; }
+        }
+
+        /// <summary>The wreckage being placed comes from an Odyssey gravship: Vanilla Gravship Expanded's wrecked parts fit it.</summary>
         public static bool GravshipActive
         {
             get { return !SosActive; }

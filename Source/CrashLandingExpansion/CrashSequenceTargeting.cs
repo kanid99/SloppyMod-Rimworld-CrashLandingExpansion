@@ -116,7 +116,15 @@ namespace CrashLandingExpansion
                     parms.podOpenDelay = __instance.Position.x;
                     parms.target = map;
                     parms.spawnCenter = target;
-                    parts[counter].Worker.TryExecute(parms);
+                    ShipStyle.Override = ShipStyle.ForSequence(__instance);
+                    try
+                    {
+                        parts[counter].Worker.TryExecute(parms);
+                    }
+                    finally
+                    {
+                        ShipStyle.Override = null;
+                    }
                     partCounter.SetValue(__instance, counter + 1);
                     timeDelay.SetValue(__instance, NextDelay());
                 }

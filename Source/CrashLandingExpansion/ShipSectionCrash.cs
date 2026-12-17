@@ -109,6 +109,7 @@ namespace CrashLandingExpansion
             faller.modules = modules;
             faller.sizeLabel = ext.sizeLabel;
             faller.shipFaction = parms.faction;
+            faller.kind = ShipStyle.Current;
             GenSpawn.Spawn(faller, cell, map);
             return true;
         }
@@ -120,10 +121,12 @@ namespace CrashLandingExpansion
         public List<IncidentDef> modules = new List<IncidentDef>();
         public string sizeLabel;
         public Faction shipFaction;
+        public ShipKind kind = ShipKind.Random;
 
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
             Scribe_Defs.Look(ref shipType, "shipType");
             Scribe_Collections.Look(ref modules, "modules", LookMode.Def);
             Scribe_Values.Look(ref sizeLabel, "sizeLabel");
@@ -142,8 +145,17 @@ namespace CrashLandingExpansion
             Map map = Map;
             IntVec3 cell = Position;
             base.Impact();
-            if (map != null && modules.Count > 0)
+            if (map == null || modules.Count == 0)
+                return;
+            ShipStyle.Override = kind == ShipKind.Random ? (ShipKind?)null : kind;
+            try
+            {
                 SectionLanding.Land(map, cell, shipType, modules, sizeLabel, shipFaction);
+            }
+            finally
+            {
+                ShipStyle.Override = null;
+            }
         }
     }
 
