@@ -204,6 +204,8 @@ namespace CrashLandingExpansion
         static void StartingBay(Map map, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, List<Thing> lookAt, StartingCrew crew)
         {
             float severity = Mathf.Clamp01(crew.injury / 100f);
+            // Everyone came down in a casket: if the bay was built for fewer, the rest stood in the free deck.
+            MoreCaskets(map, caskets, floor, crew.colonists.Count);
             // Most caskets held: about half the colonists are still asleep, never fewer than one in three.
             int n = crew.colonists.Count;
             int sleepers = Mathf.Clamp(Mathf.RoundToInt(n * Rand.Range(0.4f, 0.65f)), n >= 2 ? Mathf.CeilToInt(n / 3f) : 0, Math.Min(n, caskets.Count));
@@ -234,6 +236,45 @@ namespace CrashLandingExpansion
                     t.SetFactionDirect(Faction.OfPlayer);
                 if (floor.Count > 0)
                     GenPlace.TryPlaceThing(t, floor.RandomElement(), map, ThingPlaceMode.Near);
+            }
+        }
+
+        /// <summary>Adds caskets like the bay's own on free deck until there are <paramref name="wanted"/>, as far as they fit.</summary>
+        static void MoreCaskets(Map map, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, int wanted)
+        {
+            if (caskets.Count >= wanted || floor.Count == 0)
+                return;
+            ThingDef def = caskets.Count > 0 ? caskets[0].def
+                : (ShipStyle.SosActive ? DefDatabase<ThingDef>.GetNamedSilentFail("Ship_CryptosleepCasket") : null) ?? DefDatabase<ThingDef>.GetNamedSilentFail("CryptosleepCasket");
+            if (def == null)
+                return;
+            Rot4 rot = caskets.Count > 0 ? caskets[0].Rotation : Rot4.North;
+            HashSet<IntVec3> space = new HashSet<IntVec3>(floor);
+            foreach (IntVec3 c in floor.InRandomOrder())
+            {
+                if (caskets.Count >= wanted)
+                    break;
+                bool fits = true;
+                foreach (IntVec3 o in GenAdj.OccupiedRect(c, rot, def.size))
+                {
+                    if (!space.Contains(o) || !o.Standable(map) || o.GetEdifice(map) != null || o.GetFirstPawn(map) != null)
+                    {
+                        fits = false;
+                        break;
+                    }
+                }
+                if (!fits)
+                    continue;
+                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                if (t.def.CanHaveFaction)
+                    t.SetFaction(Faction.OfPlayer);
+                Building_CryptosleepCasket casket = GenSpawn.Spawn(t, c, map, rot) as Building_CryptosleepCasket;
+                if (casket == null)
+                    continue;
+                // Keep a walkway: the cells round it are no longer free for another.
+                foreach (IntVec3 o in casket.OccupiedRect().ExpandedBy(1))
+                    space.Remove(o);
+                caskets.Add(casket);
             }
         }
 

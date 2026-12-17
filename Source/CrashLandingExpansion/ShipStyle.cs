@@ -149,9 +149,6 @@ namespace CrashLandingExpansion
             {
                 string name;
                 ThingDef swap = !t.Destroyed && SosSwap.TryGetValue(t.def.defName, out name) ? DefDatabase<ThingDef>.GetNamedSilentFail(name) : null;
-                // Now and then a stretch of hull carries a vent, as Save Our Ship 2's hulls do.
-                if (swap != null && t.def.defName == "GravshipHull" && Rand.Chance(0.08f))
-                    swap = DefDatabase<ThingDef>.GetNamedSilentFail("ShipInside_PassiveVent") ?? swap;
                 if (swap == null)
                 {
                     result.Add(t);
@@ -169,7 +166,11 @@ namespace CrashLandingExpansion
             return result;
         }
 
-        /// <summary>Save Our Ship 2's hull wreckage over the deck, wherever it fits without displacing anything.</summary>
+        /// <summary>
+        /// Save Our Ship 2's hull wreckage over the deck, wherever it fits without displacing anything. Save Our
+        /// Ship 2's ships have no gravship substructure, so it then goes from under the whole module: where a plate
+        /// was torn away, the ground shows through.
+        /// </summary>
         public static void Plate(List<IntVec3> deck, Map map)
         {
             if (!SosActive)
@@ -196,6 +197,12 @@ namespace CrashLandingExpansion
                 Thing p = ThingMaker.MakeThing(plate);
                 p.HitPoints = Mathf.Max(1, Mathf.RoundToInt(p.MaxHitPoints * Rand.Range(0.3f, 1f)));
                 GenSpawn.Spawn(p, c, map);
+            }
+            foreach (IntVec3 c in deck)
+            {
+                TerrainDef f = c.InBounds(map) ? map.terrainGrid.FoundationAt(c) : null;
+                if (f != null && f.IsSubstructure)
+                    map.terrainGrid.RemoveFoundation(c, false);
             }
         }
 

@@ -288,6 +288,8 @@ namespace CrashLandingExpansion
             if (deck == null || hull == null)
                 return;
             int x1 = layout.size.x - 1;
+            List<IntVec3> cells = new List<IntVec3>();
+            List<Thing> built = new List<Thing>();
             for (int x = 0; x <= x1; x++)
             {
                 for (int z = layout.corridorSouth; z <= layout.corridorNorth; z++)
@@ -297,22 +299,26 @@ namespace CrashLandingExpansion
                         continue;
                     if (!c.GetTerrain(map).IsSubstructure)
                         map.terrainGrid.SetTerrain(c, deck);
+                    cells.Add(c);
                     bool wall = x == 0 || x == x1 || z == layout.corridorSouth || z == layout.corridorNorth;
                     bool airlock = (x == 0 || x == x1) && z == layout.corridorSouth + 2;
                     if (!wall || c.GetEdifice(map) != null)
                         continue;
                     if (airlock)
                     {
-                        GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, ThingDefOf.Steel), c, map);
+                        built.Add(GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, ThingDefOf.Steel), c, map));
                         continue;
                     }
                     if (Rand.Chance(0.12f))
                         continue;   // torn away
                     Thing w = ThingMaker.MakeThing(hull, ThingDefOf.Steel);
                     w.HitPoints = Mathf.Max(1, Mathf.RoundToInt(w.MaxHitPoints * Rand.Range(0.3f, 0.9f)));
-                    GenSpawn.Spawn(w, c, map);
+                    built.Add(GenSpawn.Spawn(w, c, map));
                 }
             }
+            // In a Save Our Ship 2 ship, its hull, airlocks and hull wreckage instead of a gravship's.
+            ShipStyle.Restyle(built, map);
+            ShipStyle.Plate(cells, map);
             for (int i = 0; i < 4; i++)
             {
                 IntVec3 c = new IntVec3(origin.x + Rand.RangeInclusive(1, x1 - 1), 0, origin.z + layout.corridorSouth + Rand.RangeInclusive(1, 3));

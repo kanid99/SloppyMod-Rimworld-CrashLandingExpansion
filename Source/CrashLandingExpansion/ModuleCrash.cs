@@ -225,11 +225,11 @@ namespace CrashLandingExpansion
                 PrefabUtility.SpawnPrefab(prefab, map, center, rot, null, spawned);
                 NewDeck(map, center, radius, before, deck);
                 // A piece of a ship, not a box: bevelled corners, pods, a nose, a torn-off connector.
-                HullShaper.Reshape(map, spawned, deck, inSection);
+                HashSet<IntVec3> outline = HullShaper.Reshape(map, spawned, deck, inSection);
                 deck.Clear();
                 NewDeck(map, center, radius, before, deck);
                 spawned = ShipStyle.Restyle(spawned, map);
-                BreakUp(spawned, ext.wallBreakChance);
+                BreakUp(spawned, ext.wallBreakChance, outline);
             }
             if (deck.Count == 0)
             {
@@ -434,7 +434,7 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>Breaks the structure up: some walls and fittings are torn away, the rest is damaged.</summary>
-        static void BreakUp(List<Thing> spawned, float breakChance)
+        static void BreakUp(List<Thing> spawned, float breakChance, HashSet<IntVec3> keep)
         {
             foreach (Thing t in spawned)
             {
@@ -457,7 +457,7 @@ namespace CrashLandingExpansion
                     t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.5f, 0.9f)));
                     continue;
                 }
-                if (Rand.Chance(breakChance))
+                if (Rand.Chance(breakChance) && (keep == null || !keep.Contains(t.Position)))
                 {
                     t.Destroy(DestroyMode.KillFinalize);
                     continue;

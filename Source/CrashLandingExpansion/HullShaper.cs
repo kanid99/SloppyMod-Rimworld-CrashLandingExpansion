@@ -26,18 +26,21 @@ namespace CrashLandingExpansion
             public ThingDef stuff;
             public TerrainDef deck;
             public List<Thing> spawned;
+            public HashSet<IntVec3> built = new HashSet<IntVec3>();
         }
 
         /// <param name="inSection">
         /// Part of a ship section: the module sits between its neighbours and the corridor, so only its outer
         /// side (the one away from its door) is reshaped.
         /// </param>
-        public static void Reshape(Map map, List<Thing> spawned, List<IntVec3> newDeck, bool inSection)
+        /// <returns>The cells of the hull it built, which hold the outline: the crash dents them but doesn't tear them away.</returns>
+        public static HashSet<IntVec3> Reshape(Map map, List<Thing> spawned, List<IntVec3> newDeck, bool inSection)
         {
+            HashSet<IntVec3> none = new HashSet<IntVec3>();
             ThingDef hullDef = DefDatabase<ThingDef>.GetNamedSilentFail("GravshipHull");
             TerrainDef deck = DefDatabase<TerrainDef>.GetNamedSilentFail("Substructure");
             if (hullDef == null || deck == null || newDeck.Count == 0)
-                return;
+                return none;
             Shape s = new Shape();
             s.map = map;
             s.hull = hullDef;
@@ -47,7 +50,7 @@ namespace CrashLandingExpansion
             foreach (IntVec3 c in newDeck)
                 s.rect = s.rect.Encapsulate(c);
             if (s.rect.Width < 5 || s.rect.Height < 5)
-                return;   // hull fragments: already scraps
+                return none;   // hull fragments: already scraps
             foreach (Thing t in spawned)
             {
                 if (t.def == hullDef)
@@ -59,7 +62,7 @@ namespace CrashLandingExpansion
 
             int doorSide = DoorSide(s);
             if (inSection && doorSide < 0)
-                return;
+                return none;
             List<int> sides = new List<int>();
             for (int side = 0; side < 4; side++)
             {
@@ -84,6 +87,7 @@ namespace CrashLandingExpansion
                     done++;
             }
             spawned.RemoveAll(delegate (Thing t) { return t.Destroyed; });
+            return s.built;
         }
 
         static int Opposite(int side)
@@ -172,6 +176,7 @@ namespace CrashLandingExpansion
                 return;
             Thing w = ThingMaker.MakeThing(s.hull, s.hull.MadeFromStuff ? (s.stuff ?? GenStuff.DefaultStuffFor(s.hull)) : null);
             s.spawned.Add(GenSpawn.Spawn(w, c, s.map, Rot4.North, WipeMode.VanishOrMoveAside));
+            s.built.Add(c);
         }
 
         static void Clear(Shape s, IntVec3 c)
@@ -186,13 +191,14 @@ namespace CrashLandingExpansion
         // ---- Corners -------------------------------------------------------------------------------------
 
         /// <summary>
-        /// Bevels corners: the corner is cut away along a diagonal of stepped hull. Left square where the cut
-        /// would take a fitting or door, or open the room. In a section only the outer side's corners.
+        /// Bevels corners: the corner is cut away along a diagonal of hull two pieces thick, so the hull joins up
+        /// along it as walls only do side by side. Left square where the cut would take a fitting or door, or
+        /// open the room. In a section only the outer side's corners.
         /// </summary>
         static void Corners(Shape s, int onlySide)
         {
             CellRect r = s.rect;
-            int max = Math.Min(3, (Math.Min(r.Width, r.Height) - 3) / 2);
+            int max = Math.Min(4, (Math.Min(r.Width, r.Height) - 3) / 2 + 1);
             for (int k = 0; k < 4; k++)
             {
                 bool west = k == 0 || k == 2, south = k < 2;
@@ -203,10 +209,10 @@ namespace CrashLandingExpansion
                     if (!ok)
                         continue;
                 }
-                if (!Rand.Chance(0.65f) || max < 1)
+                if (!Rand.Chance(0.65f) || max < 2)
                     continue;
                 float roll = Rand.Value;
-                int d = roll < 0.3f ? 1 : roll < 0.75f ? 2 : 3;
+                int d = roll < 0.3f ? 2 : roll < 0.75f ? 3 : 4;
                 d = Math.Min(d, max);
                 IntVec3 corner = new IntVec3(west ? r.minX : r.maxX, 0, south ? r.minZ : r.maxZ);
                 int sx = west ? 1 : -1, sz = south ? 1 : -1;
@@ -214,6 +220,7 @@ namespace CrashLandingExpansion
             }
         }
 
+        /// <summary>Cells i + j &lt; d - 1 from the corner are cut away; the diagonals i + j = d - 1 and d become hull.</summary>
         static void Chamfer(Shape s, IntVec3 corner, int sx, int sz, int d)
         {
             if (!IsHull(s, corner))
@@ -225,17 +232,21 @@ namespace CrashLandingExpansion
                 for (int j = 0; i + j <= d; j++)
                 {
                     IntVec3 c = new IntVec3(corner.x + sx * i, 0, corner.z + sz * j);
-                    if (i + j < d)
+                    bool edge = i == 0 || j == 0;
+                    if (i + j < d - 1 || (i + j == d - 1 && !edge))
                     {
-                        // Cut away: only bare hull or bare deck.
+                        // Cut away or rebuilt as hull: only bare hull or bare deck.
                         foreach (Thing t in c.GetThingList(s.map))
                         {
                             if (t.def != s.hull)
                                 return;
                         }
-                        cut.Add(c);
+                        if (i + j < d - 1)
+                            cut.Add(c);
+                        else if (!IsHull(s, c))
+                            wall.Add(c);
                     }
-                    else if (i == 0 || j == 0)
+                    else if (edge)
                     {
                         if (!IsHull(s, c))
                             return;   // the new diagonal must meet standing wall at both ends
@@ -346,6 +357,34 @@ namespace CrashLandingExpansion
                 if (!Free(s, c))
                     return false;
             }
+            // Hull only joins up side by side: where two pieces meet only at a corner (along a taper, round
+            // a pod's corner), fill the outer cell between them so the hull reads as one wall.
+            HashSet<IntVec3> fill = new HashSet<IntVec3>();
+            foreach (IntVec3 w in walls)
+            {
+                for (int dx = -1; dx <= 1; dx += 2)
+                {
+                    for (int dz = -1; dz <= 1; dz += 2)
+                    {
+                        IntVec3 diag = new IntVec3(w.x + dx, 0, w.z + dz);
+                        if (!IsWall(s, diag, walls, fill, jointCells))
+                            continue;
+                        IntVec3 c1 = new IntVec3(w.x + dx, 0, w.z), c2 = new IntVec3(w.x, 0, w.z + dz);
+                        if (IsWall(s, c1, walls, fill, jointCells) || IsWall(s, c2, walls, fill, jointCells))
+                            continue;
+                        IntVec3[] options = { c1, c2 };
+                        foreach (IntVec3 o in options)
+                        {
+                            if (room.Contains(o) || jointCells.Contains(o) || s.rect.Contains(o) || (open != null && open.Contains(o)) || !Free(s, o))
+                                continue;
+                            fill.Add(o);
+                            break;
+                        }
+                    }
+                }
+            }
+            foreach (IntVec3 c in fill)
+                walls.Add(c);
             foreach (IntVec3 c in jointCells)
             {
                 Building b = c.GetEdifice(s.map);
@@ -357,6 +396,11 @@ namespace CrashLandingExpansion
             foreach (IntVec3 c in walls)
                 Build(s, c, true);
             return true;
+        }
+
+        static bool IsWall(Shape s, IntVec3 c, HashSet<IntVec3> walls, HashSet<IntVec3> fill, HashSet<IntVec3> joint)
+        {
+            return walls.Contains(c) || fill.Contains(c) || (IsHull(s, c) && !joint.Contains(c));
         }
 
         /// <summary>A bow: the side runs out into a stepped taper, like the nose of a ship.</summary>
