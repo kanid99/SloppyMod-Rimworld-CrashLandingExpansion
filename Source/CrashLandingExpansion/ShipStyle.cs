@@ -50,15 +50,15 @@ namespace CrashLandingExpansion
 
         static readonly Dictionary<string, string> SosSwap = new Dictionary<string, string>
         {
-            { "GravshipHull", "Ship_Beam_Wrecked" },
-            { "Door", "ShipAirlockWrecked" },
+            { "GravshipHull", "CLE_ShipWreckedHull" },
+            { "Door", "CLE_ShipWreckedAirlock" },
             { "CryptosleepCasket", "Ship_CryptosleepCasket" },
         };
 
         /// <summary>Save Our Ship 2 is loaded with the parts this mod builds from.</summary>
         public static bool SosAvailable
         {
-            get { return ModsConfig.IsActive(SaveOurShip) && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Beam_Wrecked") != null; }
+            get { return ModsConfig.IsActive(SaveOurShip) && DefDatabase<ThingDef>.GetNamedSilentFail("CLE_ShipWreckedHull") != null; }
         }
 
         static GameComponent_ShipKind Component
@@ -175,9 +175,16 @@ namespace CrashLandingExpansion
         {
             if (!SosActive)
                 return;
-            ThingDef plate = DefDatabase<ThingDef>.GetNamedSilentFail("ShipHullTileWrecked");
+            ThingDef plate = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_ShipHullPlate");
             if (plate == null)
                 return;
+            // The gravship deck goes first, so nothing is ever set down on it.
+            foreach (IntVec3 c in deck)
+            {
+                TerrainDef f = c.InBounds(map) ? map.terrainGrid.FoundationAt(c) : null;
+                if (f != null && f.IsSubstructure)
+                    map.terrainGrid.RemoveFoundation(c, false);
+            }
             foreach (IntVec3 c in deck)
             {
                 if (!c.InBounds(map) || Rand.Chance(0.08f))
@@ -197,12 +204,6 @@ namespace CrashLandingExpansion
                 Thing p = ThingMaker.MakeThing(plate);
                 p.HitPoints = Mathf.Max(1, Mathf.RoundToInt(p.MaxHitPoints * Rand.Range(0.3f, 1f)));
                 GenSpawn.Spawn(p, c, map);
-            }
-            foreach (IntVec3 c in deck)
-            {
-                TerrainDef f = c.InBounds(map) ? map.terrainGrid.FoundationAt(c) : null;
-                if (f != null && f.IsSubstructure)
-                    map.terrainGrid.RemoveFoundation(c, false);
             }
         }
 

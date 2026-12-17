@@ -25,7 +25,8 @@ namespace CrashLandingExpansion
         ResourceHold,
         Medical,
         Livestock,
-        Bridge
+        Bridge,
+        Power
     }
 
     /// <summary>
@@ -297,6 +298,9 @@ namespace CrashLandingExpansion
                 case ModuleContents.Medical:
                     ModuleContentsMaker.Medical(map, spawned, floor, lookAt, shipFaction);
                     break;
+                case ModuleContents.Power:
+                    ModuleContentsMaker.Power(map, deck, floor, lookAt);
+                    break;
                 case ModuleContents.Bridge:
                     ModuleContentsMaker.Bridge(map, floor, lookAt, shipFaction);
                     break;
@@ -339,8 +343,17 @@ namespace CrashLandingExpansion
         /// A fitting from a ship mod only goes in that mod's kind of ship: Save Our Ship 2's parts in its ships,
         /// Vanilla Gravship Expanded's in gravships. Everything else (vanilla furniture) goes in either.
         /// </summary>
+        /// <summary>Odyssey's gravship parts: only in gravships.</summary>
+        static readonly HashSet<string> GravshipParts = new HashSet<string>
+        {
+            "GravEngine", "PilotConsole", "GravcorePowerCell", "ChemfuelTank", "LargeChemfuelTank",
+            "SmallThruster", "LargeThruster", "GravshipHull", "PassengerShuttle"
+        };
+
         public static bool FitsShip(ThingDef def)
         {
+            if (GravshipParts.Contains(def.defName))
+                return !ShipStyle.SosActive;
             string pkg = def.modContentPack != null ? def.modContentPack.PackageId : null;
             if (pkg.NullOrEmpty())
                 return true;
@@ -459,7 +472,13 @@ namespace CrashLandingExpansion
                 }
                 if (Rand.Chance(breakChance) && (keep == null || !keep.Contains(t.Position)))
                 {
-                    t.Destroy(DestroyMode.KillFinalize);
+                    // Torn away: gone, now and then leaving a lump of slag, never a heap of loose materials.
+                    IntVec3 at = t.Position;
+                    Map map = t.Map;
+                    t.Destroy(DestroyMode.Vanish);
+                    ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
+                    if (slag != null && Rand.Chance(0.3f) && at.Standable(map) && at.GetFirstItem(map) == null)
+                        GenSpawn.Spawn(ThingMaker.MakeThing(slag), at, map);
                     continue;
                 }
                 t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.3f, 0.9f)));

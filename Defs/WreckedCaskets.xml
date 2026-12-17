@@ -45,9 +45,6 @@
       <texPath>Things/Building/CLE_WreckedCasket/CLE_WreckedCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
-      <shadowData>
-        <volume>(0.83, 0.3, 1.7)</volume>
-      </shadowData>
     </graphicData>
       <modExtensions>
       <li Class="CrashLandingExpansion.WreckOverlayExtension">
@@ -70,9 +67,6 @@
       <texPath>Things/Building/CLE_WreckedCasketOpen/CLE_WreckedCasketOpen</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
-      <shadowData>
-        <volume>(0.83, 0.2, 1.7)</volume>
-      </shadowData>
     </graphicData>
       <modExtensions>
       <li Class="CrashLandingExpansion.WreckOverlayExtension">
@@ -95,9 +89,6 @@
       <texPath>Things/Building/CLE_WreckedShipCasket/CLE_WreckedShipCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
-      <shadowData>
-        <volume>(0.83, 0.3, 1.7)</volume>
-      </shadowData>
     </graphicData>
       <modExtensions>
       <li Class="CrashLandingExpansion.WreckOverlayExtension">

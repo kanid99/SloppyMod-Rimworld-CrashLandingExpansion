@@ -133,6 +133,13 @@
         <fires>4</fires>
         <letterLabel>CLE_FuelModuleLabel</letterLabel>
         <letterText>CLE_FuelModuleText</letterText>
+        <modVariants>
+          <li>
+            <mod>kentington.saveourship2</mod>
+            <prefab>CLE_Prefab_FuelModule_SOS2</prefab>
+            <letterText>CLE_FuelModuleTextSOS2</letterText>
+          </li>
+        </modVariants>
         <letterDef>NeutralEvent</letterDef>
         <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
         <extras>
@@ -415,6 +422,13 @@
         <wallBreakChance>0.15</wallBreakChance>
         <letterLabel>CLE_EngineSectionLabel</letterLabel>
         <letterText>CLE_EngineSectionText</letterText>
+        <modVariants>
+          <li>
+            <mod>kentington.saveourship2</mod>
+            <prefab>CLE_Prefab_EngineSection_SOS2</prefab>
+            <letterText>CLE_EngineSectionTextSOS2</letterText>
+          </li>
+        </modVariants>
         <letterDef>NeutralEvent</letterDef>
         <!-- With Vanilla Gravship Expanded: the wrecked grav engine, and maybe an engineering console. -->
         <extras>
@@ -601,6 +615,43 @@
           <li><def>Ship_SensorCluster</def><count>2</count><chance>0.5</chance></li>
           <li><def>CommsConsole</def><chance>0.4</chance></li>
           <li><def>DiningChair</def><stuff>Steel</stuff><count>2</count><chance>0.6</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_PowerModuleCrashIncident</defName>
+    <label>power module crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_PowerModule</prefab>
+        <size>(9, 9)</size>
+        <contents>Power</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_PowerModuleLabel</letterLabel>
+        <letterText>CLE_PowerModuleText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <!-- With Save Our Ship 2: its capacitors instead of batteries. -->
+        <modVariants>
+          <li>
+            <mod>kentington.saveourship2</mod>
+            <prefab>CLE_Prefab_PowerModule_SOS2</prefab>
+            <letterText>CLE_PowerModuleTextSOS2</letterText>
+          </li>
+        </modVariants>
+        <extras>
+          <li><def>VGE_GravshipCapacitor</def><count>2</count><chance>0.6</chance></li>
+          <li><def>GravcorePowerCell</def><chance>0.25</chance></li>
+          <li><def>ShipCapacitor</def><chance>0.3</chance></li>
         </extras>
       </li>
     </modExtensions>
@@ -1336,6 +1387,167 @@
       <Substructure>
         <rects>
           <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A power module: banks of batteries either side of the walkway, along the back wall. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_PowerModule</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,8,8,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(8,1,8,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <Battery>
+        <positions>
+          <li>(1,0,6)</li>
+          <li>(2,0,6)</li>
+          <li>(3,0,6)</li>
+          <li>(5,0,6)</li>
+          <li>(6,0,6)</li>
+          <li>(7,0,6)</li>
+          <li>(1,0,3)</li>
+          <li>(2,0,3)</li>
+          <li>(6,0,3)</li>
+          <li>(7,0,3)</li>
+        </positions>
+      </Battery>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Save Our Ship 2's capacitors in the same banks. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
+    <defName>CLE_Prefab_PowerModule_SOS2</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,8,8,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(8,1,8,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <ShipCapacitorSmall>
+        <positions>
+          <li>(1,0,6)</li>
+          <li>(2,0,6)</li>
+          <li>(3,0,6)</li>
+          <li>(5,0,6)</li>
+          <li>(6,0,6)</li>
+          <li>(7,0,6)</li>
+          <li>(1,0,3)</li>
+          <li>(2,0,3)</li>
+          <li>(6,0,3)</li>
+          <li>(7,0,3)</li>
+        </positions>
+      </ShipCapacitorSmall>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Save Our Ship 2's ships keep their fuel in their engines: the fuel store is racks of chemfuel and uranium fuel pods. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
+    <defName>CLE_Prefab_FuelModule_SOS2</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,8,8,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(8,1,8,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <positions>
+          <li>(1,0,6)</li>
+          <li>(6,0,6)</li>
+          <li>(1,0,3)</li>
+          <li>(6,0,3)</li>
+        </positions>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Save Our Ship 2's small rocket engines set into the back wall, in place of the gravship thrusters and tanks. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
+    <defName>CLE_Prefab_EngineSection_SOS2</defName>
+    <size>(9,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,3,0)</li>
+          <li>(5,0,8,0)</li>
+          <li>(0,1,0,8)</li>
+          <li>(8,1,8,8)</li>
+          <li>(1,8,1,8)</li>
+          <li>(4,8,4,8)</li>
+          <li>(7,8,7,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(4,0,0)</position>
+      </Door>
+      <Ship_Engine_Small>
+        <positions>
+          <li>(2,0,7)</li>
+          <li>(5,0,7)</li>
+        </positions>
+      </Ship_Engine_Small>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,8,8)</li>
         </rects>
       </Substructure>
     </terrain>

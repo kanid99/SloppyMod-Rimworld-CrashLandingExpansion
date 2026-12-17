@@ -66,6 +66,39 @@ namespace CrashLandingExpansion
                 Drop(ThingDefOf.Chemfuel, Rand.RangeInclusive(150, 400), map, floor, lookAt);
             else
                 Drop(ThingDefOf.Chemfuel, Rand.RangeInclusive(0, 60), map, floor, lookAt);
+            // A Save Our Ship 2 ship also carried uranium fuel pods for its reactors and shuttles.
+            ThingDef pods = ShipStyle.SosActive ? DefDatabase<ThingDef>.GetNamedSilentFail("ShuttleFuelPods") : null;
+            if (pods != null)
+                Drop(pods, Rand.RangeInclusive(20, 70), map, floor, lookAt);
+        }
+
+        /// <summary>
+        /// A power module: a bank of batteries (Save Our Ship 2's capacitors in its ships), still holding some of
+        /// their charge. Wire them in and they're the colony's.
+        /// </summary>
+        public static void Power(Map map, List<IntVec3> deck, List<IntVec3> floor, List<Thing> lookAt)
+        {
+            HashSet<Thing> seen = new HashSet<Thing>();
+            foreach (IntVec3 c in deck)
+            {
+                if (!c.InBounds(map))
+                    continue;
+                List<Thing> things = c.GetThingList(map);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    ThingWithComps b = things[i] as ThingWithComps;
+                    if (b == null || !seen.Add(b))
+                        continue;
+                    CompPowerBattery battery = b.GetComp<CompPowerBattery>();
+                    if (battery == null)
+                        continue;
+                    if (b.Faction != Faction.OfPlayer && b.def.CanHaveFaction)
+                        b.SetFaction(Faction.OfPlayer);
+                    battery.AddEnergy(battery.Props.storedEnergyMax * Rand.Range(0.1f, 0.6f));
+                    if (lookAt.Count < 1)
+                        lookAt.Add(b);
+                }
+            }
         }
 
         /// <summary>

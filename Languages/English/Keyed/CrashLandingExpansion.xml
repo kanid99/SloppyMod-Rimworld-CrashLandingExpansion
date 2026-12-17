@@ -66,6 +66,11 @@
   <CLE_PrisonBlockText>The ship's prison block has crashed, and the cell doors didn't hold. The convicts who walked away from it are hostile.\n\nThey have no weapons, but they will go looking for some: a crashed armory, your stockpile, anything they can get their hands on. With nothing to arm themselves, they'll run. The ones who are down can be captured.</CLE_PrisonBlockText>
   <CLE_PrisonCryptosleepLabel>Prisoner transport</CLE_PrisonCryptosleepLabel>
   <CLE_PrisonCryptosleepText>A prisoner transport's cryptosleep bay has come down. Most of the convicts are still asleep in their caskets; think before you open one.\n\nThe ones thrown clear are awake, hostile and looking for weapons.</CLE_PrisonCryptosleepText>
+  <CLE_PowerModuleLabel>Power module</CLE_PowerModuleLabel>
+  <CLE_PowerModuleText>The ship's power module has come down with its battery banks mostly intact, and they still hold some of their charge.\n\nWire them into your grid and they're yours. Watch the fires: damaged batteries don't take kindly to heat.</CLE_PowerModuleText>
+  <CLE_PowerModuleTextSOS2>The starship's power module has come down with its capacitor banks mostly intact, and they still hold some of their charge.\n\nWire them into your grid and they're yours. Watch the fires: damaged capacitors don't take kindly to heat.</CLE_PowerModuleTextSOS2>
+  <CLE_FuelModuleTextSOS2>The starship's fuel store has come down, and it's burning. Racks of chemfuel and uranium fuel pods for its reactors and shuttles are scattered across the deck.\n\nPut out the fires before they reach the fuel, then haul it out.</CLE_FuelModuleTextSOS2>
+  <CLE_EngineSectionTextSOS2>The starship's engine section has come down: its rocket engines torn from the hull, still holding some of their fuel. It's burning.\n\nPut out the fires before they reach the engines. What survived can be salvaged, or built into a ship of your own.</CLE_EngineSectionTextSOS2>
   <CLE_BridgeLabel>Bridge</CLE_BridgeLabel>
   <CLE_BridgeText>The ship's bridge has come down: the helm, the stations around it, and the officers who were on watch when it all went wrong. Some may still be alive.\n\nThe consoles are wrecked or close to it, but there may be something worth salvaging from the ship's computers.</CLE_BridgeText>
   <CLE_ArmoryLabel>Armory</CLE_ArmoryLabel>
