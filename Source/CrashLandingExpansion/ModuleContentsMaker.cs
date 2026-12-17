@@ -159,13 +159,25 @@ namespace CrashLandingExpansion
         /// caskets broke open on impact and threw their sleeper out: hurt, sometimes badly, now and then killed,
         /// but better off than anyone awake in the habitat.
         /// </summary>
-        /// <summary>A casket that burst open on impact: gone, with a lump of slag where it stood.</summary>
+        /// <summary>
+        /// A casket that burst open on impact: replaced where it stood by a wrecked casket (deconstructible scrap),
+        /// in the style of the ship it came from.
+        /// </summary>
         static void WreckCasket(Building_CryptosleepCasket casket, Map map)
         {
             if (casket == null || casket.Destroyed || casket.HasAnyContents)
                 return;
             IntVec3 at = casket.Position;
-            casket.Destroy(DestroyMode.KillFinalize);
+            Rot4 rot = casket.Rotation;
+            casket.Destroy(DestroyMode.Vanish);
+            ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail(ShipStyle.SosActive ? "CLE_WreckedShipCasket" : "CLE_WreckedCasket");
+            if (wreck != null)
+            {
+                Thing t = ThingMaker.MakeThing(wreck);
+                t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.3f, 0.8f)));
+                GenSpawn.Spawn(t, at, map, rot, WipeMode.VanishOrMoveAside);
+                return;
+            }
             ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
             if (slag != null)
                 GenPlace.TryPlaceThing(ThingMaker.MakeThing(slag), at, map, ThingPlaceMode.Near);

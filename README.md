@@ -34,6 +34,11 @@ lands as (Odyssey only; otherwise a pile of wreckage) and its contents (`ModuleC
 end in `CrashIncident`, so the Custom scenario lists them, and `Patches/ModuleCrashes.xml` adds them to Crash
 Landing's own crash templates when the mods they need are active.
 
+## Art
+
+`python3 Source/Art/casket_art.py` (cairocffi and Pillow) draws the wrecked casket textures in
+`Textures/Things/Building/`. Change the drawing there and re-run; don't edit the PNGs by hand.
+
 ## Building
 
     bash .github/release.sh --no-release
