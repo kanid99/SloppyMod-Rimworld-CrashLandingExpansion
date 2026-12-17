@@ -149,8 +149,8 @@ namespace CrashLandingExpansion
         {
             Map map = parms.target as Map;
             SectionCrashExtension ext = def.GetModExtension<SectionCrashExtension>();
-            if (map == null || ext == null || !SaveOurShipBridge.Active)
-                return false;
+            if (map == null || ext == null || !SaveOurShipBridge.Active || !ShipStyle.SosActive)
+                return false;   // a whole Save Our Ship 2 starship only falls when that is the kind of ship this game
             Def ship = SaveOurShipBridge.RandomShip(map, 80);
             if (ship == null)
                 return false;

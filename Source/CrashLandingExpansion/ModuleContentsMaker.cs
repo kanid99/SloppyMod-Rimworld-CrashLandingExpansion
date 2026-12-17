@@ -533,7 +533,7 @@ namespace CrashLandingExpansion
         {
             // With Save Our Ship 2 the room holds its fission reactor (10,000 W, burns uranium fuel pods);
             // otherwise Crash Landing's own crashed reactor (4,000 W, burns uranium).
-            bool sos = ModsConfig.IsActive(SaveOurShip) && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Reactor") != null;
+            bool sos = ShipStyle.SosActive && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Reactor") != null;
             ThingDef reactorDef = DefDatabase<ThingDef>.GetNamedSilentFail(sos ? "Ship_Reactor" : "Ship_Reactor_CrashLanded");
             if (reactorDef == null)
                 return;

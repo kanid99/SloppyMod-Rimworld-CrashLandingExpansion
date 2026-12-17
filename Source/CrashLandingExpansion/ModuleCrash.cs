@@ -57,7 +57,8 @@ namespace CrashLandingExpansion
             {
                 if (modVariants != null)
                     foreach (ModuleVariant v in modVariants)
-                        if (!v.mod.NullOrEmpty() && ModsConfig.IsActive(v.mod))
+                        if (!v.mod.NullOrEmpty() && ModsConfig.IsActive(v.mod)
+                            && (v.mod != ShipStyle.SaveOurShip || ShipStyle.SosActive))
                             return v;
                 return null;
             }
@@ -364,6 +365,8 @@ namespace CrashLandingExpansion
 
         public static ThingDef WreckOf(ThingDef def)
         {
+            if (!ShipStyle.GravshipActive)
+                return null;
             string name;
             return def != null && Wrecked.TryGetValue(def.defName, out name) ? DefDatabase<ThingDef>.GetNamedSilentFail(name) : null;
         }

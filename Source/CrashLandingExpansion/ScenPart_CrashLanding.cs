@@ -84,6 +84,7 @@ namespace CrashLandingExpansion
         public AttackerKind attacker = AttackerKind.Either;
         public float attackStrength = 1.2f;
         public bool wreckGravship = true;    // Gravship arrival: the gravship comes down damaged and burning
+        public ShipKind shipKind = ShipKind.Random;   // what kind of ship it was: decided once per game
 
         static FieldInfo arriveMethodField;
 
@@ -101,6 +102,7 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref attacker, "attacker", AttackerKind.Either);
             Scribe_Values.Look(ref attackStrength, "attackStrength", 1.2f);
             Scribe_Values.Look(ref wreckGravship, "wreckGravship", true);
+            Scribe_Values.Look(ref shipKind, "shipKind", ShipKind.Random);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (guaranteed == null) guaranteed = new List<CrashPartCount>();
@@ -133,6 +135,8 @@ namespace CrashLandingExpansion
         {
             if (Find.GameInitData == null)
                 return;
+            // The colonists' own gravship arrival is a gravship, so that game's wreckage is too.
+            ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
             IntVec3 center = MapGenerator.PlayerStartSpot;
             bool inBay = arrival == CrashArrival.CryptosleepBay && ModsConfig.OdysseyActive && LandInBay(map, ref center);
             if (inBay)
@@ -296,13 +300,15 @@ namespace CrashLandingExpansion
             string text = how + " " + "CLE_SummaryParts".Translate(fixedCount, randomParts.min, randomParts.max);
             if (followUpAttack)
                 text += " " + "CLE_SummaryAttack".Translate(attackDelayDays.min, attackDelayDays.max);
+            if (ShipStyle.SosAvailable && arrival != CrashArrival.Gravship)
+                text += " " + ("CLE_SummaryShipKind_" + shipKind).Translate();
             return text;
         }
 
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
             List<IncidentDef> known = CrashLandingBridge.KnownParts();
-            float rows = 9 + known.Count + 1;
+            float rows = 10 + known.Count + 1;
             Rect rect = listing.GetScenPartRect(this, rows * RowHeight);
             editRect = rect;
             editRow = 0;
@@ -321,6 +327,23 @@ namespace CrashLandingExpansion
                     options.Add(new FloatMenuOption(("CLE_Arrival_" + value).Translate(), delegate { arrival = local; }));
                 }
                 Find.WindowStack.Add(new FloatMenu(options));
+            }
+            if (ShipStyle.SosAvailable)
+            {
+                if (Widgets.ButtonText(Row(), "CLE_EditShipKind".Translate(("CLE_ShipKind_" + shipKind).Translate())))
+                {
+                    List<FloatMenuOption> kinds = new List<FloatMenuOption>();
+                    foreach (ShipKind value in Enum.GetValues(typeof(ShipKind)))
+                    {
+                        ShipKind local = value;
+                        kinds.Add(new FloatMenuOption(("CLE_ShipKind_" + value).Translate(), delegate { shipKind = local; }));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(kinds));
+                }
+            }
+            else
+            {
+                Row();
             }
             Stepper(Row(), "CLE_EditInjury".Translate(injury), ref injury, 5, 0, 100);
             Stepper(Row(), "CLE_EditExtraCrew".Translate(extraCrew), ref extraCrew, 1, 0, 8);

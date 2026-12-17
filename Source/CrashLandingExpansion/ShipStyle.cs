@@ -12,6 +12,32 @@ namespace CrashLandingExpansion
     /// salvages like one of its wrecks and never counts as a flyable ship. Then every module gets dressed as a
     /// crash site: rubble, ash, scattered machine parts and scorch marks.
     /// </summary>
+    public enum ShipKind
+    {
+        Random,
+        Gravship,
+        SaveOurShip
+    }
+
+    /// <summary>
+    /// Which kind of ship crashed in this game. Decided once, at game start (by the scenario, or at random among
+    /// the kinds the active mods allow), and saved with the game, so every piece of wreckage that falls for the
+    /// rest of it comes from the same kind of ship.
+    /// </summary>
+    public class GameComponent_ShipKind : GameComponent
+    {
+        public ShipKind kind = ShipKind.Random;
+
+        public GameComponent_ShipKind(Game game)
+        {
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
+        }
+    }
+
     public static class ShipStyle
     {
         public const string SaveOurShip = "kentington.saveourship2";
@@ -23,9 +49,44 @@ namespace CrashLandingExpansion
             { "CryptosleepCasket", "Ship_CryptosleepCasket" },
         };
 
-        public static bool SosActive
+        /// <summary>Save Our Ship 2 is loaded with the parts this mod builds from.</summary>
+        public static bool SosAvailable
         {
             get { return ModsConfig.IsActive(SaveOurShip) && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Beam_Wrecked") != null; }
+        }
+
+        static GameComponent_ShipKind Component
+        {
+            get { return Current.Game != null ? Current.Game.GetComponent<GameComponent_ShipKind>() : null; }
+        }
+
+        /// <summary>Fixes this game's kind of ship: the scenario's choice, or a random one if it leaves it open.</summary>
+        public static ShipKind Decide(ShipKind wanted)
+        {
+            GameComponent_ShipKind comp = Component;
+            if (comp == null)
+                return ShipKind.Gravship;
+            if (comp.kind != ShipKind.Random)
+                return comp.kind;
+            ShipKind k = wanted;
+            if (k == ShipKind.SaveOurShip && !SosAvailable)
+                k = ShipKind.Gravship;
+            if (k == ShipKind.Random)
+                k = SosAvailable && (!ModsConfig.OdysseyActive || Rand.Bool) ? ShipKind.SaveOurShip : ShipKind.Gravship;
+            comp.kind = k;
+            return k;
+        }
+
+        /// <summary>This game's ship is a Save Our Ship 2 ship (deciding at random now if nothing has yet).</summary>
+        public static bool SosActive
+        {
+            get { return SosAvailable && Decide(ShipKind.Random) == ShipKind.SaveOurShip; }
+        }
+
+        /// <summary>This game's ship is an Odyssey gravship: Vanilla Gravship Expanded's wrecked parts fit it.</summary>
+        public static bool GravshipActive
+        {
+            get { return !SosActive; }
         }
 
         /// <summary>Swaps gravship parts for Save Our Ship 2's wreck parts, in place. Returns the new list.</summary>

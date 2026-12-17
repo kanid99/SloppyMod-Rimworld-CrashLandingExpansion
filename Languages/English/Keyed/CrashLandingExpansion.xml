@@ -6,6 +6,13 @@
   <CLE_SummaryPods>Your colonists land safely by drop pod while the ship breaks up around them.</CLE_SummaryPods>
   <CLE_SummaryCrash>Your colonists crash-land hard in a cryptosleep block.</CLE_SummaryCrash>
   <CLE_SummaryBay>Your colonists crash in a cryptosleep bay: some still asleep in their caskets, the rest thrown clear and hurt.</CLE_SummaryBay>
+  <CLE_EditShipKind>Ship: {0}</CLE_EditShipKind>
+  <CLE_ShipKind_Random>random each game</CLE_ShipKind_Random>
+  <CLE_ShipKind_Gravship>Odyssey gravship</CLE_ShipKind_Gravship>
+  <CLE_ShipKind_SaveOurShip>Save Our Ship 2 starship</CLE_ShipKind_SaveOurShip>
+  <CLE_SummaryShipKind_Random>The ship is a gravship or a Save Our Ship 2 starship, decided at random each game.</CLE_SummaryShipKind_Random>
+  <CLE_SummaryShipKind_Gravship>The ship was an Odyssey gravship.</CLE_SummaryShipKind_Gravship>
+  <CLE_SummaryShipKind_SaveOurShip>The ship was a Save Our Ship 2 starship.</CLE_SummaryShipKind_SaveOurShip>
   <CLE_SummaryGravship>Your colonists crash-land in their gravship, which comes down wrecked.</CLE_SummaryGravship>
   <CLE_SummaryParts>{0} ship parts always fall, plus {1}-{2} random ones.</CLE_SummaryParts>
   <CLE_SummaryAttack>Whoever shot the ship down comes for the wreck after {0}-{1} days.</CLE_SummaryAttack>

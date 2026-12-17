@@ -333,7 +333,9 @@ namespace CrashLandingExpansion
                     ThingDef def = ThingDefOf.ShipChunk;
                     if (Rand.Chance(0.5f))
                     {
-                        ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail(VgeDebris.RandomElement());
+                        // Wreckage of the same kind of ship: Vanilla Gravship Expanded's for a gravship,
+                        // Save Our Ship 2's salvage for one of its ships.
+                        ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail(ShipStyle.SosActive ? "ShipChunkSalvage" : VgeDebris.RandomElement());
                         if (wreck != null)
                             def = wreck;
                     }
