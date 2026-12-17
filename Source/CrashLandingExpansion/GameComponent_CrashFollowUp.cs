@@ -74,7 +74,11 @@ namespace CrashLandingExpansion
             Map map = Find.Maps.Find(delegate (Map m) { return m.uniqueID == p.mapId; }) ?? Find.AnyPlayerHomeMap;
             if (map == null)
                 return;
-            Faction faction = PickFaction(p.attacker);
+            // Whoever shot the ship down, if the crash had a battle and they're still about.
+            GameComponent_CrashBattle battle = GameComponent_CrashBattle.Get;
+            Faction faction = p.attacker != AttackerKind.Mechanoids && battle != null ? battle.LiveAggressor : null;
+            if (faction == null)
+                faction = PickFaction(p.attacker);
             if (faction == null)
             {
                 Log.Message("[Crash Landing Expansion] Nobody left to come for the wreck; the follow-up attack is skipped.");

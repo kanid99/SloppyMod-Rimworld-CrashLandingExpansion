@@ -402,7 +402,7 @@ namespace CrashLandingExpansion
             }
         }
 
-        public static void Cryptosleep(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction)
+        public static void Cryptosleep(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction, ModuleCrashExtension ext)
         {
             if (floor.Count == 0)
                 return;
@@ -424,13 +424,18 @@ namespace CrashLandingExpansion
                 StartingBay(map, caskets, floor, lookAt, crew);
                 return;
             }
-            List<Pawn> people = CrewMaker.Generate(3, 6, Math.Max(3, caskets.Count), shipFaction);
+            IntRange aboard = ext != null ? ext.crew : new IntRange(3, 6);
+            float sleep = ext != null ? ext.sleepChance : 0.65f;
+            float death = ext != null ? ext.deathChance : 0.1f;
+            List<Pawn> people = CrewMaker.Generate(aboard.min, aboard.max, Math.Max(aboard.max, caskets.Count), shipFaction);
+            // One casket each, as in the colonists' own bay.
+            MoreCaskets(map, caskets, floor, people.Count);
             List<Thing> bodies = new List<Thing>();
             for (int i = 0; i < people.Count; i++)
             {
                 Pawn p = people[i];
                 Building_CryptosleepCasket casket = i < caskets.Count ? caskets[i] : null;
-                if (casket != null && Rand.Chance(0.65f))
+                if (casket != null && Rand.Chance(sleep))
                 {
                     CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 5);
                     if (!p.Dead && casket.TryAcceptThing(p, false))
@@ -445,7 +450,7 @@ namespace CrashLandingExpansion
                 WreckCasket(casket, map);
                 if (p.Spawned || p.Dead)
                     continue;
-                if (Rand.Chance(0.1f))
+                if (Rand.Chance(death))
                 {
                     CrewMaker.SpawnDead(p, at, map, bodies);
                     continue;

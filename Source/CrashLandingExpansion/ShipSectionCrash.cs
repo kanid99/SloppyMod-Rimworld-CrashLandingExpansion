@@ -78,6 +78,8 @@ namespace CrashLandingExpansion
         public ThingDef skyfaller;
         public IntRange moduleCount = new IntRange(4, 4);
         public string sizeLabel;     // translation key: "a large section", "a huge section"
+        /// <summary>Always this kind of ship (a ShipTypeDef), instead of one picked at random.</summary>
+        public string shipType;
     }
 
     /// <summary>
@@ -93,16 +95,21 @@ namespace CrashLandingExpansion
             SectionCrashExtension ext = def.GetModExtension<SectionCrashExtension>();
             if (map == null || ext == null || ext.skyfaller == null)
                 return false;
-            List<ShipTypeDef> types = DefDatabase<ShipTypeDef>.AllDefsListForReading.FindAll(delegate (ShipTypeDef t) { return t.Available; });
-            if (types.Count == 0)
-                return false;
-            ShipTypeDef type = types.RandomElementByWeight(delegate (ShipTypeDef t) { return t.selectionWeight; });
+            ShipTypeDef type = ext.shipType.NullOrEmpty() ? null : DefDatabase<ShipTypeDef>.GetNamedSilentFail(ext.shipType);
+            if (type == null || !type.Available)
+            {
+                // A ship type with no selection weight only crashes when asked for by name.
+                List<ShipTypeDef> types = DefDatabase<ShipTypeDef>.AllDefsListForReading.FindAll(delegate (ShipTypeDef t) { return t.Available && t.selectionWeight > 0f; });
+                if (types.Count == 0)
+                    return false;
+                type = types.RandomElementByWeight(delegate (ShipTypeDef t) { return t.selectionWeight; });
+            }
             List<IncidentDef> modules = type.PickModules(ext.moduleCount.RandomInRange);
             if (modules.Count == 0)
                 return false;
             SectionLayout layout = SectionLayout.Make(modules);
             IntVec3 cell;
-            if (!ModuleLanding.TryFindSite(map, parms.spawnCenter, layout.size, out cell))
+            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, layout.size, out cell))
                 return false;
             SectionSkyfaller faller = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
             faller.shipType = type;
@@ -226,6 +233,11 @@ namespace CrashLandingExpansion
     {
         public static void Land(Map map, IntVec3 center, ShipTypeDef type, List<IncidentDef> modules, string sizeLabel, Faction shipFaction)
         {
+            Land(map, center, type, modules, sizeLabel, shipFaction, true);
+        }
+
+        public static void Land(Map map, IntVec3 center, ShipTypeDef type, List<IncidentDef> modules, string sizeLabel, Faction shipFaction, bool sendLetter)
+        {
             SectionLayout layout = SectionLayout.Make(modules);
             IntVec3 origin = new IntVec3(center.x - layout.size.x / 2, 0, center.z - layout.size.z / 2);
             bool structure = ModsConfig.OdysseyActive;
@@ -251,7 +263,7 @@ namespace CrashLandingExpansion
                 BuildCorridor(map, origin, layout);
             Debris(map, new CellRect(origin.x, origin.z, layout.size.x, layout.size.z));
 
-            if (landed.Count == 0)
+            if (landed.Count == 0 || !sendLetter)
                 return;
             StringBuilder list = new StringBuilder();
             foreach (string s in landed)

@@ -62,6 +62,17 @@ namespace CrashLandingExpansion
         public List<ModuleLoot> loot;
         /// <summary>For Infested: how many insect hives took the module over.</summary>
         public IntRange hives = new IntRange(2, 3);
+        /// <summary>For Cryptosleep: how many aboard, the chance each stayed asleep in a working casket, and the
+        /// chance one thrown out didn't survive.</summary>
+        public IntRange crew = new IntRange(3, 6);
+        public float sleepChance = 0.65f;
+        public float deathChance = 0.1f;
+        /// <summary>
+        /// Part of the aggressor's ship (Shot Down): it lands as their kind of ship, with their armed crew aboard,
+        /// some of them still fighting.
+        /// </summary>
+        public bool enemy;
+        public IntRange hostiles = new IntRange(2, 4);
 
         public ModuleVariant ActiveVariant
         {
@@ -115,6 +126,14 @@ namespace CrashLandingExpansion
             faller.module = def;
             faller.shipFaction = parms.faction;
             faller.kind = ShipStyle.Current;
+            if (ext.enemy)
+            {
+                // The aggressor's ship, not ours.
+                GameComponent_CrashBattle battle = GameComponent_CrashBattle.Get;
+                faller.shipFaction = battle != null ? battle.LiveAggressor : null;
+                if (battle != null && battle.aggressorKind != ShipKind.Random)
+                    faller.kind = battle.aggressorKind;
+            }
             GenSpawn.Spawn(faller, cell, map);
             return true;
         }
@@ -164,6 +183,38 @@ namespace CrashLandingExpansion
 
     public static class ModuleLanding
     {
+        /// <summary>
+        /// Somewhere a ship section (laid out east-west, never turned) can land: its own rectangle clear of water,
+        /// mountain and the colony's buildings, a few rocks or other obstacles under it allowed (it flattens them).
+        /// </summary>
+        public static bool TryFindSectionSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
+        {
+            Predicate<IntVec3> fits = delegate (IntVec3 c)
+            {
+                CellRect rect = new CellRect(c.x - size.x / 2 - 1, c.z - size.z / 2 - 1, size.x + 2, size.z + 2);
+                if (!rect.InBounds(map))
+                    return false;
+                int blocked = 0, allowed = rect.Area / 40;
+                foreach (IntVec3 x in rect)
+                {
+                    if (x.GetTerrain(map).IsWater)
+                        return false;
+                    RoofDef roof = x.GetRoof(map);
+                    if (roof != null && roof.isThickRoof)
+                        return false;
+                    Building b = x.GetEdifice(map);
+                    if (b != null && b.Faction == Faction.OfPlayer)
+                        return false;
+                    if ((x.Fogged(map) || !x.Standable(map)) && ++blocked > allowed)
+                        return false;
+                }
+                return true;
+            };
+            if (near.IsValid && near.InBounds(map) && CellFinder.TryFindRandomCellNear(near, map, 40, fits, out result))
+                return true;
+            return CellFinderLoose.TryFindRandomNotEdgeCellWith(Math.Max(size.x, size.z) / 2 + 4, fits, map, out result);
+        }
+
         public static bool TryFindSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
         {
             Predicate<IntVec3> fits = delegate (IntVec3 c)
@@ -247,7 +298,8 @@ namespace CrashLandingExpansion
                 deck.Clear();
                 NewDeck(map, center, radius, before, deck);
                 spawned = ShipStyle.Restyle(spawned, map);
-                BreakUp(spawned, ext.wallBreakChance, outline);
+                GameComponent_CrashBattle state = GameComponent_CrashBattle.For(map);
+                BreakUp(spawned, Mathf.Clamp01(ext.wallBreakChance * (state != null ? state.wallFactor : 1f)), outline);
             }
             if (deck.Count == 0)
             {
@@ -295,7 +347,7 @@ namespace CrashLandingExpansion
                     ModuleContentsMaker.Habitat(map, spawned, floor, lookAt, shipFaction);
                     break;
                 case ModuleContents.Cryptosleep:
-                    ModuleContentsMaker.Cryptosleep(map, spawned, floor, lookAt, shipFaction);
+                    ModuleContentsMaker.Cryptosleep(map, spawned, floor, lookAt, shipFaction, ext);
                     break;
                 case ModuleContents.PrisonBlock:
                     ModuleContentsMaker.PrisonBlock(map, spawned, floor, lookAt);
@@ -338,6 +390,21 @@ namespace CrashLandingExpansion
 
             if (ext.loot != null)
                 ModuleContentsMaker.Loot(map, floor, lookAt, ext.loot);
+            GameComponent_CrashBattle battleState = GameComponent_CrashBattle.For(map);
+            if (ext.enemy)
+            {
+                Faction aggressor = shipFaction != null && shipFaction.HostileTo(Faction.OfPlayer) ? shipFaction
+                    : (battleState != null ? battleState.LiveAggressor : null) ?? GameComponent_CrashBattle.HumanEnemy();
+                HostileCrew.Land(map, floor, lookAt, aggressor, ext.hostiles.RandomInRange);
+            }
+            if (battleState != null && battleState.battle)
+            {
+                // The battle reached inside: the other side's dead among the wreckage.
+                if (ext.enemy && Rand.Chance(0.4f))
+                    HostileCrew.Casualty(map, floor, null);
+                else if (!ext.enemy && Rand.Chance(0.5f) && battleState.LiveAggressor != null)
+                    HostileCrew.Casualty(map, floor, battleState.LiveAggressor);
+            }
             }
             finally
             {
@@ -350,7 +417,9 @@ namespace CrashLandingExpansion
                 ShipStyle.Dress(deck, map);
             }
 
-            for (int i = 0; i < ext.fires && deck.Count > 0; i++)
+            GameComponent_CrashBattle fireState = GameComponent_CrashBattle.For(map);
+            int fires = ext.fires + (fireState != null && fireState.battle ? 2 : 0);
+            for (int i = 0; i < fires && deck.Count > 0; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
 
             if (sendLetter && !ext.letterLabel.NullOrEmpty())

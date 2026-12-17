@@ -92,6 +92,46 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- Colony Ship: more of the colony ship, its supply and service decks (its passenger bays fall separately). -->
+  <IncidentDef>
+    <defName>CLE_ColonyShipSectionCrashIncident</defName>
+    <label>colony ship section crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_SectionCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.SectionCrashExtension">
+        <skyfaller>CLE_SectionIncoming</skyfaller>
+        <moduleCount>3~4</moduleCount>
+        <sizeLabel>CLE_SectionLarge</sizeLabel>
+        <shipType>CLE_Ship_ColonyShip</shipType>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- The colony ship's supply and service decks. No selection weight: only Colony Ship's own sections use it. -->
+  <CrashLandingExpansion.ShipTypeDef>
+    <defName>CLE_Ship_ColonyShip</defName>
+    <label>colony ship</label>
+    <selectionWeight>0</selectionWeight>
+    <modules>
+      <li><module>CLE_FoodStoreCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_CargoHoldCrashIncident</module><weight>3</weight><limit>2</limit></li>
+      <li><module>CLE_ResourceHoldCrashIncident</module><weight>2</weight><limit>1</limit></li>
+      <li><module>CLE_LivestockHoldCrashIncident</module><weight>2</weight><limit>1</limit></li>
+      <li><module>CLE_MedicalBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_GalleyCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_ProductionModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FabricationModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_PowerModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_FuelModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_VehicleBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
+    </modules>
+  </CrashLandingExpansion.ShipTypeDef>
+
   <CrashLandingExpansion.ShipTypeDef>
     <defName>CLE_Ship_ColonyTransport</defName>
     <label>colony transport</label>

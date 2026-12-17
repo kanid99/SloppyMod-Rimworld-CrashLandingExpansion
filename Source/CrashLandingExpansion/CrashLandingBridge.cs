@@ -107,6 +107,12 @@ namespace CrashLandingExpansion
         /// </summary>
         public static bool StartPartSequence(Map map, IntVec3 center, List<IncidentDef> parts)
         {
+            return StartPartSequence(map, center, parts, false);
+        }
+
+        /// <param name="crewArePlayers">Everyone aboard was the colony's: survivors are colonists already.</param>
+        public static bool StartPartSequence(Map map, IntVec3 center, List<IncidentDef> parts, bool crewArePlayers)
+        {
             Init();
             ThingDef counterDef = DefDatabase<ThingDef>.GetNamedSilentFail("CrashLanding_MTcounter");
             if (counterDef == null || ticker == null)
@@ -122,7 +128,7 @@ namespace CrashLandingExpansion
             ShipStyle.RegisterSequence(counter, ShipStyle.Decide(ShipKind.Random));   // the starting crash's own ship
             SetField(counter, "randomizedIncidents", parts);
             SetField(counter, "disableRain", SettingBool("disableRain", true) && GenDate.DaysPassed <= 2);
-            SetField(counter, "shipFaction", SettingBool("allPawnsBelongToOneFaction", false) ? Faction.OfPlayer : null);
+            SetField(counter, "shipFaction", crewArePlayers || SettingBool("allPawnsBelongToOneFaction", false) ? Faction.OfPlayer : null);
             Find.LetterStack.ReceiveLetter("LetterLabelMain_BigShipCrash".Translate(), "Main_BigShipCrash".Translate(), LetterDefOf.ThreatBig);
             return true;
         }

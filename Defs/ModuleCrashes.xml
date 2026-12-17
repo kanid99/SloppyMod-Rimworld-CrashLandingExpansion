@@ -971,6 +971,194 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- Colony Ship: a passenger bay, every casket taken. -->
+  <IncidentDef>
+    <defName>CLE_ColonyBayCrashIncident</defName>
+    <label>colony ship passenger bay crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CryptosleepBay</prefab>
+        <size>(11, 9)</size>
+        <contents>Cryptosleep</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <!-- A colony ship's passenger bay: full, eight to a bay. -->
+        <crew>8~8</crew>
+        <sleepChance>0.6</sleepChance>
+        <deathChance>0.35</deathChance>
+        <letterLabel>CLE_ColonyBayLabel</letterLabel>
+        <letterText>CLE_ColonyBayText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <extras>
+          <li><def>StandingLamp</def><chance>0.5</chance></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance></li>
+          <li><def>ShipCapacitorSmall</def><chance>0.5</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_EnemyArmoryCrashIncident</defName>
+    <label>enemy armory crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <!-- Shot Down: part of the aggressor's ship, their armed crew aboard. -->
+        <enemy>true</enemy>
+        <hostiles>2~4</hostiles>
+        <prefab>CLE_Prefab_Armory</prefab>
+        <size>(7, 7)</size>
+        <contents>Armory</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_EnemyArmoryLabel</letterLabel>
+        <letterText>CLE_EnemyArmoryText</letterText>
+        <letterDef>ThreatBig</letterDef>
+        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <extras>
+          <li><def>Ship_SecurityConsole</def><chance>0.6</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_EnemyBridgeCrashIncident</defName>
+    <label>enemy bridge crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <!-- Shot Down: part of the aggressor's ship, their armed crew aboard. -->
+        <enemy>true</enemy>
+        <hostiles>2~3</hostiles>
+        <prefab>CLE_Prefab_Bridge</prefab>
+        <size>(11, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_EnemyBridgeLabel</letterLabel>
+        <letterText>CLE_EnemyBridgeText</letterText>
+        <letterDef>ThreatBig</letterDef>
+        <!-- With Save Our Ship 2: its pilot console instead of Odyssey's. -->
+        <modVariants>
+          <li>
+            <mod>kentington.saveourship2</mod>
+            <prefab>CLE_Prefab_Bridge_SOS2</prefab>
+          </li>
+        </modVariants>
+        <!-- Stations around the helm: each ship mod's own in its own kind of ship, vanilla consoles in any. -->
+        <extras>
+          <li><def>VGE_CopilotConsole</def><count>2</count><chance>0.7</chance></li>
+          <li><def>VGE_FlightComputer</def><chance>0.6</chance></li>
+          <li><def>VGE_CommsTerminal</def><chance>0.5</chance></li>
+          <li><def>VGE_TargetingConsole</def><chance>0.4</chance></li>
+          <li><def>VGE_GravtechConsole</def><chance>0.3</chance></li>
+          <li><def>ShipConsoleTactical</def><chance>0.7</chance></li>
+          <li><def>ShipConsoleScience</def><chance>0.7</chance></li>
+          <li><def>Ship_ComputerCore</def><chance>0.5</chance></li>
+          <li><def>Ship_SensorCluster</def><count>2</count><chance>0.5</chance></li>
+          <li><def>CommsConsole</def><chance>0.4</chance></li>
+          <li><def>DiningChair</def><stuff>Steel</stuff><count>2</count><chance>0.6</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_EnemyBarracksCrashIncident</defName>
+    <label>enemy barracks crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <!-- Shot Down: part of the aggressor's ship, their armed crew aboard. -->
+        <enemy>true</enemy>
+        <hostiles>3~5</hostiles>
+        <prefab>CLE_Prefab_Habitat</prefab>
+        <size>(11, 9)</size>
+        <contents>None</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_EnemyBarracksLabel</letterLabel>
+        <letterText>CLE_EnemyBarracksText</letterText>
+        <letterDef>ThreatBig</letterDef>
+        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <extras>
+          <li><def>EndTable</def><stuff>Steel</stuff><count>2</count><chance>0.8</chance></li>
+          <li><def>StandingLamp</def><chance>0.7</chance></li>
+          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.5</chance></li>
+          <li><def>Armchair</def><stuff>Cloth</stuff><chance>0.4</chance></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_EnemyEngineCrashIncident</defName>
+    <label>enemy engine section crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <!-- Shot Down: part of the aggressor's ship, their armed crew aboard. -->
+        <enemy>true</enemy>
+        <hostiles>1~2</hostiles>
+        <prefab>CLE_Prefab_EngineSection</prefab>
+        <size>(9, 9)</size>
+        <contents>Fuel</contents>
+        <fires>5</fires>
+        <wallBreakChance>0.15</wallBreakChance>
+        <letterLabel>CLE_EnemyEngineLabel</letterLabel>
+        <letterText>CLE_EnemyEngineText</letterText>
+        <modVariants>
+          <li>
+            <mod>kentington.saveourship2</mod>
+            <prefab>CLE_Prefab_EngineSection_SOS2</prefab>
+          </li>
+        </modVariants>
+        <letterDef>ThreatBig</letterDef>
+        <!-- With Vanilla Gravship Expanded: the wrecked grav engine, and maybe an engineering console. -->
+        <extras>
+          <li><def>VGE_DestroyedGravEngine</def></li>
+          <li><def>VGE_EngineeringConsole</def><chance>0.4</chance></li>
+          <li><def>VGE_SmallOxygenTank</def><chance>0.5</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>

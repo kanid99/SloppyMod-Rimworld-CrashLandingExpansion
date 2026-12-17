@@ -301,9 +301,9 @@
   <ScenarioDef ParentName="CrashLandingScenarioBase">
     <defName>CLE_CrashLanding_ColonyShip</defName>
     <label>Crash Landing: Colony Ship</label>
-    <description>A colony ship, packed with settlers and everything they need to start a new world, broke apart on the way down. Settlers, livestock, machinery and supplies are scattered across the landing site, and much of it is on fire.</description>
+    <description>A colony ship, ninety-six settlers asleep in twelve passenger bays, lost power on its approach and came down. It didn't break up in the sky: the great middle of the hull ploughed into the ground with your bay inside it, and the rest of the ship is coming down around it.\n\nMost of the settlers are still asleep in their caskets. Every one you wake needs feeding, and there is not enough food. A very hard start.</description>
     <scenario>
-      <summary>A big crew, a huge debris field, and fire everywhere.</summary>
+      <summary>Very hard. A huge piece of hull, ninety-six settlers in cryptosleep, and not enough food.</summary>
       <playerFaction>
         <def>PlayerFaction</def>
         <factionDef>PlayerColony</factionDef>
@@ -317,55 +317,50 @@
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
-          <injury>25</injury>
-          <randomParts>15~25</randomParts>
+          <injury>35</injury>
+          <crewArePlayers>true</crewArePlayers>
+          <sturdyHull>0.4</sturdyHull>
+          <!-- The main impact: your bay and five more, the bridge, infirmary, galley and power, along one corridor. -->
+          <mainImpact>
+            <li>CLE_ColonyBayCrashIncident</li>
+            <li>CLE_BridgeCrashIncident</li>
+            <li>CLE_ColonyBayCrashIncident</li>
+            <li>CLE_MedicalBayCrashIncident</li>
+            <li>CLE_ColonyBayCrashIncident</li>
+            <li>CLE_GalleyCrashIncident</li>
+            <li>CLE_ColonyBayCrashIncident</li>
+            <li>CLE_PowerModuleCrashIncident</li>
+            <li>CLE_ColonyBayCrashIncident</li>
+            <li>CLE_ColonyBayCrashIncident</li>
+          </mainImpact>
+          <randomParts>8~12</randomParts>
           <guaranteed>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><count>3</count></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><count>2</count></li>
+          <li><part>CLE_ColonyBayCrashIncident</part><count>6</count></li>
+          <li><part>CLE_ColonyShipSectionCrashIncident</part><count>2</count></li>
+          <li><part>CLE_FoodStoreCrashIncident</part><count>1</count></li>
           <li><part>CLE_ResourceHoldCrashIncident</part><count>1</count></li>
-          <li><part>CLE_MedicalBayCrashIncident</part><count>2</count></li>
-          <li><part>CLE_ProductionModuleCrashIncident</part><count>1</count></li>
-          <li><part>CLE_FurnitureHoldCrashIncident</part><count>1</count></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><count>1</count></li>
-          <li><part>CLE_PowerModuleCrashIncident</part><count>2</count></li>
           <li><part>CLE_EngineSectionCrashIncident</part><count>2</count></li>
           <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
-          <li><part>CLE_HabitatCrashIncident</part><count>1</count></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><count>2</count></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><count>1</count></li>
           <li><part>CLE_FuelModuleCrashIncident</part><count>1</count></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><count>1</count></li>
           </guaranteed>
           <random>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>150</weight><limit>5</limit></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><weight>90</weight><limit>6</limit></li>
-          <li><part>CLE_ResourceHoldCrashIncident</part><weight>90</weight><limit>4</limit></li>
-          <li><part>CLE_MedicalBayCrashIncident</part><weight>50</weight><limit>4</limit></li>
-          <li><part>CLE_ContrabandHoldCrashIncident</part><weight>5</weight><limit>2</limit></li>
-          <li><part>CLE_ArtHoldCrashIncident</part><weight>5</weight><limit>2</limit></li>
-          <li><part>CLE_FurnitureHoldCrashIncident</part><weight>20</weight><limit>4</limit></li>
-          <li><part>CLE_ApparelHoldCrashIncident</part><weight>30</weight><limit>4</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>6</limit></li>
-          <li><part>CLE_NeuroVaultCrashIncident</part><weight>10</weight><limit>2</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
-          <li><part>CLE_LivestockHoldCrashIncident</part><weight>20</weight><limit>2</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_ProductionModuleCrashIncident</part><weight>30</weight><limit>4</limit></li>
-          <li><part>CLE_FabricationModuleCrashIncident</part><weight>10</weight><limit>2</limit></li>
-          <li><part>CLE_GalleyCrashIncident</part><weight>50</weight><limit>4</limit></li>
-          <li><part>CLE_AICoreCrashIncident</part><weight>5</weight><limit>2</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
-          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
+          <li><part>CLE_FoodStoreCrashIncident</part><weight>40</weight><limit>2</limit></li>
+          <li><part>CLE_ResourceHoldCrashIncident</part><weight>90</weight><limit>3</limit></li>
+          <li><part>CLE_MedicalBayCrashIncident</part><weight>50</weight><limit>2</limit></li>
+          <li><part>CLE_FurnitureHoldCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>CLE_ApparelHoldCrashIncident</part><weight>40</weight><limit>2</limit></li>
+          <li><part>CLE_ArtHoldCrashIncident</part><weight>5</weight><limit>1</limit></li>
+          <li><part>CLE_NeuroVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_LivestockHoldCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_ProductionModuleCrashIncident</part><weight>40</weight><limit>2</limit></li>
+          <li><part>CLE_FabricationModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
+          <li><part>CLE_PowerModuleCrashIncident</part><weight>40</weight><limit>2</limit></li>
           <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
+          <li><part>CLE_InfestedHoldCrashIncident</part><weight>10</weight><limit>1</limit></li>
+          <li><part>CLE_AICoreCrashIncident</part><weight>5</weight><limit>1</limit></li>
           </random>
         </li>
         <li Class="ScenPart_ForcedHediff">
@@ -389,9 +384,9 @@
   <ScenarioDef ParentName="CrashLandingScenarioBase">
     <defName>CLE_CrashLanding_ShotDown</defName>
     <label>Crash Landing: Shot Down</label>
-    <description>Your ship didn't fail. It was shot down. Your crew crashed with the wreckage, and whoever fired on you saw where it came down.\n\nThey will come to pick over the wreck in a few days. Salvage what you can and be ready.</description>
+    <description>Your ship didn't fail. It was shot down, but it fought back: the ship that attacked you is coming down too, in pieces, among your own wreckage. Both ships are battle-scarred, burning, and full of the dead.\n\nSome of the enemy crew survived the fall, armed and still fighting. Whoever sent them saw where you came down, and they will be here for the wreck in a few days.</description>
     <scenario>
-      <summary>Crash, then the people who shot you down come for the wreck.</summary>
+      <summary>Two ships down after a battle. Armed enemy survivors, then their friends come for the wreck.</summary>
       <playerFaction>
         <def>PlayerFaction</def>
         <factionDef>PlayerColony</factionDef>
@@ -447,6 +442,13 @@
           <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
           <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
+          <!-- The ship that shot you down, falling among your wreckage: often the other kind of ship. -->
+          <enemyParts>
+          <li><part>CLE_EnemyArmoryCrashIncident</part><count>1</count></li>
+          <li><part>CLE_EnemyBridgeCrashIncident</part><count>1</count></li>
+          <li><part>CLE_EnemyBarracksCrashIncident</part><count>1</count></li>
+          <li><part>CLE_EnemyEngineCrashIncident</part><count>1</count></li>
+          </enemyParts>
           <followUpAttack>true</followUpAttack>
           <attackDelayDays>2~4</attackDelayDays>
           <attacker>Either</attacker>

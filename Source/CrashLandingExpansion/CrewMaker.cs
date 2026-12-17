@@ -38,6 +38,10 @@ namespace CrashLandingExpansion
                 for (int i = 0; i < n; i++)
                     people.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null)));
             }
+            // A family smaller than the crew asked for travelled with others.
+            int want = Math.Min(maxPeople, crewMin);
+            while (people.Count < want)
+                people.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null)));
             foreach (Pawn p in people)
                 Prepare(p, shipFaction);
             return people;

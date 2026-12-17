@@ -85,6 +85,18 @@ namespace CrashLandingExpansion
         public float attackStrength = 1.2f;
         public bool wreckGravship = true;    // Gravship arrival: the gravship comes down damaged and burning
         public ShipKind shipKind = ShipKind.Random;   // what kind of ship it was: decided once per game
+        /// <summary>
+        /// The main impact: a great piece of the ship that comes down first, with the colonists' own bay in it
+        /// (CryptosleepBay arrival, with Odyssey). The modules either side of its corridor, the first of them a
+        /// cryptosleep bay.
+        /// </summary>
+        public List<string> mainImpact = new List<string>();
+        /// <summary>Everyone aboard was the colony's own: survivors of the falling parts are colonists already.</summary>
+        public bool crewArePlayers;
+        /// <summary>Colony Ship: the hull holds together better (walls break this much as often), for the first days.</summary>
+        public float sturdyHull;
+        /// <summary>Shot Down: parts of the aggressor's ship that fall with ours, crewed by armed enemies.</summary>
+        public List<CrashPartCount> enemyParts = new List<CrashPartCount>();
 
         static FieldInfo arriveMethodField;
 
@@ -103,8 +115,14 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref attackStrength, "attackStrength", 1.2f);
             Scribe_Values.Look(ref wreckGravship, "wreckGravship", true);
             Scribe_Values.Look(ref shipKind, "shipKind", ShipKind.Random);
+            Scribe_Collections.Look(ref mainImpact, "mainImpact", LookMode.Value);
+            Scribe_Values.Look(ref crewArePlayers, "crewArePlayers", false);
+            Scribe_Values.Look(ref sturdyHull, "sturdyHull", 0f);
+            Scribe_Collections.Look(ref enemyParts, "enemyParts", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                if (mainImpact == null) mainImpact = new List<string>();
+                if (enemyParts == null) enemyParts = new List<CrashPartCount>();
                 if (guaranteed == null) guaranteed = new List<CrashPartCount>();
                 if (random == null) random = new List<CrashPartWeight>();
             }
@@ -136,7 +154,11 @@ namespace CrashLandingExpansion
             if (Find.GameInitData == null)
                 return;
             // The colonists' own gravship arrival is a gravship, so that game's wreckage is too.
-            ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
+            ShipKind ours = ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
+            if (enemyParts.Count > 0)
+                GameComponent_CrashBattle.StartBattle(map, ours);
+            else if (sturdyHull > 0f)
+                GameComponent_CrashBattle.StartSturdy(map, sturdyHull);
             IntVec3 center = MapGenerator.PlayerStartSpot;
             bool inBay = arrival == CrashArrival.CryptosleepBay && ModsConfig.OdysseyActive && LandInBay(map, ref center);
             if (inBay)
@@ -169,7 +191,7 @@ namespace CrashLandingExpansion
             }
             List<IncidentDef> parts = BuildPartList();
             if (parts.Count > 0)
-                CrashLandingBridge.StartPartSequence(map, center, parts);
+                CrashLandingBridge.StartPartSequence(map, center, parts, crewArePlayers);
         }
 
         /// <summary>The colonists, any extra crew and the starting gear come down together in a cryptosleep bay.</summary>
@@ -198,6 +220,12 @@ namespace CrashLandingExpansion
             ModuleContentsMaker.Starting = crew;
             try
             {
+                IntVec3 main;
+                if (TryLandMainImpact(map, center, out main))
+                {
+                    center = main;
+                    return true;
+                }
                 ModuleLanding.LandModule(bay, map, site, Rot4.Random, Faction.OfPlayer, new List<Thing>(), false);
             }
             finally
@@ -206,6 +234,39 @@ namespace CrashLandingExpansion
             }
             center = site;
             return true;
+        }
+
+        /// <summary>
+        /// The main impact: the colonists' bay comes down inside a great piece of the ship, its other modules either
+        /// side of one corridor. Smaller pieces of it are tried if the whole won't fit.
+        /// </summary>
+        bool TryLandMainImpact(Map map, IntVec3 near, out IntVec3 at)
+        {
+            at = near;
+            List<IncidentDef> modules = new List<IncidentDef>();
+            foreach (string name in mainImpact)
+            {
+                IncidentDef def = DefDatabase<IncidentDef>.GetNamedSilentFail(name);
+                if (def != null && def.HasModExtension<ModuleCrashExtension>())
+                    modules.Add(def);
+            }
+            if (modules.Count < 2)
+                return false;
+            Faction faction = crewArePlayers ? Faction.OfPlayer : null;
+            while (modules.Count >= 2)
+            {
+                SectionLayout layout = SectionLayout.Make(modules);
+                IntVec3 site;
+                if (ModuleLanding.TryFindSectionSite(map, near, layout.size, out site))
+                {
+                    SectionLanding.Land(map, site, null, modules, null, faction, false);
+                    at = site;
+                    return true;
+                }
+                // Too big for the ground here: drop the last two modules and try again.
+                modules.RemoveRange(Math.Max(1, modules.Count - 2), Math.Min(2, modules.Count - 1));
+            }
+            return false;
         }
 
         public override void PostMapGenerate(Map map)
@@ -270,6 +331,15 @@ namespace CrashLandingExpansion
             List<IncidentDef> all = new List<IncidentDef>(fixedParts);
             all.AddRange(randomParts);
             all.Shuffle();
+            // The aggressor's wreckage comes down among ours, after the first few of our parts.
+            foreach (CrashPartCount e in enemyParts)
+            {
+                IncidentDef def = DefDatabase<IncidentDef>.GetNamedSilentFail(e.part);
+                if (def == null)
+                    continue;
+                for (int i = 0; i < e.count; i++)
+                    all.Insert(Rand.RangeInclusive(Math.Min(3, all.Count), all.Count), def);
+            }
 
             // Each part is followed by a smaller piece of hull, as in Crash Landing. With Odyssey it is one of
             // this mod's hull fragments (a broken stretch of deck and wall); otherwise Crash Landing's own chunk.
