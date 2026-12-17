@@ -27,13 +27,18 @@ def is_black_bg(a):
 
 def is_brown_bg(a):
     r, g, b = a[:, :, 0], a[:, :, 1], a[:, :, 2]
-    return (abs(r - 92) < 14) & (abs(g - 72) < 14) & (abs(b - 57) < 14)
+    return (abs(r - 90) < 14) & (abs(g - 72) < 14) & (abs(b - 55) < 14)
 
 
 SOURCES = [
     ("WreckedCasket_gemini.png", "CLE_WreckedCasket", is_black_bg, 41),
     ("WreckedShipCasket_gemini.png", "CLE_WreckedShipCasket", is_brown_bg, 3),
 ]
+
+# Painted sideways views, where there is one; otherwise the upright view is turned.
+EAST = {
+    "CLE_WreckedShipCasket": ("WreckedShipCasket_east_gemini.png", is_brown_bg, 3),
+}
 
 
 def cut_out(path, background, grow):
@@ -119,12 +124,13 @@ def glow_light(north):
 GLOWS = {"CLE_WreckedCasket": glow_screen, "CLE_WreckedShipCasket": glow_light}
 
 
-def save_multi(north, name):
+def save_multi(north, name, east=None):
     out = os.path.join(ROOT, "Textures", "Things", "Building", name)
     os.makedirs(out, exist_ok=True)
     north.save(os.path.join(out, name + "_north.png"))
     north.rotate(180).save(os.path.join(out, name + "_south.png"))
-    east = north.rotate(-90, expand=True)
+    if east is None:
+        east = north.rotate(-90, expand=True)
     east.save(os.path.join(out, name + "_east.png"))
     east.transpose(Image.FLIP_LEFT_RIGHT).save(os.path.join(out, name + "_west.png"))
     print("wrote", out)
@@ -133,8 +139,12 @@ def save_multi(north, name):
 def main():
     for src, name, background, grow in SOURCES:
         north = fit(cut_out(os.path.join(HERE, "source", src), background, grow), SIZE)
-        save_multi(north, name)
-        save_multi(GLOWS[name](north), name + "Glow")
+        east = None
+        if name in EAST:
+            esrc, ebg, egrow = EAST[name]
+            east = fit(cut_out(os.path.join(HERE, "source", esrc), ebg, egrow), (SIZE[1], SIZE[0]))
+        save_multi(north, name, east)
+        save_multi(GLOWS[name](north), name + "Glow", GLOWS[name](east) if east is not None else None)
 
 
 if __name__ == "__main__":
