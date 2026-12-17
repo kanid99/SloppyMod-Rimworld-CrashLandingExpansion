@@ -41,7 +41,7 @@ PUBLISH=1
 # Everything else in the repository (Source, Tools, Workshop art, docs) is
 # left out of the zip.
 GAME_ITEMS="About LoadFolders.xml Assemblies 1.5 1.6 Common Defs Patches
-            Textures Sounds Languages Mods LICENSE"
+            Textures Sounds Languages Mods LICENSE LICENSE-ART.md"
 
 # Referenced when the reference package has them.
 REFS="mscorlib System System.Core System.Xml System.Xml.Linq netstandard

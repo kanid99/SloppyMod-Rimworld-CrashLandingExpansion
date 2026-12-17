@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Cryptosleep caskets that burst open in a crash: deconstruct for parts, not buildable.
-     Drawn from the game's own casket textures (by path, not copied), darkened, with this mod's damage
-     overlay on top (Source/Art/casket_art.py). -->
+     Textures from Source/Art/import_caskets.py; they are not CC0, see LICENSE-ART.md. -->
 <Defs>
 
   <ThingDef ParentName="BuildingBase" Name="CLE_WreckedCasketBase" Abstract="True">
@@ -41,50 +40,28 @@
     <label>wrecked cryptosleep casket</label>
     <description>A cryptosleep casket that burst open when its ship came down. The canopy is gone, the screen is smashed and the systems are dead. Beyond repair, but it can be taken apart for steel and components.</description>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipCryptosleepCasket</texPath>
+      <texPath>Things/Building/CLE_WreckedCasket/CLE_WreckedCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
-      <color>(0.72,0.70,0.68)</color>
       <shadowData>
         <volume>(0.83, 0.3, 1.7)</volume>
       </shadowData>
     </graphicData>
-    <modExtensions>
-      <li Class="CrashLandingExpansion.WreckOverlayExtension">
-        <overlay>
-          <texPath>Things/Building/CLE_CasketDamage/CLE_CasketDamage</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>(1,2)</drawSize>
-          <drawOffset>(0,0.04,0)</drawOffset>
-        </overlay>
-      </li>
-    </modExtensions>
   </ThingDef>
 
-  <!-- Save Our Ship 2's ship cryptosleep casket, wrecked. Only with Save Our Ship 2, whose texture it uses. -->
-  <ThingDef ParentName="CLE_WreckedCasketBase" MayRequire="kentington.saveourship2">
+  <!-- Save Our Ship 2's sleep pod, wrecked: used for wreckage from Save Our Ship 2 ships. -->
+  <ThingDef ParentName="CLE_WreckedCasketBase">
     <defName>CLE_WreckedShipCasket</defName>
     <label>wrecked ship cryptosleep casket</label>
     <description>A starship's cryptosleep casket that burst open in the crash. The canopy is shattered, the screen is dead and nothing in it works any more. Beyond repair, but it can be taken apart for steel and components.</description>
     <graphicData>
-      <texPath>Things/Building/Ship/AutoSleepPod</texPath>
+      <texPath>Things/Building/CLE_WreckedShipCasket/CLE_WreckedShipCasket</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1,2)</drawSize>
-      <color>(0.72,0.70,0.68)</color>
       <shadowData>
         <volume>(0.83, 0.3, 1.7)</volume>
       </shadowData>
     </graphicData>
-    <modExtensions>
-      <li Class="CrashLandingExpansion.WreckOverlayExtension">
-        <overlay>
-          <texPath>Things/Building/CLE_ShipCasketDamage/CLE_ShipCasketDamage</texPath>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>(1,2)</drawSize>
-          <drawOffset>(0,0.04,0)</drawOffset>
-        </overlay>
-      </li>
-    </modExtensions>
   </ThingDef>
 
 </Defs>

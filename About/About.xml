@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.22</modVersion>
+  <modVersion>0.9.23</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.22
+  <description>Build 0.9.23
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -66,5 +66,7 @@ With Biotech:
 Always:
 - Removes Crash Landing's patch that made every bullet without a shooter (traps, events, other mods' projectiles) do nothing on impact. Crash Landing's own crash debris never needed it.
 
-Without Biotech, the reactor keeps Crash Landing's original radiation.</description>
+Without Biotech, the reactor keeps Crash Landing's original radiation.
+
+Licence: CC0, except the wrecked casket textures, which repaint RimWorld's casket (Ludeon Studios) and Save Our Ship 2's sleep pod (CC BY-NC-SA 4.0, Save Our Ship 2 team); see LICENSE-ART.md.</description>
 </ModMetaData>
