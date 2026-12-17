@@ -66,6 +66,8 @@
   <CLE_PrisonBlockText>The ship's prison block has crashed, and the cell doors didn't hold. The convicts who walked away from it are hostile.\n\nThey have no weapons, but they will go looking for some: a crashed armory, your stockpile, anything they can get their hands on. With nothing to arm themselves, they'll run. The ones who are down can be captured.</CLE_PrisonBlockText>
   <CLE_PrisonCryptosleepLabel>Prisoner transport</CLE_PrisonCryptosleepLabel>
   <CLE_PrisonCryptosleepText>A prisoner transport's cryptosleep bay has come down. Most of the convicts are still asleep in their caskets; think before you open one.\n\nThe ones thrown clear are awake, hostile and looking for weapons.</CLE_PrisonCryptosleepText>
+  <CLE_BridgeLabel>Bridge</CLE_BridgeLabel>
+  <CLE_BridgeText>The ship's bridge has come down: the helm, the stations around it, and the officers who were on watch when it all went wrong. Some may still be alive.\n\nThe consoles are wrecked or close to it, but there may be something worth salvaging from the ship's computers.</CLE_BridgeText>
   <CLE_ArmoryLabel>Armory</CLE_ArmoryLabel>
   <CLE_ArmoryText>The ship's armory has crashed with its weapons racks intact. Get there before anyone else does.</CLE_ArmoryText>
   <CLE_SectionLarge>A large section</CLE_SectionLarge>
@@ -88,7 +90,7 @@
   <CLE_FuelModuleLabel>Fuel module</CLE_FuelModuleLabel>
   <CLE_FuelModuleText>The ship's fuel module has come down, and it's burning. Its chemfuel tanks survived, and some of the fuel is still in them.\n\nPut out the fires before they reach the tanks. The module landed on its own gravship deck: build a grav engine there and the fuel is already waiting.</CLE_FuelModuleText>
   <CLE_VehicleBayLabel>Vehicle bay</CLE_VehicleBayLabel>
-  <CLE_VehicleBayText>The ship's vehicle bay has crashed. Whatever was strapped down inside came through battered but whole.\n\nRepair them and they're yours.</CLE_VehicleBayText>
+  <CLE_VehicleBayText>The ship's vehicle bay has crashed. Whatever was strapped down inside, from ground vehicles to the ship's own shuttle, came through battered but whole.\n\nRepair them, refuel them, and they're yours.</CLE_VehicleBayText>
 
   <!-- Game start dialogs -->
   <CLE_EasyStartDialog>Your escape pods come down safely, but the sky is full of burning wreckage.\n\nThe rest of your crew is still in cryptosleep blocks falling hard nearby, and cargo is coming down with them. Get to the survivors and the supplies before the fires do.</CLE_EasyStartDialog>

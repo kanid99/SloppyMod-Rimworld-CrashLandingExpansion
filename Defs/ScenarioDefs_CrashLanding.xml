@@ -44,6 +44,7 @@
           <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
           <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
@@ -125,6 +126,7 @@
           <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
           <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>40</weight><limit>1</limit></li>
@@ -206,6 +208,7 @@
           <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
           <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>30</weight><limit>1</limit></li>
@@ -275,6 +278,7 @@
           <li><part>CLE_ResourceHoldCrashIncident</part><weight>60</weight><limit>1</limit></li>
           <li><part>ApparelCargoContainerCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>CLE_MedicalBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_CargoHoldCrashIncident</part><weight>20</weight><limit>1</limit></li>
           </random>
@@ -347,6 +351,7 @@
           <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>6</limit></li>
           <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>2</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>2</limit></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><weight>40</weight><limit>2</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>30</weight><limit>1</limit></li>
@@ -411,6 +416,7 @@
           <li><part>CLE_FoodStoreCrashIncident</part><count>1</count></li>
           <li><part>CLE_MedicalBayCrashIncident</part><count>1</count></li>
           <li><part>CLE_ArmoryCrashIncident</part><count>1</count></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>CLE_EngineSectionCrashIncident</part><count>2</count></li>
           <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
           </guaranteed>
@@ -426,6 +432,7 @@
           <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
           <li><part>NeuroCargoContainerCrashIncident</part><weight>10</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>AnimalPensCrashIncident</part><weight>20</weight><limit>1</limit></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><weight>40</weight><limit>1</limit></li>
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>30</weight><limit>1</limit></li>
@@ -509,6 +516,7 @@
           <li><part>CLE_PrisonBlockCrashIncident</part><weight>20</weight><limit>1</limit></li>
           <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
           <li><part>CLE_ArmoryCrashIncident</part><weight>30</weight><limit>2</limit></li>
+          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
           <li><part>CLE_CargoHoldCrashIncident</part><weight>100</weight><limit>2</limit></li>
           <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
           <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>

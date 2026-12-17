@@ -561,6 +561,51 @@
     </modExtensions>
   </IncidentDef>
 
+  <IncidentDef>
+    <defName>CLE_BridgeCrashIncident</defName>
+    <label>bridge crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Bridge</prefab>
+        <size>(11, 9)</size>
+        <contents>Bridge</contents>
+        <fires>3</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_BridgeLabel</letterLabel>
+        <letterText>CLE_BridgeText</letterText>
+        <letterDef>NeutralEvent</letterDef>
+        <!-- With Save Our Ship 2: its pilot console instead of Odyssey's. -->
+        <modVariants>
+          <li>
+            <mod>kentington.saveourship2</mod>
+            <prefab>CLE_Prefab_Bridge_SOS2</prefab>
+          </li>
+        </modVariants>
+        <!-- Stations around the helm: each ship mod's own in its own kind of ship, vanilla consoles in any. -->
+        <extras>
+          <li><def>VGE_CopilotConsole</def><count>2</count><chance>0.7</chance></li>
+          <li><def>VGE_FlightComputer</def><chance>0.6</chance></li>
+          <li><def>VGE_CommsTerminal</def><chance>0.5</chance></li>
+          <li><def>VGE_TargetingConsole</def><chance>0.4</chance></li>
+          <li><def>VGE_GravtechConsole</def><chance>0.3</chance></li>
+          <li><def>ShipConsoleTactical</def><chance>0.7</chance></li>
+          <li><def>ShipConsoleScience</def><chance>0.7</chance></li>
+          <li><def>Ship_ComputerCore</def><chance>0.5</chance></li>
+          <li><def>Ship_SensorCluster</def><count>2</count><chance>0.5</chance></li>
+          <li><def>CommsConsole</def><chance>0.4</chance></li>
+          <li><def>DiningChair</def><stuff>Steel</stuff><count>2</count><chance>0.6</chance></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
@@ -1222,6 +1267,70 @@
         <stuff>Steel</stuff>
         <position>(5,0,0)</position>
       </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- The bridge: the helm at the bow, facing aft into the room; the other stations go in as extras. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Bridge</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <PilotConsole>
+        <position>(5,0,6)</position>
+      </PilotConsole>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- Save Our Ship 2's pilot console at the helm. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
+    <defName>CLE_Prefab_Bridge_SOS2</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,8,10,8)</li>
+          <li>(0,1,0,7)</li>
+          <li>(10,1,10,7)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <ShipPilotSeatMini>
+        <position>(5,0,7)</position>
+      </ShipPilotSeatMini>
     </things>
     <terrain>
       <Substructure>

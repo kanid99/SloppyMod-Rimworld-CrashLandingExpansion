@@ -620,18 +620,75 @@ namespace CrashLandingExpansion
             GenSpawn.Spawn(riser, dead[0].Position, map);
         }
 
-        /// <summary>A vehicle bay: one or two Vehicle Framework vehicles that fit, battered and half-fuelled.</summary>
+        /// <summary>
+        /// A vehicle bay. First the ship's own shuttle, from the ship it fell from: one of Save Our Ship 2's
+        /// shuttles from one of its ships, Odyssey's passenger shuttle from a gravship. Then a ground vehicle or two
+        /// from Vehicle Framework mods (Vanilla Vehicles Expanded and the like). All battered; repair and refuel
+        /// them and they're the colony's. With none of those mods, the bay holds a crashed shuttle's hulk and its
+        /// spilled fuel.
+        /// </summary>
         public static void Vehicles(Map map, List<IntVec3> deck, List<IntVec3> floor, List<Thing> lookAt)
         {
+            HashSet<IntVec3> space = new HashSet<IntVec3>(floor);
+            List<ThingDef> shuttles = new List<ThingDef>();
+            List<ThingDef> ground = new List<ThingDef>();
+            FrameworkVehicles(shuttles, ground);
+            int landed = 0;
+
+            // The ship's own shuttle.
+            if (Rand.Chance(0.75f))
+            {
+                if (ShipStyle.SosActive && shuttles.Count > 0)
+                {
+                    if (SpawnFrameworkVehicle(map, shuttles.RandomElement(), space, lookAt))
+                        landed++;
+                }
+                else if (!ShipStyle.SosActive && ModsConfig.OdysseyActive)
+                {
+                    ThingDef passenger = DefDatabase<ThingDef>.GetNamedSilentFail("PassengerShuttle");
+                    if (passenger != null && SpawnBuiltVehicle(map, passenger, space, lookAt))
+                        landed++;
+                }
+            }
+
+            // Ground vehicles.
+            int wanted = Rand.RangeInclusive(1, 2) - landed;
+            for (int n = 0; n < Math.Max(wanted, landed == 0 ? 1 : 0) && ground.Count > 0; n++)
+            {
+                if (SpawnFrameworkVehicle(map, ground.RandomElement(), space, lookAt))
+                    landed++;
+            }
+
+            if (landed > 0)
+                return;
+            // Nothing that drives or flies: the hulk of a shuttle, and its fuel spilled across the deck.
+            ThingDef hulk = DefDatabase<ThingDef>.GetNamedSilentFail("ShuttleCrashed");
+            IntVec3 at;
+            Rot4 rot;
+            if (hulk != null && TryFindVehicleSpot(map, hulk, space, out at, out rot))
+            {
+                Thing t = GenSpawn.Spawn(ThingMaker.MakeThing(hulk), at, map, rot);
+                lookAt.Add(t);
+                foreach (IntVec3 c in t.OccupiedRect())
+                    space.Remove(c);
+            }
+            Thing fuel = ThingMaker.MakeThing(ThingDefOf.Chemfuel);
+            fuel.stackCount = Rand.RangeInclusive(30, 80);
+            if (space.Count > 0)
+                GenPlace.TryPlaceThing(fuel, space.RandomElement(), map, ThingPlaceMode.Near);
+        }
+
+        /// <summary>
+        /// Vehicle Framework's vehicles that fit in a bay, sorted into ship's shuttles (Save Our Ship 2's) and the
+        /// rest. Leaves both empty without Vehicle Framework.
+        /// </summary>
+        static void FrameworkVehicles(List<ThingDef> shuttles, List<ThingDef> ground)
+        {
             Type vehicleDefType = AccessTools.TypeByName("Vehicles.VehicleDef");
-            Type spawner = AccessTools.TypeByName("Vehicles.VehicleSpawner");
-            MethodInfo spawn = spawner != null ? AccessTools.Method(spawner, "SpawnVehicleRandomized") : null;
-            if (vehicleDefType == null || spawn == null)
+            if (vehicleDefType == null)
                 return;
             FieldInfo typeField = AccessTools.Field(vehicleDefType, "type");
             FieldInfo buildField = AccessTools.Field(vehicleDefType, "buildDef");
-            HashSet<IntVec3> space = new HashSet<IntVec3>(floor);
-            List<ThingDef> candidates = new List<ThingDef>();
             foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
             {
                 if (!vehicleDefType.IsInstanceOfType(def))
@@ -641,39 +698,121 @@ namespace CrashLandingExpansion
                 string kind = typeField != null ? Convert.ToString(typeField.GetValue(def)) : "Land";
                 if (kind == "Sea")
                     continue;
-                if (def.size.x > 8 || def.size.z > 8)
+                if (def.size.x > 7 || def.size.z > 7)
                     continue;
-                candidates.Add(def);
+                string pkg = def.modContentPack != null ? def.modContentPack.PackageId.ToLowerInvariant() : "";
+                if (pkg == ShipStyle.SaveOurShip)
+                    shuttles.Add(def);
+                else if (ModuleLanding.FitsShip(def))
+                    ground.Add(def);
             }
-            int wanted = Rand.RangeInclusive(1, 2);
-            for (int n = 0; n < wanted && candidates.Count > 0; n++)
+        }
+
+        static bool SpawnFrameworkVehicle(Map map, ThingDef pick, HashSet<IntVec3> space, List<Thing> lookAt)
+        {
+            Type spawner = AccessTools.TypeByName("Vehicles.VehicleSpawner");
+            MethodInfo spawn = spawner != null ? AccessTools.Method(spawner, "SpawnVehicleRandomized") : null;
+            IntVec3 at;
+            Rot4 rot;
+            if (spawn == null || !TryFindVehicleSpot(map, pick, space, out at, out rot))
+                return false;
+            try
             {
-                ThingDef pick = candidates.RandomElement();
-                IntVec3 at;
-                Rot4 rot;
-                if (!TryFindVehicleSpot(map, pick, space, out at, out rot))
-                    continue;
-                try
-                {
-                    Thing vehicle = (Thing)spawn.Invoke(null, new object[] { pick, at, map, Faction.OfPlayer, (Rot4?)rot, false });
-                    if (vehicle == null)
-                        continue;
-                    foreach (IntVec3 c in vehicle.OccupiedRect())
-                        space.Remove(c);
-                    for (int i = 0; i < 3; i++)
-                        vehicle.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(10, 40)));
-                    lookAt.Add(vehicle);
-                }
-                catch (Exception e)
-                {
-                    Log.Warning(Tag + "Couldn't land a " + pick.defName + " in the vehicle bay: " + (e.InnerException ?? e).Message);
-                }
+                Thing vehicle = (Thing)spawn.Invoke(null, new object[] { pick, at, map, Faction.OfPlayer, (Rot4?)rot, false });
+                if (vehicle == null)
+                    return false;
+                foreach (IntVec3 c in vehicle.OccupiedRect())
+                    space.Remove(c);
+                for (int i = 0; i < 3; i++)
+                    vehicle.TakeDamage(new DamageInfo(DamageDefOf.Blunt, Rand.Range(10, 40)));
+                lookAt.Add(vehicle);
+                return true;
             }
+            catch (Exception e)
+            {
+                Log.Warning(Tag + "Couldn't land a " + pick.defName + " in the vehicle bay: " + (e.InnerException ?? e).Message);
+                return false;
+            }
+        }
+
+        /// <summary>A vehicle that is a building, like Odyssey's passenger shuttle: set down built, battered, the colony's.</summary>
+        static bool SpawnBuiltVehicle(Map map, ThingDef def, HashSet<IntVec3> space, List<Thing> lookAt)
+        {
+            IntVec3 at;
+            Rot4 rot;
+            if (!TryFindVehicleSpot(map, def, space, out at, out rot))
+                return false;
+            Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+            if (t.def.CanHaveFaction)
+                t.SetFaction(Faction.OfPlayer);
+            if (t.def.useHitPoints)
+                t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.4f, 0.8f)));
+            GenSpawn.Spawn(t, at, map, rot);
+            foreach (IntVec3 c in t.OccupiedRect())
+                space.Remove(c);
+            lookAt.Add(t);
+            return true;
+        }
+
+        /// <summary>
+        /// The bridge: the officers on watch when the ship went down, most of them dead or badly hurt, the captain
+        /// with a sidearm. Components can be pulled from the wrecked stations, and now and then the ship's AI core
+        /// came through intact.
+        /// </summary>
+        public static void Bridge(Map map, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction)
+        {
+            if (floor.Count == 0)
+                return;
+            List<Pawn> officers = CrewMaker.Generate(2, 4, 4, shipFaction);
+            List<Thing> bodies = new List<Thing>();
+            for (int i = 0; i < officers.Count; i++)
+            {
+                Pawn p = officers[i];
+                if (i == 0)
+                    Arm(p, Rand.Chance(0.5f) ? "Gun_Autopistol" : "Gun_MachinePistol");
+                IntVec3 at = floor.RandomElement();
+                if (Rand.Chance(0.45f))
+                {
+                    CrewMaker.SpawnDead(p, at, map, bodies);
+                    continue;
+                }
+                HealthUtility.DamageUntilDowned(p, true);
+                CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 6);
+                if (p.Dead)
+                    continue;
+                CrewMaker.Spawn(p, at, map);
+                lookAt.Add(p);
+            }
+            if (lookAt.Count == 0 && bodies.Count > 0)
+                lookAt.Add(bodies[0]);
+
+            Loot(map, floor, ThingDefOf.ComponentIndustrial, Rand.RangeInclusive(2, 5), lookAt, false);
+            Loot(map, floor, ThingDefOf.ComponentSpacer, Rand.RangeInclusive(0, 2), lookAt, false);
+            if (Rand.Chance(0.12f))
+                Loot(map, floor, ThingDefOf.AIPersonaCore, 1, lookAt, true);
+        }
+
+        static void Arm(Pawn p, string weapon)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(weapon);
+            if (def == null || p.equipment == null || p.equipment.Primary != null)
+                return;
+            p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null));
+        }
+
+        static void Loot(Map map, List<IntVec3> floor, ThingDef def, int count, List<Thing> lookAt, bool look)
+        {
+            if (def == null || count < 1)
+                return;
+            Thing t = ThingMaker.MakeThing(def);
+            t.stackCount = count;
+            if (GenPlace.TryPlaceThing(t, floor.RandomElement(), map, ThingPlaceMode.Near) && look)
+                lookAt.Add(t);
         }
 
         static bool TryFindVehicleSpot(Map map, ThingDef def, HashSet<IntVec3> space, out IntVec3 at, out Rot4 rot)
         {
-            Rot4[] rots = { Rot4.North, Rot4.East, Rot4.South, Rot4.West };
+            Rot4[] rots = def.rotatable ? new Rot4[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West } : new Rot4[] { Rot4.North };
             foreach (IntVec3 c in space.InRandomOrder())
             {
                 foreach (Rot4 r in rots)

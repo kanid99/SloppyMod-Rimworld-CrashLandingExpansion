@@ -107,6 +107,7 @@
       <li><module>CLE_FoodStoreCrashIncident</module><weight>2</weight><limit>1</limit></li>
       <li><module>CLE_MedicalBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_LivestockHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -124,6 +125,7 @@
       <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_ResourceHoldCrashIncident</module><weight>3</weight></li>
       <li><module>CLE_FoodStoreCrashIncident</module><weight>2</weight></li>
+      <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -138,6 +140,7 @@
       <li><module>CLE_HabitatCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_ReactorRoomCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -155,6 +158,7 @@
       <li><module>CLE_DiningModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_EngineSectionCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_MedicalBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -168,6 +172,7 @@
       <li><module>CLE_HabitatCrashIncident</module><weight>2</weight><limit>2</limit></li>
       <li><module>CLE_CargoHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_CryptosleepBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 
@@ -180,6 +185,7 @@
       <li><module>CLE_HabitatCrashIncident</module><weight>3</weight></li>
       <li><module>CLE_CryptosleepBayCrashIncident</module><weight>2</weight></li>
       <li><module>CLE_CargoHoldCrashIncident</module><weight>1</weight><limit>1</limit></li>
+      <li><module>CLE_BridgeCrashIncident</module><weight>1</weight><limit>1</limit></li>
     </modules>
   </CrashLandingExpansion.ShipTypeDef>
 

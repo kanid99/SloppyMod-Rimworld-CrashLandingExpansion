@@ -24,7 +24,8 @@ namespace CrashLandingExpansion
         FoodStore,
         ResourceHold,
         Medical,
-        Livestock
+        Livestock,
+        Bridge
     }
 
     /// <summary>
@@ -296,6 +297,9 @@ namespace CrashLandingExpansion
                 case ModuleContents.Medical:
                     ModuleContentsMaker.Medical(map, spawned, floor, lookAt, shipFaction);
                     break;
+                case ModuleContents.Bridge:
+                    ModuleContentsMaker.Bridge(map, floor, lookAt, shipFaction);
+                    break;
                 case ModuleContents.Livestock:
                     ModuleContentsMaker.Livestock(map, floor, lookAt);
                     break;
@@ -335,7 +339,7 @@ namespace CrashLandingExpansion
         /// A fitting from a ship mod only goes in that mod's kind of ship: Save Our Ship 2's parts in its ships,
         /// Vanilla Gravship Expanded's in gravships. Everything else (vanilla furniture) goes in either.
         /// </summary>
-        static bool FitsShip(ThingDef def)
+        public static bool FitsShip(ThingDef def)
         {
             string pkg = def.modContentPack != null ? def.modContentPack.PackageId : null;
             if (pkg.NullOrEmpty())
@@ -374,6 +378,13 @@ namespace CrashLandingExpansion
                         }
                         if (!clear)
                             continue;
+                        // Gravship stations now and then come down as Vanilla Gravship Expanded's wrecked versions.
+                        ThingDef wreck = WreckOf(def);
+                        if (wreck != null && Rand.Chance(0.35f) && GenSpawn.CanSpawnAt(wreck, c, map, wreck.rotatable ? rot : Rot4.North))
+                        {
+                            GenSpawn.Spawn(ThingMaker.MakeThing(wreck), c, map, wreck.rotatable ? rot : Rot4.North);
+                            break;
+                        }
                         Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuff : null);
                         if (t.def.useHitPoints)
                             t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.4f, 0.9f)));
@@ -404,6 +415,13 @@ namespace CrashLandingExpansion
             { "VGE_GiantAstrofuelTank", "VGE_DestroyedGiantAstrofuelTank" },
             { "VGE_SmallElectricThruster", "VGE_DestroyedSmallElectricThruster" },
             { "VGE_LargeElectricThruster", "VGE_DestroyedLargeElectricThruster" },
+            { "PilotConsole", "VGE_DestroyedPilotConsole" },
+            { "VGE_PilotCockpit", "VGE_DestroyedPilotCockpit" },
+            { "VGE_PilotBridge", "VGE_DestroyedPilotBridge" },
+            { "VGE_CopilotConsole", "VGE_DestroyedCopilotConsole" },
+            { "VGE_FlightComputer", "VGE_DestroyedFlightComputer" },
+            { "VGE_TargetingConsole", "VGE_DestroyedTargetingConsole" },
+            { "VGE_GravtechConsole", "VGE_DestroyedGravtechConsole" },
             { "VGE_GiantElectricThruster", "VGE_DestroyedGiantElectricThruster" },
         };
 
