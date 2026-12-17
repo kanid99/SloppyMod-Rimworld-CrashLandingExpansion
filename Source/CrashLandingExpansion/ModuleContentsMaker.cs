@@ -170,7 +170,8 @@ namespace CrashLandingExpansion
             IntVec3 at = casket.Position;
             Rot4 rot = casket.Rotation;
             casket.Destroy(DestroyMode.Vanish);
-            ThingDef wreck = DefDatabase<ThingDef>.GetNamedSilentFail(ShipStyle.SosActive ? "CLE_WreckedShipCasket" : "CLE_WreckedCasket");
+            ThingDef wreck = (ShipStyle.SosActive ? DefDatabase<ThingDef>.GetNamedSilentFail("CLE_WreckedShipCasket") : null)
+                ?? DefDatabase<ThingDef>.GetNamedSilentFail("CLE_WreckedCasket");
             if (wreck != null)
             {
                 Thing t = ThingMaker.MakeThing(wreck);

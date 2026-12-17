@@ -36,8 +36,12 @@ Landing's own crash templates when the mods they need are active.
 
 ## Art
 
-`python3 Source/Art/casket_art.py` (cairocffi and Pillow) draws the wrecked casket textures in
+`python3 Source/Art/casket_art.py` (cairocffi and Pillow) draws the wrecked caskets' damage overlays in
 `Textures/Things/Building/`. Change the drawing there and re-run; don't edit the PNGs by hand.
+
+The wrecked caskets are drawn from the game's own textures (vanilla's ship cryptosleep casket, Save Our
+Ship 2's sleep pod) by path, never copied into this mod: `Building_Wreck` prints the overlay on top. That
+keeps everything shipped here our own art and CC0.
 
 ## Building
 
