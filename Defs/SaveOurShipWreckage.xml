@@ -155,4 +155,150 @@
     <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
   </ThingDef>
 
+  <!-- Save Our Ship 2's bridge stations, dead: its own only work as part of a live ship (in a wreck they fail every
+       tick). These draw with its textures and do nothing. -->
+  <ThingDef ParentName="BuildingBase" MayRequire="kentington.saveourship2">
+    <defName>CLE_ShipDeadPilotSeat</defName>
+    <label>dead pilot console</label>
+    <description>A starship's pilot console. Dead since the crash, and beyond repair, but it can be taken apart for parts.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ship/Ship_Bridge_Mini</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,3.5)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase" MayRequire="kentington.saveourship2">
+    <defName>CLE_ShipDeadTacticalConsole</defName>
+    <label>dead tactical console</label>
+    <description>A starship's tactical console. Dead since the crash, and beyond repair, but it can be taken apart for parts.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ship/Ship_Console_Tactical</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,3.5)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase" MayRequire="kentington.saveourship2">
+    <defName>CLE_ShipDeadScienceConsole</defName>
+    <label>dead science console</label>
+    <description>A starship's science console. Dead since the crash, and beyond repair, but it can be taken apart for parts.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ship/Ship_Console_Science</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,3.5)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <size>(3,1)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase" MayRequire="kentington.saveourship2">
+    <defName>CLE_ShipDeadComputerCore</defName>
+    <label>wrecked computer core</label>
+    <description>A starship's computer core, its housing split open. Dead since the crash, and beyond repair, but it can be taken apart for parts.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipComputerCore_broken</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <size>(3,3)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>50</pathCost>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
 </Defs>

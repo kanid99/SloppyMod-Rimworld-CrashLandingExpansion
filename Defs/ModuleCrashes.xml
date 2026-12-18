@@ -941,7 +941,7 @@
         </loot>
         <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>Ship_ComputerCore</def><cells><li>(3,0,4)</li></cells></li>
+          <li><def>CLE_ShipDeadComputerCore</def><cells><li>(3,0,4)</li></cells></li>
           <li><def>VGE_FlightComputer</def><cells><li>(2,0,5)</li><li>(4,0,5)</li></cells></li>
           <li><def>Ship_SecurityConsole</def><cells><li>(5,0,2)</li></cells></li>
         </extras>
@@ -2495,31 +2495,31 @@
         <stuff>Plasteel</stuff>
         <position>(6,0,0)</position>
       </Door>
-      <ShipPilotSeatMini>
+      <CLE_ShipDeadPilotSeat>
         <position>(6,0,9)</position>
         <relativeRotation>Opposite</relativeRotation>
-      </ShipPilotSeatMini>
-      <ShipConsoleTactical>
+      </CLE_ShipDeadPilotSeat>
+      <CLE_ShipDeadTacticalConsole>
         <position>(1,0,5)</position>
         <relativeRotation>Clockwise</relativeRotation>
-      </ShipConsoleTactical>
+      </CLE_ShipDeadTacticalConsole>
       <DiningChair>
         <stuff>Steel</stuff>
         <position>(2,0,5)</position>
         <relativeRotation>Counterclockwise</relativeRotation>
       </DiningChair>
-      <ShipConsoleScience>
+      <CLE_ShipDeadScienceConsole>
         <position>(11,0,5)</position>
         <relativeRotation>Counterclockwise</relativeRotation>
-      </ShipConsoleScience>
+      </CLE_ShipDeadScienceConsole>
       <DiningChair>
         <stuff>Steel</stuff>
         <position>(10,0,5)</position>
         <relativeRotation>Clockwise</relativeRotation>
       </DiningChair>
-      <Ship_ComputerCore>
+      <CLE_ShipDeadComputerCore>
         <position>(2,0,8)</position>
-      </Ship_ComputerCore>
+      </CLE_ShipDeadComputerCore>
       <Ship_SensorCluster>
         <positions>
           <li>(10,0,9)</li>

@@ -500,6 +500,9 @@ namespace CrashLandingExpansion
         {
             if (GravshipParts.Contains(def.defName))
                 return !ShipStyle.SosActive;
+            // This mod's inert stand-ins for Save Our Ship 2's parts: only in its ships.
+            if (def.defName.StartsWith("CLE_Ship"))
+                return ShipStyle.SosActive;
             string pkg = def.modContentPack != null ? def.modContentPack.PackageId : null;
             if (pkg.NullOrEmpty())
                 return true;
