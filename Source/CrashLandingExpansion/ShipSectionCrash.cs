@@ -109,7 +109,8 @@ namespace CrashLandingExpansion
                 return false;
             SectionLayout layout = SectionLayout.Make(modules);
             IntVec3 cell;
-            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, layout.size, out cell))
+            bool turned;
+            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, layout.size, out cell, out turned))
                 return false;
             SectionSkyfaller faller = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
             faller.shipType = type;
@@ -117,6 +118,7 @@ namespace CrashLandingExpansion
             faller.sizeLabel = ext.sizeLabel;
             faller.shipFaction = parms.faction;
             faller.kind = ShipStyle.Current;
+            faller.turned = turned;
             GenSpawn.Spawn(faller, cell, map);
             return true;
         }
@@ -132,6 +134,8 @@ namespace CrashLandingExpansion
         /// <summary>The game's start (Colony Ship's main impact): the colonists ride down in it, landing in its first bay.</summary>
         public bool carriesStart;
         public int injury = 20;
+        /// <summary>Lies north-south, its corridor turned to fit the ground.</summary>
+        public bool turned;
         IntVec2? footprint;
 
         IntVec2 Footprint
@@ -139,7 +143,7 @@ namespace CrashLandingExpansion
             get
             {
                 if (footprint == null)
-                    footprint = modules.Count > 0 ? SectionLayout.Make(modules).size : new IntVec2(9, 9);
+                    footprint = modules.Count > 0 ? SectionLayout.Make(modules, turned).size : new IntVec2(9, 9);
                 return footprint.Value;
             }
         }
@@ -161,6 +165,7 @@ namespace CrashLandingExpansion
             base.ExposeData();
             Scribe_Values.Look(ref carriesStart, "carriesStart", false);
             Scribe_Values.Look(ref injury, "injury", 20);
+            Scribe_Values.Look(ref turned, "turned", false);
             Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
             Scribe_Defs.Look(ref shipType, "shipType");
             Scribe_Collections.Look(ref modules, "modules", LookMode.Def);
@@ -189,7 +194,7 @@ namespace CrashLandingExpansion
             ModuleContentsMaker.Starting = crew;
             try
             {
-                SectionLanding.Land(map, cell, shipType, modules, sizeLabel, shipFaction, crew == null);
+                SectionLanding.Land(map, cell, shipType, modules, sizeLabel, shipFaction, crew == null, turned);
             }
             finally
             {
@@ -210,6 +215,10 @@ namespace CrashLandingExpansion
         public int corridorNorth;   // hull row north of the corridor
         public List<CellRect> rects = new List<CellRect>();
         public List<Rot4> rots = new List<Rot4>();
+        /// <summary>Turned a quarter clockwise: the corridor runs north-south, the modules either side of it.</summary>
+        public bool turned;
+        /// <summary>Length of the corridor, end to end, and its two hull lines (in the east-west layout).</summary>
+        public int length;
 
         public static IntVec2 ModuleSize(IncidentDef module)
         {
@@ -218,6 +227,20 @@ namespace CrashLandingExpansion
         }
 
         public static SectionLayout Make(List<IncidentDef> modules)
+        {
+            return Make(modules, false);
+        }
+
+        /// <summary>
+        /// A cell of the east-west layout, (x along the corridor, z across it), where it lies in this layout: the
+        /// same, or turned a quarter clockwise.
+        /// </summary>
+        public IntVec3 Local(int x, int z)
+        {
+            return turned ? new IntVec3(z, 0, length - 1 - x) : new IntVec3(x, 0, z);
+        }
+
+        public static SectionLayout Make(List<IncidentDef> modules, bool turned)
         {
             SectionLayout l = new SectionLayout();
             int southWidth = 0, northWidth = 0, southDepth = 0, northDepth = 0;
@@ -258,6 +281,19 @@ namespace CrashLandingExpansion
                     sx += s.x;
                 }
             }
+            l.length = l.size.x;
+            if (turned)
+            {
+                // A quarter turn clockwise: what was north is east, and every module turns with it.
+                l.turned = true;
+                for (int i = 0; i < l.rects.Count; i++)
+                {
+                    CellRect r = l.rects[i];
+                    l.rects[i] = new CellRect(r.minZ, l.length - 1 - r.maxX, r.Height, r.Width);
+                    l.rots[i] = l.rots[i].Rotated(RotationDirection.Clockwise);
+                }
+                l.size = new IntVec2(l.size.z, l.size.x);
+            }
             return l;
         }
     }
@@ -271,7 +307,13 @@ namespace CrashLandingExpansion
 
         public static void Land(Map map, IntVec3 center, ShipTypeDef type, List<IncidentDef> modules, string sizeLabel, Faction shipFaction, bool sendLetter)
         {
-            SectionLayout layout = SectionLayout.Make(modules);
+            Land(map, center, type, modules, sizeLabel, shipFaction, sendLetter, false);
+        }
+
+        /// <param name="turned">Lies north-south (see <see cref="SectionLayout.turned"/>).</param>
+        public static void Land(Map map, IntVec3 center, ShipTypeDef type, List<IncidentDef> modules, string sizeLabel, Faction shipFaction, bool sendLetter, bool turned)
+        {
+            SectionLayout layout = SectionLayout.Make(modules, turned);
             IntVec3 origin = new IntVec3(center.x - layout.size.x / 2, 0, center.z - layout.size.z / 2);
             bool structure = ModsConfig.OdysseyActive;
             List<Thing> lookAt = new List<Thing>();
@@ -338,14 +380,14 @@ namespace CrashLandingExpansion
             ThingDef hull = DefDatabase<ThingDef>.GetNamedSilentFail("GravshipHull");
             if (deck == null || hull == null)
                 return;
-            int x1 = layout.size.x - 1;
+            int x1 = layout.length - 1;
             List<IntVec3> cells = new List<IntVec3>();
             List<Thing> built = new List<Thing>();
             for (int x = 0; x <= x1; x++)
             {
                 for (int z = layout.corridorSouth; z <= layout.corridorNorth; z++)
                 {
-                    IntVec3 c = new IntVec3(origin.x + x, 0, origin.z + z);
+                    IntVec3 c = origin + layout.Local(x, z);
                     if (!c.InBounds(map) || !ModuleLanding.Holds(map, c))
                         continue;   // over deep water: that stretch of corridor sank
                     if (!c.GetTerrain(map).IsSubstructure)
@@ -372,7 +414,7 @@ namespace CrashLandingExpansion
             ShipStyle.Plate(cells, map);
             for (int i = 0; i < 4; i++)
             {
-                IntVec3 c = new IntVec3(origin.x + Rand.RangeInclusive(1, x1 - 1), 0, origin.z + layout.corridorSouth + Rand.RangeInclusive(1, 3));
+                IntVec3 c = origin + layout.Local(Rand.RangeInclusive(1, x1 - 1), layout.corridorSouth + Rand.RangeInclusive(1, 3));
                 if (c.InBounds(map))
                     FireUtility.TryStartFireIn(c, map, Rand.Range(0.3f, 0.8f), null);
             }

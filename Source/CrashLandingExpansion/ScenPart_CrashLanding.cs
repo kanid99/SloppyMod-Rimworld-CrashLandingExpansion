@@ -220,7 +220,8 @@ namespace CrashLandingExpansion
             // They come down in the first seconds of the game, aboard the falling bay or the whole main hull.
             IntVec3 main;
             List<IncidentDef> hull;
-            if (TryFindMainImpact(map, center, out main, out hull))
+            bool turned;
+            if (TryFindMainImpact(map, center, out main, out hull, out turned))
             {
                 SectionSkyfaller big = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(DefDatabase<ThingDef>.GetNamed("CLE_MainImpactIncoming"));
                 big.modules = hull;
@@ -228,6 +229,7 @@ namespace CrashLandingExpansion
                 big.kind = ShipStyle.Current;
                 big.carriesStart = true;
                 big.injury = injury;
+                big.turned = turned;
                 StartImpact.Load(big, crew);
                 GenSpawn.Spawn(big, main, map);
                 center = main;
@@ -252,9 +254,10 @@ namespace CrashLandingExpansion
         /// The main impact: the colonists' bay comes down inside a great piece of the ship, its other modules either
         /// side of one corridor. Smaller pieces of it are tried if the whole won't fit.
         /// </summary>
-        bool TryFindMainImpact(Map map, IntVec3 near, out IntVec3 at, out List<IncidentDef> modules)
+        bool TryFindMainImpact(Map map, IntVec3 near, out IntVec3 at, out List<IncidentDef> modules, out bool turned)
         {
             at = near;
+            turned = false;
             modules = new List<IncidentDef>();
             foreach (string name in mainImpact)
             {
@@ -268,7 +271,7 @@ namespace CrashLandingExpansion
             {
                 SectionLayout layout = SectionLayout.Make(modules);
                 IntVec3 site;
-                if (ModuleLanding.TryFindSectionSite(map, near, layout.size, out site))
+                if (ModuleLanding.TryFindSectionSite(map, near, layout.size, out site, out turned))
                 {
                     at = site;
                     return true;

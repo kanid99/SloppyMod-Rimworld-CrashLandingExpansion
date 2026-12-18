@@ -320,8 +320,14 @@ namespace CrashLandingExpansion
         /// </summary>
         static bool BestSite(Map map, IntVec3 near, IntVec2 size, int margin, float sinkShare, float blockShare, bool fogBlocks, int nearRadius, out IntVec3 result)
         {
+            int best;
+            return BestSite(map, near, size, margin, sinkShare, blockShare, fogBlocks, nearRadius, out result, out best);
+        }
+
+        static bool BestSite(Map map, IntVec3 near, IntVec2 size, int margin, float sinkShare, float blockShare, bool fogBlocks, int nearRadius, out IntVec3 result, out int best)
+        {
             result = IntVec3.Invalid;
-            int best = int.MaxValue;
+            best = int.MaxValue;
             int edge = Math.Max(size.x, size.z) / 2 + margin + 2;
             bool hasNear = near.IsValid && near.InBounds(map);
             for (int i = 0; i < 500; i++)
@@ -358,6 +364,25 @@ namespace CrashLandingExpansion
         public static bool TryFindSectionSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
         {
             return BestSite(map, near, size, 1, 0.15f, 0.025f, true, 40, out result);
+        }
+
+        /// <summary>
+        /// As above, but the section may also lie north-south (<paramref name="turned"/>) where that suits the
+        /// ground better: along a coast or valley running that way. <paramref name="size"/> is its east-west size.
+        /// </summary>
+        public static bool TryFindSectionSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result, out bool turned)
+        {
+            IntVec3 across, along = IntVec3.Invalid;
+            int scoreAcross, scoreAlong = int.MaxValue;
+            bool okAcross = BestSite(map, near, size, 1, 0.15f, 0.025f, true, 40, out across, out scoreAcross);
+            bool okAlong = false;
+            if (size.x != size.z)
+                okAlong = BestSite(map, near, new IntVec2(size.z, size.x), 1, 0.15f, 0.025f, true, 40, out along, out scoreAlong);
+            if (!okAlong)
+                scoreAlong = int.MaxValue;
+            turned = okAlong && (!okAcross || scoreAlong < scoreAcross || (scoreAlong == scoreAcross && Rand.Bool));
+            result = turned ? along : across;
+            return okAcross || okAlong;
         }
 
         public static bool TryFindSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
