@@ -1159,7 +1159,7 @@
     <size>(7,7)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,2,0)</li>
           <li>(4,0,6,0)</li>
@@ -1327,7 +1327,7 @@
     <size>(10,11)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,9,0)</li>
@@ -1667,7 +1667,7 @@
     <size>(11,9)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,4,0)</li>
           <li>(6,0,10,0)</li>
@@ -1744,7 +1744,7 @@
     <size>(7,7)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,2,0)</li>
           <li>(4,0,6,0)</li>
@@ -1797,7 +1797,7 @@
     <size>(9,9)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
@@ -1852,7 +1852,7 @@
     <size>(10,11)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,9,0)</li>
@@ -2298,7 +2298,7 @@
     <size>(9,9)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
@@ -2335,7 +2335,7 @@
     <size>(13,11)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,5,0)</li>
           <li>(7,0,12,0)</li>
@@ -2398,7 +2398,7 @@
     <size>(13,11)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,5,0)</li>
           <li>(7,0,12,0)</li>
@@ -2482,7 +2482,7 @@
     <size>(13,11)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,5,0)</li>
           <li>(7,0,12,0)</li>
@@ -2546,7 +2546,7 @@
     <size>(7,7)</size>
     <things>
       <GravshipHull>
-        <stuff>Plasteel</stuff>
+        <stuff>Steel</stuff>
         <rects>
           <li>(0,0,2,0)</li>
           <li>(4,0,6,0)</li>
