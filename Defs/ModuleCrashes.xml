@@ -55,9 +55,9 @@
         <letterLabel>CLE_TreasureVaultLabel</letterLabel>
         <letterText>CLE_TreasureVaultText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>Ship_SecurityConsole</def><chance>0.7</chance></li>
+          <li><def>Ship_SecurityConsole</def><cells><li>(5,0,2)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -82,10 +82,10 @@
         <letterLabel>CLE_AnomalyModuleLabel</letterLabel>
         <letterText>CLE_AnomalyModuleText</letterText>
         <letterDef>ThreatSmall</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>Ship_LabConsole</def><chance>0.8</chance></li>
-          <li><def>Ship_SecurityConsole</def><chance>0.5</chance></li>
+          <li><def>Ship_LabConsole</def><cells><li>(1,0,3)</li></cells></li>
+          <li><def>Ship_SecurityConsole</def><cells><li>(7,0,3)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -141,10 +141,6 @@
           </li>
         </modVariants>
         <letterDef>NeutralEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
-        <extras>
-          <li><def>ShipCapacitorSmall</def><chance>0.4</chance></li>
-        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -178,9 +174,9 @@
           </li>
         </modVariants>
         <letterDef>NeutralEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>ShipCapacitorSmall</def><count>2</count><chance>0.7</chance></li>
+          <li><def>ShipCapacitorSmall</def><chance>0.7</chance><cells><li>(8,0,2)</li><li>(8,0,5)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -205,9 +201,9 @@
         <letterLabel>CLE_CargoHoldLabel</letterLabel>
         <letterText>CLE_CargoHoldText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>ShipChunkSalvage</def><chance>0.5</chance></li>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -232,11 +228,10 @@
         <letterLabel>CLE_DiningModuleLabel</letterLabel>
         <letterText>CLE_DiningModuleText</letterText>
         <letterDef>NeutralEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>StandingLamp</def><chance>0.8</chance></li>
-          <li><def>PlantPot</def><stuff>Steel</stuff><count>2</count><chance>0.6</chance></li>
-          <li><def>TubeTelevision</def><chance>0.3</chance></li>
+          <li><def>StandingLamp</def><chance>0.8</chance><cells><li>(1,0,7)</li><li>(7,0,7)</li></cells></li>
+          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.6</chance><cells><li>(1,0,1)</li><li>(7,0,1)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -262,13 +257,13 @@
         <letterLabel>CLE_HabitatLabel</letterLabel>
         <letterText>CLE_HabitatText</letterText>
         <letterDef>ThreatSmall</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>EndTable</def><stuff>Steel</stuff><count>2</count><chance>0.8</chance></li>
-          <li><def>StandingLamp</def><chance>0.7</chance></li>
-          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.5</chance></li>
-          <li><def>Armchair</def><stuff>Cloth</stuff><chance>0.4</chance></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance></li>
+          <li><def>EndTable</def><stuff>Steel</stuff><chance>0.8</chance><cells><li>(2,0,7)</li><li>(8,0,7)</li></cells></li>
+          <li><def>StandingLamp</def><chance>0.7</chance><cells><li>(5,0,7)</li></cells></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance><cells><li>(4,0,7)</li></cells></li>
+          <li><def>Armchair</def><stuff>Cloth</stuff><chance>0.4</chance><cells><li>(5,0,4)</li></cells></li>
+          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.5</chance><cells><li>(3,0,1)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -294,11 +289,11 @@
         <letterLabel>CLE_CryptosleepBayLabel</letterLabel>
         <letterText>CLE_CryptosleepBayText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>StandingLamp</def><chance>0.5</chance></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance></li>
-          <li><def>ShipCapacitorSmall</def><chance>0.5</chance></li>
+          <li><def>StandingLamp</def><chance>0.5</chance><cells><li>(5,0,7)</li></cells></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance><cells><li>(1,0,4)</li></cells></li>
+          <li><def>ShipCapacitorSmall</def><chance>0.5</chance><cells><li>(9,0,4)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -324,9 +319,9 @@
         <letterLabel>CLE_PrisonBlockLabel</letterLabel>
         <letterText>CLE_PrisonBlockText</letterText>
         <letterDef>ThreatBig</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>Ship_SecurityConsole</def><chance>0.7</chance></li>
+          <li><def>Ship_SecurityConsole</def><cells><li>(9,0,2)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -352,10 +347,11 @@
         <letterLabel>CLE_PrisonCryptosleepLabel</letterLabel>
         <letterText>CLE_PrisonCryptosleepText</letterText>
         <letterDef>ThreatSmall</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>Ship_SecurityConsole</def><chance>0.7</chance></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.6</chance></li>
+          <li><def>StandingLamp</def><chance>0.5</chance><cells><li>(5,0,7)</li></cells></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance><cells><li>(1,0,4)</li></cells></li>
+          <li><def>ShipCapacitorSmall</def><chance>0.5</chance><cells><li>(9,0,4)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -381,10 +377,6 @@
         <letterLabel>CLE_ArmoryLabel</letterLabel>
         <letterText>CLE_ArmoryText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
-        <extras>
-          <li><def>Ship_SecurityConsole</def><chance>0.6</chance></li>
-        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -430,11 +422,11 @@
           </li>
         </modVariants>
         <letterDef>NeutralEvent</letterDef>
-        <!-- With Vanilla Gravship Expanded: the wrecked grav engine, and maybe an engineering console. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>VGE_DestroyedGravEngine</def></li>
-          <li><def>VGE_EngineeringConsole</def><chance>0.4</chance></li>
-          <li><def>VGE_SmallOxygenTank</def><chance>0.5</chance></li>
+          <li><def>VGE_DestroyedGravEngine</def><cells><li>(4,0,5)</li></cells></li>
+          <li><def>VGE_EngineeringConsole</def><chance>0.6</chance><rotation>Counterclockwise</rotation><cells><li>(1,0,3)</li></cells></li>
+          <li><def>VGE_SmallOxygenTank</def><chance>0.5</chance><cells><li>(6,0,2)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -485,8 +477,9 @@
         <letterLabel>CLE_FoodStoreLabel</letterLabel>
         <letterText>CLE_FoodStoreText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -511,9 +504,9 @@
         <letterLabel>CLE_ResourceHoldLabel</letterLabel>
         <letterText>CLE_ResourceHoldText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>ShipChunkSalvage</def><chance>0.6</chance></li>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -538,12 +531,12 @@
         <letterLabel>CLE_MedicalBayLabel</letterLabel>
         <letterText>CLE_MedicalBayText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>StandingLamp</def><chance>0.7</chance></li>
-          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.4</chance></li>
-          <li><def>Ship_LabConsole</def><chance>0.6</chance></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance></li>
+          <li><def>Ship_LabConsole</def><chance>0.6</chance><cells><li>(1,0,3)</li></cells></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance><cells><li>(7,0,3)</li></cells></li>
+          <li><def>StandingLamp</def><chance>0.7</chance><cells><li>(4,0,7)</li></cells></li>
+          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.4</chance><cells><li>(7,0,4)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -568,9 +561,6 @@
         <letterLabel>CLE_LivestockHoldLabel</letterLabel>
         <letterText>CLE_LivestockHoldText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
-        <extras>
-        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -640,10 +630,10 @@
             <letterText>CLE_PowerModuleTextSOS2</letterText>
           </li>
         </modVariants>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>VGE_GravshipCapacitor</def><count>2</count><chance>0.6</chance></li>
-          <li><def>GravcorePowerCell</def><chance>0.25</chance></li>
-          <li><def>ShipCapacitor</def><chance>0.3</chance></li>
+          <li><def>GravcorePowerCell</def><chance>0.4</chance><cells><li>(4,0,7)</li></cells></li>
+          <li><def>VGE_GravshipCapacitor</def><chance>0.6</chance><cells><li>(3,0,2)</li><li>(5,0,2)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -675,6 +665,10 @@
         </goodsCategories>
         <goodsValue>1500~3500</goodsValue>
         <goodsCount>6~12</goodsCount>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -705,6 +699,10 @@
         </goodsCategories>
         <goodsValue>1500~4000</goodsValue>
         <goodsCount>3~6</goodsCount>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -735,6 +733,10 @@
         </goodsCategories>
         <goodsValue>1200~3000</goodsValue>
         <goodsCount>4~8</goodsCount>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -765,6 +767,10 @@
         </goodsCategories>
         <goodsValue>1200~3000</goodsValue>
         <goodsCount>4~8</goodsCount>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -795,6 +801,10 @@
         </goodsCategories>
         <goodsValue>1500~3500</goodsValue>
         <goodsCount>2~4</goodsCount>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>Ship_SecurityConsole</def><cells><li>(5,0,2)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -812,7 +822,7 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.ModuleCrashExtension">
         <skyfaller>CLE_ModuleIncoming</skyfaller>
-        <prefab>CLE_Prefab_Workshop</prefab>
+        <prefab>CLE_Prefab_FabricationBay</prefab>
         <size>(11, 9)</size>
         <contents>None</contents>
         <fires>2</fires>
@@ -820,11 +830,6 @@
         <letterLabel>CLE_FabricationModuleLabel</letterLabel>
         <letterText>CLE_FabricationModuleText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <extras>
-          <li><def>FabricationBench</def></li>
-          <li><def>HiTechResearchBench</def><stuff>Steel</stuff></li>
-          <li><def>ToolCabinet</def><chance>0.5</chance></li>
-        </extras>
         <loot>
           <li><def>ComponentIndustrial</def><count>4~10</count></li>
           <li><def>ComponentSpacer</def><count>1~3</count><chance>0.6</chance></li>
@@ -846,7 +851,7 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.ModuleCrashExtension">
         <skyfaller>CLE_ModuleIncoming</skyfaller>
-        <prefab>CLE_Prefab_Workshop</prefab>
+        <prefab>CLE_Prefab_MachineShop</prefab>
         <size>(11, 9)</size>
         <contents>None</contents>
         <fires>2</fires>
@@ -854,11 +859,6 @@
         <letterLabel>CLE_ProductionModuleLabel</letterLabel>
         <letterText>CLE_ProductionModuleText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <extras>
-          <li><def>TableMachining</def></li>
-          <li><def>ElectricSmelter</def></li>
-          <li><def>ToolCabinet</def><chance>0.5</chance></li>
-        </extras>
         <loot>
           <li><def>Steel</def><count>40~120</count><chance>0.6</chance></li>
           <li><def>ComponentIndustrial</def><count>2~5</count></li>
@@ -880,7 +880,7 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.ModuleCrashExtension">
         <skyfaller>CLE_ModuleIncoming</skyfaller>
-        <prefab>CLE_Prefab_Workshop</prefab>
+        <prefab>CLE_Prefab_Galley</prefab>
         <size>(11, 9)</size>
         <contents>None</contents>
         <fires>2</fires>
@@ -888,10 +888,6 @@
         <letterLabel>CLE_GalleyLabel</letterLabel>
         <letterText>CLE_GalleyText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <extras>
-          <li><def>NutrientPasteDispenser</def></li>
-          <li><def>Hopper</def><count>2</count></li>
-        </extras>
         <loot>
           <li><def>MealNutrientPaste</def><count>20~60</count></li>
           <li><def>RawRice</def><count>40~120</count><chance>0.6</chance></li>
@@ -913,7 +909,7 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.ModuleCrashExtension">
         <skyfaller>CLE_ModuleIncoming</skyfaller>
-        <prefab>CLE_Prefab_TreasureVault</prefab>
+        <prefab>CLE_Prefab_AICoreVault</prefab>
         <size>(7, 7)</size>
         <contents>None</contents>
         <fires>2</fires>
@@ -921,14 +917,16 @@
         <letterLabel>CLE_AICoreLabel</letterLabel>
         <letterText>CLE_AICoreText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <extras>
-          <li><def>Ship_ComputerCore</def><chance>0.8</chance></li>
-          <li><def>VGE_FlightComputer</def><chance>0.8</chance></li>
-        </extras>
         <loot>
           <li><def>AIPersonaCore</def><count>1</count></li>
           <li><def>ComponentSpacer</def><count>1~3</count></li>
         </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>Ship_ComputerCore</def><cells><li>(3,0,4)</li></cells></li>
+          <li><def>VGE_FlightComputer</def><cells><li>(2,0,5)</li><li>(4,0,5)</li></cells></li>
+          <li><def>Ship_SecurityConsole</def><cells><li>(5,0,2)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -959,6 +957,10 @@
         </goodsCategories>
         <goodsValue>400~1000</goodsValue>
         <goodsCount>3~6</goodsCount>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -988,11 +990,11 @@
         <letterLabel>CLE_ColonyBayLabel</letterLabel>
         <letterText>CLE_ColonyBayText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>StandingLamp</def><chance>0.5</chance></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance></li>
-          <li><def>ShipCapacitorSmall</def><chance>0.5</chance></li>
+          <li><def>StandingLamp</def><chance>0.5</chance><cells><li>(5,0,7)</li></cells></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance><cells><li>(1,0,4)</li></cells></li>
+          <li><def>ShipCapacitorSmall</def><chance>0.5</chance><cells><li>(9,0,4)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -1021,10 +1023,6 @@
         <letterLabel>CLE_EnemyArmoryLabel</letterLabel>
         <letterText>CLE_EnemyArmoryText</letterText>
         <letterDef>ThreatBig</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
-        <extras>
-          <li><def>Ship_SecurityConsole</def><chance>0.6</chance></li>
-        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -1092,13 +1090,13 @@
         <letterLabel>CLE_EnemyBarracksLabel</letterLabel>
         <letterText>CLE_EnemyBarracksText</letterText>
         <letterDef>ThreatBig</letterDef>
-        <!-- Fittings: core furniture always; Save Our Ship 2's parts only when it is active. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>EndTable</def><stuff>Steel</stuff><count>2</count><chance>0.8</chance></li>
-          <li><def>StandingLamp</def><chance>0.7</chance></li>
-          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.5</chance></li>
-          <li><def>Armchair</def><stuff>Cloth</stuff><chance>0.4</chance></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance></li>
+          <li><def>EndTable</def><stuff>Steel</stuff><chance>0.8</chance><cells><li>(2,0,7)</li><li>(8,0,7)</li></cells></li>
+          <li><def>StandingLamp</def><chance>0.7</chance><cells><li>(5,0,7)</li></cells></li>
+          <li><def>Ship_LifeSupport_Small</def><chance>0.5</chance><cells><li>(4,0,7)</li></cells></li>
+          <li><def>Armchair</def><stuff>Cloth</stuff><chance>0.4</chance><cells><li>(5,0,4)</li></cells></li>
+          <li><def>PlantPot</def><stuff>Steel</stuff><chance>0.5</chance><cells><li>(3,0,1)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
@@ -1133,17 +1131,17 @@
           </li>
         </modVariants>
         <letterDef>ThreatBig</letterDef>
-        <!-- With Vanilla Gravship Expanded: the wrecked grav engine, and maybe an engineering console. -->
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
         <extras>
-          <li><def>VGE_DestroyedGravEngine</def></li>
-          <li><def>VGE_EngineeringConsole</def><chance>0.4</chance></li>
-          <li><def>VGE_SmallOxygenTank</def><chance>0.5</chance></li>
+          <li><def>VGE_DestroyedGravEngine</def><cells><li>(4,0,5)</li></cells></li>
+          <li><def>VGE_EngineeringConsole</def><chance>0.6</chance><rotation>Counterclockwise</rotation><cells><li>(1,0,3)</li></cells></li>
+          <li><def>VGE_SmallOxygenTank</def><chance>0.5</chance><cells><li>(6,0,2)</li></cells></li>
         </extras>
       </li>
     </modExtensions>
   </IncidentDef>
 
-  <!-- The structures, used only with Odyssey (the module's prefab is looked up by name). Rects are (minX, minZ, maxX, maxZ). -->
+  <!-- A ship's strongroom: shelving along the back; the security console by the door in Save Our Ship 2's ships. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_TreasureVault</defName>
     <size>(7,7)</size>
@@ -1153,15 +1151,31 @@
         <rects>
           <li>(0,0,2,0)</li>
           <li>(4,0,6,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(6,1,6,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(6,2,6,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(6,3,6,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(6,4,6,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(6,5,6,5)</li>
           <li>(0,6,6,6)</li>
-          <li>(0,1,0,5)</li>
-          <li>(6,1,6,5)</li>
         </rects>
       </GravshipHull>
       <Door>
         <stuff>Plasteel</stuff>
         <position>(3,0,0)</position>
       </Door>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(1,0,5)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(4,0,5)</position>
+      </Shelf>
     </things>
     <terrain>
       <Substructure>
@@ -1172,6 +1186,7 @@
     </terrain>
   </PrefabDef>
 
+  <!-- A containment lab: bare deck for what it held; in Save Our Ship 2's ships, its lab and security consoles either side. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_ContainmentModule</defName>
     <size>(9,7)</size>
@@ -1181,9 +1196,17 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
           <li>(0,6,8,6)</li>
-          <li>(0,1,0,5)</li>
-          <li>(8,1,8,5)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1200,7 +1223,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Open at the front, so the vehicles can drive out. -->
+  <!-- Open at the front, so the vehicles can drive out; tool cabinets in the back corners. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_VehicleBay</defName>
     <size>(11,9)</size>
@@ -1208,11 +1231,31 @@
       <GravshipHull>
         <stuff>Steel</stuff>
         <rects>
+          <li>(0,0,0,0)</li>
+          <li>(10,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
           <li>(0,8,10,8)</li>
-          <li>(0,0,0,7)</li>
-          <li>(10,0,10,7)</li>
         </rects>
       </GravshipHull>
+      <ToolCabinet>
+        <position>(1,0,7)</position>
+      </ToolCabinet>
+      <ToolCabinet>
+        <position>(8,0,7)</position>
+      </ToolCabinet>
     </things>
     <terrain>
       <Substructure>
@@ -1223,7 +1266,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Two large chemfuel tanks either side of a walkway from the door. -->
+  <!-- Two large chemfuel tanks either side of a walkway. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_FuelModule</defName>
     <size>(9,7)</size>
@@ -1233,9 +1276,17 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
           <li>(0,6,8,6)</li>
-          <li>(0,1,0,5)</li>
-          <li>(8,1,8,5)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1243,10 +1294,10 @@
         <position>(4,0,0)</position>
       </Door>
       <LargeChemfuelTank>
-        <positions>
-          <li>(2,0,3)</li>
-          <li>(6,0,3)</li>
-        </positions>
+        <position>(2,0,3)</position>
+      </LargeChemfuelTank>
+      <LargeChemfuelTank>
+        <position>(6,0,3)</position>
       </LargeChemfuelTank>
     </things>
     <terrain>
@@ -1258,7 +1309,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Crash Landing's reactor (6x7) in a hull room, with a walkway from the door. -->
+  <!-- Crash Landing's reactor (6x7) in a hull room, with a walkway round it; Save Our Ship 2's capacitors along the starboard wall in its ships. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_ReactorRoom</defName>
     <size>(10,11)</size>
@@ -1268,9 +1319,25 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,9,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(9,1,9,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(9,2,9,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(9,3,9,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(9,4,9,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(9,5,9,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(9,6,9,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(9,7,9,7)</li>
+          <li>(0,8,0,8)</li>
+          <li>(9,8,9,8)</li>
+          <li>(0,9,0,9)</li>
+          <li>(9,9,9,9)</li>
           <li>(0,10,9,10)</li>
-          <li>(0,1,0,9)</li>
-          <li>(9,1,9,9)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1290,7 +1357,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Three rows of shelves, with walkways between them and down the right side. -->
+  <!-- Rows of shelving, an aisle down the right; in Save Our Ship 2's ships a crate of salvage by the door. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_CargoHold</defName>
     <size>(9,9)</size>
@@ -1300,9 +1367,21 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(8,6,8,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(8,7,8,7)</li>
           <li>(0,8,8,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(8,1,8,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1311,17 +1390,39 @@
       </Door>
       <Shelf>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(1,0,7)</li>
-          <li>(3,0,7)</li>
-          <li>(5,0,7)</li>
-          <li>(1,0,5)</li>
-          <li>(3,0,5)</li>
-          <li>(5,0,5)</li>
-          <li>(1,0,3)</li>
-          <li>(3,0,3)</li>
-          <li>(5,0,3)</li>
-        </positions>
+        <position>(1,0,7)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(3,0,7)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(5,0,7)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(1,0,5)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(3,0,5)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(5,0,5)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(1,0,3)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(3,0,3)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(5,0,3)</position>
       </Shelf>
     </things>
     <terrain>
@@ -1333,7 +1434,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- A mess hall: a stove against the back wall, two long tables and eight chairs. -->
+  <!-- A mess hall: the stove against the back wall, one long table with four chairs either side, lamps and plants in the corners. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_DiningModule</defName>
     <size>(9,9)</size>
@@ -1343,9 +1444,21 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(8,6,8,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(8,7,8,7)</li>
           <li>(0,8,8,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(8,1,8,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1357,29 +1470,44 @@
       </ElectricStove>
       <Table2x4c>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(2,0,3)</li>
-          <li>(5,0,3)</li>
-        </positions>
+        <position>(4,0,4)</position>
+        <relativeRotation>Clockwise</relativeRotation>
       </Table2x4c>
       <DiningChair>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(2,0,1)</li>
-          <li>(3,0,1)</li>
-          <li>(5,0,1)</li>
-          <li>(6,0,1)</li>
-        </positions>
+        <position>(3,0,5)</position>
+        <relativeRotation>Opposite</relativeRotation>
       </DiningChair>
       <DiningChair>
         <stuff>Steel</stuff>
+        <position>(3,0,2)</position>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(4,0,5)</position>
         <relativeRotation>Opposite</relativeRotation>
-        <positions>
-          <li>(2,0,6)</li>
-          <li>(3,0,6)</li>
-          <li>(5,0,6)</li>
-          <li>(6,0,6)</li>
-        </positions>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(4,0,2)</position>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(5,0,5)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(5,0,2)</position>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,5)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(6,0,2)</position>
       </DiningChair>
     </things>
     <terrain>
@@ -1391,7 +1519,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Crew quarters: six bunks along the back wall, two dressers by the door. -->
+  <!-- Crew quarters: four beds along the back wall with end tables between, dressers by the door, a lamp and an armchair. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_Habitat</defName>
     <size>(11,9)</size>
@@ -1401,9 +1529,21 @@
         <rects>
           <li>(0,0,4,0)</li>
           <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
           <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1412,21 +1552,27 @@
       </Door>
       <Bed>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(1,0,6)</li>
-          <li>(2,0,6)</li>
-          <li>(4,0,6)</li>
-          <li>(6,0,6)</li>
-          <li>(8,0,6)</li>
-          <li>(9,0,6)</li>
-        </positions>
+        <position>(1,0,6)</position>
+      </Bed>
+      <Bed>
+        <stuff>Steel</stuff>
+        <position>(3,0,6)</position>
+      </Bed>
+      <Bed>
+        <stuff>Steel</stuff>
+        <position>(7,0,6)</position>
+      </Bed>
+      <Bed>
+        <stuff>Steel</stuff>
+        <position>(9,0,6)</position>
       </Bed>
       <Dresser>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(1,0,1)</li>
-          <li>(8,0,1)</li>
-        </positions>
+        <position>(1,0,1)</position>
+      </Dresser>
+      <Dresser>
+        <stuff>Steel</stuff>
+        <position>(8,0,1)</position>
       </Dresser>
     </things>
     <terrain>
@@ -1438,7 +1584,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- A cryptosleep bay: two rows of four caskets either side of a central aisle. -->
+  <!-- A cryptosleep bay: two rows of four caskets, each with room to stand at its side, an aisle up the middle from the door. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_CryptosleepBay</defName>
     <size>(11,9)</size>
@@ -1448,9 +1594,21 @@
         <rects>
           <li>(0,0,4,0)</li>
           <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
           <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1458,16 +1616,28 @@
         <position>(5,0,0)</position>
       </Door>
       <CryptosleepCasket>
-        <positions>
-          <li>(1,0,6)</li>
-          <li>(3,0,6)</li>
-          <li>(7,0,6)</li>
-          <li>(9,0,6)</li>
-          <li>(1,0,2)</li>
-          <li>(3,0,2)</li>
-          <li>(7,0,2)</li>
-          <li>(9,0,2)</li>
-        </positions>
+        <position>(1,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(1,0,2)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(3,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(3,0,2)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(6,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(6,0,2)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(8,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(8,0,2)</position>
       </CryptosleepCasket>
     </things>
     <terrain>
@@ -1479,7 +1649,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- A cell block: three cells along the back behind a cell wall, with a corridor to the door. -->
+  <!-- A cell block: three cells along the back behind a cell wall, with a guard corridor to the door; the security console in the corridor in Save Our Ship 2's ships. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_PrisonBlock</defName>
     <size>(11,9)</size>
@@ -1489,40 +1659,62 @@
         <rects>
           <li>(0,0,4,0)</li>
           <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(2,4,4,4)</li>
+          <li>(6,4,8,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(3,5,3,5)</li>
+          <li>(7,5,7,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(3,6,3,6)</li>
+          <li>(7,6,7,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(3,7,3,7)</li>
+          <li>(7,7,7,7)</li>
+          <li>(10,7,10,7)</li>
           <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
         </rects>
       </GravshipHull>
       <Door>
         <stuff>Plasteel</stuff>
         <position>(5,0,0)</position>
       </Door>
-      <GravshipHull>
-        <stuff>Plasteel</stuff>
-        <rects>
-          <li>(2,4,4,4)</li>
-          <li>(6,4,8,4)</li>
-          <li>(3,5,3,7)</li>
-          <li>(7,5,7,7)</li>
-        </rects>
-      </GravshipHull>
       <Door>
         <stuff>Plasteel</stuff>
-        <positions>
-          <li>(1,0,4)</li>
-          <li>(5,0,4)</li>
-          <li>(9,0,4)</li>
-        </positions>
+        <position>(1,0,4)</position>
+      </Door>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(5,0,4)</position>
+      </Door>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(9,0,4)</position>
       </Door>
       <Bed>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(2,0,6)</li>
-          <li>(4,0,6)</li>
-          <li>(6,0,6)</li>
-          <li>(8,0,6)</li>
-        </positions>
+        <position>(2,0,6)</position>
+      </Bed>
+      <Bed>
+        <stuff>Steel</stuff>
+        <position>(4,0,6)</position>
+      </Bed>
+      <Bed>
+        <stuff>Steel</stuff>
+        <position>(6,0,6)</position>
+      </Bed>
+      <Bed>
+        <stuff>Steel</stuff>
+        <position>(8,0,6)</position>
       </Bed>
     </things>
     <terrain>
@@ -1534,7 +1726,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- An armory: four weapon shelves. -->
+  <!-- Weapon racks either side of a walkway. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_Armory</defName>
     <size>(7,7)</size>
@@ -1544,9 +1736,17 @@
         <rects>
           <li>(0,0,2,0)</li>
           <li>(4,0,6,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(6,1,6,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(6,2,6,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(6,3,6,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(6,4,6,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(6,5,6,5)</li>
           <li>(0,6,6,6)</li>
-          <li>(0,1,0,5)</li>
-          <li>(6,1,6,5)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1555,12 +1755,19 @@
       </Door>
       <Shelf>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(1,0,5)</li>
-          <li>(4,0,5)</li>
-          <li>(1,0,3)</li>
-          <li>(4,0,3)</li>
-        </positions>
+        <position>(1,0,5)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(4,0,5)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(1,0,3)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(4,0,3)</position>
       </Shelf>
     </things>
     <terrain>
@@ -1572,7 +1779,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- An engine section: two large thrusters set into the back wall, two fuel tanks either side of the walkway. -->
+  <!-- The engine room: two thrusters set through the back wall, fuel tanks either side; with Vanilla Gravship Expanded, the wrecked grav engine in the middle, the engineering console and an oxygen tank. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_EngineSection</defName>
     <size>(9,9)</size>
@@ -1582,11 +1789,23 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
-          <li>(0,1,0,8)</li>
-          <li>(8,1,8,8)</li>
-          <li>(1,8,1,8)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(8,6,8,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(8,7,8,7)</li>
+          <li>(0,8,1,8)</li>
           <li>(4,8,4,8)</li>
-          <li>(7,8,7,8)</li>
+          <li>(7,8,8,8)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1594,16 +1813,16 @@
         <position>(4,0,0)</position>
       </Door>
       <LargeThruster>
-        <positions>
-          <li>(2,0,7)</li>
-          <li>(5,0,7)</li>
-        </positions>
+        <position>(2,0,7)</position>
+      </LargeThruster>
+      <LargeThruster>
+        <position>(5,0,7)</position>
       </LargeThruster>
       <ChemfuelTank>
-        <positions>
-          <li>(1,0,2)</li>
-          <li>(6,0,2)</li>
-        </positions>
+        <position>(1,0,5)</position>
+      </ChemfuelTank>
+      <ChemfuelTank>
+        <position>(6,0,5)</position>
       </ChemfuelTank>
     </things>
     <terrain>
@@ -1615,7 +1834,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Save Our Ship 2's fission reactor (5x5) in the same room. -->
+  <!-- Save Our Ship 2's reactor in a hull room, with a walkway round it; Save Our Ship 2's capacitors along the starboard wall in its ships. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
     <defName>CLE_Prefab_ReactorRoom_SOS2</defName>
     <size>(10,11)</size>
@@ -1625,9 +1844,25 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,9,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(9,1,9,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(9,2,9,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(9,3,9,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(9,4,9,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(9,5,9,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(9,6,9,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(9,7,9,7)</li>
+          <li>(0,8,0,8)</li>
+          <li>(9,8,9,8)</li>
+          <li>(0,9,0,9)</li>
+          <li>(9,9,9,9)</li>
           <li>(0,10,9,10)</li>
-          <li>(0,1,0,9)</li>
-          <li>(9,1,9,9)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1737,7 +1972,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Sickbay: four hospital beds along the back wall with vitals monitors between them, a medicine shelf. -->
+  <!-- An infirmary: four beds along the back, each with a vitals monitor, shelves of supplies by the door; Save Our Ship 2's lab console and life support in its ships. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_MedicalBay</defName>
     <size>(9,9)</size>
@@ -1747,9 +1982,21 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(8,6,8,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(8,7,8,7)</li>
           <li>(0,8,8,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(8,1,8,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1758,22 +2005,33 @@
       </Door>
       <HospitalBed>
         <stuff>Steel</stuff>
-        <positions>
-          <li>(1,0,6)</li>
-          <li>(3,0,6)</li>
-          <li>(5,0,6)</li>
-          <li>(7,0,6)</li>
-        </positions>
+        <position>(1,0,6)</position>
+      </HospitalBed>
+      <HospitalBed>
+        <stuff>Steel</stuff>
+        <position>(3,0,6)</position>
+      </HospitalBed>
+      <HospitalBed>
+        <stuff>Steel</stuff>
+        <position>(5,0,6)</position>
+      </HospitalBed>
+      <HospitalBed>
+        <stuff>Steel</stuff>
+        <position>(7,0,6)</position>
       </HospitalBed>
       <VitalsMonitor>
-        <positions>
-          <li>(2,0,7)</li>
-          <li>(6,0,7)</li>
-        </positions>
+        <position>(2,0,7)</position>
+      </VitalsMonitor>
+      <VitalsMonitor>
+        <position>(6,0,7)</position>
       </VitalsMonitor>
       <Shelf>
         <stuff>Steel</stuff>
         <position>(1,0,1)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(6,0,1)</position>
       </Shelf>
     </things>
     <terrain>
@@ -1785,7 +2043,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Livestock hold: an open hull room. -->
+  <!-- Livestock hold: an open pen, animal beds along the back wall. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_LivestockHold</defName>
     <size>(11,9)</size>
@@ -1795,15 +2053,43 @@
         <rects>
           <li>(0,0,4,0)</li>
           <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
           <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
         </rects>
       </GravshipHull>
       <Door>
         <stuff>Steel</stuff>
         <position>(5,0,0)</position>
       </Door>
+      <AnimalBed>
+        <stuff>Cloth</stuff>
+        <position>(2,0,7)</position>
+      </AnimalBed>
+      <AnimalBed>
+        <stuff>Cloth</stuff>
+        <position>(4,0,7)</position>
+      </AnimalBed>
+      <AnimalBed>
+        <stuff>Cloth</stuff>
+        <position>(6,0,7)</position>
+      </AnimalBed>
+      <AnimalBed>
+        <stuff>Cloth</stuff>
+        <position>(8,0,7)</position>
+      </AnimalBed>
     </things>
     <terrain>
       <Substructure>
@@ -1814,7 +2100,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- A power module: banks of batteries either side of the walkway, along the back wall. -->
+  <!-- Banks of batteries either side of the walkway; with Vanilla Gravship Expanded, gravship capacitors by the door and a gravcore power cell between the banks. -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>CLE_Prefab_PowerModule</defName>
     <size>(9,9)</size>
@@ -1824,9 +2110,21 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(8,6,8,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(8,7,8,7)</li>
           <li>(0,8,8,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(8,1,8,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1834,18 +2132,34 @@
         <position>(4,0,0)</position>
       </Door>
       <Battery>
-        <positions>
-          <li>(1,0,6)</li>
-          <li>(2,0,6)</li>
-          <li>(3,0,6)</li>
-          <li>(5,0,6)</li>
-          <li>(6,0,6)</li>
-          <li>(7,0,6)</li>
-          <li>(1,0,3)</li>
-          <li>(2,0,3)</li>
-          <li>(6,0,3)</li>
-          <li>(7,0,3)</li>
-        </positions>
+        <position>(1,0,6)</position>
+      </Battery>
+      <Battery>
+        <position>(2,0,6)</position>
+      </Battery>
+      <Battery>
+        <position>(3,0,6)</position>
+      </Battery>
+      <Battery>
+        <position>(5,0,6)</position>
+      </Battery>
+      <Battery>
+        <position>(6,0,6)</position>
+      </Battery>
+      <Battery>
+        <position>(7,0,6)</position>
+      </Battery>
+      <Battery>
+        <position>(1,0,3)</position>
+      </Battery>
+      <Battery>
+        <position>(2,0,3)</position>
+      </Battery>
+      <Battery>
+        <position>(6,0,3)</position>
+      </Battery>
+      <Battery>
+        <position>(7,0,3)</position>
       </Battery>
     </things>
     <terrain>
@@ -1857,7 +2171,7 @@
     </terrain>
   </PrefabDef>
 
-  <!-- Save Our Ship 2's capacitors in the same banks. -->
+  <!-- Banks of batteries either side of the walkway (Save Our Ship 2's capacitors). -->
   <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey,kentington.saveourship2">
     <defName>CLE_Prefab_PowerModule_SOS2</defName>
     <size>(9,9)</size>
@@ -1867,9 +2181,21 @@
         <rects>
           <li>(0,0,3,0)</li>
           <li>(5,0,8,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(8,1,8,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(8,2,8,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(8,3,8,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(8,4,8,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(8,5,8,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(8,6,8,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(8,7,8,7)</li>
           <li>(0,8,8,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(8,1,8,7)</li>
         </rects>
       </GravshipHull>
       <Door>
@@ -1877,18 +2203,34 @@
         <position>(4,0,0)</position>
       </Door>
       <ShipCapacitorSmall>
-        <positions>
-          <li>(1,0,6)</li>
-          <li>(2,0,6)</li>
-          <li>(3,0,6)</li>
-          <li>(5,0,6)</li>
-          <li>(6,0,6)</li>
-          <li>(7,0,6)</li>
-          <li>(1,0,3)</li>
-          <li>(2,0,3)</li>
-          <li>(6,0,3)</li>
-          <li>(7,0,3)</li>
-        </positions>
+        <position>(1,0,6)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(2,0,6)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(3,0,6)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(5,0,6)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(6,0,6)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(7,0,6)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(1,0,3)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(2,0,3)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(6,0,3)</position>
+      </ShipCapacitorSmall>
+      <ShipCapacitorSmall>
+        <position>(7,0,3)</position>
       </ShipCapacitorSmall>
     </things>
     <terrain>
@@ -1970,35 +2312,6 @@
       <Substructure>
         <rects>
           <li>(0,0,8,8)</li>
-        </rects>
-      </Substructure>
-    </terrain>
-  </PrefabDef>
-
-  <!-- A plain working deck for built-in benches: the benches go in as extras, where they fit. -->
-  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
-    <defName>CLE_Prefab_Workshop</defName>
-    <size>(11,9)</size>
-    <things>
-      <GravshipHull>
-        <stuff>Steel</stuff>
-        <rects>
-          <li>(0,0,4,0)</li>
-          <li>(6,0,10,0)</li>
-          <li>(0,8,10,8)</li>
-          <li>(0,1,0,7)</li>
-          <li>(10,1,10,7)</li>
-        </rects>
-      </GravshipHull>
-      <Door>
-        <stuff>Steel</stuff>
-        <position>(5,0,0)</position>
-      </Door>
-    </things>
-    <terrain>
-      <Substructure>
-        <rects>
-          <li>(0,0,10,8)</li>
         </rects>
       </Substructure>
     </terrain>
@@ -2210,6 +2523,222 @@
       <Substructure>
         <rects>
           <li>(0,0,12,10)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- The armoured housing of the ship's AI: the ship's computer at the back (Save Our Ship 2's core, or Vanilla Gravship Expanded's flight computers), the persona core set down before it. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_AICoreVault</defName>
+    <size>(7,7)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Plasteel</stuff>
+        <rects>
+          <li>(0,0,2,0)</li>
+          <li>(4,0,6,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(6,1,6,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(6,2,6,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(6,3,6,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(6,4,6,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(6,5,6,5)</li>
+          <li>(0,6,6,6)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Plasteel</stuff>
+        <position>(3,0,0)</position>
+      </Door>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,6,6)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- The fabrication bay: the fabrication bench against the back wall, the hi-tech research bench along the port wall, a tool cabinet between. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_FabricationBay</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
+          <li>(0,8,10,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <FabricationBench>
+        <position>(7,0,6)</position>
+      </FabricationBench>
+      <HiTechResearchBench>
+        <stuff>Steel</stuff>
+        <position>(2,0,3)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </HiTechResearchBench>
+      <ToolCabinet>
+        <position>(3,0,7)</position>
+      </ToolCabinet>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- The machine shop: machining table and smelter against the back wall, a tool cabinet between, shelves by the door. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_MachineShop</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
+          <li>(0,8,10,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <TableMachining>
+        <position>(2,0,7)</position>
+      </TableMachining>
+      <ElectricSmelter>
+        <position>(8,0,7)</position>
+      </ElectricSmelter>
+      <ToolCabinet>
+        <position>(5,0,7)</position>
+      </ToolCabinet>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(1,0,1)</position>
+      </Shelf>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(8,0,1)</position>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- The galley: the nutrient paste dispenser against the back wall with a hopper either side, a table and shelves. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Galley</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
+          <li>(0,8,10,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <NutrientPasteDispenser>
+        <position>(5,0,6)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </NutrientPasteDispenser>
+      <Hopper>
+        <position>(3,0,6)</position>
+      </Hopper>
+      <Hopper>
+        <position>(7,0,6)</position>
+      </Hopper>
+      <Table2x2c>
+        <stuff>Steel</stuff>
+        <position>(1,0,2)</position>
+      </Table2x2c>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(3,0,2)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </DiningChair>
+      <DiningChair>
+        <stuff>Steel</stuff>
+        <position>(3,0,3)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </DiningChair>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(8,0,1)</position>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
         </rects>
       </Substructure>
     </terrain>

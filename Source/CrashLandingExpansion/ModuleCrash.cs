@@ -104,12 +104,21 @@ namespace CrashLandingExpansion
         public float chance = 1f;
     }
 
+    /// <summary>
+    /// A fitting that depends on another mod or on the ship (Save Our Ship 2's life support, Vanilla Gravship
+    /// Expanded's consoles). With <see cref="cells"/> it has a set place in the module's layout, in the layout's
+    /// own coordinates and facing (turned with the module): one there per cell, each at its chance, only where
+    /// it fits; when several are listed for the same cell, the first that is placed takes it. Without cells it
+    /// goes wherever it fits.
+    /// </summary>
     public class ModuleExtra
     {
         public string def;
         public string stuff;
         public int count = 1;
         public float chance = 1f;
+        public List<IntVec3> cells;
+        public RotationDirection rotation = RotationDirection.None;
     }
 
     /// <summary>Drops one module: finds room for its structure near where the crash is happening and sends it down.</summary>
@@ -317,7 +326,7 @@ namespace CrashLandingExpansion
 
             // Fittings go in before the people and cargo, so nothing is set down underneath them.
             if (ext.extras != null && prefab != null)
-                PlaceExtras(map, ext.extras, deck);
+                PlaceExtras(map, ext.extras, deck, prefab, center, rot);
 
             List<IntVec3> floor = deck.FindAll(delegate (IntVec3 c) { return c.Standable(map) && c.GetEdifice(map) == null; });
             if (floor.Count == 0)
@@ -462,23 +471,54 @@ namespace CrashLandingExpansion
             return true;
         }
 
-        static void PlaceExtras(Map map, List<ModuleExtra> extras, List<IntVec3> deck)
+        static void PlaceExtras(Map map, List<ModuleExtra> extras, List<IntVec3> deck, PrefabDef prefab, IntVec3 center, Rot4 rot)
         {
+            Rot4 moduleRot = PrefabUtility.ValidateRotation(prefab, rot);
+            IntVec3 root = PrefabUtility.GetRoot(prefab, center, moduleRot);
+            HashSet<IntVec3> onDeck = new HashSet<IntVec3>(deck);
             foreach (ModuleExtra x in extras)
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(x.def);
-                if (def == null || !FitsShip(def) || !Rand.Chance(x.chance))
+                if (def == null || !FitsShip(def))
                     continue;
                 ThingDef stuff = x.stuff.NullOrEmpty() ? null : DefDatabase<ThingDef>.GetNamedSilentFail(x.stuff);
                 if (def.MadeFromStuff && stuff == null)
                     stuff = GenStuff.DefaultStuffFor(def);
+                if (x.cells != null)
+                {
+                    // Its place in the layout, turned with the module.
+                    Rot4 thingRot = def.rotatable ? moduleRot.Rotated(x.rotation) : Rot4.North;
+                    foreach (IntVec3 local in x.cells)
+                    {
+                        if (!Rand.Chance(x.chance))
+                            continue;
+                        IntVec3 at = root + PrefabUtility.GetAdjustedThingLocalPosition(def, moduleRot, local);
+                        bool clear = at.InBounds(map);
+                        if (clear)
+                        {
+                            foreach (IntVec3 o in GenAdj.OccupiedRect(at, thingRot, def.size))
+                            {
+                                if (!o.InBounds(map) || !onDeck.Contains(o) || o.GetEdifice(map) != null)
+                                {
+                                    clear = false;
+                                    break;
+                                }
+                            }
+                        }
+                        if (clear)
+                            SpawnExtra(def, stuff, at, thingRot, map);
+                    }
+                    continue;
+                }
+                if (!Rand.Chance(x.chance))
+                    continue;
                 for (int n = 0; n < x.count; n++)
                 {
                     foreach (IntVec3 c in deck.InRandomOrder())
                     {
-                        Rot4 rot = def.rotatable ? Rot4.Random : Rot4.North;
+                        Rot4 anyRot = def.rotatable ? Rot4.Random : Rot4.North;
                         bool clear = true;
-                        foreach (IntVec3 o in GenAdj.OccupiedRect(c, rot, def.size))
+                        foreach (IntVec3 o in GenAdj.OccupiedRect(c, anyRot, def.size))
                         {
                             if (!deck.Contains(o) || !o.Standable(map) || o.GetEdifice(map) != null)
                             {
@@ -488,21 +528,26 @@ namespace CrashLandingExpansion
                         }
                         if (!clear)
                             continue;
-                        // Gravship stations now and then come down as Vanilla Gravship Expanded's wrecked versions.
-                        ThingDef wreck = WreckOf(def);
-                        if (wreck != null && Rand.Chance(0.35f) && GenSpawn.CanSpawnAt(wreck, c, map, wreck.rotatable ? rot : Rot4.North))
-                        {
-                            GenSpawn.Spawn(ThingMaker.MakeThing(wreck), c, map, wreck.rotatable ? rot : Rot4.North);
-                            break;
-                        }
-                        Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuff : null);
-                        if (t.def.useHitPoints)
-                            t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.4f, 0.9f)));
-                        GenSpawn.Spawn(t, c, map, rot);
+                        SpawnExtra(def, stuff, c, anyRot, map);
                         break;
                     }
                 }
             }
+        }
+
+        static void SpawnExtra(ThingDef def, ThingDef stuff, IntVec3 c, Rot4 rot, Map map)
+        {
+            // Gravship stations now and then come down as Vanilla Gravship Expanded's wrecked versions.
+            ThingDef wreck = WreckOf(def);
+            if (wreck != null && Rand.Chance(0.35f) && GenSpawn.CanSpawnAt(wreck, c, map, wreck.rotatable ? rot : Rot4.North))
+            {
+                GenSpawn.Spawn(ThingMaker.MakeThing(wreck), c, map, wreck.rotatable ? rot : Rot4.North);
+                return;
+            }
+            Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? stuff : null);
+            if (t.def.useHitPoints)
+                t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.4f, 0.9f)));
+            GenSpawn.Spawn(t, c, map, rot);
         }
 
         /// <summary>
