@@ -9,7 +9,8 @@ Sources (Source/Art/source/, painted with Gemini from the game's casket art; see
   WreckedShipCasket_east_gemini.png  the same pod lying sideways
 Each view is cut out of its background (flood fill from the edges, then grown back over the casket's own black
 outline), scaled into 128x256 (or 256x128 sideways) with premultiplied alpha, and written as a Graphic_Multi
-set. A view with no painting of its own is made from another: south is north turned round, east is north
+set. A view with no painting of its own is made from another: south is north turned round (Save Our Ship 2's
+pod: window moved to the head, vent kept at the foot, as its own art does), east is north
 turned a quarter, west is east mirrored. Also writes a glow layer for each (the vanilla casket's amber screen
 glyphs, the Save Our Ship 2 pod's red light) that the game flickers. Needs Pillow and numpy.
 """
@@ -140,6 +141,19 @@ def sheet_cells(path, cols, rows):
             for r in range(len(rows) - 1)]
 
 
+def pod_south(north):
+    """Save Our Ship 2's pod from the south: its vent stays at the foot and the window moves up to the head, with
+    the light on the other side (as in its own art), so the window band is swapped with the plain band above it
+    and the view mirrored."""
+    img = north.copy()
+    win, plain, x0, x1 = (110, 168), (40, 98), 14, north.width - 14   # inside the pod's edges, which stay put
+    a = north.crop((x0, win[0], x1, win[1]))
+    b = north.crop((x0, plain[0], x1, plain[1]))
+    img.paste(a, (x0, plain[0]))
+    img.paste(b, (x0, win[0]))
+    return img.transpose(Image.FLIP_LEFT_RIGHT)
+
+
 def save_set(name, views, glow):
     """views: north, and optionally south and east. Writes the set and its glow set."""
     north = views["north"]
@@ -163,7 +177,8 @@ def main():
         save_set(name, {"east": sideways(e, is_dark_brown_bg, 3), "south": upright(s_, is_dark_brown_bg, 3),
                         "north": upright(n, is_dark_brown_bg, 3)}, glow_screen)
     # Save Our Ship 2's pod: upright and sideways paintings.
-    save_set("CLE_WreckedShipCasket", {"north": upright(source("WreckedShipCasket_gemini.png"), is_brown_bg, 3),
+    pod = upright(source("WreckedShipCasket_gemini.png"), is_brown_bg, 3)
+    save_set("CLE_WreckedShipCasket", {"north": pod, "south": pod_south(pod),
                                        "east": sideways(source("WreckedShipCasket_east_gemini.png"), is_brown_bg, 3)},
              glow_light)
 
