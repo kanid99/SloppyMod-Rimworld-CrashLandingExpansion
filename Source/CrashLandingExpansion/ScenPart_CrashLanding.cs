@@ -217,22 +217,34 @@ namespace CrashLandingExpansion
             foreach (ScenPart part in Find.Scenario.AllParts)
                 crew.items.AddRange(part.PlayerStartingThings());
             CrashLandingBridge.MakeTribalsStupidIfTribe(map);
-            ModuleContentsMaker.Starting = crew;
-            try
+            // They come down in the first seconds of the game, aboard the falling bay or the whole main hull.
+            IntVec3 main;
+            List<IncidentDef> hull;
+            if (TryFindMainImpact(map, center, out main, out hull))
             {
-                IntVec3 main;
-                if (TryLandMainImpact(map, center, out main))
-                {
-                    center = main;
-                    return true;
-                }
-                ModuleLanding.LandModule(bay, map, site, Rot4.Random, Faction.OfPlayer, new List<Thing>(), false);
+                SectionSkyfaller big = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(DefDatabase<ThingDef>.GetNamed("CLE_MainImpactIncoming"));
+                big.modules = hull;
+                big.shipFaction = crewArePlayers ? Faction.OfPlayer : null;
+                big.kind = ShipStyle.Current;
+                big.carriesStart = true;
+                big.injury = injury;
+                StartImpact.Load(big, crew);
+                GenSpawn.Spawn(big, main, map);
+                center = main;
             }
-            finally
+            else
             {
-                ModuleContentsMaker.Starting = null;
+                ModuleSkyfaller faller = (ModuleSkyfaller)SkyfallerMaker.MakeSkyfaller(DefDatabase<ThingDef>.GetNamed("CLE_StartModuleIncoming"));
+                faller.module = bay;
+                faller.shipFaction = Faction.OfPlayer;
+                faller.kind = ShipStyle.Current;
+                faller.carriesStart = true;
+                faller.injury = injury;
+                StartImpact.Load(faller, crew);
+                GenSpawn.Spawn(faller, site, map);
+                center = site;
             }
-            center = site;
+            MapGenerator.PlayerStartSpot = center;
             return true;
         }
 
@@ -240,10 +252,10 @@ namespace CrashLandingExpansion
         /// The main impact: the colonists' bay comes down inside a great piece of the ship, its other modules either
         /// side of one corridor. Smaller pieces of it are tried if the whole won't fit.
         /// </summary>
-        bool TryLandMainImpact(Map map, IntVec3 near, out IntVec3 at)
+        bool TryFindMainImpact(Map map, IntVec3 near, out IntVec3 at, out List<IncidentDef> modules)
         {
             at = near;
-            List<IncidentDef> modules = new List<IncidentDef>();
+            modules = new List<IncidentDef>();
             foreach (string name in mainImpact)
             {
                 IncidentDef def = DefDatabase<IncidentDef>.GetNamedSilentFail(name);
@@ -252,14 +264,12 @@ namespace CrashLandingExpansion
             }
             if (modules.Count < 2)
                 return false;
-            Faction faction = crewArePlayers ? Faction.OfPlayer : null;
             while (modules.Count >= 2)
             {
                 SectionLayout layout = SectionLayout.Make(modules);
                 IntVec3 site;
                 if (ModuleLanding.TryFindSectionSite(map, near, layout.size, out site))
                 {
-                    SectionLanding.Land(map, site, null, modules, null, faction, false);
                     at = site;
                     return true;
                 }

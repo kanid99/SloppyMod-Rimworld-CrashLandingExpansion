@@ -4,6 +4,24 @@
 <Defs>
 
   <!-- What falls: a burning ship module, drawn as a ship chunk. -->
+  <!-- The game's opening crash: the colonists' bay falls in the first seconds with them aboard. Lands inside five
+       seconds, before the game checks whether anyone survived. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_StartModuleIncoming</defName>
+    <label>cryptosleep bay (incoming)</label>
+    <thingClass>CrashLandingExpansion.ModuleSkyfaller</thingClass>
+    <size>(3, 3)</size>
+    <skyfaller>
+      <explosionRadius>4</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.3</explosionDamageFactor>
+      <cameraShake>3</cameraShake>
+      <metalShrapnelCountRange>2~5</metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>200~300</rubbleShrapnelCountRange>
+      <ticksToImpactRange>200~230</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
   <ThingDef ParentName="SkyfallerBase">
     <defName>CLE_ModuleIncoming</defName>
     <label>ship module (incoming)</label>
@@ -978,24 +996,18 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.ModuleCrashExtension">
         <skyfaller>CLE_ModuleIncoming</skyfaller>
-        <prefab>CLE_Prefab_CryptosleepBay</prefab>
+        <prefab>CLE_Prefab_ColonyBay</prefab>
         <size>(11, 9)</size>
         <contents>Cryptosleep</contents>
         <fires>2</fires>
         <wallBreakChance>0.12</wallBreakChance>
-        <!-- A colony ship's passenger bay: full, eight to a bay. -->
-        <crew>8~8</crew>
+        <!-- A colony ship's passenger bay: full, eighteen to a bay. -->
+        <crew>18~18</crew>
         <sleepChance>0.6</sleepChance>
         <deathChance>0.35</deathChance>
         <letterLabel>CLE_ColonyBayLabel</letterLabel>
         <letterText>CLE_ColonyBayText</letterText>
         <letterDef>PositiveEvent</letterDef>
-        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
-        <extras>
-          <li><def>StandingLamp</def><chance>0.5</chance><cells><li>(5,0,7)</li></cells></li>
-          <li><def>Ship_LifeSupport_Small</def><chance>0.8</chance><cells><li>(1,0,4)</li></cells></li>
-          <li><def>ShipCapacitorSmall</def><chance>0.5</chance><cells><li>(9,0,4)</li></cells></li>
-        </extras>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -2734,6 +2746,110 @@
         <stuff>Steel</stuff>
         <position>(8,0,1)</position>
       </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A colony ship's passenger bay: eighteen caskets in facing pairs, three pairs across and three deep, each pair sharing an aisle to stand in; a cross aisle by the door joins the three. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_ColonyBay</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
+          <li>(0,8,10,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <CryptosleepCasket>
+        <position>(1,0,2)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(3,0,3)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(4,0,2)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(6,0,3)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(7,0,2)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(9,0,3)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(1,0,4)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(3,0,5)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(4,0,4)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(6,0,5)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(7,0,4)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(9,0,5)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(1,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(3,0,7)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(4,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(6,0,7)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(7,0,6)</position>
+      </CryptosleepCasket>
+      <CryptosleepCasket>
+        <position>(9,0,7)</position>
+        <relativeRotation>Opposite</relativeRotation>
+      </CryptosleepCasket>
     </things>
     <terrain>
       <Substructure>

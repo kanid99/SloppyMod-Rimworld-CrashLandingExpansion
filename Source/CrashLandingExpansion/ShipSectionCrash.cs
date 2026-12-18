@@ -129,10 +129,38 @@ namespace CrashLandingExpansion
         public string sizeLabel;
         public Faction shipFaction;
         public ShipKind kind = ShipKind.Random;
+        /// <summary>The game's start (Colony Ship's main impact): the colonists ride down in it, landing in its first bay.</summary>
+        public bool carriesStart;
+        public int injury = 20;
+        IntVec2? footprint;
+
+        IntVec2 Footprint
+        {
+            get
+            {
+                if (footprint == null)
+                    footprint = modules.Count > 0 ? SectionLayout.Make(modules).size : new IntVec2(9, 9);
+                return footprint.Value;
+            }
+        }
+
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            CrashFall.Draw(drawLoc, Position, Footprint, angle, TimeInAnimation, thingIDNumber);
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (Spawned && !hasImpacted)
+                CrashFall.Trail(DrawPos, Map, Footprint, ageTicks);
+        }
 
         public override void ExposeData()
         {
             base.ExposeData();
+            Scribe_Values.Look(ref carriesStart, "carriesStart", false);
+            Scribe_Values.Look(ref injury, "injury", 20);
             Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
             Scribe_Defs.Look(ref shipType, "shipType");
             Scribe_Collections.Look(ref modules, "modules", LookMode.Def);
@@ -151,17 +179,22 @@ namespace CrashLandingExpansion
         {
             Map map = Map;
             IntVec3 cell = Position;
+            ModuleContentsMaker.StartingCrew crew = carriesStart ? StartImpact.TakeCrew(innerContainer, injury) : null;
             base.Impact();
             if (map == null || modules.Count == 0)
                 return;
+            IntVec2 size = Footprint;
+            CrashFall.Impact(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
             ShipStyle.Override = kind == ShipKind.Random ? (ShipKind?)null : kind;
+            ModuleContentsMaker.Starting = crew;
             try
             {
-                SectionLanding.Land(map, cell, shipType, modules, sizeLabel, shipFaction);
+                SectionLanding.Land(map, cell, shipType, modules, sizeLabel, shipFaction, crew == null);
             }
             finally
             {
                 ShipStyle.Override = null;
+                StartImpact.SetDownLeftovers(map, cell);
             }
         }
     }
@@ -262,6 +295,12 @@ namespace CrashLandingExpansion
             if (structure)
                 BuildCorridor(map, origin, layout);
             Debris(map, new CellRect(origin.x, origin.z, layout.size.x, layout.size.z));
+            // Seen coming down: nothing of it is hidden in fog.
+            foreach (IntVec3 c in new CellRect(origin.x - 6, origin.z - 6, layout.size.x + 12, layout.size.z + 12).ClipInsideMap(map))
+            {
+                if (c.Fogged(map))
+                    map.fogGrid.Unfog(c);
+            }
 
             if (landed.Count == 0 || !sendLetter)
                 return;

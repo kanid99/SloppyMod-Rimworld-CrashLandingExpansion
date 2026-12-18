@@ -3,6 +3,24 @@
      Each ship type lists the modules a section of it is built from; modules whose mod isn't active are skipped. -->
 <Defs>
 
+  <!-- Colony Ship's main impact: the great middle of the hull, falling in the first seconds with the colonists
+       aboard. Lands inside five seconds, before the game checks whether anyone survived. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_MainImpactIncoming</defName>
+    <label>colony ship hull (incoming)</label>
+    <thingClass>CrashLandingExpansion.SectionSkyfaller</thingClass>
+    <size>(9, 9)</size>
+    <skyfaller>
+      <explosionRadius>9</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.3</explosionDamageFactor>
+      <cameraShake>8</cameraShake>
+      <metalShrapnelCountRange>10~20</metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>800~1200</rubbleShrapnelCountRange>
+      <ticksToImpactRange>230~250</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
   <ThingDef ParentName="SkyfallerBase">
     <defName>CLE_SectionIncoming</defName>
     <label>ship section (incoming)</label>

@@ -156,6 +156,9 @@ namespace CrashLandingExpansion
         public IncidentDef module;
         public Faction shipFaction;
         public ShipKind kind = ShipKind.Random;   // the ship it fell from
+        /// <summary>The game's start: the colonists ride down in it (in its container), landing in its bay.</summary>
+        public bool carriesStart;
+        public int injury = 20;
 
         public override void ExposeData()
         {
@@ -163,6 +166,29 @@ namespace CrashLandingExpansion
             Scribe_Defs.Look(ref module, "module");
             Scribe_References.Look(ref shipFaction, "shipFaction");
             Scribe_Values.Look(ref kind, "kind", ShipKind.Random);
+            Scribe_Values.Look(ref carriesStart, "carriesStart", false);
+            Scribe_Values.Look(ref injury, "injury", 20);
+        }
+
+        IntVec2 Footprint
+        {
+            get
+            {
+                ModuleCrashExtension ext = module != null ? module.GetModExtension<ModuleCrashExtension>() : null;
+                return ext != null ? ext.size : new IntVec2(5, 5);
+            }
+        }
+
+        protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+        {
+            CrashFall.Draw(drawLoc, Position, Footprint, angle, TimeInAnimation, thingIDNumber);
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (Spawned && !hasImpacted)
+                CrashFall.Trail(DrawPos, Map, Footprint, ageTicks);
         }
 
         // The ship chunk it carries is only for looks while falling; the module lands in its place.
@@ -177,17 +203,25 @@ namespace CrashLandingExpansion
             IntVec3 cell = Position;
             IncidentDef landed = module;
             Faction faction = shipFaction;
+            ModuleContentsMaker.StartingCrew crew = carriesStart ? StartImpact.TakeCrew(innerContainer, injury) : null;
             base.Impact();
             if (map == null || landed == null)
                 return;
+            IntVec2 size = Footprint;
+            CrashFall.Impact(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
             ShipStyle.Override = kind == ShipKind.Random ? (ShipKind?)null : kind;
+            ModuleContentsMaker.Starting = crew;
             try
             {
-                ModuleLanding.Land(landed, map, cell, faction);
+                if (crew != null)
+                    ModuleLanding.LandModule(landed, map, cell, Rot4.Random, faction, new List<Thing>(), false);
+                else
+                    ModuleLanding.Land(landed, map, cell, faction);
             }
             finally
             {
                 ShipStyle.Override = null;
+                StartImpact.SetDownLeftovers(map, cell);
             }
         }
     }
@@ -286,6 +320,12 @@ namespace CrashLandingExpansion
                 return false;
             int firstLook = lookAt.Count;
             int radius = Math.Max(ext.size.x, ext.size.z) + 7;   // room for the hull's pods, nose and struts
+            // Seen coming down: nothing of it is hidden in fog.
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
+            {
+                if (c.InBounds(map) && c.Fogged(map))
+                    map.fogGrid.Unfog(c);
+            }
             HashSet<IntVec3> before = new HashSet<IntVec3>();
             foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
             {
