@@ -450,13 +450,16 @@ namespace CrashLandingExpansion
                 PrefabUtility.SpawnPrefab(prefab, map, center, rot, null, spawned);
                 NewDeck(map, center, radius, before, deck);
                 // A piece of a ship, not a box: bevelled corners, pods, a nose, a torn-off connector.
-                HashSet<IntVec3> outline = HullShaper.Reshape(map, spawned, deck, inSection, ext.bow);
+                // In a section the section's own hull gives the shape (SectionHull); alone, the module is shaped.
+                HashSet<IntVec3> outline = inSection ? new HashSet<IntVec3>() : HullShaper.Reshape(map, spawned, deck, inSection, ext.bow);
                 deck.Clear();
                 NewDeck(map, center, radius, before, deck);
                 spawned = ShipStyle.Restyle(spawned, map);
                 GameComponent_CrashBattle state = GameComponent_CrashBattle.For(map);
                 BreakUp(spawned, Mathf.Clamp01(ext.wallBreakChance * (state != null ? state.wallFactor : 1f)), outline);
                 Sink(map, deck);
+                if (!inSection)
+                    SectionHull.OuterDoors(map, CellRect.CenteredOn(center, radius));
             }
             if (deck.Count == 0)
             {

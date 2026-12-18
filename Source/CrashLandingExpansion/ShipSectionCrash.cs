@@ -243,11 +243,24 @@ namespace CrashLandingExpansion
         public static SectionLayout Make(List<IncidentDef> modules, bool turned)
         {
             SectionLayout l = new SectionLayout();
+            // Sides chosen to keep the two rows the same length, so the hull runs straight (the first module,
+            // the colonists' bay at the start, is always on the north side).
+            bool[] north = new bool[modules.Count];
+            int nLen = 0, sLen = 0;
+            for (int i = 0; i < modules.Count; i++)
+            {
+                int w = ModuleSize(modules[i]).x;
+                north[i] = i == 0 || nLen <= sLen;
+                if (north[i])
+                    nLen += w;
+                else
+                    sLen += w;
+            }
             int southWidth = 0, northWidth = 0, southDepth = 0, northDepth = 0;
             for (int i = 0; i < modules.Count; i++)
             {
                 IntVec2 s = ModuleSize(modules[i]);
-                if (i % 2 == 0)
+                if (north[i])
                 {
                     northWidth += s.x;
                     northDepth = Math.Max(northDepth, s.z);
@@ -266,7 +279,7 @@ namespace CrashLandingExpansion
             for (int i = 0; i < modules.Count; i++)
             {
                 IntVec2 s = ModuleSize(modules[i]);
-                if (i % 2 == 0)
+                if (north[i])
                 {
                     // North of the corridor, door (on the module's south wall) on the corridor's north wall.
                     l.rects.Add(new CellRect(nx, l.corridorNorth, s.x, s.z));
@@ -335,7 +348,19 @@ namespace CrashLandingExpansion
             }
 
             if (structure)
+            {
                 BuildCorridor(map, origin, layout);
+                HashSet<IntVec3> corridor = new HashSet<IntVec3>();
+                for (int x = 0; x < layout.length; x++)
+                    for (int z = layout.corridorSouth; z <= layout.corridorNorth; z++)
+                        corridor.Add(origin + layout.Local(x, z));
+                List<CellRect> rects = new List<CellRect>();
+                foreach (CellRect r in layout.rects)
+                    rects.Add(r.MovedBy(origin.ToIntVec2));
+                CellRect area = new CellRect(origin.x, origin.z, layout.size.x, layout.size.z);
+                SectionHull.Smooth(map, area, rects, layout.rots, corridor);
+                SectionHull.OuterDoors(map, area.ExpandedBy(1));
+            }
             Debris(map, new CellRect(origin.x, origin.z, layout.size.x, layout.size.z));
             // Seen coming down: nothing of it is hidden in fog.
             foreach (IntVec3 c in new CellRect(origin.x - 6, origin.z - 6, layout.size.x + 12, layout.size.z + 12).ClipInsideMap(map))
