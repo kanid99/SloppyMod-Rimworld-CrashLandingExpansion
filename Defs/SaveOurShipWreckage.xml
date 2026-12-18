@@ -61,6 +61,35 @@
     </building>
   </ThingDef>
 
+  <!-- The deck of a wrecked Save Our Ship 2 ship: its wreckage tiles as a floor, over the ground. Not tagged as
+       ship floor, so Save Our Ship 2 leaves it alone. -->
+  <TerrainDef MayRequire="kentington.saveourship2">
+    <defName>CLE_ShipWreckFloor</defName>
+    <label>wrecked deck</label>
+    <description>The deck plating of a crashed starship, buckled and scorched. It can be pried up to reach the ground beneath.</description>
+    <texturePath>Terrain/Surfaces/TileWreckage</texturePath>
+    <layerable>true</layerable>
+    <renderPrecedence>70</renderPrecedence>
+    <edgeType>Hard</edgeType>
+    <fertility>0</fertility>
+    <affordances>
+      <li>Light</li>
+      <li>Medium</li>
+      <li>Heavy</li>
+    </affordances>
+    <statBases>
+      <Beauty>-1</Beauty>
+      <Cleanliness>0</Cleanliness>
+      <WorkToBuild>200</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>2</Steel>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0.5</resourcesFractionWhenDeconstructed>
+  </TerrainDef>
+
+  <!-- No longer placed (its texture is see-through: Save Our Ship 2 draws the deck as terrain beneath it). Kept so
+       saves that have some still load. -->
   <ThingDef ParentName="BuildingBase" MayRequire="kentington.saveourship2">
     <defName>CLE_ShipHullPlate</defName>
     <label>hull wreckage</label>

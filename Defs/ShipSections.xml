@@ -110,7 +110,7 @@
     </modExtensions>
   </IncidentDef>
 
-  <!-- Colony Ship: more of the colony ship, its supply and service decks (its passenger bays fall separately). -->
+  <!-- Colony Ship: more of the colony ship, its supply decks. -->
   <IncidentDef>
     <defName>CLE_ColonyShipSectionCrashIncident</defName>
     <label>colony ship section crash (Crash Landing Expansion)</label>
@@ -141,7 +141,6 @@
       <li><module>CLE_ResourceHoldCrashIncident</module><weight>2</weight><limit>1</limit></li>
       <li><module>CLE_LivestockHoldCrashIncident</module><weight>2</weight><limit>1</limit></li>
       <li><module>CLE_MedicalBayCrashIncident</module><weight>1</weight><limit>1</limit></li>
-      <li><module>CLE_GalleyCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_ProductionModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_FabricationModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>
       <li><module>CLE_PowerModuleCrashIncident</module><weight>1</weight><limit>1</limit></li>

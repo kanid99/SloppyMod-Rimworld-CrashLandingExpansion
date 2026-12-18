@@ -1,6 +1,6 @@
-"""Draws the falling ship textures (Textures/Things/Skyfaller/): a top-down slab of wrecked starship hull, stretched
-over each falling module or section's footprint, and the fire glow round it as it burns through the atmosphere.
-Needs cairocffi. Run: python3 Source/Art/falling_hull.py"""
+"""Draws the fire glow round a falling piece of ship as it burns through the atmosphere
+(Textures/Things/Skyfaller/CLE_FallingHullGlow.png). The falling ship itself is painted (import_falling.py);
+hull() is the old drawn stand-in, kept but no longer written. Needs cairocffi. Run: python3 Source/Art/falling_hull.py"""
 import math, os, random
 import cairocffi as cairo
 
@@ -91,5 +91,5 @@ def glow(n=512):
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    hull(); glow()
+    glow()
     print("wrote", OUT)

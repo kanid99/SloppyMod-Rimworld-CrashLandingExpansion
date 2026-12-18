@@ -44,6 +44,11 @@ is checked cell by cell and skipped if it doesn't fit; in a ship section only th
 `Source/Art/source/` into game textures (cut out, scaled to 128x256, all four facings). Those textures
 are not CC0: see LICENSE-ART.md.
 
+The falling ship (`Textures/Things/Skyfaller/`) is painted with Gemini (`Source/Art/source/FallingShip_gemini.png`
+and the four-piece sheet `FallingModules_gemini.png`): `python3 Source/Art/import_falling.py` cuts them out. Modules
+fall as the piece that matches them (bridge, habitation, engine, cargo); sections and Colony Ship's hull as the
+whole ship. `Source/Art/falling_hull.py` draws the glow round them.
+
 ## Building
 
     bash .github/release.sh --no-release

@@ -301,7 +301,7 @@
   <ScenarioDef ParentName="CrashLandingScenarioBase">
     <defName>CLE_CrashLanding_ColonyShip</defName>
     <label>Crash Landing: Colony Ship</label>
-    <description>A colony ship, ninety settlers asleep in five passenger bays of eighteen, lost power on its approach and came down. It didn't break up in the sky: the great middle of the hull, every passenger bay still attached, ploughs into the ground with your bay inside it, and the rest of the ship comes down around it.\n\nMost of the settlers are still asleep in their caskets. Every one you wake needs feeding, and there is not enough food. A very hard start.</description>
+    <description>A colony ship, ninety settlers asleep in five passenger bays of eighteen, lost power on its approach and came down. It didn't break up in the sky: the great middle of the hull, every passenger bay still attached, ploughs into the ground with your bay inside it. The holds that carried everything a new colony needs (vehicles, machinery, livestock, materials) come down around it.\n\nMost of the settlers are still asleep in their caskets. Every one you wake needs feeding, and there is not enough food. A very hard start.</description>
     <scenario>
       <summary>Very hard. A huge piece of hull, ninety settlers in cryptosleep, and not enough food.</summary>
       <playerFaction>
@@ -320,27 +320,30 @@
           <injury>35</injury>
           <crewArePlayers>true</crewArePlayers>
           <sturdyHull>0.4</sturdyHull>
-          <!-- The main impact: your bay and the five passenger bays of eighteen, with the bridge, infirmary, galley, crew quarters, power and food store, along one corridor. -->
+          <!-- The main impact: your bay and the five passenger bays of eighteen along one side of the corridor; the bridge, infirmary (cryptosleep sickness), the colony's cargo, materials and provisions, and power along the other. A sleeper ship carries no mess hall or crew quarters: nearly everyone aboard was asleep. -->
           <mainImpact>
             <li>CLE_CryptosleepBayCrashIncident</li>
             <li>CLE_BridgeCrashIncident</li>
             <li>CLE_ColonyBayCrashIncident</li>
             <li>CLE_MedicalBayCrashIncident</li>
             <li>CLE_ColonyBayCrashIncident</li>
-            <li>CLE_GalleyCrashIncident</li>
+            <li>CLE_CargoHoldCrashIncident</li>
             <li>CLE_ColonyBayCrashIncident</li>
-            <li>CLE_HabitatCrashIncident</li>
-            <li>CLE_ColonyBayCrashIncident</li>
-            <li>CLE_PowerModuleCrashIncident</li>
+            <li>CLE_ResourceHoldCrashIncident</li>
             <li>CLE_ColonyBayCrashIncident</li>
             <li>CLE_FoodStoreCrashIncident</li>
+            <li>CLE_ColonyBayCrashIncident</li>
+            <li>CLE_PowerModuleCrashIncident</li>
           </mainImpact>
           <randomParts>8~12</randomParts>
           <guaranteed>
+          <li><part>CLE_VehicleBayCrashIncident</part><count>2</count></li>
           <li><part>CLE_ColonyShipSectionCrashIncident</part><count>2</count></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><count>1</count></li>
+          <li><part>CLE_CargoHoldCrashIncident</part><count>2</count></li>
           <li><part>CLE_ResourceHoldCrashIncident</part><count>1</count></li>
           <li><part>CLE_LivestockHoldCrashIncident</part><count>1</count></li>
+          <li><part>CLE_ProductionModuleCrashIncident</part><count>1</count></li>
+          <li><part>CLE_FabricationModuleCrashIncident</part><count>1</count></li>
           <li><part>CLE_EngineSectionCrashIncident</part><count>2</count></li>
           <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
           <li><part>CLE_FuelModuleCrashIncident</part><count>1</count></li>

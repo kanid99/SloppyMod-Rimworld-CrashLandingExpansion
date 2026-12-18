@@ -181,7 +181,7 @@ namespace CrashLandingExpansion
 
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
-            CrashFall.Draw(drawLoc, Position, Footprint, angle, TimeInAnimation, thingIDNumber);
+            CrashFall.Draw(drawLoc, Position, Footprint, angle, TimeInAnimation, thingIDNumber, CrashFall.ArtFor(module));
         }
 
         protected override void Tick()

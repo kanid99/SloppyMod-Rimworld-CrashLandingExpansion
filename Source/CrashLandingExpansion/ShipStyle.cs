@@ -167,43 +167,26 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
-        /// Save Our Ship 2's hull wreckage over the deck, wherever it fits without displacing anything. Save Our
-        /// Ship 2's ships have no gravship substructure, so it then goes from under the whole module: where a plate
-        /// was torn away, the ground shows through.
+        /// A Save Our Ship 2 ship's deck: its wreckage plating laid as floor where the gravship substructure was,
+        /// with holes torn through to the ground here and there.
         /// </summary>
         public static void Plate(List<IntVec3> deck, Map map)
         {
             if (!SosActive)
                 return;
-            ThingDef plate = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_ShipHullPlate");
-            if (plate == null)
+            TerrainDef floor = DefDatabase<TerrainDef>.GetNamedSilentFail("CLE_ShipWreckFloor");
+            if (floor == null)
                 return;
-            // The gravship deck goes first, so nothing is ever set down on it.
             foreach (IntVec3 c in deck)
             {
-                TerrainDef f = c.InBounds(map) ? map.terrainGrid.FoundationAt(c) : null;
+                if (!c.InBounds(map))
+                    continue;
+                TerrainDef f = map.terrainGrid.FoundationAt(c);
                 if (f != null && f.IsSubstructure)
                     map.terrainGrid.RemoveFoundation(c, false);
-            }
-            foreach (IntVec3 c in deck)
-            {
-                if (!c.InBounds(map) || Rand.Chance(0.08f))
-                    continue;   // a few torn-away plates show the deck beneath
-                bool clear = true;
-                List<Thing> things = c.GetThingList(map);
-                for (int i = 0; i < things.Count; i++)
-                {
-                    if (things[i].def == plate || GenSpawn.SpawningWipes(plate, things[i].def))
-                    {
-                        clear = false;
-                        break;
-                    }
-                }
-                if (!clear)
+                if (Rand.Chance(0.08f) || c.GetTerrain(map).IsWater || map.terrainGrid.UnderTerrainAt(c) != null)
                     continue;
-                Thing p = ThingMaker.MakeThing(plate);
-                p.HitPoints = Mathf.Max(1, Mathf.RoundToInt(p.MaxHitPoints * Rand.Range(0.3f, 1f)));
-                GenSpawn.Spawn(p, c, map);
+                map.terrainGrid.SetTerrain(c, floor);
             }
         }
 

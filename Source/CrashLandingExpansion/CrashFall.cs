@@ -14,17 +14,58 @@ namespace CrashLandingExpansion
     [StaticConstructorOnStartup]
     public static class CrashFall
     {
-        static readonly Material Hull = MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingHull", ShaderDatabase.Cutout);
+        /// <summary>The painted pieces of falling ship, and each one's width:height (from Source/Art/import_falling.py).</summary>
+        public enum Art { Ship, Bridge, Habitat, Engine, Cargo }
+        static readonly Material[] Arts =
+        {
+            MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingHull", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingBridge", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingHabitat", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingEngine", ShaderDatabase.Transparent),
+            MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingCargo", ShaderDatabase.Transparent)
+        };
+        static readonly float[] Aspects = { 2.516f, 1.703f, 1.362f, 1.681f, 1.401f };
+
+        /// <summary>Which painting a module falls as.</summary>
+        public static Art ArtFor(IncidentDef module)
+        {
+            ModuleCrashExtension ext = module != null ? module.GetModExtension<ModuleCrashExtension>() : null;
+            string name = module != null ? module.defName : "";
+            if (ext != null && ext.contents == ModuleContents.Bridge)
+                return Art.Bridge;
+            if (ext != null && (ext.contents == ModuleContents.Cryptosleep || ext.contents == ModuleContents.Habitat
+                || ext.contents == ModuleContents.Medical || ext.contents == ModuleContents.Dining
+                || ext.contents == ModuleContents.PrisonBlock || ext.contents == ModuleContents.PrisonCryptosleep))
+                return Art.Habitat;
+            if (name.Contains("Engine") || name.Contains("Reactor") || name.Contains("Fuel") || name.Contains("Power"))
+                return Art.Engine;
+            return Art.Cargo;
+        }
         static readonly Material Glow = MaterialPool.MatFrom("Things/Skyfaller/CLE_FallingHullGlow", ShaderDatabase.MoteGlow);
         static readonly Material Shadow = MaterialPool.MatFrom("Things/Skyfaller/SkyfallerShadowRectangle", ShaderDatabase.Transparent);
 
         /// <param name="progress">0 as it appears, 1 at impact.</param>
         public static void Draw(Vector3 at, IntVec3 ground, IntVec2 footprint, float angle, float progress, int seed)
         {
-            float w = footprint.x, h = footprint.z;
+            Draw(at, ground, footprint, angle, progress, seed, Art.Ship);
+        }
+
+        public static void Draw(Vector3 at, IntVec3 ground, IntVec2 footprint, float angle, float progress, int seed, Art art)
+        {
+            // The painting keeps its proportions, its long side along the footprint's, covering it.
+            float aspect = Aspects[(int)art];
+            float longSide = Mathf.Max(footprint.x, footprint.z) * 1.1f, shortSide = Mathf.Min(footprint.x, footprint.z);
+            float pw = longSide, ph = longSide / aspect;
+            if (ph < shortSide)
+            {
+                ph = shortSide;
+                pw = ph * aspect;
+            }
+            bool upright = footprint.z > footprint.x;
+            float w = pw, h = ph;
             // Tumbling slowly as it falls, settling flat just before it hits.
             float tumble = (1f - progress) * 25f * Mathf.Sin(progress * 6f + seed % 7);
-            Quaternion rot = Quaternion.AngleAxis(angle * 0.4f + tumble, Vector3.up);
+            Quaternion rot = Quaternion.AngleAxis(angle * 0.4f + tumble + (upright ? 90f : 0f), Vector3.up);
             Vector3 pos = at;
             pos.y = AltitudeLayer.Skyfaller.AltitudeFor();
             // The glow of re-entry, flickering, fading as it slows near the ground.
@@ -33,12 +74,12 @@ namespace CrashLandingExpansion
             Vector3 glowPos = pos;
             glowPos.y -= 0.01f;
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(glowPos, rot, new Vector3(w * glowScale, 1f, h * glowScale)), Glow, 0);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, rot, new Vector3(w, 1f, h)), Hull, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos, rot, new Vector3(w, 1f, h)), Arts[(int)art], 0);
             // Its shadow on the ground, growing and darkening as it comes down.
             Vector3 shadowPos = ground.ToVector3Shifted();
             shadowPos.y = AltitudeLayer.Shadows.AltitudeFor();
             float s = Mathf.Lerp(0.35f, 1.05f, progress);
-            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowPos, Quaternion.identity, new Vector3(w * s, 1f, h * s)), Shadow, 0);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowPos, Quaternion.identity, new Vector3(footprint.x * s, 1f, footprint.z * s)), Shadow, 0);
         }
 
         /// <summary>Smoke, fire and sparks streaming behind it.</summary>
