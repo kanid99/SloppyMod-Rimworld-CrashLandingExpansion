@@ -228,62 +228,142 @@ namespace CrashLandingExpansion
 
     public static class ModuleLanding
     {
+        static TerrainAffordanceDef walkable;
+
         /// <summary>
-        /// Somewhere a ship section (laid out east-west, never turned) can land: its own rectangle clear of water,
-        /// mountain and the colony's buildings, a few rocks or other obstacles under it allowed (it flattens them).
+        /// Whether the ground here can carry a ship's deck: whatever a gravship's substructure can be laid on
+        /// (land, shallow water, marsh, mud), not deep water, chasms or lava. Ignores any deck already there.
+        /// </summary>
+        public static bool Holds(Map map, IntVec3 c)
+        {
+            TerrainDef t = map.terrainGrid.BaseTerrainAt(c);
+            if (t == null || t.passability == Traversability.Impassable)
+                return false;
+            if (walkable == null)
+                walkable = DefDatabase<TerrainAffordanceDef>.GetNamedSilentFail("Walkable");
+            if (walkable == null || t.affordances == null)
+                return true;
+            return t.affordances.Contains(walkable);
+        }
+
+        /// <summary>
+        /// The part of a wreck over ground that can't carry it (deep water and the like) is gone: its deck, and
+        /// whatever stood on it, sank. Those cells are taken out of <paramref name="deck"/>.
+        /// </summary>
+        public static void Sink(Map map, List<IntVec3> deck)
+        {
+            List<IntVec3> lost = new List<IntVec3>();
+            foreach (IntVec3 c in deck)
+            {
+                if (c.InBounds(map) && !Holds(map, c))
+                    lost.Add(c);
+            }
+            if (lost.Count == 0)
+                return;
+            foreach (IntVec3 c in lost)
+            {
+                List<Thing> things = new List<Thing>(c.GetThingList(map));
+                for (int i = 0; i < things.Count; i++)
+                {
+                    Thing t = things[i];
+                    if (t.Destroyed || t is Pawn)
+                        continue;
+                    Building_Casket casket = t as Building_Casket;
+                    if (casket != null && casket.HasAnyContents)
+                        continue;
+                    t.Destroy(DestroyMode.Vanish);
+                }
+                TerrainDef f = map.terrainGrid.FoundationAt(c);
+                if (f != null && f.IsSubstructure)
+                    map.terrainGrid.RemoveFoundation(c, false);
+            }
+            HashSet<IntVec3> gone = new HashSet<IntVec3>(lost);
+            deck.RemoveAll(delegate (IntVec3 c) { return gone.Contains(c); });
+        }
+
+        /// <summary>
+        /// How well a wreck would sit on <paramref name="rect"/>: -1 if it can't land there at all (off the map,
+        /// under mountain, on the colony's buildings, more than <paramref name="sinkShare"/> of it over deep water,
+        /// or too many obstacles), otherwise lower is better (less of it lost, fewer obstacles flattened).
+        /// </summary>
+        static int Score(Map map, CellRect rect, float sinkShare, float blockShare, bool fogBlocks)
+        {
+            if (!rect.InBounds(map))
+                return -1;
+            int sunk = 0, blocked = 0;
+            int maxSunk = (int)(rect.Area * sinkShare), maxBlocked = (int)(rect.Area * blockShare);
+            foreach (IntVec3 x in rect)
+            {
+                RoofDef roof = x.GetRoof(map);
+                if (roof != null && roof.isThickRoof)
+                    return -1;
+                Building b = x.GetEdifice(map);
+                if (b != null && b.Faction == Faction.OfPlayer)
+                    return -1;
+                if (!Holds(map, x))
+                {
+                    if (++sunk > maxSunk)
+                        return -1;
+                }
+                else if ((x.Fogged(map) && fogBlocks) || !x.Standable(map))
+                {
+                    if (++blocked > maxBlocked)
+                        return -1;
+                }
+            }
+            return sunk * 3 + blocked * 2;
+        }
+
+        /// <summary>
+        /// The best of many candidate spots for a rect of <paramref name="size"/> (plus a margin): fitted to the
+        /// ground, so it lands where most of it is carried, near <paramref name="near"/> if it can.
+        /// </summary>
+        static bool BestSite(Map map, IntVec3 near, IntVec2 size, int margin, float sinkShare, float blockShare, bool fogBlocks, int nearRadius, out IntVec3 result)
+        {
+            result = IntVec3.Invalid;
+            int best = int.MaxValue;
+            int edge = Math.Max(size.x, size.z) / 2 + margin + 2;
+            bool hasNear = near.IsValid && near.InBounds(map);
+            for (int i = 0; i < 500; i++)
+            {
+                IntVec3 c;
+                if (hasNear && i < 300)
+                    c = near + new IntVec3(Rand.RangeInclusive(-nearRadius, nearRadius), 0, Rand.RangeInclusive(-nearRadius, nearRadius));
+                else
+                    c = CellFinder.RandomNotEdgeCell(edge, map);
+                if (!c.InBounds(map))
+                    continue;
+                CellRect rect = new CellRect(c.x - size.x / 2 - margin, c.z - size.z / 2 - margin, size.x + margin * 2, size.z + margin * 2);
+                int score = Score(map, rect, sinkShare, blockShare, fogBlocks);
+                if (score < 0)
+                    continue;
+                if (hasNear)
+                    score += (int)c.DistanceTo(near) / 3;
+                if (score < best)
+                {
+                    best = score;
+                    result = c;
+                    if (score == 0)
+                        break;
+                }
+            }
+            return result.IsValid;
+        }
+
+        /// <summary>
+        /// Somewhere a ship section (laid out east-west, never turned) can land: the spot near
+        /// <paramref name="near"/> where most of it is carried by the ground, a little of it allowed over deep water
+        /// (that part sinks) and a few rocks or other obstacles under it (it flattens them).
         /// </summary>
         public static bool TryFindSectionSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
         {
-            Predicate<IntVec3> fits = delegate (IntVec3 c)
-            {
-                CellRect rect = new CellRect(c.x - size.x / 2 - 1, c.z - size.z / 2 - 1, size.x + 2, size.z + 2);
-                if (!rect.InBounds(map))
-                    return false;
-                int blocked = 0, allowed = rect.Area / 40;
-                foreach (IntVec3 x in rect)
-                {
-                    if (x.GetTerrain(map).IsWater)
-                        return false;
-                    RoofDef roof = x.GetRoof(map);
-                    if (roof != null && roof.isThickRoof)
-                        return false;
-                    Building b = x.GetEdifice(map);
-                    if (b != null && b.Faction == Faction.OfPlayer)
-                        return false;
-                    if ((x.Fogged(map) || !x.Standable(map)) && ++blocked > allowed)
-                        return false;
-                }
-                return true;
-            };
-            if (near.IsValid && near.InBounds(map) && CellFinder.TryFindRandomCellNear(near, map, 40, fits, out result))
-                return true;
-            return CellFinderLoose.TryFindRandomNotEdgeCellWith(Math.Max(size.x, size.z) / 2 + 4, fits, map, out result);
+            return BestSite(map, near, size, 1, 0.15f, 0.025f, true, 40, out result);
         }
 
         public static bool TryFindSite(Map map, IntVec3 near, IntVec2 size, out IntVec3 result)
         {
-            Predicate<IntVec3> fits = delegate (IntVec3 c)
-            {
-                int m = Math.Max(size.x, size.z) + 2;   // the structure lands turned any way
-                CellRect rect = CellRect.CenteredOn(c, m / 2 + 1);
-                if (!rect.InBounds(map))
-                    return false;
-                foreach (IntVec3 x in rect)
-                {
-                    if (x.Fogged(map) || !x.Standable(map) || x.GetTerrain(map).IsWater)
-                        return false;
-                    RoofDef roof = x.GetRoof(map);
-                    if (roof != null && roof.isThickRoof)
-                        return false;
-                    Building b = x.GetEdifice(map);
-                    if (b != null && b.Faction == Faction.OfPlayer)
-                        return false;
-                }
-                return true;
-            };
-            if (near.IsValid && near.InBounds(map) && CellFinder.TryFindRandomCellNear(near, map, 25, fits, out result))
-                return true;
-            return CellFinderLoose.TryFindRandomNotEdgeCellWith(Math.Max(size.x, size.z) + 4, fits, map, out result);
+            int m = Math.Max(size.x, size.z) + 2;   // the structure lands turned any way
+            return BestSite(map, near, new IntVec2(m, m), 0, 0.1f, 0f, true, 25, out result);
         }
 
         static void NewDeck(Map map, IntVec3 center, int radius, HashSet<IntVec3> before, List<IntVec3> deck)
@@ -351,6 +431,7 @@ namespace CrashLandingExpansion
                 spawned = ShipStyle.Restyle(spawned, map);
                 GameComponent_CrashBattle state = GameComponent_CrashBattle.For(map);
                 BreakUp(spawned, Mathf.Clamp01(ext.wallBreakChance * (state != null ? state.wallFactor : 1f)), outline);
+                Sink(map, deck);
             }
             if (deck.Count == 0)
             {

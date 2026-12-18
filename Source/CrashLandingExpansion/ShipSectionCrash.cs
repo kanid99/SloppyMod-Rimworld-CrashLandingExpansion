@@ -346,8 +346,8 @@ namespace CrashLandingExpansion
                 for (int z = layout.corridorSouth; z <= layout.corridorNorth; z++)
                 {
                     IntVec3 c = new IntVec3(origin.x + x, 0, origin.z + z);
-                    if (!c.InBounds(map))
-                        continue;
+                    if (!c.InBounds(map) || !ModuleLanding.Holds(map, c))
+                        continue;   // over deep water: that stretch of corridor sank
                     if (!c.GetTerrain(map).IsSubstructure)
                         map.terrainGrid.SetTerrain(c, deck);
                     cells.Add(c);

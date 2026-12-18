@@ -170,8 +170,7 @@ namespace CrashLandingExpansion
             TerrainGrid g = map.terrainGrid;
             if (g.FoundationAt(c) != null || g.UnderTerrainAt(c) != null || g.TempTerrainAt(c) != null)
                 return false;
-            TerrainDef terrain = c.GetTerrain(map);
-            if (terrain.IsWater || terrain.passability == Traversability.Impassable)
+            if (!ModuleLanding.Holds(map, c) || c.GetTerrain(map).passability == Traversability.Impassable)
                 return false;
             RoofDef roof = c.GetRoof(map);
             if (roof != null && roof.isThickRoof)

@@ -135,7 +135,7 @@ namespace CrashLandingExpansion
                 RoofDef roof = c.GetRoof(map);
                 if (roof != null && roof.isThickRoof)
                     return false;
-                if (c.GetTerrain(map).IsWater)
+                if (!ModuleLanding.Holds(map, c))
                     water++;
             }
             return water < rect.Area / 10;

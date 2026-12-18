@@ -184,7 +184,7 @@ namespace CrashLandingExpansion
                 TerrainDef f = map.terrainGrid.FoundationAt(c);
                 if (f != null && f.IsSubstructure)
                     map.terrainGrid.RemoveFoundation(c, false);
-                if (Rand.Chance(0.08f) || c.GetTerrain(map).IsWater || map.terrainGrid.UnderTerrainAt(c) != null)
+                if (Rand.Chance(0.08f) || !ModuleLanding.Holds(map, c) || map.terrainGrid.UnderTerrainAt(c) != null)
                     continue;
                 map.terrainGrid.SetTerrain(c, floor);
             }
