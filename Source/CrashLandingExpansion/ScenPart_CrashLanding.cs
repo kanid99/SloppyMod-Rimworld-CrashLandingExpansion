@@ -357,12 +357,35 @@ namespace CrashLandingExpansion
             return false;
         }
 
+        static string DesignLabel(string name)
+        {
+            if (name == BlueprintShip.Token)
+                return "CLE_DesignAnyBlueprint".Translate().ToString();
+            if (name.StartsWith("BTD:"))
+            {
+                BlueprintShip b = BlueprintShip.Named(name.Substring(4));
+                return b != null ? b.label : name.Substring(4);
+            }
+            ShipDesignDef d = ShipDesignDef.Named(name);
+            return d != null ? d.label : "CLE_DesignAny".Translate().ToString();
+        }
+
         /// <summary>One of these designs that can be built with the mods active, as this game's ship.</summary>
         static ShipPlan PickPlan(List<string> names)
         {
             List<ShipPlan> plans = new List<ShipPlan>();
             foreach (string name in names)
             {
+                // [BTD] Gravship Blueprints' ships, when that mod is active (gravships: not in a Save Our Ship 2 game).
+                if (name == BlueprintShip.Token || name.StartsWith("BTD:"))
+                {
+                    if (!BlueprintShip.Active || ShipStyle.SosActive)
+                        continue;
+                    foreach (BlueprintShip b in BlueprintShip.All)
+                        if (name == BlueprintShip.Token || name == "BTD:" + b.id)
+                            plans.Add(ShipPlan.Of(b));
+                    continue;
+                }
                 ShipDesignDef d = ShipDesignDef.Named(name);
                 if (d == null)
                     continue;
@@ -384,7 +407,7 @@ namespace CrashLandingExpansion
             {
                 slice = plan.Main(k, out first, out last);
                 IntVec3 site;
-                if (ModuleLanding.TryFindSectionSite(map, near, SectionLayout.Make(slice, false).size, out site, out turned))
+                if (ModuleLanding.TryFindSectionSite(map, near, slice.Size(false), out site, out turned))
                 {
                     at = site;
                     return true;
@@ -410,7 +433,7 @@ namespace CrashLandingExpansion
             List<SliceSpec> ours = new List<SliceSpec>(pendingOurs ?? new List<SliceSpec>());
             ours.Shuffle();
             wreck.ours = ours;
-            wreck.shipLabel = plan != null && plan.design != null ? plan.design.label : null;
+            wreck.shipLabel = plan != null ? plan.Label : null;
             foreach (SliceSpec s in ours)
                 list.Add(ourDef);
             IncidentDef lifeboat = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_LifeboatIncident");
@@ -537,7 +560,7 @@ namespace CrashLandingExpansion
             string text = how + " ";
             if (designs.Count > 0)
             {
-                string d = designs.Count == 1 && ShipDesignDef.Named(designs[0]) != null ? ShipDesignDef.Named(designs[0]).label : "CLE_DesignAny".Translate().ToString();
+                string d = designs.Count == 1 ? DesignLabel(designs[0]) : "CLE_DesignAny".Translate().ToString();
                 text += "CLE_SummaryDesign".Translate(d);
             }
             else
@@ -592,7 +615,7 @@ namespace CrashLandingExpansion
                 Row();
             }
             string designLabel = designs.Count == 0 ? "CLE_DesignNone".Translate().ToString()
-                : designs.Count == 1 && ShipDesignDef.Named(designs[0]) != null ? ShipDesignDef.Named(designs[0]).LabelCap.ToString()
+                : designs.Count == 1 ? DesignLabel(designs[0]).CapitalizeFirst()
                 : "CLE_DesignAny".Translate().ToString();
             if (Widgets.ButtonText(Row(), "CLE_EditDesign".Translate(designLabel)))
             {
@@ -601,11 +624,24 @@ namespace CrashLandingExpansion
                 foreach (ShipDesignDef d in DefDatabase<ShipDesignDef>.AllDefsListForReading)
                     if (!d.enemy)
                         all.Add(d.defName);
+                if (BlueprintShip.Active)
+                    all.Add(BlueprintShip.Token);
                 options.Add(new FloatMenuOption("CLE_DesignAny".Translate(), delegate { designs = new List<string>(all); }));
                 foreach (string name in all)
                 {
                     string local = name;
+                    if (name == BlueprintShip.Token)
+                        continue;
                     options.Add(new FloatMenuOption(ShipDesignDef.Named(name).LabelCap, delegate { designs = new List<string> { local }; }));
+                }
+                if (BlueprintShip.Active)
+                {
+                    options.Add(new FloatMenuOption("CLE_DesignAnyBlueprint".Translate(), delegate { designs = new List<string> { BlueprintShip.Token }; }));
+                    foreach (BlueprintShip b in BlueprintShip.All)
+                    {
+                        string local = "BTD:" + b.id;
+                        options.Add(new FloatMenuOption("CLE_DesignBlueprint".Translate(b.label), delegate { designs = new List<string> { local }; }));
+                    }
                 }
                 options.Add(new FloatMenuOption("CLE_DesignNone".Translate(), delegate { designs = new List<string>(); }));
                 Find.WindowStack.Add(new FloatMenu(options));

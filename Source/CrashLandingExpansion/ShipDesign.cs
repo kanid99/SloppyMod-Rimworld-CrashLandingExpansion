@@ -95,6 +95,34 @@ namespace CrashLandingExpansion
     public class ShipPlan
     {
         public ShipDesignDef design;
+        /// <summary>A ship from [BTD] Gravship Blueprints instead of a design: cut along its length.</summary>
+        public BlueprintShip blueprint;
+
+        public string Label
+        {
+            get { return blueprint != null ? blueprint.label : (design != null ? design.label : null); }
+        }
+
+        public static ShipPlan Of(BlueprintShip ship)
+        {
+            ShipPlan p = new ShipPlan();
+            p.blueprint = ship;
+            return p;
+        }
+
+        SliceSpec Piece(int from, int to)
+        {
+            SliceSpec s = new SliceSpec();
+            s.blueprint = blueprint.id;
+            s.label = blueprint.label;
+            s.bpFrom = from;
+            s.bpTo = to;
+            s.flipped = Rand.Bool;
+            s.tornBow = from > 0;
+            s.tornStern = to < blueprint.Length - 1;
+            s.frameCount = Math.Max(1, (to - from + 1) / 10);
+            return s;
+        }
         public IncidentDef bow, stern;
         public List<PlanFrame> frames = new List<PlanFrame>();
 
@@ -163,6 +191,17 @@ namespace CrashLandingExpansion
         /// </summary>
         public SliceSpec Main(int count, out int first, out int last)
         {
+            if (blueprint != null)
+            {
+                // A share of the hull that grows with the frames asked for: a third for one, over half for five.
+                int len = blueprint.Length;
+                int m = Mathf.Clamp(Mathf.RoundToInt(len * Mathf.Clamp(0.2f + 0.08f * count, 0.25f, 0.6f)), Math.Min(len, 8), len);
+                int start = Rand.RangeInclusive(0, len - m);
+                first = start == 0 ? 0 : blueprint.BestCut(start, 1, len - 1);
+                last = start + m >= len ? len - 1 : blueprint.BestCut(start + m, first + 4, len - 1) - 1;
+                last = Math.Max(first, Math.Min(len - 1, last));
+                return Piece(first, last);
+            }
             int bay = Math.Max(0, BayFrame());
             count = Mathf.Clamp(count, 1, frames.Count);
             int lo = Math.Max(0, bay - count + 1), hi = Math.Min(bay, frames.Count - count);
@@ -181,9 +220,32 @@ namespace CrashLandingExpansion
         public List<SliceSpec> Rest(int first, int last, IntRange size)
         {
             List<SliceSpec> list = new List<SliceSpec>();
+            if (blueprint != null)
+            {
+                CutHull(0, first - 1, list, size);
+                CutHull(last + 1, blueprint.Length - 1, list, size);
+                return list;
+            }
             Cut(0, first - 1, list, size);
             Cut(last + 1, frames.Count - 1, list, size);
             return list;
+        }
+
+        /// <summary>A blueprint ship's hull from..to in pieces of about seven cells per frame of <paramref name="size"/>.</summary>
+        void CutHull(int from, int to, List<SliceSpec> list, IntRange size)
+        {
+            int a = from;
+            while (a <= to)
+            {
+                int n = Math.Max(1, size.RandomInRange) * Rand.RangeInclusive(6, 9);
+                int end = a + n - 1;
+                if (end >= to - 3)
+                    end = to;
+                else
+                    end = blueprint.BestCut(end + 1, a + 4, to - 3) - 1;
+                list.Add(Piece(a, end));
+                a = end + 1;
+            }
         }
 
         void Cut(int from, int to, List<SliceSpec> list, IntRange size)
@@ -211,6 +273,25 @@ namespace CrashLandingExpansion
         public string label;
         public bool enemy;
         public int frameCount = 1;
+        /// <summary>A piece of a blueprint ship (its id), from bpFrom to bpTo along its length; flipped end for end.</summary>
+        public string blueprint;
+        public int bpFrom, bpTo;
+        public bool flipped;
+
+        public bool Empty
+        {
+            get { return blueprint.NullOrEmpty() ? modules.Count == 0 : BlueprintShip.Named(blueprint) == null; }
+        }
+
+        public IntVec2 Size(bool turned)
+        {
+            if (!blueprint.NullOrEmpty())
+            {
+                BlueprintShip ship = BlueprintShip.Named(blueprint);
+                return ship != null ? ship.SliceSize(bpFrom, bpTo, turned) : new IntVec2(9, 9);
+            }
+            return SectionLayout.Make(this, turned).size;
+        }
 
         /// <summary>Modules with no design: split between the two rows to keep them the same length.</summary>
         public static SliceSpec Balanced(List<IncidentDef> modules)
@@ -240,6 +321,10 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref label, "label");
             Scribe_Values.Look(ref enemy, "enemy", false);
             Scribe_Values.Look(ref frameCount, "frameCount", 1);
+            Scribe_Values.Look(ref blueprint, "blueprint");
+            Scribe_Values.Look(ref bpFrom, "bpFrom", 0);
+            Scribe_Values.Look(ref bpTo, "bpTo", 0);
+            Scribe_Values.Look(ref flipped, "flipped", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (modules == null) modules = new List<IncidentDef>();
@@ -348,18 +433,18 @@ namespace CrashLandingExpansion
             if (map == null || ext == null || ext.skyfaller == null || wreck == null)
                 return false;
             List<SliceSpec> queue = ext.enemy ? wreck.enemy : wreck.ours;
-            while (queue.Count > 0 && queue[0].modules.Count == 0)
+            while (queue.Count > 0 && queue[0].Empty)
                 queue.RemoveAt(0);
             if (queue.Count == 0)
                 return false;
             SliceSpec slice = queue[0];
-            SectionLayout layout = SectionLayout.Make(slice, false);
+            IntVec2 size = slice.Size(false);
             IntVec3 cell;
             bool turned;
             queue.RemoveAt(0);
             // Anywhere on the map if not near where Crash Landing aimed it; if nowhere at all, it's lost.
-            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, layout.size, out cell, out turned)
-                && !ModuleLanding.TryFindSectionSite(map, IntVec3.Invalid, layout.size, out cell, out turned))
+            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, size, out cell, out turned)
+                && !ModuleLanding.TryFindSectionSite(map, IntVec3.Invalid, size, out cell, out turned))
                 return false;
             SectionSkyfaller faller = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
             faller.slice = slice;

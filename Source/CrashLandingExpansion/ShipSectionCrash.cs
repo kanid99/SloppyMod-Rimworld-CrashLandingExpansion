@@ -150,7 +150,7 @@ namespace CrashLandingExpansion
             get
             {
                 if (footprint == null)
-                    footprint = Spec.modules.Count > 0 ? SectionLayout.Make(Spec, turned).size : new IntVec2(9, 9);
+                    footprint = !Spec.Empty ? Spec.Size(turned) : new IntVec2(9, 9);
                 return footprint.Value;
             }
         }
@@ -194,7 +194,7 @@ namespace CrashLandingExpansion
             IntVec3 cell = Position;
             ModuleContentsMaker.StartingCrew crew = carriesStart ? StartImpact.TakeCrew(innerContainer, injury) : null;
             base.Impact();
-            if (map == null || Spec.modules.Count == 0)
+            if (map == null || Spec.Empty)
                 return;
             IntVec2 size = Footprint;
             CrashFall.Impact(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
@@ -203,7 +203,10 @@ namespace CrashLandingExpansion
             try
             {
                 string label = slice != null ? slice.label : (shipType != null ? shipType.label : null);
-                SectionLanding.Land(map, cell, label, Spec, sizeLabel, shipFaction, crew == null, turned);
+                if (slice != null && !slice.blueprint.NullOrEmpty())
+                    BlueprintLanding.Land(map, cell, slice, turned, shipFaction, crew == null);
+                else
+                    SectionLanding.Land(map, cell, label, Spec, sizeLabel, shipFaction, crew == null, turned);
             }
             finally
             {

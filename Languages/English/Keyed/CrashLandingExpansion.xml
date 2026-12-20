@@ -152,4 +152,7 @@
   <CLE_LifeboatRefuse>Turn them away</CLE_LifeboatRefuse>
   <CLE_EditScrap>Falling scrap: {0}%</CLE_EditScrap>
   <CLE_EditFragments>Broken hull pieces per slice: {0}%</CLE_EditFragments>
+  <CLE_DesignAnyBlueprint>any blueprint ship (Gravship Blueprints)</CLE_DesignAnyBlueprint>
+  <CLE_DesignBlueprint>{0} (Gravship Blueprints)</CLE_DesignBlueprint>
+  <CLE_BlueprintText>{0} of the {1} has crashed, torn from the rest of the hull, its decks and machinery still in place.\n\nCheck it over. There may be survivors, salvage, or trouble.</CLE_BlueprintText>
 </LanguageData>
