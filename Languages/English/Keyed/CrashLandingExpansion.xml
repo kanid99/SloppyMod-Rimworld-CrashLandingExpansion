@@ -139,4 +139,15 @@
   <CLE_DesignAny>any design</CLE_DesignAny>
   <CLE_DesignNone>none (separate parts, below)</CLE_DesignNone>
   <CLE_SummaryDesign>The ship ({0}) comes down in slices.</CLE_SummaryDesign>
+  <CLE_EditLifeboat>Lifeboat gets away: {0}%</CLE_EditLifeboat>
+  <CLE_LifeboatLabel>Lifeboat landed</CLE_LifeboatLabel>
+  <CLE_LifeboatEmpty>The {0}'s lifeboat has come down under its own power, whole and spaceworthy, but there's no one aboard: it launched itself, or its crew never reached it.</CLE_LifeboatEmpty>
+  <CLE_LifeboatCrew>The {0}'s lifeboat has come down under its own power, whole and spaceworthy, with {1} aboard, all unhurt.</CLE_LifeboatCrew>
+  <CLE_LifeboatCrowded>The {0}'s lifeboat has come down under its own power, whole and spaceworthy, with {1} aboard. It's built for eight: the {2} without a bunk were thrown about in the landing and need care.</CLE_LifeboatCrowded>
+  <CLE_LifeboatYours>It's a working craft, fuelled and stocked with bedding, survival meals and medicine for eight.</CLE_LifeboatYours>
+  <CLE_LifeboatClaim>It's a working craft, fuelled and stocked with bedding, survival meals and medicine for eight. Claim it to make it yours.</CLE_LifeboatClaim>
+  <CLE_LifeboatJoinLabel>Lifeboat survivors</CLE_LifeboatJoinLabel>
+  <CLE_LifeboatJoinText>The {0} from the lifeboat ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt stays where they are.</CLE_LifeboatJoinText>
+  <CLE_LifeboatAccept>Take them in</CLE_LifeboatAccept>
+  <CLE_LifeboatRefuse>Turn them away</CLE_LifeboatRefuse>
 </LanguageData>

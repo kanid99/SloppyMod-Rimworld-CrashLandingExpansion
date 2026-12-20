@@ -106,6 +106,8 @@ namespace CrashLandingExpansion
         public List<string> enemyDesigns = new List<string>();
         /// <summary>How many frames of the ship the main impact (the slice the colonists ride down in) takes.</summary>
         public IntRange mainFrames = new IntRange(1, 2);
+        /// <summary>Chance the ship got its lifeboat away: it lands whole later, with up to twelve aboard.</summary>
+        public float lifeboatChance = 0.75f;
 
         [Unsaved] List<SliceSpec> pendingOurs;
         [Unsaved] ShipPlan plan;
@@ -134,6 +136,7 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref designs, "designs", LookMode.Value);
             Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
             Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
+            Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.75f);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (designs == null) designs = new List<string>();
@@ -380,8 +383,12 @@ namespace CrashLandingExpansion
             List<SliceSpec> ours = new List<SliceSpec>(pendingOurs ?? new List<SliceSpec>());
             ours.Shuffle();
             wreck.ours = ours;
+            wreck.shipLabel = plan != null && plan.design != null ? plan.design.label : null;
             foreach (SliceSpec s in ours)
                 list.Add(ourDef);
+            IncidentDef lifeboat = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_LifeboatIncident");
+            if (lifeboat != null && Rand.Chance(lifeboatChance))
+                list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), lifeboat);
             ShipPlan enemyPlan = PickPlan(enemyDesigns);
             wreck.enemy = enemyPlan != null ? enemyPlan.Rest(-1, -1) : new List<SliceSpec>();
             wreck.enemy.Shuffle();
@@ -509,7 +516,7 @@ namespace CrashLandingExpansion
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
             List<IncidentDef> known = CrashLandingBridge.KnownParts();
-            float rows = 11 + known.Count + 1;
+            float rows = 12 + known.Count + 1;
             Rect rect = listing.GetScenPartRect(this, rows * RowHeight);
             editRect = rect;
             editRow = 0;
@@ -565,6 +572,9 @@ namespace CrashLandingExpansion
                 options.Add(new FloatMenuOption("CLE_DesignNone".Translate(), delegate { designs = new List<string>(); }));
                 Find.WindowStack.Add(new FloatMenu(options));
             }
+            int boat = Mathf.RoundToInt(lifeboatChance * 100f);
+            Stepper(Row(), "CLE_EditLifeboat".Translate(boat), ref boat, 25, 0, 100);
+            lifeboatChance = boat / 100f;
             Stepper(Row(), "CLE_EditInjury".Translate(injury), ref injury, 5, 0, 100);
             Stepper(Row(), "CLE_EditExtraCrew".Translate(extraCrew), ref extraCrew, 1, 0, 8);
             int min = randomParts.min, max = randomParts.max;

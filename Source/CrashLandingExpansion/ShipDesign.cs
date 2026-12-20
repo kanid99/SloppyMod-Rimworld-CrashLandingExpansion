@@ -258,6 +258,8 @@ namespace CrashLandingExpansion
     {
         public List<SliceSpec> ours = new List<SliceSpec>();
         public List<SliceSpec> enemy = new List<SliceSpec>();
+        /// <summary>What the ship was (for the lifeboat's letter).</summary>
+        public string shipLabel;
 
         public GameComponent_ShipWreck(Game game)
         {
@@ -272,6 +274,7 @@ namespace CrashLandingExpansion
         {
             Scribe_Collections.Look(ref ours, "ours", LookMode.Deep);
             Scribe_Collections.Look(ref enemy, "enemy", LookMode.Deep);
+            Scribe_Values.Look(ref shipLabel, "shipLabel");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (ours == null) ours = new List<SliceSpec>();

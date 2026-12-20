@@ -124,4 +124,35 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- The ship's lifeboat: a working craft fitted for eight, landing whole under its own power. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_LifeboatIncoming</defName>
+    <label>lifeboat (incoming)</label>
+    <thingClass>CrashLandingExpansion.LifeboatSkyfaller</thingClass>
+    <size>(5, 5)</size>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(10, 10)</shadowSize>
+      <movementType>Decelerate</movementType>
+      <cameraShake>1</cameraShake>
+      <ticksToImpactRange>220~260</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>CLE_LifeboatIncident</defName>
+    <label>lifeboat landing (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_Lifeboat</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.LifeboatExtension">
+        <skyfaller>CLE_LifeboatIncoming</skyfaller>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
 </Defs>
