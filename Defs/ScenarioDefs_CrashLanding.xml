@@ -19,6 +19,8 @@
           <pawnChoiceCount>12</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>DropPods</arrival>
           <injury>20</injury>
@@ -99,6 +101,8 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
           <injury>35</injury>
@@ -181,6 +185,8 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
           <injury>20</injury>
@@ -261,6 +267,8 @@
           <pawnChoiceCount>8</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <mainFrames>1~1</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
           <injury>20</injury>
@@ -315,6 +323,8 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <designs><li>CLE_Design_ColonyShip</li></designs>
+          <mainFrames>4~5</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
           <injury>35</injury>
@@ -402,6 +412,9 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
+          <designs><li>CLE_Design_Freighter</li><li>CLE_Design_Explorer</li><li>CLE_Design_ColonyShip</li></designs>
+          <enemyDesigns><li>CLE_Design_EnemyWarship</li></enemyDesigns>
+          <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
           <injury>25</injury>

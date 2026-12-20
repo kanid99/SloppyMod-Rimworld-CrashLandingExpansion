@@ -136,14 +136,21 @@ namespace CrashLandingExpansion
         public int injury = 20;
         /// <summary>Lies north-south, its corridor turned to fit the ground.</summary>
         public bool turned;
+        /// <summary>A slice of a ship design (see <see cref="ShipDesignDef"/>); else <see cref="modules"/> laid out as one section.</summary>
+        public SliceSpec slice;
         IntVec2? footprint;
+
+        SliceSpec Spec
+        {
+            get { return slice ?? SliceSpec.Balanced(modules); }
+        }
 
         IntVec2 Footprint
         {
             get
             {
                 if (footprint == null)
-                    footprint = modules.Count > 0 ? SectionLayout.Make(modules, turned).size : new IntVec2(9, 9);
+                    footprint = Spec.modules.Count > 0 ? SectionLayout.Make(Spec, turned).size : new IntVec2(9, 9);
                 return footprint.Value;
             }
         }
@@ -171,6 +178,7 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref modules, "modules", LookMode.Def);
             Scribe_Values.Look(ref sizeLabel, "sizeLabel");
             Scribe_References.Look(ref shipFaction, "shipFaction");
+            Scribe_Deep.Look(ref slice, "slice");
             if (Scribe.mode == LoadSaveMode.PostLoadInit && modules == null)
                 modules = new List<IncidentDef>();
         }
@@ -186,7 +194,7 @@ namespace CrashLandingExpansion
             IntVec3 cell = Position;
             ModuleContentsMaker.StartingCrew crew = carriesStart ? StartImpact.TakeCrew(innerContainer, injury) : null;
             base.Impact();
-            if (map == null || modules.Count == 0)
+            if (map == null || Spec.modules.Count == 0)
                 return;
             IntVec2 size = Footprint;
             CrashFall.Impact(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
@@ -194,7 +202,8 @@ namespace CrashLandingExpansion
             ModuleContentsMaker.Starting = crew;
             try
             {
-                SectionLanding.Land(map, cell, shipType, modules, sizeLabel, shipFaction, crew == null, turned);
+                string label = slice != null ? slice.label : (shipType != null ? shipType.label : null);
+                SectionLanding.Land(map, cell, label, Spec, sizeLabel, shipFaction, crew == null, turned);
             }
             finally
             {
@@ -205,8 +214,9 @@ namespace CrashLandingExpansion
     }
 
     /// <summary>
-    /// Where each module goes: alternately above and below a corridor three cells wide that runs east-west, doors
-    /// facing the corridor. Coordinates are relative to the section's south-west corner.
+    /// Where each module goes: either side of a corridor three cells wide that runs east-west, doors facing the
+    /// corridor; a ship design's bow and stern compartments at its two ends. Coordinates are relative to the
+    /// section's south-west corner.
     /// </summary>
     public class SectionLayout
     {
@@ -217,8 +227,16 @@ namespace CrashLandingExpansion
         public List<Rot4> rots = new List<Rot4>();
         /// <summary>Turned a quarter clockwise: the corridor runs north-south, the modules either side of it.</summary>
         public bool turned;
-        /// <summary>Length of the corridor, end to end, and its two hull lines (in the east-west layout).</summary>
+        /// <summary>Length of the whole layout along the corridor (in the east-west layout).</summary>
         public int length;
+        /// <summary>The corridor's two end walls, along its length (in the east-west layout).</summary>
+        public int corridorX0, corridorX1;
+        /// <summary>The body's outer hull lines either side (in the east-west layout).</summary>
+        public int bodyZ0, bodyZ1;
+        /// <summary>The body (corridor and the modules either side), without the bow and stern compartments.</summary>
+        public CellRect body;
+        public List<int> sides = new List<int>();
+        public bool tornBow, tornStern;
 
         public static IntVec2 ModuleSize(IncidentDef module)
         {
@@ -228,7 +246,12 @@ namespace CrashLandingExpansion
 
         public static SectionLayout Make(List<IncidentDef> modules)
         {
-            return Make(modules, false);
+            return Make(SliceSpec.Balanced(modules), false);
+        }
+
+        public static SectionLayout Make(List<IncidentDef> modules, bool turned)
+        {
+            return Make(SliceSpec.Balanced(modules), turned);
         }
 
         /// <summary>
@@ -240,74 +263,136 @@ namespace CrashLandingExpansion
             return turned ? new IntVec3(z, 0, length - 1 - x) : new IntVec3(x, 0, z);
         }
 
-        public static SectionLayout Make(List<IncidentDef> modules, bool turned)
+        public bool HasCap(int side)
+        {
+            return sides.Contains(side);
+        }
+
+        public static SectionLayout Make(SliceSpec spec, bool turned)
         {
             SectionLayout l = new SectionLayout();
-            // Sides chosen to keep the two rows the same length, so the hull runs straight (the first module,
-            // the colonists' bay at the start, is always on the north side).
-            bool[] north = new bool[modules.Count];
-            int nLen = 0, sLen = 0;
-            for (int i = 0; i < modules.Count; i++)
+            int n = spec.modules.Count;
+            l.sides = new List<int>(spec.sides);
+            l.tornBow = spec.tornBow;
+            l.tornStern = spec.tornStern;
+            List<int> order = new List<int>();
+            Dictionary<int, int> nW = new Dictionary<int, int>(), sW = new Dictionary<int, int>();
+            int northDepth = 0, southDepth = 0, bowI = -1, sternI = -1;
+            for (int i = 0; i < n; i++)
             {
-                int w = ModuleSize(modules[i]).x;
-                north[i] = i == 0 || nLen <= sLen;
-                if (north[i])
-                    nLen += w;
-                else
-                    sLen += w;
-            }
-            int southWidth = 0, northWidth = 0, southDepth = 0, northDepth = 0;
-            for (int i = 0; i < modules.Count; i++)
-            {
-                IntVec2 s = ModuleSize(modules[i]);
-                if (north[i])
+                IntVec2 s = ModuleSize(spec.modules[i]);
+                int side = spec.sides[i], f = spec.frames[i];
+                if (side == SliceSpec.Bow) { bowI = i; continue; }
+                if (side == SliceSpec.Stern) { sternI = i; continue; }
+                if (!order.Contains(f))
                 {
-                    northWidth += s.x;
+                    order.Add(f);
+                    nW[f] = 0;
+                    sW[f] = 0;
+                }
+                if (side == SliceSpec.North)
+                {
+                    nW[f] += s.x;
                     northDepth = Math.Max(northDepth, s.z);
                 }
                 else
                 {
-                    southWidth += s.x;
+                    sW[f] += s.x;
                     southDepth = Math.Max(southDepth, s.z);
                 }
             }
-            int width = Math.Max(northWidth, southWidth) + 2;
-            l.corridorSouth = southDepth > 0 ? southDepth - 1 : 0;
-            l.corridorNorth = l.corridorSouth + 4;
-            l.size = new IntVec2(width, l.corridorNorth + Math.Max(northDepth, 1));
-            int nx = 1, sx = 1;
-            for (int i = 0; i < modules.Count; i++)
+            int cs = southDepth > 0 ? southDepth - 1 : 0;
+            int cn = cs + 4;
+            int x0 = bowI >= 0 ? ModuleSize(spec.modules[bowI]).z : 0;
+            Dictionary<int, int> fx = new Dictionary<int, int>();
+            int x = x0 + 1;
+            foreach (int f in order)
             {
-                IntVec2 s = ModuleSize(modules[i]);
-                if (north[i])
+                fx[f] = x;
+                x += Math.Max(nW[f], sW[f]);
+            }
+            int x1 = x;
+            int sternW = sternI >= 0 ? ModuleSize(spec.modules[sternI]).z : 0;
+            int length = x1 + 1 + sternW;
+            Dictionary<int, int> nUsed = new Dictionary<int, int>(), sUsed = new Dictionary<int, int>();
+            CellRect[] rects = new CellRect[n];
+            Rot4[] rots = new Rot4[n];
+            for (int i = 0; i < n; i++)
+            {
+                IntVec2 s = ModuleSize(spec.modules[i]);
+                int side = spec.sides[i], f = spec.frames[i];
+                if (side == SliceSpec.Bow)
+                {
+                    // Facing out of the bow, its door on the corridor's end.
+                    rects[i] = new CellRect(0, cs + 2 - s.x / 2, s.z, s.x);
+                    rots[i] = Rot4.West;
+                }
+                else if (side == SliceSpec.Stern)
+                {
+                    // Facing out of the stern: an engine's thrusters point aft.
+                    rects[i] = new CellRect(x1 + 1, cs + 2 - s.x / 2, s.z, s.x);
+                    rots[i] = Rot4.East;
+                }
+                else if (side == SliceSpec.North)
                 {
                     // North of the corridor, door (on the module's south wall) on the corridor's north wall.
-                    l.rects.Add(new CellRect(nx, l.corridorNorth, s.x, s.z));
-                    l.rots.Add(Rot4.North);
-                    nx += s.x;
+                    int used;
+                    nUsed.TryGetValue(f, out used);
+                    rects[i] = new CellRect(fx[f] + used, cn, s.x, s.z);
+                    rots[i] = Rot4.North;
+                    nUsed[f] = used + s.x;
                 }
                 else
                 {
                     // South of the corridor, turned round so its door is on the corridor's south wall.
-                    l.rects.Add(new CellRect(sx, l.corridorSouth - s.z + 1, s.x, s.z));
-                    l.rots.Add(Rot4.South);
-                    sx += s.x;
+                    int used;
+                    sUsed.TryGetValue(f, out used);
+                    rects[i] = new CellRect(fx[f] + used, cs - s.z + 1, s.x, s.z);
+                    rots[i] = Rot4.South;
+                    sUsed[f] = used + s.x;
                 }
             }
-            l.length = l.size.x;
+            int bz0 = southDepth > 0 ? cs - southDepth + 1 : cs;
+            int bz1 = northDepth > 0 ? cn + northDepth - 1 : cn;
+            int minZ = bz0;
+            foreach (CellRect r in rects)
+                minZ = Math.Min(minZ, r.minZ);
+            int shift = -minZ;
+            int maxZ = bz1 + shift;
+            for (int i = 0; i < n; i++)
+            {
+                rects[i] = rects[i].MovedBy(new IntVec2(0, shift));
+                maxZ = Math.Max(maxZ, rects[i].maxZ);
+            }
+            l.corridorSouth = cs + shift;
+            l.corridorNorth = cn + shift;
+            l.bodyZ0 = bz0 + shift;
+            l.bodyZ1 = bz1 + shift;
+            l.corridorX0 = x0;
+            l.corridorX1 = x1;
+            l.length = length;
+            l.size = new IntVec2(length, maxZ + 1);
+            l.body = new CellRect(x0, l.bodyZ0, x1 - x0 + 1, l.bodyZ1 - l.bodyZ0 + 1);
+            l.rects = new List<CellRect>(rects);
+            l.rots = new List<Rot4>(rots);
             if (turned)
             {
                 // A quarter turn clockwise: what was north is east, and every module turns with it.
                 l.turned = true;
                 for (int i = 0; i < l.rects.Count; i++)
                 {
-                    CellRect r = l.rects[i];
-                    l.rects[i] = new CellRect(r.minZ, l.length - 1 - r.maxX, r.Height, r.Width);
+                    l.rects[i] = Turn(l.rects[i], length);
                     l.rots[i] = l.rots[i].Rotated(RotationDirection.Clockwise);
                 }
+                l.body = Turn(l.body, length);
                 l.size = new IntVec2(l.size.z, l.size.x);
             }
             return l;
+        }
+
+        static CellRect Turn(CellRect r, int length)
+        {
+            return new CellRect(r.minZ, length - 1 - r.maxX, r.Height, r.Width);
         }
     }
 
@@ -326,7 +411,13 @@ namespace CrashLandingExpansion
         /// <param name="turned">Lies north-south (see <see cref="SectionLayout.turned"/>).</param>
         public static void Land(Map map, IntVec3 center, ShipTypeDef type, List<IncidentDef> modules, string sizeLabel, Faction shipFaction, bool sendLetter, bool turned)
         {
-            SectionLayout layout = SectionLayout.Make(modules, turned);
+            Land(map, center, type != null ? type.label : null, SliceSpec.Balanced(modules), sizeLabel, shipFaction, sendLetter, turned);
+        }
+
+        public static void Land(Map map, IntVec3 center, string typeLabel, SliceSpec slice, string sizeLabel, Faction shipFaction, bool sendLetter, bool turned)
+        {
+            List<IncidentDef> modules = slice.modules;
+            SectionLayout layout = SectionLayout.Make(slice, turned);
             IntVec3 origin = new IntVec3(center.x - layout.size.x / 2, 0, center.z - layout.size.z / 2);
             bool structure = ModsConfig.OdysseyActive;
             List<Thing> lookAt = new List<Thing>();
@@ -347,23 +438,55 @@ namespace CrashLandingExpansion
                 }
             }
 
+            CellRect area = new CellRect(origin.x, origin.z, layout.size.x, layout.size.z);
             if (structure)
             {
                 BuildCorridor(map, origin, layout);
                 HashSet<IntVec3> corridor = new HashSet<IntVec3>();
-                for (int x = 0; x < layout.length; x++)
+                for (int x = layout.corridorX0; x <= layout.corridorX1; x++)
                     for (int z = layout.corridorSouth; z <= layout.corridorNorth; z++)
                         corridor.Add(origin + layout.Local(x, z));
-                List<CellRect> rects = new List<CellRect>();
-                foreach (CellRect r in layout.rects)
-                    rects.Add(r.MovedBy(origin.ToIntVec2));
-                CellRect area = new CellRect(origin.x, origin.z, layout.size.x, layout.size.z);
-                SectionHull.Smooth(map, area, rects, layout.rots, corridor);
+                List<CellRect> sideRects = new List<CellRect>(), caps = new List<CellRect>();
+                List<Rot4> sideRots = new List<Rot4>();
+                for (int i = 0; i < layout.rects.Count; i++)
+                {
+                    CellRect r = layout.rects[i].MovedBy(origin.ToIntVec2);
+                    if (layout.sides[i] == SliceSpec.Bow || layout.sides[i] == SliceSpec.Stern)
+                    {
+                        caps.Add(r);
+                    }
+                    else
+                    {
+                        sideRects.Add(r);
+                        sideRots.Add(layout.rots[i]);
+                    }
+                }
+                // Where it was cut from the rest of the ship, the corners stay square: they're torn, not shaped.
+                HashSet<IntVec3> square = new HashSet<IntVec3>();
+                if (layout.tornBow)
+                {
+                    square.Add(origin + layout.Local(layout.corridorX0, layout.bodyZ0));
+                    square.Add(origin + layout.Local(layout.corridorX0, layout.bodyZ1));
+                }
+                if (layout.tornStern)
+                {
+                    square.Add(origin + layout.Local(layout.corridorX1, layout.bodyZ0));
+                    square.Add(origin + layout.Local(layout.corridorX1, layout.bodyZ1));
+                }
+                SectionHull.Smooth(map, layout.body.MovedBy(origin.ToIntVec2), caps, sideRects, sideRots, corridor, square);
+                if (layout.HasCap(SliceSpec.Bow))
+                    OpenToCap(map, origin, layout, layout.corridorX0, -1);
+                if (layout.HasCap(SliceSpec.Stern))
+                    OpenToCap(map, origin, layout, layout.corridorX1, 1);
+                if (layout.tornBow)
+                    Tear(map, origin, layout, layout.corridorX0, 1);
+                if (layout.tornStern)
+                    Tear(map, origin, layout, layout.corridorX1, -1);
                 SectionHull.OuterDoors(map, area.ExpandedBy(1));
             }
-            Debris(map, new CellRect(origin.x, origin.z, layout.size.x, layout.size.z));
+            Debris(map, area);
             // Seen coming down: nothing of it is hidden in fog.
-            foreach (IntVec3 c in new CellRect(origin.x - 6, origin.z - 6, layout.size.x + 12, layout.size.z + 12).ClipInsideMap(map))
+            foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
             {
                 if (c.Fogged(map))
                     map.fogGrid.Unfog(c);
@@ -375,10 +498,10 @@ namespace CrashLandingExpansion
             foreach (string s in landed)
                 list.Append("\n  - ").Append(s);
             string size = sizeLabel.NullOrEmpty() ? "CLE_SectionLarge".Translate().ToString() : sizeLabel.Translate().ToString();
-            string typeLabel = type != null ? type.label : "ship";
+            string label = typeLabel.NullOrEmpty() ? "ship" : typeLabel;
             LookTargets targets = lookAt.Count > 0 ? new LookTargets(lookAt) : new LookTargets(new TargetInfo(center, map));
-            Find.LetterStack.ReceiveLetter("CLE_SectionLabel".Translate(typeLabel.CapitalizeFirst()),
-                "CLE_SectionText".Translate(size, typeLabel, list.ToString()), LetterDefOf.ThreatBig, targets);
+            Find.LetterStack.ReceiveLetter("CLE_SectionLabel".Translate(label.CapitalizeFirst()),
+                "CLE_SectionText".Translate(size, label, list.ToString()), LetterDefOf.ThreatBig, targets);
         }
 
         /// <summary>The spawn position that puts a module of this size, turned this way, exactly on the rect.</summary>
@@ -398,17 +521,78 @@ namespace CrashLandingExpansion
             return c;
         }
 
-        /// <summary>The corridor: deck, hull wherever no module wall or door already stands, airlocks at both ends.</summary>
+        /// <summary>The corridor runs straight into the bow or stern compartment: its end wall opened, a door through.</summary>
+        static void OpenToCap(Map map, IntVec3 origin, SectionLayout layout, int xEnd, int outward)
+        {
+            int z = layout.corridorSouth + 2;
+            IntVec3 end = origin + layout.Local(xEnd, z);
+            IntVec3 beyond = origin + layout.Local(xEnd + outward, z);
+            if (!end.InBounds(map) || !beyond.InBounds(map))
+                return;
+            Building b = end.GetEdifice(map);
+            if (b != null && (SectionHull.IsHull(b) || b is Building_Door))
+                b.Destroy(DestroyMode.Vanish);
+            Building wall = beyond.GetEdifice(map);
+            if (wall != null && SectionHull.IsHull(wall))
+            {
+                wall.Destroy(DestroyMode.Vanish);
+                List<Thing> door = new List<Thing>();
+                door.Add(GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, ThingDefOf.Steel), beyond, map));
+                ShipStyle.Restyle(door, map);
+            }
+        }
+
+        /// <summary>
+        /// The end where this slice was torn from the rest of the ship: the hull there mostly gone, the deck ripped
+        /// away in places, rooms open to the outside, slag and wreckage strewn about.
+        /// </summary>
+        static void Tear(Map map, IntVec3 origin, SectionLayout layout, int xEnd, int inward)
+        {
+            ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
+            for (int z = layout.bodyZ0; z <= layout.bodyZ1; z++)
+            {
+                for (int k = -1; k <= 1; k++)
+                {
+                    IntVec3 c = origin + layout.Local(xEnd + inward * k, z);
+                    if (!c.InBounds(map))
+                        continue;
+                    if (k >= 0)
+                    {
+                        Building b = c.GetEdifice(map);
+                        if (b != null && (SectionHull.IsHull(b) || b is Building_Door) && Rand.Chance(k == 0 ? 0.7f : 0.3f))
+                            b.Destroy(DestroyMode.Vanish);
+                        if (k == 0 && c.GetEdifice(map) == null && Rand.Chance(0.35f))
+                            SectionHull.Clear(map, c);
+                    }
+                    float slagChance = k < 0 ? 0.25f : 0.12f;
+                    if (slag != null && c.GetEdifice(map) == null && c.Standable(map) && Rand.Chance(slagChance))
+                        GenSpawn.Spawn(ThingMaker.MakeThing(slag), c, map);
+                }
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                IntVec3 c = origin + layout.Local(xEnd + inward * Rand.RangeInclusive(0, 2), Rand.RangeInclusive(layout.bodyZ0, layout.bodyZ1));
+                if (c.InBounds(map))
+                    FireUtility.TryStartFireIn(c, map, Rand.Range(0.3f, 0.8f), null);
+            }
+        }
+
+        /// <summary>
+        /// The corridor: deck, hull wherever no module wall or door already stands, airlocks at any end that is the
+        /// ship's own (not torn off, not leading into the bow or stern compartment).
+        /// </summary>
         static void BuildCorridor(Map map, IntVec3 origin, SectionLayout layout)
         {
             TerrainDef deck = DefDatabase<TerrainDef>.GetNamedSilentFail("Substructure");
             ThingDef hull = DefDatabase<ThingDef>.GetNamedSilentFail("GravshipHull");
             if (deck == null || hull == null)
                 return;
-            int x1 = layout.length - 1;
+            int x0 = layout.corridorX0, x1 = layout.corridorX1;
+            bool lock0 = !layout.tornBow && !layout.HasCap(SliceSpec.Bow);
+            bool lock1 = !layout.tornStern && !layout.HasCap(SliceSpec.Stern);
             List<IntVec3> cells = new List<IntVec3>();
             List<Thing> built = new List<Thing>();
-            for (int x = 0; x <= x1; x++)
+            for (int x = x0; x <= x1; x++)
             {
                 for (int z = layout.corridorSouth; z <= layout.corridorNorth; z++)
                 {
@@ -418,8 +602,8 @@ namespace CrashLandingExpansion
                     if (!c.GetTerrain(map).IsSubstructure)
                         map.terrainGrid.SetTerrain(c, deck);
                     cells.Add(c);
-                    bool wall = x == 0 || x == x1 || z == layout.corridorSouth || z == layout.corridorNorth;
-                    bool airlock = (x == 0 || x == x1) && z == layout.corridorSouth + 2;
+                    bool wall = x == x0 || x == x1 || z == layout.corridorSouth || z == layout.corridorNorth;
+                    bool airlock = ((x == x0 && lock0) || (x == x1 && lock1)) && z == layout.corridorSouth + 2;
                     if (!wall || c.GetEdifice(map) != null)
                         continue;
                     if (airlock)
@@ -439,7 +623,7 @@ namespace CrashLandingExpansion
             ShipStyle.Plate(cells, map);
             for (int i = 0; i < 4; i++)
             {
-                IntVec3 c = origin + layout.Local(Rand.RangeInclusive(1, x1 - 1), layout.corridorSouth + Rand.RangeInclusive(1, 3));
+                IntVec3 c = origin + layout.Local(Rand.RangeInclusive(x0 + 1, x1 - 1), layout.corridorSouth + Rand.RangeInclusive(1, 3));
                 if (c.InBounds(map))
                     FireUtility.TryStartFireIn(c, map, Rand.Range(0.3f, 0.8f), null);
             }

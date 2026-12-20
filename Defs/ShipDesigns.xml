@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Whole ships, bow to stern. A crash scenario picks one and it comes down in slices cut between frames: the main
+     impact (with the colonists' cryptosleep bay) first, the rest falling over the following hours. Each slice keeps
+     the ship's hull; where it was cut from the rest, it is torn open.
+
+     bow / stern: the compartments at the corridor's two ends (the bridge faces out of the bow, the engines out of
+     the stern). frames: the compartments either side of the corridor, one stretch of the ship at a time; the
+     modules of one frame line up across the corridor. An entry can list alternatives separated by |: the first
+     that exists is used. -->
+<Defs>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_ColonyShip</defName>
+    <label>colony ship</label>
+    <description>A long colony transport: bridge forward, a hundred settlers asleep amidships with everything a new colony needs, reactor and engines aft.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_ColonyBayCrashIncident</li></north><south><li>CLE_ColonyBayCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_ColonyBayCrashIncident</li></south></li>
+      <li><north><li>CLE_CargoHoldCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ColonyBayCrashIncident</li></north><south><li>CLE_ColonyBayCrashIncident</li></south></li>
+      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_LivestockHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ColonyBayCrashIncident</li></north><south><li>CLE_FoodStoreCrashIncident</li></south></li>
+      <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_ProductionModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_ReactorRoomCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_EngineSectionCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Freighter</defName>
+    <label>freighter</label>
+    <description>A bulk freighter: a small crew forward, holds and a vehicle bay filling the hull, heavy engines aft.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_CargoHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_FurnitureHoldCrashIncident</li></north><south><li>CLE_ArtHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ApparelHoldCrashIncident</li></north><south><li>CLE_ContrabandHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_CargoHoldCrashIncident</li></north><south><li>CLE_FoodStoreCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Warship</defName>
+    <label>corvette</label>
+    <description>A warship: armory and AI core behind the bridge, crew and brig amidships, reactor and engines aft.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_AICoreCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_PrisonBlockCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_ReactorRoomCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Explorer</defName>
+    <label>survey ship</label>
+    <description>A small explorer: an AI core and archives behind the bridge, labs and a medical bay, its crew in cryptosleep between stars.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_AICoreCrashIncident</li></north><south><li>CLE_NeuroVaultCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_AnomalyModuleCrashIncident|CLE_TreasureVaultCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <!-- The aggressor in Shot Down: its slices come down among ours, crewed by armed enemies. -->
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_EnemyWarship</defName>
+    <label>raider warship</label>
+    <description>The warship that shot you down: its armory, barracks and holds, crewed by armed enemies.</description>
+    <enemy>true</enemy>
+    <bow><li>CLE_EnemyBridgeCrashIncident</li></bow>
+    <stern><li>CLE_EnemyEngineCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_EnemyArmoryCrashIncident</li></north><south><li>CLE_EnemyBarracksCrashIncident</li></south></li>
+      <li><north><li>CLE_EnemyBarracksCrashIncident</li></north><south><li>CLE_CargoHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <!-- The next slice of the ship to fall (Crash Landing's part sequence fires one per slice). -->
+  <IncidentDef>
+    <defName>CLE_ShipSliceIncident</defName>
+    <label>ship slice crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ShipSlice</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ShipSliceExtension">
+        <skyfaller>CLE_SectionIncoming</skyfaller>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_EnemySliceIncident</defName>
+    <label>enemy ship slice crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ShipSlice</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ShipSliceExtension">
+        <skyfaller>CLE_SectionIncoming</skyfaller>
+        <enemy>true</enemy>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

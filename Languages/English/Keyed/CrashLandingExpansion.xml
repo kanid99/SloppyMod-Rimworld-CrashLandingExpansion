@@ -135,4 +135,8 @@
   <CLE_ColonyStartDialog>The colony ship didn't break up: it came down. The great middle of the hull ploughed into the ground with your bay inside it, and its passenger decks are still falling around you.\n\nNinety settlers went to sleep for this voyage, eighteen to a bay, and every bay is still part of the hull. Most are still asleep in their caskets; some were thrown clear, hurt; some didn't make it. Every one you wake needs feeding, and there is not enough food. Wake them as you can support them.</CLE_ColonyStartDialog>
   <CLE_ShotDownStartDialog>Your ship was shot down, but not without a fight: the ship that attacked you is coming down too, in pieces, all around you.\n\nSome of its crew survived the fall, and they are armed. Deal with them, treat your wounded, and salvage what you can. Whoever sent them will be here for the wreck in a few days.</CLE_ShotDownStartDialog>
   <CLE_GravshipStartDialog>Your gravship lost power on the way down and hit the ground hard.\n\nFires are spreading across the deck and your crew is hurt. Put out the flames, tend the wounded, and get the ship flying again.</CLE_GravshipStartDialog>
+  <CLE_EditDesign>Ship: {0}</CLE_EditDesign>
+  <CLE_DesignAny>any design</CLE_DesignAny>
+  <CLE_DesignNone>none (separate parts, below)</CLE_DesignNone>
+  <CLE_SummaryDesign>The ship ({0}) comes down in slices.</CLE_SummaryDesign>
 </LanguageData>

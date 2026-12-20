@@ -97,6 +97,18 @@ namespace CrashLandingExpansion
         public float sturdyHull;
         /// <summary>Shot Down: parts of the aggressor's ship that fall with ours, crewed by armed enemies.</summary>
         public List<CrashPartCount> enemyParts = new List<CrashPartCount>();
+        /// <summary>
+        /// The ship it was (ShipDesignDefs, one picked at random): everything that falls is a slice of it, and the
+        /// parts lists above are not used. Empty for the old way: separate parts from the lists.
+        /// </summary>
+        public List<string> designs = new List<string>();
+        /// <summary>Shot Down: the aggressor's ship (ShipDesignDefs, one at random), sliced and falling among ours.</summary>
+        public List<string> enemyDesigns = new List<string>();
+        /// <summary>How many frames of the ship the main impact (the slice the colonists ride down in) takes.</summary>
+        public IntRange mainFrames = new IntRange(1, 2);
+
+        [Unsaved] List<SliceSpec> pendingOurs;
+        [Unsaved] ShipPlan plan;
 
         static FieldInfo arriveMethodField;
 
@@ -119,8 +131,13 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref crewArePlayers, "crewArePlayers", false);
             Scribe_Values.Look(ref sturdyHull, "sturdyHull", 0f);
             Scribe_Collections.Look(ref enemyParts, "enemyParts", LookMode.Deep);
+            Scribe_Collections.Look(ref designs, "designs", LookMode.Value);
+            Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
+            Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                if (designs == null) designs = new List<string>();
+                if (enemyDesigns == null) enemyDesigns = new List<string>();
                 if (mainImpact == null) mainImpact = new List<string>();
                 if (enemyParts == null) enemyParts = new List<CrashPartCount>();
                 if (guaranteed == null) guaranteed = new List<CrashPartCount>();
@@ -155,7 +172,9 @@ namespace CrashLandingExpansion
                 return;
             // The colonists' own gravship arrival is a gravship, so that game's wreckage is too.
             ShipKind ours = ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
-            if (enemyParts.Count > 0)
+            plan = PickPlan(designs);
+            pendingOurs = null;
+            if (enemyParts.Count > 0 || (enemyDesigns.Count > 0 && plan != null))
                 GameComponent_CrashBattle.StartBattle(map, ours);
             else if (sturdyHull > 0f)
                 GameComponent_CrashBattle.StartSturdy(map, sturdyHull);
@@ -189,7 +208,9 @@ namespace CrashLandingExpansion
                 vanilla.GenerateIntoMap(map);
                 center = MapGenerator.PlayerStartSpot;
             }
-            List<IncidentDef> parts = BuildPartList();
+            if (plan != null && pendingOurs == null)
+                pendingOurs = plan.Rest(-1, -1);
+            List<IncidentDef> parts = plan != null ? BuildSlices() : BuildPartList();
             if (parts.Count > 0)
                 CrashLandingBridge.StartPartSequence(map, center, parts, crewArePlayers);
         }
@@ -218,6 +239,30 @@ namespace CrashLandingExpansion
                 crew.items.AddRange(part.PlayerStartingThings());
             CrashLandingBridge.MakeTribalsStupidIfTribe(map);
             // They come down in the first seconds of the game, aboard the falling bay or the whole main hull.
+            if (plan != null)
+            {
+                int first, last;
+                SliceSpec slice;
+                IntVec3 at;
+                bool along;
+                if (TryFindMainSlice(map, center, out at, out slice, out first, out last, out along))
+                {
+                    SectionSkyfaller ship = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(DefDatabase<ThingDef>.GetNamed("CLE_MainImpactIncoming"));
+                    ship.slice = slice;
+                    ship.modules = new List<IncidentDef>(slice.modules);
+                    ship.shipFaction = crewArePlayers ? Faction.OfPlayer : null;
+                    ship.kind = ShipStyle.Current;
+                    ship.carriesStart = true;
+                    ship.injury = injury;
+                    ship.turned = along;
+                    StartImpact.Load(ship, crew);
+                    GenSpawn.Spawn(ship, at, map);
+                    pendingOurs = plan.Rest(first, last);
+                    MapGenerator.PlayerStartSpot = at;
+                    center = at;
+                    return true;
+                }
+            }
             IntVec3 main;
             List<IncidentDef> hull;
             bool turned;
@@ -280,6 +325,70 @@ namespace CrashLandingExpansion
                 modules.RemoveRange(Math.Max(1, modules.Count - 2), Math.Min(2, modules.Count - 1));
             }
             return false;
+        }
+
+        /// <summary>One of these designs that can be built with the mods active, as this game's ship.</summary>
+        static ShipPlan PickPlan(List<string> names)
+        {
+            List<ShipPlan> plans = new List<ShipPlan>();
+            foreach (string name in names)
+            {
+                ShipDesignDef d = ShipDesignDef.Named(name);
+                if (d == null)
+                    continue;
+                ShipPlan p = d.MakePlan();
+                if (p.frames.Count > 0)
+                    plans.Add(p);
+            }
+            return plans.Count > 0 ? plans.RandomElement() : null;
+        }
+
+        /// <summary>
+        /// The main impact: a slice of the ship around the colonists' bay, as many frames as the ground here takes.
+        /// </summary>
+        bool TryFindMainSlice(Map map, IntVec3 near, out IntVec3 at, out SliceSpec slice, out int first, out int last, out bool turned)
+        {
+            at = near;
+            turned = false;
+            for (int k = mainFrames.RandomInRange; k >= 1; k--)
+            {
+                slice = plan.Main(k, out first, out last);
+                IntVec3 site;
+                if (ModuleLanding.TryFindSectionSite(map, near, SectionLayout.Make(slice, false).size, out site, out turned))
+                {
+                    at = site;
+                    return true;
+                }
+            }
+            slice = null;
+            first = last = -1;
+            return false;
+        }
+
+        /// <summary>
+        /// The slices still to fall, queued in a random order with the aggressor's among them after the first few;
+        /// one part of Crash Landing's sequence for each.
+        /// </summary>
+        List<IncidentDef> BuildSlices()
+        {
+            GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+            IncidentDef ourDef = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_ShipSliceIncident");
+            IncidentDef enemyDef = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_EnemySliceIncident");
+            List<IncidentDef> list = new List<IncidentDef>();
+            if (wreck == null || ourDef == null)
+                return list;
+            List<SliceSpec> ours = new List<SliceSpec>(pendingOurs ?? new List<SliceSpec>());
+            ours.Shuffle();
+            wreck.ours = ours;
+            foreach (SliceSpec s in ours)
+                list.Add(ourDef);
+            ShipPlan enemyPlan = PickPlan(enemyDesigns);
+            wreck.enemy = enemyPlan != null ? enemyPlan.Rest(-1, -1) : new List<SliceSpec>();
+            wreck.enemy.Shuffle();
+            if (enemyDef != null)
+                foreach (SliceSpec s in wreck.enemy)
+                    list.Insert(Rand.RangeInclusive(Math.Min(2, list.Count), list.Count), enemyDef);
+            return list;
         }
 
         public override void PostMapGenerate(Map map)
@@ -380,7 +489,16 @@ namespace CrashLandingExpansion
             int fixedCount = 0;
             foreach (CrashPartCount g in guaranteed)
                 fixedCount += g.count;
-            string text = how + " " + "CLE_SummaryParts".Translate(fixedCount, randomParts.min, randomParts.max);
+            string text = how + " ";
+            if (designs.Count > 0)
+            {
+                string d = designs.Count == 1 && ShipDesignDef.Named(designs[0]) != null ? ShipDesignDef.Named(designs[0]).label : "CLE_DesignAny".Translate().ToString();
+                text += "CLE_SummaryDesign".Translate(d);
+            }
+            else
+            {
+                text += "CLE_SummaryParts".Translate(fixedCount, randomParts.min, randomParts.max);
+            }
             if (followUpAttack)
                 text += " " + "CLE_SummaryAttack".Translate(attackDelayDays.min, attackDelayDays.max);
             if (ShipStyle.SosAvailable && arrival != CrashArrival.Gravship)
@@ -391,7 +509,7 @@ namespace CrashLandingExpansion
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
             List<IncidentDef> known = CrashLandingBridge.KnownParts();
-            float rows = 10 + known.Count + 1;
+            float rows = 11 + known.Count + 1;
             Rect rect = listing.GetScenPartRect(this, rows * RowHeight);
             editRect = rect;
             editRow = 0;
@@ -427,6 +545,25 @@ namespace CrashLandingExpansion
             else
             {
                 Row();
+            }
+            string designLabel = designs.Count == 0 ? "CLE_DesignNone".Translate().ToString()
+                : designs.Count == 1 && ShipDesignDef.Named(designs[0]) != null ? ShipDesignDef.Named(designs[0]).LabelCap.ToString()
+                : "CLE_DesignAny".Translate().ToString();
+            if (Widgets.ButtonText(Row(), "CLE_EditDesign".Translate(designLabel)))
+            {
+                List<FloatMenuOption> options = new List<FloatMenuOption>();
+                List<string> all = new List<string>();
+                foreach (ShipDesignDef d in DefDatabase<ShipDesignDef>.AllDefsListForReading)
+                    if (!d.enemy)
+                        all.Add(d.defName);
+                options.Add(new FloatMenuOption("CLE_DesignAny".Translate(), delegate { designs = new List<string>(all); }));
+                foreach (string name in all)
+                {
+                    string local = name;
+                    options.Add(new FloatMenuOption(ShipDesignDef.Named(name).LabelCap, delegate { designs = new List<string> { local }; }));
+                }
+                options.Add(new FloatMenuOption("CLE_DesignNone".Translate(), delegate { designs = new List<string>(); }));
+                Find.WindowStack.Add(new FloatMenu(options));
             }
             Stepper(Row(), "CLE_EditInjury".Translate(injury), ref injury, 5, 0, 100);
             Stepper(Row(), "CLE_EditExtraCrew".Translate(extraCrew), ref extraCrew, 1, 0, 8);

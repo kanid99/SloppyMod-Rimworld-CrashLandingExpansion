@@ -31,27 +31,47 @@ namespace CrashLandingExpansion
             return t != null && (t.IsSubstructure || t.defName == "CLE_ShipWreckFloor");
         }
 
-        /// <param name="area">The section's whole rectangle.</param>
-        /// <param name="modules">Each module's rectangle, its own hull included.</param>
-        /// <param name="rots">Each module's rotation: it faces away from the corridor (its door is on the far side).</param>
+        /// <param name="body">The corridor and the modules either side of it.</param>
+        /// <param name="caps">The bow and stern compartments, beyond the corridor's ends.</param>
+        /// <param name="modules">Each side module's rectangle, its own hull included.</param>
+        /// <param name="rots">Each side module's rotation: it faces away from the corridor (its door is on the far side).</param>
         /// <param name="corridor">The corridor's cells, its hull included.</param>
-        public static void Smooth(Map map, CellRect area, List<CellRect> modules, List<Rot4> rots, HashSet<IntVec3> corridor)
+        /// <param name="square">Corners left square (where the slice was torn from the rest of the ship).</param>
+        public static void Smooth(Map map, CellRect body, List<CellRect> caps, List<CellRect> modules, List<Rot4> rots, HashSet<IntVec3> corridor, HashSet<IntVec3> square)
         {
             TerrainDef deck = DefDatabase<TerrainDef>.GetNamedSilentFail("Substructure");
             ThingDef hull = DefDatabase<ThingDef>.GetNamedSilentFail("GravshipHull");
             if (deck == null || hull == null)
                 return;
+            HashSet<IntVec3> shape = new HashSet<IntVec3>();
+            foreach (IntVec3 c in body)
+                shape.Add(c);
+            HashSet<IntVec3> capCells = new HashSet<IntVec3>();
+            foreach (CellRect r in caps)
+                foreach (IntVec3 c in r)
+                {
+                    shape.Add(c);
+                    capCells.Add(c);
+                }
             HashSet<IntVec3> covered = new HashSet<IntVec3>(corridor);
             foreach (CellRect r in modules)
                 foreach (IntVec3 c in r)
                     covered.Add(c);
+            foreach (IntVec3 c in capCells)
+                covered.Add(c);
 
-            // Bevelled corners: as deep as each will go without cutting into a fitting, a door or the corridor.
+            // Bevelled corners wherever the outline turns outward: as deep as each will go without cutting into a
+            // fitting, a door or the corridor.
             HashSet<IntVec3> cut = new HashSet<IntVec3>();
-            CutCorner(map, area, corridor, area.minX, area.minZ, 1, 1, cut);
-            CutCorner(map, area, corridor, area.maxX, area.minZ, -1, 1, cut);
-            CutCorner(map, area, corridor, area.minX, area.maxZ, 1, -1, cut);
-            CutCorner(map, area, corridor, area.maxX, area.maxZ, -1, -1, cut);
+            List<CellRect> parts = new List<CellRect>(caps);
+            parts.Add(body);
+            foreach (CellRect r in parts)
+            {
+                Corner(map, shape, corridor, square, r.minX, r.minZ, 1, 1, cut);
+                Corner(map, shape, corridor, square, r.maxX, r.minZ, -1, 1, cut);
+                Corner(map, shape, corridor, square, r.minX, r.maxZ, 1, -1, cut);
+                Corner(map, shape, corridor, square, r.maxX, r.maxZ, -1, -1, cut);
+            }
             foreach (IntVec3 c in cut)
                 Clear(map, c);
 
@@ -62,13 +82,13 @@ namespace CrashLandingExpansion
             // A module shallower than its row reaches out to the hull: its side walls carried on, its room
             // enlarged (or, for a deep gap, a hold of its own behind a door).
             for (int m = 0; m < modules.Count; m++)
-                Extend(map, area, cut, modules[m], rots[m], deck, hull, covered, filled, built);
+                Extend(map, body, shape, cut, modules[m], rots[m], deck, hull, covered, filled, built);
 
-            foreach (IntVec3 c in area)
+            foreach (IntVec3 c in shape)
             {
                 if (!c.InBounds(map) || cut.Contains(c))
                     continue;
-                bool edge = Edge(area, cut, c);
+                bool edge = Edge(shape, cut, c);
                 if (!covered.Contains(c))
                 {
                     // Between a module and the outer hull: decked over, unless it's over deep water.
@@ -77,7 +97,7 @@ namespace CrashLandingExpansion
                     if (map.terrainGrid.FoundationAt(c) == null && map.terrainGrid.UnderTerrainAt(c) == null)
                         map.terrainGrid.SetTerrain(c, deck);
                     filled.Add(c);
-                    if (edge)
+                    if (edge || NextTo(capCells, c))
                         Wall(map, c, hull, built);
                     else
                         open.Add(c);
@@ -121,7 +141,26 @@ namespace CrashLandingExpansion
             ShipStyle.Dress(filled, map);
         }
 
-        static void Extend(Map map, CellRect area, HashSet<IntVec3> cut, CellRect r, Rot4 rot, TerrainDef deck, ThingDef hull, HashSet<IntVec3> covered, List<IntVec3> filled, List<Thing> built)
+        static bool NextTo(HashSet<IntVec3> cells, IntVec3 c)
+        {
+            for (int i = 0; i < 4; i++)
+                if (cells.Contains(c + Four[i]))
+                    return true;
+            return false;
+        }
+
+        /// <summary>Bevels the corner at (cx, cz), whose inside is towards (sx, sz), if the outline turns outward there.</summary>
+        static void Corner(Map map, HashSet<IntVec3> shape, HashSet<IntVec3> corridor, HashSet<IntVec3> square, int cx, int cz, int sx, int sz, HashSet<IntVec3> cut)
+        {
+            IntVec3 c = new IntVec3(cx, 0, cz);
+            if (square.Contains(c) || !shape.Contains(c))
+                return;
+            if (shape.Contains(new IntVec3(cx - sx, 0, cz)) || shape.Contains(new IntVec3(cx, 0, cz - sz)))
+                return;
+            CutCorner(map, shape, corridor, cx, cz, sx, sz, cut);
+        }
+
+        static void Extend(Map map, CellRect area, HashSet<IntVec3> shape, HashSet<IntVec3> cut, CellRect r, Rot4 rot, TerrainDef deck, ThingDef hull, HashSet<IntVec3> covered, List<IntVec3> filled, List<Thing> built)
         {
             IntVec3 f = rot.FacingCell;
             CellRect ext;
@@ -146,7 +185,7 @@ namespace CrashLandingExpansion
                     map.terrainGrid.SetTerrain(c, deck);
                 filled.Add(c);
                 bool side = vertical ? (c.x == ext.minX || c.x == ext.maxX) : (c.z == ext.minZ || c.z == ext.maxZ);
-                if (side || Edge(area, cut, c))
+                if (side || Edge(shape, cut, c))
                     Wall(map, c, hull, built);
             }
             // The module's old outer wall, between its corners.
@@ -179,7 +218,7 @@ namespace CrashLandingExpansion
             built.Add(GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, ThingDefOf.Steel), at, map));
         }
 
-        static void CutCorner(Map map, CellRect area, HashSet<IntVec3> corridor, int cx, int cz, int sx, int sz, HashSet<IntVec3> cut)
+        static void CutCorner(Map map, HashSet<IntVec3> shape, HashSet<IntVec3> corridor, int cx, int cz, int sx, int sz, HashSet<IntVec3> cut)
         {
             for (int d = 4; d >= 2; d--)
             {
@@ -190,7 +229,7 @@ namespace CrashLandingExpansion
                     for (int j = 0; i + j < d && ok; j++)
                     {
                         IntVec3 c = new IntVec3(cx + i * sx, 0, cz + j * sz);
-                        if (!area.Contains(c) || corridor.Contains(c))
+                        if (!shape.Contains(c) || corridor.Contains(c))
                         {
                             ok = false;
                             break;
@@ -211,7 +250,8 @@ namespace CrashLandingExpansion
             }
         }
 
-        static void Clear(Map map, IntVec3 c)
+        /// <summary>Takes away hull and deck: open ground again.</summary>
+        public static void Clear(Map map, IntVec3 c)
         {
             if (!c.InBounds(map))
                 return;
@@ -228,12 +268,12 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>On the hull's outline: next to (or diagonally next to) somewhere outside the ship.</summary>
-        static bool Edge(CellRect area, HashSet<IntVec3> cut, IntVec3 c)
+        static bool Edge(HashSet<IntVec3> shape, HashSet<IntVec3> cut, IntVec3 c)
         {
             for (int i = 0; i < 8; i++)
             {
                 IntVec3 n = c + GenAdj.AdjacentCells[i];
-                if (!area.Contains(n) || cut.Contains(n))
+                if (!shape.Contains(n) || cut.Contains(n))
                     return true;
             }
             return false;
