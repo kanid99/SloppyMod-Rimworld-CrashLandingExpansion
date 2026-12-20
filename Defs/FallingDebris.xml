@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solid wreckage that rains down while the ship falls and stays where it lands: torn girders, burnt-out engines,
+     dead sensors, hull chunks. Worthless (a little steel or slag when taken apart), there to show what came down.
+     Drawn with the game's own starship and ship chunk art, charred. -->
+<Defs>
+
+  <ThingDef ParentName="BuildingBase" Name="CLE_DebrisBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>1200</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-15</Beauty>
+    </statBases>
+    <costList>
+      <Steel>12</Steel>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0.5</resourcesFractionWhenDeconstructed>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <killedLeavings>
+      <ChunkSlagSteel>1</ChunkSlagSteel>
+    </killedLeavings>
+    <building>
+      <isInert>true</isInert>
+      <claimable>false</claimable>
+      <alwaysDeconstructible>true</alwaysDeconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_DebrisBase">
+    <defName>CLE_DebrisGirder</defName>
+    <label>twisted girder</label>
+    <description>A length of a starship's structural frame, torn loose and bent in the fall. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipBeam</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.35,5.4)</drawSize>
+      <color>(0.55,0.52,0.5)</color>
+    </graphicData>
+    <size>(1,4)</size>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_DebrisBase">
+    <defName>CLE_DebrisEngine</defName>
+    <label>burnt-out engine housing</label>
+    <description>The gutted housing of a starship engine, its insides melted to slag. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipEngine</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4.25,4.25)</drawSize>
+      <color>(0.45,0.42,0.4)</color>
+    </graphicData>
+    <size>(3,4)</size>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <killedLeavings>
+      <ChunkSlagSteel>3</ChunkSlagSteel>
+    </killedLeavings>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_DebrisBase">
+    <defName>CLE_DebrisSensor</defName>
+    <label>smashed sensor array</label>
+    <description>A starship's sensor cluster, crushed flat on impact. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipSensorCluster</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(0.5,0.47,0.45)</color>
+    </graphicData>
+    <size>(2,2)</size>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_DebrisBase">
+    <defName>CLE_DebrisCore</defName>
+    <label>dead computer housing</label>
+    <description>The cracked casing of a ship's computer, its cores burnt out. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipComputerCore</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(0.48,0.46,0.44)</color>
+    </graphicData>
+    <size>(2,2)</size>
+  </ThingDef>
+
+  <!-- Drawn with the game's own ship chunk art, copied at load (see DebrisGraphics). -->
+  <ThingDef ParentName="CLE_DebrisBase">
+    <defName>CLE_DebrisHullChunk</defName>
+    <label>burnt hull chunk</label>
+    <description>A ragged chunk of hull plating, scorched black by re-entry. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipComputerCore</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(0.5,0.46,0.42)</color>
+    </graphicData>
+    <size>(2,2)</size>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_DebrisBase" MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_DebrisPlating</defName>
+    <label>torn plating</label>
+    <description>Twisted panels of a ship's outer skin, ripped away in the fall. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/MechanoidShipChunk</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(0.62,0.58,0.55)</color>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_DebrisBase">
+    <defName>CLE_DebrisMachinery</defName>
+    <label>wrecked machinery</label>
+    <description>A block of ship's machinery, crushed and burnt past knowing what it was. Worthless; taken apart, a little steel.</description>
+    <graphicData>
+      <texPath>Things/Building/Ruins/LargeEngineBlock</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,1)</drawSize>
+      <color>(0.55,0.5,0.47)</color>
+    </graphicData>
+    <size>(2,1)</size>
+    <rotatable>false</rotatable>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_DebrisIncoming</defName>
+    <label>falling wreckage</label>
+    <thingClass>CrashLandingExpansion.ScrapSkyfaller</thingClass>
+    <size>(2, 2)</size>
+    <skyfaller>
+      <shadowSize>(2.5, 2.5)</shadowSize>
+      <explosionRadius>1.5</explosionRadius>
+      <explosionDamage>Bomb</explosionDamage>
+      <explosionDamageFactor>0.25</explosionDamageFactor>
+      <cameraShake>0.8</cameraShake>
+      <ticksToImpactRange>70~120</ticksToImpactRange>
+      <metalShrapnelCountRange>2~5</metalShrapnelCountRange>
+      <rubbleShrapnelCountRange>150~300</rubbleShrapnelCountRange>
+    </skyfaller>
+  </ThingDef>
+
+</Defs>
