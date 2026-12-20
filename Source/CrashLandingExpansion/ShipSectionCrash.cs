@@ -602,7 +602,8 @@ namespace CrashLandingExpansion
                     IntVec3 c = origin + layout.Local(x, z);
                     if (!c.InBounds(map) || !ModuleLanding.Holds(map, c))
                         continue;   // over deep water: that stretch of corridor sank
-                    if (!c.GetTerrain(map).IsSubstructure)
+                    // Not where a deck is already laid (a module's wall row, plated in a Save Our Ship 2 ship).
+                    if (map.terrainGrid.FoundationAt(c) == null && map.terrainGrid.UnderTerrainAt(c) == null && !c.GetTerrain(map).IsSubstructure)
                         map.terrainGrid.SetTerrain(c, deck);
                     cells.Add(c);
                     bool wall = x == x0 || x == x1 || z == layout.corridorSouth || z == layout.corridorNorth;
