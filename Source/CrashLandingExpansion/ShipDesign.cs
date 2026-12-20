@@ -174,18 +174,24 @@ namespace CrashLandingExpansion
         /// <summary>The rest of the ship cut into slices of one or two frames (outside first..last; -1 for none).</summary>
         public List<SliceSpec> Rest(int first, int last)
         {
+            return Rest(first, last, new IntRange(1, 2));
+        }
+
+        /// <param name="size">How many frames each slice takes.</param>
+        public List<SliceSpec> Rest(int first, int last, IntRange size)
+        {
             List<SliceSpec> list = new List<SliceSpec>();
-            Cut(0, first - 1, list);
-            Cut(last + 1, frames.Count - 1, list);
+            Cut(0, first - 1, list, size);
+            Cut(last + 1, frames.Count - 1, list, size);
             return list;
         }
 
-        void Cut(int from, int to, List<SliceSpec> list)
+        void Cut(int from, int to, List<SliceSpec> list, IntRange size)
         {
             int f = from;
             while (f <= to)
             {
-                int n = Rand.Chance(0.6f) ? 1 : 2;
+                int n = Math.Max(1, size.RandomInRange);
                 int end = Math.Min(to, f + n - 1);
                 list.Add(Slice(f, end));
                 f = end + 1;
@@ -265,6 +271,43 @@ namespace CrashLandingExpansion
         {
         }
 
+        int scrapMap = -1, scrapUntil, scrapLatest, nextScrap;
+        float scrapRate = 1f;
+
+        public void StartScrap(Map map, int duration, float rate)
+        {
+            scrapMap = map.uniqueID;
+            scrapRate = rate;
+            nextScrap = Find.TickManager.TicksGame + 600;
+            scrapUntil = Find.TickManager.TicksGame + duration;
+            scrapLatest = Find.TickManager.TicksGame + duration * 2;
+        }
+
+        public override void GameComponentTick()
+        {
+            if (scrapMap < 0)
+                return;
+            int now = Find.TickManager.TicksGame;
+            // Still coming down while slices remain to fall.
+            if (ours.Count > 0 || enemy.Count > 0)
+                scrapUntil = Math.Min(scrapLatest, Math.Max(scrapUntil, now + 2500));
+            if (now > scrapUntil)
+            {
+                scrapMap = -1;
+                return;
+            }
+            if (now < nextScrap)
+                return;
+            nextScrap = now + Mathf.RoundToInt(Rand.Range(200f, 800f) / Math.Max(0.1f, scrapRate));
+            Map map = Find.Maps.Find(delegate (Map m) { return m.uniqueID == scrapMap; });
+            if (map == null)
+            {
+                scrapMap = -1;
+                return;
+            }
+            ScrapRain.Drop(map);
+        }
+
         public static GameComponent_ShipWreck Get()
         {
             return Current.Game != null ? Current.Game.GetComponent<GameComponent_ShipWreck>() : null;
@@ -275,6 +318,11 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref ours, "ours", LookMode.Deep);
             Scribe_Collections.Look(ref enemy, "enemy", LookMode.Deep);
             Scribe_Values.Look(ref shipLabel, "shipLabel");
+            Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
+            Scribe_Values.Look(ref scrapUntil, "scrapUntil", 0);
+            Scribe_Values.Look(ref nextScrap, "nextScrap", 0);
+            Scribe_Values.Look(ref scrapLatest, "scrapLatest", 0);
+            Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (ours == null) ours = new List<SliceSpec>();
@@ -308,9 +356,11 @@ namespace CrashLandingExpansion
             SectionLayout layout = SectionLayout.Make(slice, false);
             IntVec3 cell;
             bool turned;
-            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, layout.size, out cell, out turned))
-                return false;
             queue.RemoveAt(0);
+            // Anywhere on the map if not near where Crash Landing aimed it; if nowhere at all, it's lost.
+            if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, layout.size, out cell, out turned)
+                && !ModuleLanding.TryFindSectionSite(map, IntVec3.Invalid, layout.size, out cell, out turned))
+                return false;
             SectionSkyfaller faller = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
             faller.slice = slice;
             faller.modules = new List<IncidentDef>(slice.modules);

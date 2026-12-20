@@ -246,6 +246,20 @@
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
 
+  <!-- Worthless scrap raining down while the ship falls: it burns, bursts and leaks. -->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_ScrapIncoming</defName>
+    <label>falling scrap</label>
+    <thingClass>CrashLandingExpansion.ScrapSkyfaller</thingClass>
+    <size>(1, 1)</size>
+    <skyfaller>
+      <shadowSize>(1.2, 1.2)</shadowSize>
+      <cameraShake>0.3</cameraShake>
+      <ticksToImpactRange>60~110</ticksToImpactRange>
+      <rubbleShrapnelCountRange>40~90</rubbleShrapnelCountRange>
+    </skyfaller>
+  </ThingDef>
+
   <!-- The next slice of the ship to fall (Crash Landing's part sequence fires one per slice). -->
   <IncidentDef>
     <defName>CLE_ShipSliceIncident</defName>

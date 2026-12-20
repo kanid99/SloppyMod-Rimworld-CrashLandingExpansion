@@ -150,4 +150,6 @@
   <CLE_LifeboatJoinText>The {0} from the lifeboat ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt stays where they are.</CLE_LifeboatJoinText>
   <CLE_LifeboatAccept>Take them in</CLE_LifeboatAccept>
   <CLE_LifeboatRefuse>Turn them away</CLE_LifeboatRefuse>
+  <CLE_EditScrap>Falling scrap: {0}%</CLE_EditScrap>
+  <CLE_EditFragments>Broken hull pieces per slice: {0}%</CLE_EditFragments>
 </LanguageData>

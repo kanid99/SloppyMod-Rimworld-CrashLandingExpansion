@@ -31,7 +31,7 @@ namespace CrashLandingExpansion
     }
 
     /// <summary>A crash part that always falls, this many times.</summary>
-    public class CrashPartCount
+    public class CrashPartCount : IExposable
     {
         public string part;
         public int count = 1;
@@ -45,10 +45,16 @@ namespace CrashLandingExpansion
             this.part = part;
             this.count = count;
         }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref part, "part");
+            Scribe_Values.Look(ref count, "count", 1);
+        }
     }
 
     /// <summary>A crash part that can be picked for the random share of the wreckage, by weight, at most limit times.</summary>
-    public class CrashPartWeight
+    public class CrashPartWeight : IExposable
     {
         public string part;
         public float weight = 50f;
@@ -63,6 +69,13 @@ namespace CrashLandingExpansion
             this.part = part;
             this.weight = weight;
             this.limit = limit;
+        }
+
+        public void ExposeData()
+        {
+            Scribe_Values.Look(ref part, "part");
+            Scribe_Values.Look(ref weight, "weight", 50f);
+            Scribe_Values.Look(ref limit, "limit", -1);
         }
     }
 
@@ -108,6 +121,12 @@ namespace CrashLandingExpansion
         public IntRange mainFrames = new IntRange(1, 2);
         /// <summary>Chance the ship got its lifeboat away: it lands whole later, with up to twelve aboard.</summary>
         public float lifeboatChance = 0.75f;
+        /// <summary>How many frames each slice after the main impact takes: smaller means more, smaller pieces.</summary>
+        public IntRange sliceFrames = new IntRange(1, 2);
+        /// <summary>Broken hull fragments falling with each slice, on average (Shot Down: a ship blown apart).</summary>
+        public float fragments = 0f;
+        /// <summary>How hard it rains worthless burning, bursting, leaking scrap while the ship comes down (0 for none).</summary>
+        public float scrapRate = 1f;
 
         [Unsaved] List<SliceSpec> pendingOurs;
         [Unsaved] ShipPlan plan;
@@ -137,6 +156,9 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
             Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.75f);
+            Scribe_Values.Look(ref sliceFrames, "sliceFrames", new IntRange(1, 2));
+            Scribe_Values.Look(ref fragments, "fragments", 0f);
+            Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (designs == null) designs = new List<string>();
@@ -212,10 +234,15 @@ namespace CrashLandingExpansion
                 center = MapGenerator.PlayerStartSpot;
             }
             if (plan != null && pendingOurs == null)
-                pendingOurs = plan.Rest(-1, -1);
+                pendingOurs = plan.Rest(-1, -1, sliceFrames);
             List<IncidentDef> parts = plan != null ? BuildSlices() : BuildPartList();
             if (parts.Count > 0)
                 CrashLandingBridge.StartPartSequence(map, center, parts, crewArePlayers);
+            // Scrap rains down for as long as the ship keeps falling: about as long as Crash Landing takes to drop
+            // every part, an hour and a quarter each on average, and a while after.
+            GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+            if (wreck != null && scrapRate > 0f)
+                wreck.StartScrap(map, Mathf.RoundToInt(2500f * (1.25f * parts.Count + 3f)), scrapRate);
         }
 
         /// <summary>The colonists, any extra crew and the starting gear come down together in a cryptosleep bay.</summary>
@@ -260,7 +287,7 @@ namespace CrashLandingExpansion
                     ship.turned = along;
                     StartImpact.Load(ship, crew);
                     GenSpawn.Spawn(ship, at, map);
-                    pendingOurs = plan.Rest(first, last);
+                    pendingOurs = plan.Rest(first, last, sliceFrames);
                     MapGenerator.PlayerStartSpot = at;
                     center = at;
                     return true;
@@ -390,11 +417,22 @@ namespace CrashLandingExpansion
             if (lifeboat != null && Rand.Chance(lifeboatChance))
                 list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), lifeboat);
             ShipPlan enemyPlan = PickPlan(enemyDesigns);
-            wreck.enemy = enemyPlan != null ? enemyPlan.Rest(-1, -1) : new List<SliceSpec>();
+            wreck.enemy = enemyPlan != null ? enemyPlan.Rest(-1, -1, sliceFrames) : new List<SliceSpec>();
             wreck.enemy.Shuffle();
             if (enemyDef != null)
                 foreach (SliceSpec s in wreck.enemy)
                     list.Insert(Rand.RangeInclusive(Math.Min(2, list.Count), list.Count), enemyDef);
+            // A ship blown apart: broken stretches of hull among the slices.
+            IncidentDef fragment = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_HullFragmentCrashIncident");
+            if (fragment != null && fragments > 0f)
+            {
+                int pieces = list.Count;
+                int extra = 0;
+                for (int i = 0; i < pieces; i++)
+                    extra += Mathf.FloorToInt(fragments) + (Rand.Chance(fragments - Mathf.Floor(fragments)) ? 1 : 0);
+                for (int i = 0; i < extra; i++)
+                    list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), fragment);
+            }
             return list;
         }
 
@@ -516,7 +554,7 @@ namespace CrashLandingExpansion
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
             List<IncidentDef> known = CrashLandingBridge.KnownParts();
-            float rows = 12 + known.Count + 1;
+            float rows = 14 + known.Count + 1;
             Rect rect = listing.GetScenPartRect(this, rows * RowHeight);
             editRect = rect;
             editRow = 0;
@@ -572,6 +610,12 @@ namespace CrashLandingExpansion
                 options.Add(new FloatMenuOption("CLE_DesignNone".Translate(), delegate { designs = new List<string>(); }));
                 Find.WindowStack.Add(new FloatMenu(options));
             }
+            int scrap = Mathf.RoundToInt(scrapRate * 100f);
+            Stepper(Row(), "CLE_EditScrap".Translate(scrap), ref scrap, 25, 0, 300);
+            scrapRate = scrap / 100f;
+            int frag = Mathf.RoundToInt(fragments * 100f);
+            Stepper(Row(), "CLE_EditFragments".Translate(frag), ref frag, 50, 0, 400);
+            fragments = frag / 100f;
             int boat = Mathf.RoundToInt(lifeboatChance * 100f);
             Stepper(Row(), "CLE_EditLifeboat".Translate(boat), ref boat, 25, 0, 100);
             lifeboatChance = boat / 100f;
