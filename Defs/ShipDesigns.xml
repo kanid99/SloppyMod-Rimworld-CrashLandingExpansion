@@ -90,6 +90,162 @@
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
 
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Tanker</defName>
+    <label>fuel tanker</label>
+    <description>A fuel tanker: a small crew forward, then tank after tank of chemfuel, its own reactor aft.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_ReactorRoomCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_TroopTransport</defName>
+    <label>military transport</label>
+    <description>A troopship: armories forward, a sleeping regiment amidships, vehicle bays and supplies aft.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_ArmoryCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_CryptosleepBayCrashIncident</li></south></li>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
+      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_VehicleBayCrashIncident</li></south></li>
+      <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Battlecruiser</defName>
+    <label>battlecruiser</label>
+    <description>A capital warship: AI core and armory behind the bridge, crew, brig and workshops amidships, a big reactor and engines aft.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_AICoreCrashIncident</li></north><south><li>CLE_ArmoryCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_PrisonBlockCrashIncident</li></south></li>
+      <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_ProductionModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ReactorRoomCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_PrisonTransport</defName>
+    <label>prison transport</label>
+    <description>A prison hulk: guards and their armory forward, cells and sleeping prisoners filling the hull.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_PrisonBlockCrashIncident</li></north><south><li>CLE_PrisonCryptosleepCrashIncident</li></south></li>
+      <li><north><li>CLE_PrisonCryptosleepCrashIncident</li></north><south><li>CLE_PrisonBlockCrashIncident</li></south></li>
+      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_LivestockArk</defName>
+    <label>livestock ark</label>
+    <description>An ark for a new world: herds in cryptosleep, feed and seed stores, a small crew to tend them.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_LivestockHoldCrashIncident</li></north><south><li>CLE_LivestockHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_LivestockHoldCrashIncident</li></north><south><li>CLE_FoodStoreCrashIncident</li></south></li>
+      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_ProductionModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Liner</defName>
+    <label>passenger liner</label>
+    <description>A passenger liner: dining rooms and cabins, a hold of luggage and art, a vault for the valuables of the rich.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_DiningModuleCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_ArtHoldCrashIncident</li></north><south><li>CLE_ApparelHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_DiningModuleCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_TreasureVaultCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_OreHauler</defName>
+    <label>ore hauler</label>
+    <description>A mining ship: a hard-working crew, a refinery, and holds full of ore and metal.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_FabricationModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_ResourceHoldCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ResourceHoldCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ProductionModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_ReactorRoomCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_Smuggler</defName>
+    <label>smuggler</label>
+    <description>A fast smuggler: an armed crew, hidden holds of contraband, a vault of ill-gotten gains.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_ContrabandHoldCrashIncident</li></north><south><li>CLE_ArmoryCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_ContrabandHoldCrashIncident</li></north><south><li>CLE_TreasureVaultCrashIncident</li></south></li>
+      <li><north><li>CLE_CargoHoldCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_HospitalShip</defName>
+    <label>hospital ship</label>
+    <description>A hospital ship: wards and an operating theatre, the sick and wounded asleep in cryptosleep, medical stores.</description>
+    <bow><li>CLE_BridgeCrashIncident</li></bow>
+    <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
+      <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_CryptosleepBayCrashIncident</li></south></li>
+      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_NeuroVaultCrashIncident</li></south></li>
+      <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
+  <CrashLandingExpansion.ShipDesignDef>
+    <defName>CLE_Design_EnemyGunship</defName>
+    <label>pirate gunship</label>
+    <description>A pirate gunship: guns, a crew spoiling for a fight, and holds of stolen goods.</description>
+    <enemy>true</enemy>
+    <bow><li>CLE_EnemyBridgeCrashIncident</li></bow>
+    <stern><li>CLE_EnemyEngineCrashIncident</li></stern>
+    <frames>
+      <li><north><li>CLE_EnemyArmoryCrashIncident</li></north><south><li>CLE_EnemyBarracksCrashIncident</li></south></li>
+      <li><north><li>CLE_ContrabandHoldCrashIncident</li></north><south><li>CLE_EnemyBarracksCrashIncident</li></south></li>
+    </frames>
+  </CrashLandingExpansion.ShipDesignDef>
+
   <!-- The next slice of the ship to fall (Crash Landing's part sequence fires one per slice). -->
   <IncidentDef>
     <defName>CLE_ShipSliceIncident</defName>

@@ -19,7 +19,7 @@
           <pawnChoiceCount>12</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li></designs>
           <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>DropPods</arrival>
@@ -101,7 +101,7 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li></designs>
           <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
@@ -185,7 +185,7 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li></designs>
           <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
@@ -267,7 +267,7 @@
           <pawnChoiceCount>8</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li></designs>
+          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li></designs>
           <mainFrames>1~1</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
@@ -412,8 +412,8 @@
           <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_Freighter</li><li>CLE_Design_Explorer</li><li>CLE_Design_ColonyShip</li></designs>
-          <enemyDesigns><li>CLE_Design_EnemyWarship</li></enemyDesigns>
+          <designs><li>CLE_Design_Freighter</li><li>CLE_Design_Explorer</li><li>CLE_Design_ColonyShip</li><li>CLE_Design_Tanker</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li></designs>
+          <enemyDesigns><li>CLE_Design_EnemyWarship</li><li>CLE_Design_EnemyGunship</li></enemyDesigns>
           <mainFrames>1~2</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
