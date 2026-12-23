@@ -107,6 +107,28 @@ namespace CrashLandingExpansion
     /// <summary>The people aboard the aggressor's ship: armed, and some still fighting.</summary>
     public static class HostileCrew
     {
+        /// <summary>
+        /// The aggressor's wreck is theirs: its doors (airlocks included) open for its crew, so they come out
+        /// through them instead of hacking through their own hull. Yours have to force them.
+        /// </summary>
+        public static void ClaimDoors(Map map, IEnumerable<IntVec3> cells, Faction faction)
+        {
+            if (faction == null)
+                return;
+            HashSet<Thing> done = new HashSet<Thing>();
+            foreach (IntVec3 c in cells)
+            {
+                if (!c.InBounds(map))
+                    continue;
+                Building_Door d = c.GetEdifice(map) as Building_Door;
+                if (d != null && !done.Contains(d) && d.Faction != faction && d.Faction != Faction.OfPlayer)
+                {
+                    done.Add(d);
+                    d.SetFaction(faction);
+                }
+            }
+        }
+
         public static void Land(Map map, List<IntVec3> floor, List<Thing> lookAt, Faction faction, int count)
         {
             if (faction == null || floor.Count == 0 || count < 1)

@@ -555,6 +555,7 @@ namespace CrashLandingExpansion
             {
                 Faction aggressor = shipFaction != null && shipFaction.HostileTo(Faction.OfPlayer) ? shipFaction
                     : (battleState != null ? battleState.LiveAggressor : null) ?? GameComponent_CrashBattle.HumanEnemy();
+                HostileCrew.ClaimDoors(map, CellRect.CenteredOn(center, radius).ClipInsideMap(map), aggressor);
                 HostileCrew.Land(map, floor, lookAt, aggressor, ext.hostiles.RandomInRange);
             }
             if (battleState != null && battleState.battle)

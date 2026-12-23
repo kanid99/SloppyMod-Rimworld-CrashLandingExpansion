@@ -452,6 +452,14 @@ namespace CrashLandingExpansion
             faller.sizeLabel = slice.frameCount >= 3 ? "CLE_SectionHuge" : "CLE_SectionLarge";
             faller.shipFaction = parms.faction;
             faller.kind = ShipStyle.Current;
+            if (ext.enemy || slice.enemy)
+            {
+                // The aggressor's ship, not ours.
+                GameComponent_CrashBattle battle = GameComponent_CrashBattle.Get;
+                faller.shipFaction = battle != null ? battle.LiveAggressor : null;
+                if (battle != null && battle.aggressorKind != ShipKind.Random)
+                    faller.kind = battle.aggressorKind;
+            }
             faller.turned = turned;
             GenSpawn.Spawn(faller, cell, map);
             return true;

@@ -486,6 +486,12 @@ namespace CrashLandingExpansion
                 if (layout.tornStern)
                     Tear(map, origin, layout, layout.corridorX1, -1);
                 SectionHull.OuterDoors(map, area.ExpandedBy(1));
+                if (slice.enemy)
+                {
+                    Faction aggressor = shipFaction != null && shipFaction.HostileTo(Faction.OfPlayer) ? shipFaction
+                        : (GameComponent_CrashBattle.Get != null ? GameComponent_CrashBattle.Get.LiveAggressor : null);
+                    HostileCrew.ClaimDoors(map, area.ExpandedBy(1).ClipInsideMap(map), aggressor);
+                }
             }
             Debris(map, area);
             // Seen coming down: nothing of it is hidden in fog.
