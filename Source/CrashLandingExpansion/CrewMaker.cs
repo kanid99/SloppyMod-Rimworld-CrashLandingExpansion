@@ -37,6 +37,8 @@ namespace CrashLandingExpansion
         /// <summary>The xenotype the scenario asks for (null: as the generator would have it).</summary>
         static XenotypeDef ForcedXenotype()
         {
+            if (FromThePast)
+                return ModsConfig.BiotechActive ? XenotypeDefOf.Baseliner : null;   // no gene work in 1650
             switch (Xenotypes)
             {
                 case XenotypeMode.Baseliners:
@@ -63,6 +65,76 @@ namespace CrashLandingExpansion
         /// <summary>While a piece of another ship lands: its people instead of this game's ship's.</summary>
         public static PassengerType? Override;
 
+        /// <summary>After a temporal anomaly: everyone aboard is from the 17th century.</summary>
+        static bool FromThePast
+        {
+            get { return CrashReasons.Current == CrashReason.TemporalAnomaly && !Override.HasValue; }
+        }
+
+        static readonly string[] OldClothes = { "Apparel_BasicShirt", "Apparel_Pants" };
+        static readonly string[] OldCoats = { "Apparel_Duster", "Apparel_Cape", "Apparel_TribalA" };
+        static readonly string[] OldHats = { "Apparel_CowboyHat" };
+        static readonly string[] OldWeapons = { "MeleeWeapon_LongSword", "MeleeWeapon_Knife", "MeleeWeapon_Spear", "Bow_Recurve" };
+
+        static void Wear(Pawn p, string name, string stuff)
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+            if (def == null || p.apparel == null || !ApparelUtility.HasPartsToWear(p, def))
+                return;
+            ThingDef s = def.MadeFromStuff ? (DefDatabase<ThingDef>.GetNamedSilentFail(stuff) ?? GenStuff.DefaultStuffFor(def)) : null;
+            Apparel a = ThingMaker.MakeThing(def, s) as Apparel;
+            if (a != null && p.apparel.CanWearWithoutDroppingAnything(def))
+                p.apparel.Wear(a, false);
+        }
+
+        /// <summary>
+        /// Someone out of the 17th century: homespun clothes and a blade or a bow instead of their own gear, and
+        /// what they know to match: farming, animals and handwork, little of science, nothing of guns.
+        /// </summary>
+        static void Antiquate(Pawn p)
+        {
+            if (p.apparel != null)
+                p.apparel.DestroyAll();
+            if (p.equipment != null)
+                p.equipment.DestroyAllEquipment();
+            if (p.inventory != null)
+                p.inventory.DestroyAll();
+            foreach (string c in OldClothes)
+                Wear(p, c, "Cloth");
+            if (Rand.Chance(0.5f))
+                Wear(p, OldCoats.RandomElement(), Rand.Bool ? "Leather_Plain" : "Cloth");
+            if (Rand.Chance(0.3f))
+                Wear(p, OldHats.RandomElement(), "Leather_Plain");
+            if (p.equipment != null && p.ageTracker.AgeBiologicalYears >= 16 && Rand.Chance(0.45f))
+            {
+                ThingDef w = DefDatabase<ThingDef>.GetNamedSilentFail(OldWeapons.RandomElement());
+                if (w != null)
+                    p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(w, w.MadeFromStuff ? GenStuff.DefaultStuffFor(w) : null));
+            }
+            if (p.skills == null)
+                return;
+            Cap(p, SkillDefOf.Intellectual, 4);
+            Cap(p, SkillDefOf.Shooting, 3);
+            Boost(p, SkillDefOf.Plants, 3);
+            Boost(p, SkillDefOf.Animals, 2);
+            Boost(p, SkillDefOf.Crafting, 2);
+            Boost(p, SkillDefOf.Melee, 2);
+        }
+
+        static void Cap(Pawn p, SkillDef def, int max)
+        {
+            SkillRecord r = p.skills.GetSkill(def);
+            if (r != null && !r.TotallyDisabled && r.Level > max)
+                r.Level = max;
+        }
+
+        static void Boost(Pawn p, SkillDef def, int by)
+        {
+            SkillRecord r = p.skills.GetSkill(def);
+            if (r != null && !r.TotallyDisabled)
+                r.Level = Math.Min(20, r.Level + by);
+        }
+
         static PassengerType Type
         {
             get
@@ -77,6 +149,11 @@ namespace CrashLandingExpansion
         /// <summary>One of the kinds of people this ship carried (a space refugee if none is loaded).</summary>
         static PawnKindDef Kind()
         {
+            if (FromThePast)
+            {
+                PawnKindDef v = DefDatabase<PawnKindDef>.GetNamedSilentFail("Villager");
+                return v ?? PawnKindDefOf.SpaceRefugee;
+            }
             string[] list;
             if (!Kinds.TryGetValue(Type, out list))
                 return PawnKindDefOf.SpaceRefugee;
@@ -169,7 +246,11 @@ namespace CrashLandingExpansion
                     people.Add(Stranger());
             }
             foreach (Pawn p in people)
+            {
+                if (FromThePast)
+                    Antiquate(p);
                 Prepare(p, shipFaction);
+            }
             return people;
         }
 

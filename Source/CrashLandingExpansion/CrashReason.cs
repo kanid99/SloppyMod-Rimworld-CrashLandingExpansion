@@ -8,7 +8,7 @@ using Verse.AI.Group;
 namespace CrashLandingExpansion
 {
     /// <summary>Why the ship came down (Shot Down has its own scenario).</summary>
-    public enum CrashReason { Random, PowerFailure, Collision, Asteroid, Emp, RogueAI, DeadPilot }
+    public enum CrashReason { Random, PowerFailure, Collision, Asteroid, Emp, RogueAI, DeadPilot, TemporalAnomaly }
 
     /// <summary>
     /// What each reason leaves in the wreckage, applied to every piece as it lands: a second ship's pieces after a
@@ -17,7 +17,7 @@ namespace CrashLandingExpansion
     /// </summary>
     public static class CrashReasons
     {
-        public static readonly CrashReason[] Picks = { CrashReason.PowerFailure, CrashReason.Collision, CrashReason.Asteroid, CrashReason.Emp, CrashReason.RogueAI, CrashReason.DeadPilot };
+        public static readonly CrashReason[] Picks = { CrashReason.PowerFailure, CrashReason.Collision, CrashReason.Asteroid, CrashReason.Emp, CrashReason.RogueAI, CrashReason.DeadPilot, CrashReason.TemporalAnomaly };
 
         public static CrashReason Current
         {

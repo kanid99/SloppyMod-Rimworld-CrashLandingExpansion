@@ -66,7 +66,7 @@ namespace CrashLandingExpansion
             Text.Font = GameFont.Small;
             List<KeyValuePair<string, string>> list = Ships();
             bool shotDown = part.enemyDesigns.Count > 0;
-            float below = shotDown ? 36f + 28f * 3f + 12f : 36f + 28f * 7f + 12f;
+            float below = shotDown ? 36f + 28f * (part.enemyDesigns.Count + 1) + 12f : 36f + 28f * Enum.GetValues(typeof(CrashReason)).Length + 12f;
             Rect outer = new Rect(left.x, left.y + 36f, left.width, left.height - 36f - below);
             float rowH = 54f;
             Rect view = new Rect(0f, 0f, outer.width - 18f, rowH * (list.Count + 1));
