@@ -173,4 +173,12 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_SetupRandomXeno>Any xenotype, at random</CLE_SetupRandomXeno>
   <CLE_SetupUsualXeno>As usual (mostly baseliners, some others)</CLE_SetupUsualXeno>
   <CLE_SetupNote>These are the people you'll find aboard: the sleepers in the caskets, the crew and the lifeboat's survivors. Your starting colonists are chosen on the next page. Family members always share a xenotype, and children inherit their parents' genes.</CLE_SetupNote>
+  <CLE_SetupType>What sort of ship it was</CLE_SetupType>
+  <CLE_Passengers_Auto>Whatever suits the ship</CLE_Passengers_Auto>
+  <CLE_Passengers_Colonists>Civilian colony ship: settlers</CLE_Passengers_Colonists>
+  <CLE_Passengers_Travellers>Civilian transport: travellers</CLE_Passengers_Travellers>
+  <CLE_Passengers_Liner>Cruise or luxury liner: the wealthy and their staff</CLE_Passengers_Liner>
+  <CLE_Passengers_Commercial>Commercial: freighter, trader or courier crews</CLE_Passengers_Commercial>
+  <CLE_Passengers_Military>Military: soldiers, troops and arms</CLE_Passengers_Military>
+  <CLE_Passengers_Pirates>Pirates, raiders and mercenaries</CLE_Passengers_Pirates>
 </LanguageData>

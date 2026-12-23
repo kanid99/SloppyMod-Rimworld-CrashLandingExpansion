@@ -8,6 +8,8 @@ namespace CrashLandingExpansion
 {
     public enum PassengerMode { Mixed, Families, Strangers }
     public enum XenotypeMode { Usual, Baseliners, Random }
+    /// <summary>What sort of ship it was, and so what sort of people were aboard it.</summary>
+    public enum PassengerType { Auto, Colonists, Travellers, Liner, Commercial, Military, Pirates }
 
     /// <summary>
     /// Before choosing colonists: which ship it was (any of them, or one in particular) and who was aboard
@@ -74,9 +76,16 @@ namespace CrashLandingExpansion
             y = Radio(right, y, "CLE_SetupFamilies".Translate(), part.passengers == PassengerMode.Families, PassengerMode.Families);
             y = Radio(right, y, "CLE_SetupStrangers".Translate(), part.passengers == PassengerMode.Strangers, PassengerMode.Strangers);
             y = Radio(right, y, "CLE_SetupMixed".Translate(), part.passengers == PassengerMode.Mixed, PassengerMode.Mixed);
+            y += 14f;
+            Text.Font = GameFont.Medium;
+            Widgets.Label(new Rect(right.x, y, right.width, 32f), "CLE_SetupType".Translate());
+            Text.Font = GameFont.Small;
+            y += 34f;
+            foreach (PassengerType t in Enum.GetValues(typeof(PassengerType)))
+                y = TypeRadio(right, y, ("CLE_Passengers_" + t).Translate(), t);
             if (ModsConfig.BiotechActive)
             {
-                y += 20f;
+                y += 14f;
                 Text.Font = GameFont.Medium;
                 Widgets.Label(new Rect(right.x, y, right.width, 32f), "CLE_SetupXenotypes".Translate());
                 Text.Font = GameFont.Small;
@@ -108,16 +117,23 @@ namespace CrashLandingExpansion
 
         float Radio(Rect area, float y, string label, bool on, PassengerMode mode)
         {
-            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 28f), label, on))
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, on))
                 part.passengers = mode;
-            return y + 32f;
+            return y + 28f;
+        }
+
+        float TypeRadio(Rect area, float y, string label, PassengerType type)
+        {
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, part.passengerType == type))
+                part.passengerType = type;
+            return y + 28f;
         }
 
         float XenoRadio(Rect area, float y, string label, XenotypeMode mode)
         {
-            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 28f), label, part.xenotypes == mode))
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, part.xenotypes == mode))
                 part.xenotypes = mode;
-            return y + 32f;
+            return y + 28f;
         }
     }
 }

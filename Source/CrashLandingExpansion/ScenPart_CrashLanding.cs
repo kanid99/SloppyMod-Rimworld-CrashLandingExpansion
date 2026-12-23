@@ -129,6 +129,8 @@ namespace CrashLandingExpansion
         public PassengerMode passengers = PassengerMode.Mixed;
         /// <summary>The passengers' xenotypes (Biotech): baseliners, any at random, or as usual.</summary>
         public XenotypeMode xenotypes = XenotypeMode.Usual;
+        /// <summary>What sort of people were aboard (Auto: whoever suits the ship).</summary>
+        public PassengerType passengerType = PassengerType.Auto;
         /// <summary>How many frames each slice after the main impact takes: smaller means more, smaller pieces.</summary>
         public IntRange sliceFrames = new IntRange(1, 2);
         /// <summary>Broken hull fragments falling with each slice, on average (Shot Down: a ship blown apart).</summary>
@@ -168,6 +170,7 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref chosenShip, "chosenShip", "");
             Scribe_Values.Look(ref passengers, "passengers", PassengerMode.Mixed);
             Scribe_Values.Look(ref xenotypes, "xenotypes", XenotypeMode.Usual);
+            Scribe_Values.Look(ref passengerType, "passengerType", PassengerType.Auto);
             Scribe_Values.Look(ref sliceFrames, "sliceFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref fragments, "fragments", 0f);
             Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
@@ -210,6 +213,10 @@ namespace CrashLandingExpansion
             // The colonists' own gravship arrival is a gravship, so that game's wreckage is too.
             ShipKind ours = ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
             plan = PickPlan(chosenShip.NullOrEmpty() ? designs : new List<string> { chosenShip });
+            GameComponent_ShipWreck shipWreck = GameComponent_ShipWreck.Get();
+            if (shipWreck != null)
+                shipWreck.passengers = passengerType != PassengerType.Auto ? passengerType
+                    : plan != null && plan.design != null ? plan.design.passengers : PassengerType.Travellers;
             pendingOurs = null;
             if (enemyParts.Count > 0 || (enemyDesigns.Count > 0 && plan != null))
                 GameComponent_CrashBattle.StartBattle(map, ours);

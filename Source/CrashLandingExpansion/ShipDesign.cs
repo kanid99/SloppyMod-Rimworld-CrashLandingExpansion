@@ -29,6 +29,8 @@ namespace CrashLandingExpansion
         public List<DesignFrame> frames = new List<DesignFrame>();
         /// <summary>The aggressor's ship (Shot Down): crewed by armed enemies.</summary>
         public bool enemy;
+        /// <summary>Who travels in a ship like this: its sleepers, crew and lifeboat survivors.</summary>
+        public PassengerType passengers = PassengerType.Travellers;
 
         public static IncidentDef Resolve(string slot)
         {
@@ -351,6 +353,8 @@ namespace CrashLandingExpansion
         public List<SliceSpec> enemy = new List<SliceSpec>();
         /// <summary>What the ship was (for the lifeboat's letter).</summary>
         public string shipLabel;
+        /// <summary>Who was aboard it (see <see cref="CrewMaker"/>).</summary>
+        public PassengerType passengers = PassengerType.Travellers;
 
         public GameComponent_ShipWreck(Game game)
         {
@@ -403,6 +407,7 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref ours, "ours", LookMode.Deep);
             Scribe_Collections.Look(ref enemy, "enemy", LookMode.Deep);
             Scribe_Values.Look(ref shipLabel, "shipLabel");
+            Scribe_Values.Look(ref passengers, "passengers", PassengerType.Travellers);
             Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
             Scribe_Values.Look(ref scrapUntil, "scrapUntil", 0);
             Scribe_Values.Look(ref nextScrap, "nextScrap", 0);

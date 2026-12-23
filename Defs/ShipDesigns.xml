@@ -13,6 +13,7 @@
     <defName>CLE_Design_ColonyShip</defName>
     <label>colony ship</label>
     <description>A long colony transport: bridge forward, a hundred settlers asleep amidships with everything a new colony needs, reactor and engines aft.</description>
+    <passengers>Colonists</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -33,6 +34,7 @@
     <defName>CLE_Design_Freighter</defName>
     <label>freighter</label>
     <description>A bulk freighter: a small crew forward, holds and a vehicle bay filling the hull, heavy engines aft.</description>
+    <passengers>Commercial</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -50,6 +52,7 @@
     <defName>CLE_Design_Warship</defName>
     <label>corvette</label>
     <description>A warship: armory and AI core behind the bridge, crew and brig amidships, reactor and engines aft.</description>
+    <passengers>Military</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -65,6 +68,7 @@
     <defName>CLE_Design_Explorer</defName>
     <label>survey ship</label>
     <description>A small explorer: an AI core and archives behind the bridge, labs and a medical bay, its crew in cryptosleep between stars.</description>
+    <passengers>Travellers</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -80,6 +84,7 @@
     <defName>CLE_Design_EnemyWarship</defName>
     <label>raider warship</label>
     <description>The warship that shot you down: its armory, barracks and holds, crewed by armed enemies.</description>
+    <passengers>Pirates</passengers>
     <enemy>true</enemy>
     <bow><li>CLE_EnemyBridgeCrashIncident</li></bow>
     <stern><li>CLE_EnemyEngineCrashIncident</li></stern>
@@ -94,6 +99,7 @@
     <defName>CLE_Design_Tanker</defName>
     <label>fuel tanker</label>
     <description>A fuel tanker: a small crew forward, then tank after tank of chemfuel, its own reactor aft.</description>
+    <passengers>Commercial</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -111,6 +117,7 @@
     <defName>CLE_Design_TroopTransport</defName>
     <label>military transport</label>
     <description>A troopship: armories forward, a sleeping regiment amidships, vehicle bays and supplies aft.</description>
+    <passengers>Military</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -128,6 +135,7 @@
     <defName>CLE_Design_Battlecruiser</defName>
     <label>battlecruiser</label>
     <description>A capital warship: AI core and armory behind the bridge, crew, brig and workshops amidships, a big reactor and engines aft.</description>
+    <passengers>Military</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -145,6 +153,7 @@
     <defName>CLE_Design_PrisonTransport</defName>
     <label>prison transport</label>
     <description>A prison hulk: guards and their armory forward, cells and sleeping prisoners filling the hull.</description>
+    <passengers>Military</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -160,6 +169,7 @@
     <defName>CLE_Design_LivestockArk</defName>
     <label>livestock ark</label>
     <description>An ark for a new world: herds in cryptosleep, feed and seed stores, a small crew to tend them.</description>
+    <passengers>Colonists</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -176,6 +186,7 @@
     <defName>CLE_Design_Liner</defName>
     <label>passenger liner</label>
     <description>A passenger liner: dining rooms and cabins, a hold of luggage and art, a vault for the valuables of the rich.</description>
+    <passengers>Liner</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -192,6 +203,7 @@
     <defName>CLE_Design_OreHauler</defName>
     <label>ore hauler</label>
     <description>A mining ship: a hard-working crew, a refinery, and holds full of ore and metal.</description>
+    <passengers>Commercial</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -208,6 +220,7 @@
     <defName>CLE_Design_Smuggler</defName>
     <label>smuggler</label>
     <description>A fast smuggler: an armed crew, hidden holds of contraband, a vault of ill-gotten gains.</description>
+    <passengers>Pirates</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -222,6 +235,7 @@
     <defName>CLE_Design_HospitalShip</defName>
     <label>hospital ship</label>
     <description>A hospital ship: wards and an operating theatre, the sick and wounded asleep in cryptosleep, medical stores.</description>
+    <passengers>Travellers</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
@@ -237,6 +251,7 @@
     <defName>CLE_Design_EnemyGunship</defName>
     <label>pirate gunship</label>
     <description>A pirate gunship: guns, a crew spoiling for a fight, and holds of stolen goods.</description>
+    <passengers>Pirates</passengers>
     <enemy>true</enemy>
     <bow><li>CLE_EnemyBridgeCrashIncident</li></bow>
     <stern><li>CLE_EnemyEngineCrashIncident</li></stern>

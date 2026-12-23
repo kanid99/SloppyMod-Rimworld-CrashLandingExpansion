@@ -49,9 +49,63 @@ namespace CrashLandingExpansion
             }
         }
 
+        /// <summary>Kinds of people for each sort of ship, with weights.</summary>
+        static readonly Dictionary<PassengerType, string[]> Kinds = new Dictionary<PassengerType, string[]>
+        {
+            { PassengerType.Colonists, new[] { "Colonist:6", "SpaceRefugee_Clothed:3", "Villager:1" } },
+            { PassengerType.Travellers, new[] { "SpaceRefugee_Clothed:5", "Villager:3", "Drifter:2" } },
+            { PassengerType.Liner, new[] { "Town_Councilman:4", "Town_Trader:3", "Villager:2", "SpaceRefugee_Clothed:1" } },
+            { PassengerType.Commercial, new[] { "Town_Trader:4", "Villager:3", "Town_Guard:2", "SpaceRefugee_Clothed:1" } },
+            { PassengerType.Military, new[] { "Mercenary_Gunner:5", "Mercenary_Sniper:2", "Mercenary_Heavy:2", "Mercenary_Slasher:2", "Town_Guard:2", "Mercenary_Elite:0.5" } },
+            { PassengerType.Pirates, new[] { "Pirate:5", "Scavenger:3", "Thrasher:2", "Drifter:2", "Mercenary_Gunner:1", "Grenadier_Destructive:0.7", "PirateBoss:0.3" } },
+        };
+
+        static PassengerType Type
+        {
+            get
+            {
+                GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
+                return w != null ? w.passengers : PassengerType.Travellers;
+            }
+        }
+
+        /// <summary>One of the kinds of people this ship carried (a space refugee if none is loaded).</summary>
+        static PawnKindDef Kind()
+        {
+            string[] list;
+            if (!Kinds.TryGetValue(Type, out list))
+                return PawnKindDefOf.SpaceRefugee;
+            List<PawnKindDef> kinds = new List<PawnKindDef>();
+            List<float> weights = new List<float>();
+            float total = 0f;
+            foreach (string entry in list)
+            {
+                string[] kv = entry.Split(':');
+                PawnKindDef k = DefDatabase<PawnKindDef>.GetNamedSilentFail(kv[0]);
+                float w = 1f;
+                if (kv.Length > 1)
+                    float.TryParse(kv[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out w);
+                if (k == null || k.RaceProps == null || !k.RaceProps.Humanlike)
+                    continue;
+                kinds.Add(k);
+                weights.Add(w);
+                total += w;
+            }
+            if (kinds.Count == 0)
+                return PawnKindDefOf.SpaceRefugee;
+            float r = Rand.Value * total;
+            for (int i = 0; i < kinds.Count; i++)
+            {
+                r -= weights[i];
+                if (r <= 0f)
+                    return kinds[i];
+            }
+            return kinds[kinds.Count - 1];
+        }
+
         static Pawn Stranger()
         {
-            PawnGenerationRequest r = new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null);
+            PawnGenerationRequest r = new PawnGenerationRequest(Kind(), null);
             XenotypeDef x = ForcedXenotype();
             if (x != null)
                 r.ForcedXenotype = x;
@@ -126,7 +180,8 @@ namespace CrashLandingExpansion
 
         static PawnGenerationRequest Request(Gender gender, float age, string lastName)
         {
-            PawnGenerationRequest r = new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null);
+            // Grown-ups are the ship's sort of people; children are just children.
+            PawnGenerationRequest r = new PawnGenerationRequest(age >= 18f ? Kind() : PawnKindDefOf.SpaceRefugee, null);
             r.CanGeneratePawnRelations = false;
             r.FixedGender = gender;
             r.FixedBiologicalAge = age;
