@@ -91,8 +91,11 @@ namespace CrashLandingExpansion
         /// Someone out of the 17th century: homespun clothes and a blade or a bow instead of their own gear, and
         /// what they know to match: farming, animals and handwork, little of science, nothing of guns.
         /// </summary>
-        static void Antiquate(Pawn p)
+        public static void Antiquate(Pawn p)
         {
+            // No gene work in 1650.
+            if (ModsConfig.BiotechActive && p.genes != null && p.genes.Xenotype != XenotypeDefOf.Baseliner)
+                p.genes.SetXenotype(XenotypeDefOf.Baseliner);
             if (p.apparel != null)
                 p.apparel.DestroyAll();
             if (p.equipment != null)

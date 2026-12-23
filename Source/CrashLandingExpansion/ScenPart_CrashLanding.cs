@@ -251,6 +251,11 @@ namespace CrashLandingExpansion
                 shipWreck.reason = reason;
                 shipWreck.pilotFound = false;
             }
+            // A temporal anomaly swapped everyone aboard, your colonists too, for people out of the 17th century.
+            if (reason == CrashReason.TemporalAnomaly && Find.GameInitData != null && Find.GameInitData.startingAndOptionalPawns != null)
+                foreach (Pawn p in Find.GameInitData.startingAndOptionalPawns)
+                    if (p != null && !p.Dead)
+                        CrewMaker.Antiquate(p);
             if (setupPage && enemyDesigns.Count == 0 && plan != null)
                 CrashReasons.Announce(reason, plan.Label, otherPlan != null ? otherPlan.Label : null);
             pendingOurs = null;
