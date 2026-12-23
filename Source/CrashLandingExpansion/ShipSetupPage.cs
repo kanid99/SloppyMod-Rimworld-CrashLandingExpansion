@@ -53,7 +53,10 @@ namespace CrashLandingExpansion
         public override void DoWindowContents(Rect rect)
         {
             DrawPageTitle(rect);
-            Rect main = GetMainRect(rect);
+            Rect full = GetMainRect(rect);
+            // Three sliders along the bottom: how full, what the cargo's worth, how hard it hit.
+            Rect sliders = new Rect(full.x, full.yMax - 64f, full.width, 64f);
+            Rect main = new Rect(full.x, full.y, full.width, full.height - 76f);
             Rect left = new Rect(main.x, main.y, main.width * 0.58f, main.height);
             Rect right = new Rect(left.xMax + 24f, main.y, main.width - left.width - 24f, main.height);
 
@@ -129,6 +132,18 @@ namespace CrashLandingExpansion
             GUI.color = new Color(1f, 1f, 1f, 0.6f);
             Widgets.Label(new Rect(right.x, y + 16f, right.width, 80f), "CLE_SetupNote".Translate());
             GUI.color = Color.white;
+
+            Widgets.DrawLineHorizontal(sliders.x, sliders.y - 6f, sliders.width);
+            float w = (sliders.width - 48f) / 3f;
+            Rect a = new Rect(sliders.x, sliders.y, w, sliders.height);
+            Rect b = new Rect(a.xMax + 24f, sliders.y, w, sliders.height);
+            Rect c = new Rect(b.xMax + 24f, sliders.y, w, sliders.height);
+            Widgets.Label(new Rect(a.x, a.y, a.width, 24f), "CLE_SetupFill".Translate(Mathf.RoundToInt(part.fill * 100f)));
+            part.fill = Widgets.HorizontalSlider(new Rect(a.x, a.y + 28f, a.width, 24f), part.fill, 0f, 1f, false, null, "CLE_SetupEmpty".Translate(), "CLE_SetupFull".Translate(), 0.05f);
+            Widgets.Label(new Rect(b.x, b.y, b.width, 24f), "CLE_SetupCargo".Translate(Mathf.RoundToInt(part.cargo.min * 100f), Mathf.RoundToInt(part.cargo.max * 100f)));
+            Widgets.FloatRange(new Rect(b.x, b.y + 26f, b.width, 32f), 8820431, ref part.cargo, 0.1f, 2f, null, ToStringStyle.PercentZero, 0f, GameFont.Small, null, 0.05f);
+            Widgets.Label(new Rect(c.x, c.y, c.width, 24f), "CLE_SetupDamage".Translate(Mathf.RoundToInt(part.damage * 100f)));
+            part.damage = Widgets.HorizontalSlider(new Rect(c.x, c.y + 28f, c.width, 24f), part.damage, 0f, 1f, false, null, "CLE_SetupIntact".Translate(), "CLE_SetupWrecked".Translate(), 0.05f);
 
             DoBottomButtons(rect);
         }

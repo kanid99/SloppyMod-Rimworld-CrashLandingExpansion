@@ -257,7 +257,7 @@ namespace CrashLandingExpansion
                 if (i >= Seats)
                 {
                     if (Rand.Chance(0.4f))
-                        HealthUtility.DamageUntilDowned(p, true);
+                        CrewMaker.Down(p, true);
                     CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 10);
                     if (p.Dead)
                         continue;
@@ -288,7 +288,7 @@ namespace CrashLandingExpansion
                 return false;
             LifeboatSkyfaller faller = (LifeboatSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller);
             faller.shipFaction = parms.faction;
-            faller.aboard = Rand.RangeInclusive(0, Lifeboat.MaxAboard);
+            faller.aboard = CrashSettings.People(Rand.RangeInclusive(0, Lifeboat.MaxAboard));
             faller.boatRot = Rot4.Random;
             faller.shipLabel = GameComponent_ShipWreck.Get() != null ? GameComponent_ShipWreck.Get().shipLabel : null;
             GenSpawn.Spawn(faller, cell, map);

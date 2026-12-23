@@ -15,6 +15,7 @@ namespace CrashLandingExpansion
 
         static void Drop(ThingDef def, int count, Map map, List<IntVec3> floor, List<Thing> lookAt)
         {
+            count = CrashSettings.Goods(count);
             if (def == null || count <= 0 || floor.Count == 0)
                 return;
             while (count > 0)
@@ -64,7 +65,7 @@ namespace CrashLandingExpansion
             }
             if (spots.Count == 0)
                 spots = floor;
-            float budget = ext.goodsValue.RandomInRange;
+            float budget = ext.goodsValue.RandomInRange * CrashSettings.Cargo;
             int lots = ext.goodsCount.RandomInRange;
             float each = budget / Math.Max(1, lots);
             for (int i = 0; i < lots && budget > 0f; i++)
@@ -267,7 +268,7 @@ namespace CrashLandingExpansion
                     CrewMaker.SpawnDead(p, at, map, bodies);
                     continue;
                 }
-                HealthUtility.DamageUntilDowned(p, true);
+                CrewMaker.Down(p, true);
                 CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 6);
                 if (p.Dead)
                     continue;
@@ -344,7 +345,7 @@ namespace CrashLandingExpansion
                 IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
                 WreckCasket(casket, map);
                 if (Rand.Chance(severity * 0.6f))
-                    HealthUtility.DamageUntilDowned(p, false);
+                    CrewMaker.Down(p, false);
                 else
                     CrewMaker.Hurt(p, Mathf.RoundToInt(severity * 8f) + Rand.RangeInclusive(0, 1), 5);
                 if (p.Dead)
@@ -426,7 +427,7 @@ namespace CrashLandingExpansion
             }
             IntRange aboard = ext != null ? ext.crew : new IntRange(3, 6);
             float sleep = ext != null ? ext.sleepChance : 0.65f;
-            float death = ext != null ? ext.deathChance : 0.1f;
+            float death = CrashSettings.Chance(ext != null ? ext.deathChance : 0.1f);
             List<Pawn> people = CrewMaker.Generate(aboard.min, aboard.max, Math.Max(aboard.max, caskets.Count), shipFaction);
             // One casket each, as in the colonists' own bay.
             MoreCaskets(map, caskets, floor, people.Count);
@@ -456,7 +457,7 @@ namespace CrashLandingExpansion
                     continue;
                 }
                 if (Rand.Chance(0.5f))
-                    HealthUtility.DamageUntilDowned(p, true);
+                    CrewMaker.Down(p, true);
                 else
                     CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 6);
                 if (p.Dead)
@@ -506,7 +507,7 @@ namespace CrashLandingExpansion
                     continue;
                 }
                 if (roll < 0.6f)
-                    HealthUtility.DamageUntilDowned(p, true);
+                    CrewMaker.Down(p, true);
                 else
                     CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 6);
                 if (p.Dead)
@@ -566,7 +567,7 @@ namespace CrashLandingExpansion
                     continue;
                 }
                 if (roll < 0.4f)
-                    HealthUtility.DamageUntilDowned(p, true);
+                    CrewMaker.Down(p, true);
                 else
                     CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 6);
                 if (p.Dead)
@@ -662,7 +663,7 @@ namespace CrashLandingExpansion
             for (int i = 0; i < people.Count; i++)
             {
                 Pawn p = people[i];
-                HealthUtility.DamageUntilDowned(p, true);
+                CrewMaker.Down(p, true);
                 if (p.Dead)
                     continue;
                 CrewMaker.Spawn(p, i < beds.Count ? beds[i] : floor.RandomElement(), map);
@@ -946,7 +947,7 @@ namespace CrashLandingExpansion
                     CrewMaker.SpawnDead(p, at, map, bodies);
                     continue;
                 }
-                HealthUtility.DamageUntilDowned(p, true);
+                CrewMaker.Down(p, true);
                 CrewMaker.Hurt(p, Rand.RangeInclusive(0, 2), 6);
                 if (p.Dead)
                     continue;
@@ -972,6 +973,7 @@ namespace CrashLandingExpansion
 
         static void Loot(Map map, List<IntVec3> floor, ThingDef def, int count, List<Thing> lookAt, bool look)
         {
+            count = CrashSettings.Goods(count);
             if (def == null || count < 1)
                 return;
             Thing t = ThingMaker.MakeThing(def);

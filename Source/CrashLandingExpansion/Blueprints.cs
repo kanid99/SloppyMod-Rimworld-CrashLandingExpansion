@@ -324,7 +324,7 @@ namespace CrashLandingExpansion
                         if (torn.Contains(x))
                             onTear = true;
                     // Lost in the crash: more of it where the ship was torn apart.
-                    if (Rand.Chance(onTear ? 0.55f : (def.passability == Traversability.Impassable && def.size.x == 1 ? 0.08f : 0.12f)))
+                    if (Rand.Chance(CrashSettings.Chance(onTear ? 0.55f : (def.passability == Traversability.Impassable && def.size.x == 1 ? 0.08f : 0.12f))))
                     {
                         if (slag != null && Rand.Chance(0.4f))
                         {
@@ -356,7 +356,7 @@ namespace CrashLandingExpansion
                         continue;
                     }
                     if (t.def.useHitPoints)
-                        t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Rand.Range(0.25f, 0.9f)));
+                        t.HitPoints = Mathf.Max(1, Mathf.RoundToInt(t.MaxHitPoints * Mathf.Lerp(1f, Rand.Range(0.25f, 0.9f), CrashSettings.Damage)));
                     ThingWithComps tw = t as ThingWithComps;
                     if (tw != null)
                     {
@@ -374,13 +374,13 @@ namespace CrashLandingExpansion
                 if (!w.InBounds(map))
                     continue;
                 Building e = w.GetEdifice(map);
-                if (e != null && e.def.passability == Traversability.Impassable && e.def.size.x == 1 && e.def.size.z == 1 && Rand.Chance(0.6f))
+                if (e != null && e.def.passability == Traversability.Impassable && e.def.size.x == 1 && e.def.size.z == 1 && Rand.Chance(CrashSettings.Chance(0.6f)))
                     e.Destroy(DestroyMode.Vanish);
-                if (w.GetEdifice(map) == null && Rand.Chance(0.3f))
+                if (w.GetEdifice(map) == null && Rand.Chance(CrashSettings.Chance(0.3f)))
                     SectionHull.Clear(map, w);
                 if (slag != null && w.GetEdifice(map) == null && w.Standable(map) && Rand.Chance(0.12f))
                     GenSpawn.Spawn(ThingMaker.MakeThing(slag), w, map);
-                if (Rand.Chance(0.05f))
+                if (Rand.Chance(CrashSettings.Chance(0.05f)))
                     FireUtility.TryStartFireIn(w, map, Rand.Range(0.3f, 0.8f), null);
             }
 

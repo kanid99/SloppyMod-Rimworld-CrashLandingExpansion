@@ -197,4 +197,11 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Reason_Emp_Text>A powerful electromagnetic pulse burnt out every circuit aboard the {0}. It fell dark and silent: expect its machines broken and its batteries flat, but few fires.</CLE_Reason_Emp_Text>
   <CLE_Reason_RogueAI_Text>The {0}'s computer turned on its crew: it sealed the doors and set its security machines loose before it flew the ship into the ground. Some of those doors are still locked, and some of those machines are still working.</CLE_Reason_RogueAI_Text>
   <CLE_Reason_DeadPilot_Text>The {0}'s pilot died at the controls, behind a cockpit door locked from the inside, and no one could get in to take over. Somewhere in the wreck the cockpit is still sealed, the pilot still in their seat.</CLE_Reason_DeadPilot_Text>
+  <CLE_SetupFill>Passengers aboard: {0}% of capacity</CLE_SetupFill>
+  <CLE_SetupEmpty>empty</CLE_SetupEmpty>
+  <CLE_SetupFull>full</CLE_SetupFull>
+  <CLE_SetupCargo>Cargo worth: {0}% to {1}% of usual</CLE_SetupCargo>
+  <CLE_SetupDamage>Crash damage: {0}%</CLE_SetupDamage>
+  <CLE_SetupIntact>intact</CLE_SetupIntact>
+  <CLE_SetupWrecked>wrecked</CLE_SetupWrecked>
 </LanguageData>

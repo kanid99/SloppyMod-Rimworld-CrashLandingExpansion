@@ -119,6 +119,12 @@ namespace CrashLandingExpansion
 
         public static List<Pawn> Generate(int crewMin, int crewMax, int maxPeople, Faction shipFaction)
         {
+            // As full as the ship was.
+            crewMin = CrashSettings.People(crewMin);
+            crewMax = Math.Max(crewMin, CrashSettings.People(crewMax));
+            maxPeople = Math.Min(maxPeople, Math.Max(crewMax, 0));
+            if (maxPeople <= 0 || crewMax <= 0)
+                return new List<Pawn>();
             List<Pawn> people = null;
             PassengerMode mode = Passengers;
             float familyChance = mode == PassengerMode.Families ? 1f : mode == PassengerMode.Strangers ? 0f : FamilyChance;
@@ -257,8 +263,18 @@ namespace CrashLandingExpansion
         static readonly DamageDef[] Hits = { DamageDefOf.Blunt, DamageDefOf.Blunt, DamageDefOf.Crush, DamageDefOf.Cut, DamageDefOf.Scratch };
 
         /// <summary>A few knocks: bruises, cuts, maybe a cracked bone.</summary>
+        /// <summary>Knocked down in the crash, as hard as the ship hit: downed, or a few knocks if it came down soft.</summary>
+        public static void Down(Pawn p, bool allowBleedingWounds)
+        {
+            if (Rand.Chance(CrashSettings.Damage))
+                HealthUtility.DamageUntilDowned(p, allowBleedingWounds);
+            else
+                Hurt(p, 2, 6);
+        }
+
         public static void Hurt(Pawn p, int hits, int maxDamage)
         {
+            hits = CrashSettings.Count(hits);
             for (int i = 0; i < hits && !p.Dead; i++)
                 p.TakeDamage(new DamageInfo(Hits.RandomElement(), Rand.RangeInclusive(2, maxDamage)));
         }

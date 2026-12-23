@@ -456,7 +456,7 @@ namespace CrashLandingExpansion
                 NewDeck(map, center, radius, before, deck);
                 spawned = ShipStyle.Restyle(spawned, map);
                 GameComponent_CrashBattle state = GameComponent_CrashBattle.For(map);
-                BreakUp(spawned, Mathf.Clamp01(ext.wallBreakChance * (state != null ? state.wallFactor : 1f)), outline);
+                BreakUp(spawned, CrashSettings.Chance(Mathf.Clamp01(ext.wallBreakChance * (state != null ? state.wallFactor : 1f))), outline);
                 Sink(map, deck);
                 if (!inSection)
                     SectionHull.OuterDoors(map, CellRect.CenteredOn(center, radius));
@@ -579,7 +579,7 @@ namespace CrashLandingExpansion
             }
 
             GameComponent_CrashBattle fireState = GameComponent_CrashBattle.For(map);
-            int fires = ext.fires + (fireState != null && fireState.battle ? 2 : 0);
+            int fires = CrashSettings.Count(ext.fires + (fireState != null && fireState.battle ? 2 : 0));
             for (int i = 0; i < fires && deck.Count > 0; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
 

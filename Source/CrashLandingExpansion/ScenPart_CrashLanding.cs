@@ -135,6 +135,11 @@ namespace CrashLandingExpansion
         public CrashReason crashReason = CrashReason.PowerFailure;
         /// <summary>Shot Down: the attacker the player picked ("" for any of <see cref="enemyDesigns"/>).</summary>
         public string chosenEnemy = "";
+        /// <summary>How full the ship was (0 empty .. 1 full), what its cargo was worth (multiples of the usual),
+        /// and how hard it hit (0 intact .. 1 the hardest).</summary>
+        public float fill = 1f;
+        public FloatRange cargo = new FloatRange(1f, 1f);
+        public float damage = 1f;
 
         [Unsaved] ShipPlan otherPlan;
         /// <summary>How many frames each slice after the main impact takes: smaller means more, smaller pieces.</summary>
@@ -179,6 +184,9 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref passengerType, "passengerType", PassengerType.Auto);
             Scribe_Values.Look(ref crashReason, "crashReason", CrashReason.PowerFailure);
             Scribe_Values.Look(ref chosenEnemy, "chosenEnemy", "");
+            Scribe_Values.Look(ref fill, "fill", 1f);
+            Scribe_Values.Look(ref cargo, "cargo", new FloatRange(1f, 1f));
+            Scribe_Values.Look(ref damage, "damage", 1f);
             Scribe_Values.Look(ref sliceFrames, "sliceFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref fragments, "fragments", 0f);
             Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
@@ -266,7 +274,7 @@ namespace CrashLandingExpansion
                         p.needs.mood.thoughts.memories.TryGainMemory(survived);
                     p.SetFactionDirect(Faction.OfPlayer);
                 }
-                CrashLandingBridge.CrashStartingBlock(map, center, injury, extraCrew);
+                CrashLandingBridge.CrashStartingBlock(map, center, Mathf.RoundToInt(injury * CrashSettings.Damage), extraCrew);
             }
             else
             {
@@ -301,7 +309,7 @@ namespace CrashLandingExpansion
             if (ext == null || !ModuleLanding.TryFindSite(map, center, ext.size, out site))
                 return false;
             ModuleContentsMaker.StartingCrew crew = new ModuleContentsMaker.StartingCrew();
-            crew.injury = injury;
+            crew.injury = Mathf.RoundToInt(injury * CrashSettings.Damage);
             ThoughtDef survived = DefDatabase<ThoughtDef>.GetNamedSilentFail("CrashLandingSurvive");
             foreach (Pawn p in Find.GameInitData.startingAndOptionalPawns)
             {
@@ -330,7 +338,7 @@ namespace CrashLandingExpansion
                     ship.shipFaction = crewArePlayers ? Faction.OfPlayer : null;
                     ship.kind = ShipStyle.Current;
                     ship.carriesStart = true;
-                    ship.injury = injury;
+                    ship.injury = Mathf.RoundToInt(injury * CrashSettings.Damage);
                     ship.turned = along;
                     StartImpact.Load(ship, crew);
                     GenSpawn.Spawn(ship, at, map);
@@ -350,7 +358,7 @@ namespace CrashLandingExpansion
                 big.shipFaction = crewArePlayers ? Faction.OfPlayer : null;
                 big.kind = ShipStyle.Current;
                 big.carriesStart = true;
-                big.injury = injury;
+                big.injury = Mathf.RoundToInt(injury * CrashSettings.Damage);
                 big.turned = turned;
                 StartImpact.Load(big, crew);
                 GenSpawn.Spawn(big, main, map);
@@ -363,7 +371,7 @@ namespace CrashLandingExpansion
                 faller.shipFaction = Faction.OfPlayer;
                 faller.kind = ShipStyle.Current;
                 faller.carriesStart = true;
-                faller.injury = injury;
+                faller.injury = Mathf.RoundToInt(injury * CrashSettings.Damage);
                 StartImpact.Load(faller, crew);
                 GenSpawn.Spawn(faller, site, map);
                 center = site;
@@ -528,7 +536,7 @@ namespace CrashLandingExpansion
             if (map == null)
                 return;
             if (arrival == CrashArrival.Gravship && wreckGravship && ModsConfig.OdysseyActive)
-                GravshipWreck.Wreck(map, injury);
+                GravshipWreck.Wreck(map, Mathf.RoundToInt(injury * CrashSettings.Damage));
             if (followUpAttack)
             {
                 int days = attackDelayDays.RandomInRange;

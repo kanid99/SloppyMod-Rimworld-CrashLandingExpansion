@@ -577,9 +577,9 @@ namespace CrashLandingExpansion
                     if (k >= 0)
                     {
                         Building b = c.GetEdifice(map);
-                        if (b != null && (SectionHull.IsHull(b) || b is Building_Door) && Rand.Chance(k == 0 ? 0.7f : 0.3f))
+                        if (b != null && (SectionHull.IsHull(b) || b is Building_Door) && Rand.Chance(CrashSettings.Chance(k == 0 ? 0.7f : 0.3f)))
                             b.Destroy(DestroyMode.Vanish);
-                        if (k == 0 && c.GetEdifice(map) == null && Rand.Chance(0.35f))
+                        if (k == 0 && c.GetEdifice(map) == null && Rand.Chance(CrashSettings.Chance(0.35f)))
                             SectionHull.Clear(map, c);
                     }
                     float slagChance = k < 0 ? 0.25f : 0.12f;
@@ -587,7 +587,7 @@ namespace CrashLandingExpansion
                         GenSpawn.Spawn(ThingMaker.MakeThing(slag), c, map);
                 }
             }
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < CrashSettings.Count(2); i++)
             {
                 IntVec3 c = origin + layout.Local(xEnd + inward * Rand.RangeInclusive(0, 2), Rand.RangeInclusive(layout.bodyZ0, layout.bodyZ1));
                 if (c.InBounds(map))
@@ -630,7 +630,7 @@ namespace CrashLandingExpansion
                         built.Add(GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Door, ThingDefOf.Steel), c, map));
                         continue;
                     }
-                    if (Rand.Chance(0.12f))
+                    if (Rand.Chance(CrashSettings.Chance(0.12f)))
                         continue;   // torn away
                     Thing w = ThingMaker.MakeThing(hull, ThingDefOf.Steel);
                     w.HitPoints = Mathf.Max(1, Mathf.RoundToInt(w.MaxHitPoints * Rand.Range(0.3f, 0.9f)));
@@ -640,7 +640,7 @@ namespace CrashLandingExpansion
             // In a Save Our Ship 2 ship, its hull, airlocks and hull wreckage instead of a gravship's.
             ShipStyle.Restyle(built, map);
             ShipStyle.Plate(cells, map);
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < CrashSettings.Count(4); i++)
             {
                 IntVec3 c = origin + layout.Local(Rand.RangeInclusive(x0 + 1, x1 - 1), layout.corridorSouth + Rand.RangeInclusive(1, 3));
                 if (c.InBounds(map))

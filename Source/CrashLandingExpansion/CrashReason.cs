@@ -59,7 +59,7 @@ namespace CrashLandingExpansion
                     // Holed by the impact: more of the hull gone, and (asteroid) rock through it.
                     foreach (Building b in buildings)
                     {
-                        if (b.Destroyed || !SectionHull.IsHull(b) || !Rand.Chance(reason == CrashReason.Asteroid ? 0.14f : 0.1f))
+                        if (b.Destroyed || !SectionHull.IsHull(b) || !Rand.Chance(CrashSettings.Chance(reason == CrashReason.Asteroid ? 0.14f : 0.1f)))
                             continue;
                         IntVec3 at = b.Position;
                         b.Destroy(DestroyMode.Vanish);
