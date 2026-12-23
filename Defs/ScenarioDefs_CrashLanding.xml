@@ -312,7 +312,7 @@
   <ScenarioDef ParentName="CrashLandingScenarioBase">
     <defName>CLE_CrashLanding_ColonyShip</defName>
     <label>Crash Landing: Ship Crash</label>
-    <description>Your ship lost power on its approach and came down. It didn't break up in the sky: a great stretch of the hull, your bay inside it, ploughs into the ground in one piece, and the rest of the ship comes down around it over the hours that follow.\n\nBefore you choose your colonists, choose the ship (or leave it to chance) and who else was aboard: families or strangers, and (with Biotech) their xenotypes. Everyone aboard is yours. Most are still asleep in their caskets, and every one you wake needs feeding.</description>
+    <description>Your ship lost power on its approach and came down. It didn't break up in the sky: a great stretch of the hull, your bay inside it, ploughs into the ground in one piece, and the rest of the ship comes down around it over the hours that follow.\n\nBefore you choose your colonists, choose the ship, why it came down (a power failure, a collision with another ship, an asteroid strike, an EMP, a computer gone mad, the pilot dead at the controls), or leave it all to chance, and who else was aboard: families or strangers, and (with Biotech) their xenotypes. Everyone aboard is yours. Most are still asleep in their caskets, and every one you wake needs feeding.</description>
     <scenario>
       <summary>Hard. Choose the ship and its passengers; a huge piece of hull comes down with you, and the rest follows.</summary>
       <playerFaction>
@@ -323,6 +323,7 @@
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
           <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
           <setupPage>true</setupPage>
+          <crashReason>Random</crashReason>
           <mainFrames>4~5</mainFrames>
           <scrapRate>1</scrapRate>
           <fragments>0.5</fragments>
@@ -419,6 +420,7 @@
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
           <designs><li>CLE_Design_Freighter</li><li>CLE_Design_Explorer</li><li>CLE_Design_ColonyShip</li><li>CLE_Design_Tanker</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
           <enemyDesigns><li>CLE_Design_EnemyWarship</li><li>CLE_Design_EnemyGunship</li></enemyDesigns>
+          <setupPage>true</setupPage>
           <mainFrames>1~2</mainFrames>
           <sliceFrames>1~1</sliceFrames>
           <fragments>1</fragments>

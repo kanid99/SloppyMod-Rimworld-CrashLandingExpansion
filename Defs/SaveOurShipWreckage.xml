@@ -301,4 +301,36 @@
     </building>
   </ThingDef>
 
+  <!-- The lifeboat's engines, for show: Save Our Ship 2's small rocket, inert. -->
+  <ThingDef ParentName="BuildingBase" MayRequire="kentington.saveourship2">
+    <defName>CLE_LifeboatRocket</defName>
+    <label>lifeboat rocket</label>
+    <description>A lifeboat's small rocket engine, burnt out bringing the boat down. It won't fire again; taken apart, a little steel.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipEngineRocket_Single</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+    </costList>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+
 </Defs>

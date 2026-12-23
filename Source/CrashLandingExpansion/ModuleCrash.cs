@@ -583,6 +583,9 @@ namespace CrashLandingExpansion
             for (int i = 0; i < fires && deck.Count > 0; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
 
+            // A section applies the crash's reason once over the whole section; a module alone, here.
+            if (!inSection)
+                CrashReasons.Apply(map, CellRect.CenteredOn(center, radius));
             if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {
                 List<Thing> mine = lookAt.GetRange(firstLook, lookAt.Count - firstLook);

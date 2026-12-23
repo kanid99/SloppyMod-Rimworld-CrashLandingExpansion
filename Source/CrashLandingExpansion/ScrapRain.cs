@@ -82,9 +82,11 @@ namespace CrashLandingExpansion
             if (faller == null || slag == null)
                 return;
             List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
-            // Now and then a solid piece of the ship, the rest small scrap.
+            // Now and then a solid piece of the ship, the rest small scrap; after an asteroid strike, its rock too.
             if (Rand.Chance(0.45f))
                 DropDebris(map, ours);
+            if (CrashReasons.Current == CrashReason.Asteroid && Rand.Chance(0.3f))
+                CrashReasons.DropRock(map, ours);
             int n = Rand.RangeInclusive(0, 2);
             for (int i = 0; i < n; i++)
             {

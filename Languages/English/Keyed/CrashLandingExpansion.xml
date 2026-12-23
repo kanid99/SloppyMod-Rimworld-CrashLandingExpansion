@@ -145,11 +145,11 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_SummaryDesign>The ship ({0}) comes down in slices.</CLE_SummaryDesign>
   <CLE_EditLifeboat>Lifeboat gets away: {0}%</CLE_EditLifeboat>
   <CLE_LifeboatLabel>Lifeboat landed</CLE_LifeboatLabel>
-  <CLE_LifeboatEmpty>The {0}'s lifeboat has come down under its own power, whole and spaceworthy, but there's no one aboard: it launched itself, or its crew never reached it.</CLE_LifeboatEmpty>
-  <CLE_LifeboatCrew>The {0}'s lifeboat has come down under its own power, whole and spaceworthy, with {1} aboard, all unhurt.</CLE_LifeboatCrew>
-  <CLE_LifeboatCrowded>The {0}'s lifeboat has come down under its own power, whole and spaceworthy, with {1} aboard. It's built for eight: the {2} without a bunk were thrown about in the landing and need care.</CLE_LifeboatCrowded>
-  <CLE_LifeboatYours>It's a working craft, fuelled and stocked with bedding, survival meals and medicine for eight.</CLE_LifeboatYours>
-  <CLE_LifeboatClaim>It's a working craft, fuelled and stocked with bedding, survival meals and medicine for eight. Claim it to make it yours.</CLE_LifeboatClaim>
+  <CLE_LifeboatEmpty>The {0}'s lifeboat has come down under its own power, whole, but there's no one aboard: it launched itself, or its crew never reached it.</CLE_LifeboatEmpty>
+  <CLE_LifeboatCrew>The {0}'s lifeboat has come down under its own power, whole, with {1} aboard, all unhurt.</CLE_LifeboatCrew>
+  <CLE_LifeboatCrowded>The {0}'s lifeboat has come down under its own power, whole, with {1} aboard. It's built for eight: the {2} without a bunk were thrown about in the landing and need care.</CLE_LifeboatCrowded>
+  <CLE_LifeboatYours>Its engines burnt out bringing it down, but it is stocked with bedding, survival meals and medicine for eight.</CLE_LifeboatYours>
+  <CLE_LifeboatClaim>Its engines burnt out bringing it down, but it is stocked with bedding, survival meals and medicine for eight. Claim it to make it yours.</CLE_LifeboatClaim>
   <CLE_LifeboatJoinLabel>Lifeboat survivors</CLE_LifeboatJoinLabel>
   <CLE_LifeboatJoinText>The {0} from the lifeboat ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt stays where they are.</CLE_LifeboatJoinText>
   <CLE_LifeboatAccept>Take them in</CLE_LifeboatAccept>
@@ -181,4 +181,20 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Passengers_Commercial>Commercial: freighter, trader or courier crews</CLE_Passengers_Commercial>
   <CLE_Passengers_Military>Military: soldiers, troops and arms</CLE_Passengers_Military>
   <CLE_Passengers_Pirates>Pirates, raiders and mercenaries</CLE_Passengers_Pirates>
+  <CLE_SetupReason>Why it came down</CLE_SetupReason>
+  <CLE_SetupAttacker>Who shot it down</CLE_SetupAttacker>
+  <CLE_SetupAnyAttacker>Any of them</CLE_SetupAnyAttacker>
+  <CLE_Reason_Random>Any reason, at random</CLE_Reason_Random>
+  <CLE_Reason_PowerFailure>Power failure on approach</CLE_Reason_PowerFailure>
+  <CLE_Reason_Collision>Collision with another ship</CLE_Reason_Collision>
+  <CLE_Reason_Asteroid>Asteroid or debris strike</CLE_Reason_Asteroid>
+  <CLE_Reason_Emp>A powerful EMP</CLE_Reason_Emp>
+  <CLE_Reason_RogueAI>The ship's computer went mad</CLE_Reason_RogueAI>
+  <CLE_Reason_DeadPilot>The pilot died, locked in the cockpit</CLE_Reason_DeadPilot>
+  <CLE_Reason_PowerFailure_Text>The {0} lost power on its final approach and fell out of orbit. Whatever failed, it failed everywhere at once.</CLE_Reason_PowerFailure_Text>
+  <CLE_Reason_Collision_Text>The {0} collided with {1} in orbit. Both ships came apart, and both are coming down: watch for the other ship's wreckage, and its survivors, among your own.</CLE_Reason_Collision_Text>
+  <CLE_Reason_Asteroid_Text>A rock tore through the {0} in orbit. The hull came down holed and broken, and the asteroid's own fragments are still falling with the wreckage.</CLE_Reason_Asteroid_Text>
+  <CLE_Reason_Emp_Text>A powerful electromagnetic pulse burnt out every circuit aboard the {0}. It fell dark and silent: expect its machines broken and its batteries flat, but few fires.</CLE_Reason_Emp_Text>
+  <CLE_Reason_RogueAI_Text>The {0}'s computer turned on its crew: it sealed the doors and set its security machines loose before it flew the ship into the ground. Some of those doors are still locked, and some of those machines are still working.</CLE_Reason_RogueAI_Text>
+  <CLE_Reason_DeadPilot_Text>The {0}'s pilot died at the controls, behind a cockpit door locked from the inside, and no one could get in to take over. Somewhere in the wreck the cockpit is still sealed, the pilot still in their seat.</CLE_Reason_DeadPilot_Text>
 </LanguageData>

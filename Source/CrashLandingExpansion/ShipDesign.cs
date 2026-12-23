@@ -279,6 +279,8 @@ namespace CrashLandingExpansion
         public string blueprint;
         public int bpFrom, bpTo;
         public bool flipped;
+        /// <summary>Who was aboard this piece, if not this game's ship's people (-1): the other ship in a collision.</summary>
+        public int passengers = -1;
 
         public bool Empty
         {
@@ -327,6 +329,7 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref bpFrom, "bpFrom", 0);
             Scribe_Values.Look(ref bpTo, "bpTo", 0);
             Scribe_Values.Look(ref flipped, "flipped", false);
+            Scribe_Values.Look(ref passengers, "passengers", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (modules == null) modules = new List<IncidentDef>();
@@ -355,6 +358,11 @@ namespace CrashLandingExpansion
         public string shipLabel;
         /// <summary>Who was aboard it (see <see cref="CrewMaker"/>).</summary>
         public PassengerType passengers = PassengerType.Travellers;
+        /// <summary>Why it came down, and whether the dead pilot has been found yet.</summary>
+        public CrashReason reason = CrashReason.PowerFailure;
+        public bool pilotFound;
+        /// <summary>The other ship's slices, after a collision: not hostile, just wrecked.</summary>
+        public List<SliceSpec> other = new List<SliceSpec>();
 
         public GameComponent_ShipWreck(Game game)
         {
@@ -378,7 +386,7 @@ namespace CrashLandingExpansion
                 return;
             int now = Find.TickManager.TicksGame;
             // Still coming down while slices remain to fall.
-            if (ours.Count > 0 || enemy.Count > 0)
+            if (ours.Count > 0 || enemy.Count > 0 || other.Count > 0)
                 scrapUntil = Math.Min(scrapLatest, Math.Max(scrapUntil, now + 2500));
             if (now > scrapUntil)
             {
@@ -408,6 +416,9 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref enemy, "enemy", LookMode.Deep);
             Scribe_Values.Look(ref shipLabel, "shipLabel");
             Scribe_Values.Look(ref passengers, "passengers", PassengerType.Travellers);
+            Scribe_Values.Look(ref reason, "reason", CrashReason.PowerFailure);
+            Scribe_Values.Look(ref pilotFound, "pilotFound", false);
+            Scribe_Collections.Look(ref other, "other", LookMode.Deep);
             Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
             Scribe_Values.Look(ref scrapUntil, "scrapUntil", 0);
             Scribe_Values.Look(ref nextScrap, "nextScrap", 0);
@@ -417,6 +428,7 @@ namespace CrashLandingExpansion
             {
                 if (ours == null) ours = new List<SliceSpec>();
                 if (enemy == null) enemy = new List<SliceSpec>();
+                if (other == null) other = new List<SliceSpec>();
             }
         }
     }
@@ -425,6 +437,8 @@ namespace CrashLandingExpansion
     {
         public ThingDef skyfaller;
         public bool enemy;
+        /// <summary>The other ship in a collision.</summary>
+        public bool other;
     }
 
     /// <summary>The next slice of the ship (or the aggressor's) comes down.</summary>
@@ -437,7 +451,7 @@ namespace CrashLandingExpansion
             GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
             if (map == null || ext == null || ext.skyfaller == null || wreck == null)
                 return false;
-            List<SliceSpec> queue = ext.enemy ? wreck.enemy : wreck.ours;
+            List<SliceSpec> queue = ext.other ? wreck.other : ext.enemy ? wreck.enemy : wreck.ours;
             while (queue.Count > 0 && queue[0].Empty)
                 queue.RemoveAt(0);
             if (queue.Count == 0)

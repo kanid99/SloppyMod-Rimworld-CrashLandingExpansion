@@ -131,6 +131,12 @@ namespace CrashLandingExpansion
         public XenotypeMode xenotypes = XenotypeMode.Usual;
         /// <summary>What sort of people were aboard (Auto: whoever suits the ship).</summary>
         public PassengerType passengerType = PassengerType.Auto;
+        /// <summary>Why the ship came down (Random: one of the reasons, picked at the start).</summary>
+        public CrashReason crashReason = CrashReason.PowerFailure;
+        /// <summary>Shot Down: the attacker the player picked ("" for any of <see cref="enemyDesigns"/>).</summary>
+        public string chosenEnemy = "";
+
+        [Unsaved] ShipPlan otherPlan;
         /// <summary>How many frames each slice after the main impact takes: smaller means more, smaller pieces.</summary>
         public IntRange sliceFrames = new IntRange(1, 2);
         /// <summary>Broken hull fragments falling with each slice, on average (Shot Down: a ship blown apart).</summary>
@@ -171,6 +177,8 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref passengers, "passengers", PassengerMode.Mixed);
             Scribe_Values.Look(ref xenotypes, "xenotypes", XenotypeMode.Usual);
             Scribe_Values.Look(ref passengerType, "passengerType", PassengerType.Auto);
+            Scribe_Values.Look(ref crashReason, "crashReason", CrashReason.PowerFailure);
+            Scribe_Values.Look(ref chosenEnemy, "chosenEnemy", "");
             Scribe_Values.Look(ref sliceFrames, "sliceFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref fragments, "fragments", 0f);
             Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
@@ -217,6 +225,26 @@ namespace CrashLandingExpansion
             if (shipWreck != null)
                 shipWreck.passengers = passengerType != PassengerType.Auto ? passengerType
                     : plan != null && plan.design != null ? plan.design.passengers : PassengerType.Travellers;
+            // Why it came down: Shot Down has its own story; otherwise as chosen, or one at random.
+            CrashReason reason = enemyDesigns.Count > 0 ? CrashReason.PowerFailure
+                : crashReason == CrashReason.Random ? CrashReasons.Picks.RandomElement() : crashReason;
+            otherPlan = null;
+            if (reason == CrashReason.Collision && plan != null)
+            {
+                // The other ship: any of the designs but ours.
+                List<string> others = new List<string>();
+                foreach (ShipDesignDef d in DefDatabase<ShipDesignDef>.AllDefsListForReading)
+                    if (!d.enemy && (plan.design == null || d != plan.design))
+                        others.Add(d.defName);
+                otherPlan = PickPlan(others);
+            }
+            if (shipWreck != null)
+            {
+                shipWreck.reason = reason;
+                shipWreck.pilotFound = false;
+            }
+            if (setupPage && enemyDesigns.Count == 0 && plan != null)
+                CrashReasons.Announce(reason, plan.Label, otherPlan != null ? otherPlan.Label : null);
             pendingOurs = null;
             if (enemyParts.Count > 0 || (enemyDesigns.Count > 0 && plan != null))
                 GameComponent_CrashBattle.StartBattle(map, ours);
@@ -458,7 +486,17 @@ namespace CrashLandingExpansion
             IncidentDef lifeboat = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_LifeboatIncident");
             if (lifeboat != null && Rand.Chance(lifeboatChance))
                 list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), lifeboat);
-            ShipPlan enemyPlan = PickPlan(enemyDesigns);
+            ShipPlan enemyPlan = PickPlan(chosenEnemy.NullOrEmpty() ? enemyDesigns : new List<string> { chosenEnemy });
+            // After a collision, the other ship's pieces come down too: wrecked, not hostile, with their own people.
+            IncidentDef otherDef = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_OtherSliceIncident");
+            wreck.other = otherPlan != null ? otherPlan.Rest(-1, -1, sliceFrames) : new List<SliceSpec>();
+            wreck.other.Shuffle();
+            PassengerType otherPeople = otherPlan != null && otherPlan.design != null ? otherPlan.design.passengers : PassengerType.Travellers;
+            foreach (SliceSpec s in wreck.other)
+                s.passengers = (int)otherPeople;
+            if (otherDef != null)
+                foreach (SliceSpec s in wreck.other)
+                    list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), otherDef);
             wreck.enemy = enemyPlan != null ? enemyPlan.Rest(-1, -1, sliceFrames) : new List<SliceSpec>();
             wreck.enemy.Shuffle();
             if (enemyDef != null)

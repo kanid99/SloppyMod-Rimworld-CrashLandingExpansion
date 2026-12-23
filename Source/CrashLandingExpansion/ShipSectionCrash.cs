@@ -203,10 +203,18 @@ namespace CrashLandingExpansion
             try
             {
                 string label = slice != null ? slice.label : (shipType != null ? shipType.label : null);
-                if (slice != null && !slice.blueprint.NullOrEmpty())
-                    BlueprintLanding.Land(map, cell, slice, turned, shipFaction, crew == null);
-                else
-                    SectionLanding.Land(map, cell, label, Spec, sizeLabel, shipFaction, crew == null, turned);
+                CrewMaker.Override = slice != null && slice.passengers >= 0 ? (PassengerType?)slice.passengers : null;
+                try
+                {
+                    if (slice != null && !slice.blueprint.NullOrEmpty())
+                        BlueprintLanding.Land(map, cell, slice, turned, shipFaction, crew == null);
+                    else
+                        SectionLanding.Land(map, cell, label, Spec, sizeLabel, shipFaction, crew == null, turned);
+                }
+                finally
+                {
+                    CrewMaker.Override = null;
+                }
             }
             finally
             {
@@ -494,6 +502,7 @@ namespace CrashLandingExpansion
                 }
             }
             Debris(map, area);
+            CrashReasons.Apply(map, area.ExpandedBy(1));
             // Seen coming down: nothing of it is hidden in fog.
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
             {

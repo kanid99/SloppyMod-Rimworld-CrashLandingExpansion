@@ -405,6 +405,7 @@ namespace CrashLandingExpansion
                     ModuleContentsMaker.Habitat(map, spawned, open, lookAt, shipFaction);
             }
 
+            CrashReasons.Apply(map, area.ExpandedBy(1));
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
                 if (c.Fogged(map))
                     map.fogGrid.Unfog(c);

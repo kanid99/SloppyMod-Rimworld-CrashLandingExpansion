@@ -36,10 +36,14 @@ namespace CrashLandingExpansion
             if (ships != null)
                 return ships;
             ships = new List<KeyValuePair<string, string>>();
-            foreach (ShipDesignDef d in DefDatabase<ShipDesignDef>.AllDefsListForReading)
-                if (!d.enemy)
+            // The ships this scenario can have (Shot Down: civilian ones).
+            foreach (string name in part.designs)
+            {
+                ShipDesignDef d = ShipDesignDef.Named(name);
+                if (d != null && !d.enemy)
                     ships.Add(new KeyValuePair<string, string>(d.defName, d.LabelCap + ": " + d.description));
-            if (BlueprintShip.Active)
+            }
+            if (BlueprintShip.Active && part.designs.Contains(BlueprintShip.Token))
                 foreach (BlueprintShip b in BlueprintShip.All)
                     ships.Add(new KeyValuePair<string, string>("BTD:" + b.id, b.label.CapitalizeFirst() + " " + "CLE_SetupBlueprint".Translate()
                         + (b.description.NullOrEmpty() ? "" : ": " + b.description)));
@@ -58,7 +62,9 @@ namespace CrashLandingExpansion
             Widgets.Label(new Rect(left.x, left.y, left.width, 32f), "CLE_SetupShip".Translate());
             Text.Font = GameFont.Small;
             List<KeyValuePair<string, string>> list = Ships();
-            Rect outer = new Rect(left.x, left.y + 36f, left.width, left.height - 36f);
+            bool shotDown = part.enemyDesigns.Count > 0;
+            float below = shotDown ? 36f + 28f * 3f + 12f : 36f + 28f * 7f + 12f;
+            Rect outer = new Rect(left.x, left.y + 36f, left.width, left.height - 36f - below);
             float rowH = 54f;
             Rect view = new Rect(0f, 0f, outer.width - 18f, rowH * (list.Count + 1));
             Widgets.BeginScrollView(outer, ref scroll, view);
@@ -66,6 +72,32 @@ namespace CrashLandingExpansion
             for (int i = 0; i < list.Count; i++)
                 Row(new Rect(0f, rowH * (i + 1), view.width, rowH), list[i].Key, list[i].Value);
             Widgets.EndScrollView();
+
+            // Why it came down, or (Shot Down) who shot it down.
+            float ly = outer.yMax + 12f;
+            Text.Font = GameFont.Medium;
+            Widgets.Label(new Rect(left.x, ly, left.width, 32f), (shotDown ? "CLE_SetupAttacker" : "CLE_SetupReason").Translate());
+            Text.Font = GameFont.Small;
+            ly += 36f;
+            if (shotDown)
+            {
+                ly = EnemyRadio(left, ly, "", "CLE_SetupAnyAttacker".Translate());
+                foreach (string name in part.enemyDesigns)
+                {
+                    ShipDesignDef d = ShipDesignDef.Named(name);
+                    if (d != null)
+                        ly = EnemyRadio(left, ly, name, d.LabelCap);
+                }
+            }
+            else
+            {
+                foreach (CrashReason r in Enum.GetValues(typeof(CrashReason)))
+                {
+                    if (Widgets.RadioButtonLabeled(new Rect(left.x, ly, left.width, 26f), ("CLE_Reason_" + r).Translate(), part.crashReason == r))
+                        part.crashReason = r;
+                    ly += 28f;
+                }
+            }
 
             // Who was aboard.
             float y = right.y;
@@ -119,6 +151,13 @@ namespace CrashLandingExpansion
         {
             if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, on))
                 part.passengers = mode;
+            return y + 28f;
+        }
+
+        float EnemyRadio(Rect area, float y, string key, string label)
+        {
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, part.chosenEnemy == key))
+                part.chosenEnemy = key;
             return y + 28f;
         }
 

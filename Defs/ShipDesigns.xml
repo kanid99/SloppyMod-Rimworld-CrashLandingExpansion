@@ -316,6 +316,24 @@
     </modExtensions>
   </IncidentDef>
 
+  <!-- After a collision: the other ship's next slice (not hostile, just wrecked). -->
+  <IncidentDef>
+    <defName>CLE_OtherSliceIncident</defName>
+    <label>colliding ship slice crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ShipSlice</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ShipSliceExtension">
+        <skyfaller>CLE_SectionIncoming</skyfaller>
+        <other>true</other>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
   <!-- The ship's lifeboat: a working craft fitted for eight, landing whole under its own power. -->
   <ThingDef ParentName="SkyfallerBase">
     <defName>CLE_LifeboatIncoming</defName>

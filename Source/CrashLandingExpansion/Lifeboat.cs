@@ -19,7 +19,7 @@ namespace CrashLandingExpansion
         /// <summary>The craft's footprint, bow north: hull, plus the engines under the stern.</summary>
         public static IntVec2 Size
         {
-            get { return ShipStyle.SosActive ? new IntVec2(11, 12) : new IntVec2(11, 11); }
+            get { return new IntVec2(9, 9); }
         }
 
         struct Part
@@ -41,41 +41,30 @@ namespace CrashLandingExpansion
         public static List<IntVec3> Build(Map map, IntVec3 origin, Rot4 rot, Faction owner, List<Thing> built)
         {
             bool sos = ShipStyle.SosActive && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Beam") != null;
-            IntVec2 size = sos ? new IntVec2(11, 12) : new IntVec2(11, 11);
-            int wall0 = sos ? 3 : 2, wallTop = size.z - 1;
+            // A small boat: a 9 by 7 hull, its engines (for show: it won't fly again) under the stern.
+            IntVec2 size = new IntVec2(9, 9);
+            int wall0 = 2, wallTop = size.z - 1;
             List<Part> parts = new List<Part>();
             if (sos)
             {
-                // Save Our Ship 2's engines face the way they push: bow-ward, nozzles out of the stern.
-                parts.Add(new Part("Ship_Engine_Small", null, 2, 0, 2, 3, Rot4.North));
-                parts.Add(new Part("Ship_Engine_Small", null, 7, 0, 2, 3, Rot4.North));
-                parts.Add(new Part("ShipPilotSeatMini", null, 4, 10, 3, 1, Rot4.North));
-                parts.Add(new Part("Ship_Reactor_Small", null, 4, 4, 3, 3, Rot4.North));
-                parts.Add(new Part("ShipHeatsink", null, 1, 4, 2, 2, Rot4.North));
-                parts.Add(new Part("Ship_LifeSupport_Small", null, 8, 4, 1, 1, Rot4.North));
-                parts.Add(new Part("ShipCapacitorSmall", null, 9, 4, 1, 2, Rot4.North));
-                parts.Add(new Part("ShelfSmall", "Steel", 8, 5, 1, 1, Rot4.North));
-                parts.Add(new Part("Shelf", "Steel", 8, 6, 2, 1, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 1, 9, 2, 2, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 8, 9, 2, 2, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 1, 7, 2, 2, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 8, 7, 2, 2, Rot4.North));
+                parts.Add(new Part("CLE_LifeboatRocket", null, 2, 0, 1, 2, Rot4.North));
+                parts.Add(new Part("CLE_LifeboatRocket", null, 6, 0, 1, 2, Rot4.North));
+                parts.Add(new Part("CLE_ShipDeadPilotSeat", null, 3, 7, 3, 1, Rot4.North));
             }
             else
             {
-                parts.Add(new Part("SmallThruster", null, 3, 0, 1, 2, Rot4.South));
-                parts.Add(new Part("SmallThruster", null, 7, 0, 1, 2, Rot4.South));
-                parts.Add(new Part("PilotConsole", null, 4, 8, 3, 2, Rot4.North));
-                parts.Add(new Part("GravEngine", null, 4, 3, 3, 3, Rot4.North));
-                parts.Add(new Part("ChemfuelTank", null, 1, 3, 2, 2, Rot4.North));
-                parts.Add(new Part("Shelf", "Steel", 8, 3, 2, 1, Rot4.North));
-                parts.Add(new Part("ShelfSmall", "Steel", 9, 4, 1, 1, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 1, 8, 2, 2, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 8, 8, 2, 2, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 1, 6, 2, 2, Rot4.North));
-                parts.Add(new Part("BedrollDouble", "Cloth", 8, 6, 2, 2, Rot4.North));
+                parts.Add(new Part("SmallThruster", null, 2, 0, 1, 2, Rot4.South));
+                parts.Add(new Part("SmallThruster", null, 6, 0, 1, 2, Rot4.South));
+                parts.Add(new Part("PilotConsole", null, 3, 6, 3, 2, Rot4.North));
             }
-            IntVec3 door = new IntVec3(0, 0, sos ? 6 : 5);
+            // Bunks for eight in the four corners, a shelf of meals and a medical kit between them.
+            parts.Add(new Part("BedrollDouble", "Cloth", 1, 6, 2, 2, Rot4.North));
+            parts.Add(new Part("BedrollDouble", "Cloth", 6, 6, 2, 2, Rot4.North));
+            parts.Add(new Part("BedrollDouble", "Cloth", 1, 3, 2, 2, Rot4.South));
+            parts.Add(new Part("BedrollDouble", "Cloth", 6, 3, 2, 2, Rot4.South));
+            parts.Add(new Part("Shelf", "Steel", 3, 3, 2, 1, Rot4.South));
+            parts.Add(new Part("ShelfSmall", "Steel", 5, 3, 1, 1, Rot4.South));
+            IntVec3 door = new IntVec3(0, 0, 5);
 
             // Clear the ground: plants, rocks and debris under it are crushed.
             List<IntVec3> cells = new List<IntVec3>();
@@ -117,7 +106,7 @@ namespace CrashLandingExpansion
                     }
                     else if (tile != null)
                     {
-                        bool underEngine = z < wall0 && ((x >= 2 && x <= 3) || (x >= 7 && x <= 8));
+                        bool underEngine = z < wall0 && (x == 2 || x == 6);
                         bool inside = hullBox && x > 0 && x < size.x - 1 && z < wallTop;
                         if (inside || underEngine)
                             Spawn(map, tile, null, c, Rot4.North, owner, built);

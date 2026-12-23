@@ -60,10 +60,15 @@ namespace CrashLandingExpansion
             { PassengerType.Pirates, new[] { "Pirate:5", "Scavenger:3", "Thrasher:2", "Drifter:2", "Mercenary_Gunner:1", "Grenadier_Destructive:0.7", "PirateBoss:0.3" } },
         };
 
+        /// <summary>While a piece of another ship lands: its people instead of this game's ship's.</summary>
+        public static PassengerType? Override;
+
         static PassengerType Type
         {
             get
             {
+                if (Override.HasValue)
+                    return Override.Value;
                 GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
                 return w != null ? w.passengers : PassengerType.Travellers;
             }
