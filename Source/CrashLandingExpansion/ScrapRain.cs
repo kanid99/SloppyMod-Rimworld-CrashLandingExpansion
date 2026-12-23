@@ -144,8 +144,17 @@ namespace CrashLandingExpansion
         protected override void Tick()
         {
             base.Tick();
-            if (Spawned && !hasImpacted && kind != ScrapRain.Kind.Slag && Rand.Chance(0.4f))
-                FleckMaker.ThrowSmoke(DrawPos, Map, Rand.Range(0.6f, 1.2f));
+            if (!Spawned || hasImpacted)
+                return;
+            // A trail across the sky: smoke behind everything, sparks, and flame on what's burning.
+            Vector3 at = DrawPos;
+            bool hot = kind != ScrapRain.Kind.Slag && kind != ScrapRain.Kind.Toxic;
+            if (Rand.Chance(kind == ScrapRain.Kind.Debris ? 0.7f : 0.45f))
+                FleckMaker.ThrowSmoke(at, Map, kind == ScrapRain.Kind.Debris ? Rand.Range(1.2f, 2f) : Rand.Range(0.6f, 1.2f));
+            if (hot && Rand.Chance(0.35f))
+                FleckMaker.ThrowFireGlow(at, Map, kind == ScrapRain.Kind.Debris ? 1.5f : 0.8f);
+            if (Rand.Chance(0.2f))
+                FleckMaker.ThrowMicroSparks(at, Map);
         }
 
         public override void ExposeData()
