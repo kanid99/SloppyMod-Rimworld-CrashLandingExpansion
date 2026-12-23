@@ -140,6 +140,10 @@ namespace CrashLandingExpansion
         public float fill = 1f;
         public FloatRange cargo = new FloatRange(1f, 1f);
         public float damage = 1f;
+        /// <summary>The setup page's numbers: people aboard (-1 for as many as it holds), and cargo worth in silver
+        /// (unset: as usual). Turned into <see cref="fill"/> and <see cref="cargo"/> for the ship that crashes.</summary>
+        public int passengerCount = -1;
+        public FloatRange cargoSilver = new FloatRange(0f, 0f);
 
         [Unsaved] ShipPlan otherPlan;
         /// <summary>How many frames each slice after the main impact takes: smaller means more, smaller pieces.</summary>
@@ -187,6 +191,8 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref fill, "fill", 1f);
             Scribe_Values.Look(ref cargo, "cargo", new FloatRange(1f, 1f));
             Scribe_Values.Look(ref damage, "damage", 1f);
+            Scribe_Values.Look(ref passengerCount, "passengerCount", -1);
+            Scribe_Values.Look(ref cargoSilver, "cargoSilver", new FloatRange(0f, 0f));
             Scribe_Values.Look(ref sliceFrames, "sliceFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref fragments, "fragments", 0f);
             Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
@@ -229,6 +235,13 @@ namespace CrashLandingExpansion
             // The colonists' own gravship arrival is a gravship, so that game's wreckage is too.
             ShipKind ours = ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
             plan = PickPlan(chosenShip.NullOrEmpty() ? designs : new List<string> { chosenShip });
+            if (setupPage && plan != null)
+            {
+                // The page's numbers, as a share of what this ship holds.
+                fill = passengerCount < 0 ? 1f : Mathf.Clamp01(passengerCount / (float)plan.Capacity());
+                float usual = plan.CargoValue();
+                cargo = cargoSilver.max > 0f ? new FloatRange(cargoSilver.min / usual, cargoSilver.max / usual) : new FloatRange(1f, 1f);
+            }
             GameComponent_ShipWreck shipWreck = GameComponent_ShipWreck.Get();
             if (shipWreck != null)
                 shipWreck.passengers = passengerType != PassengerType.Auto ? passengerType

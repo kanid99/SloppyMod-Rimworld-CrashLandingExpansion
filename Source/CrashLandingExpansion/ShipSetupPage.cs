@@ -55,8 +55,8 @@ namespace CrashLandingExpansion
             DrawPageTitle(rect);
             Rect full = GetMainRect(rect);
             // Three sliders along the bottom: how full, what the cargo's worth, how hard it hit.
-            Rect sliders = new Rect(full.x, full.yMax - 64f, full.width, 64f);
-            Rect main = new Rect(full.x, full.y, full.width, full.height - 76f);
+            Rect sliders = new Rect(full.x, full.yMax - 66f, full.width, 66f);
+            Rect main = new Rect(full.x, full.y, full.width, full.height - 80f);
             Rect left = new Rect(main.x, main.y, main.width * 0.58f, main.height);
             Rect right = new Rect(left.xMax + 24f, main.y, main.width - left.width - 24f, main.height);
 
@@ -107,7 +107,9 @@ namespace CrashLandingExpansion
             // Who was aboard.
             float y = right.y;
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(right.x, y, right.width, 32f), "CLE_SetupPassengers".Translate());
+            Rect head = new Rect(right.x, y, right.width, 32f);
+            Widgets.Label(head, "CLE_SetupPassengers".Translate());
+            TooltipHandler.TipRegion(head, "CLE_SetupNote".Translate());
             Text.Font = GameFont.Small;
             y += 36f;
             y = Radio(right, y, "CLE_SetupFamilies".Translate(), part.passengers == PassengerMode.Families, PassengerMode.Families);
@@ -131,23 +133,111 @@ namespace CrashLandingExpansion
                 y = XenoRadio(right, y, "CLE_SetupRandomXeno".Translate(), XenotypeMode.Random);
                 y = XenoRadio(right, y, "CLE_SetupUsualXeno".Translate(), XenotypeMode.Usual);
             }
-            GUI.color = new Color(1f, 1f, 1f, 0.6f);
-            Widgets.Label(new Rect(right.x, y + 16f, right.width, 80f), "CLE_SetupNote".Translate());
-            GUI.color = Color.white;
 
-            Widgets.DrawLineHorizontal(sliders.x, sliders.y - 6f, sliders.width);
+            Widgets.DrawLineHorizontal(sliders.x, sliders.y - 8f, sliders.width);
             float w = (sliders.width - 48f) / 3f;
             Rect a = new Rect(sliders.x, sliders.y, w, sliders.height);
             Rect b = new Rect(a.xMax + 24f, sliders.y, w, sliders.height);
             Rect c = new Rect(b.xMax + 24f, sliders.y, w, sliders.height);
-            Widgets.Label(new Rect(a.x, a.y, a.width, 24f), "CLE_SetupFill".Translate(Mathf.RoundToInt(part.fill * 100f)));
-            part.fill = Widgets.HorizontalSlider(new Rect(a.x, a.y + 28f, a.width, 24f), part.fill, 0f, 1f, false, null, "CLE_SetupEmpty".Translate(), "CLE_SetupFull".Translate(), 0.05f);
-            Widgets.Label(new Rect(b.x, b.y, b.width, 24f), "CLE_SetupCargo".Translate(Mathf.RoundToInt(part.cargo.min * 100f), Mathf.RoundToInt(part.cargo.max * 100f)));
-            Widgets.FloatRange(new Rect(b.x, b.y + 26f, b.width, 32f), 8820431, ref part.cargo, 0.1f, 2f, null, ToStringStyle.PercentZero, 0f, GameFont.Small, null, 0.05f);
+
+            // People aboard, as a number: up to what the chosen ship (or the biggest) holds.
+            int cap = Capacity();
+            int people = part.passengerCount < 0 ? cap : Math.Min(part.passengerCount, cap);
+            Widgets.Label(new Rect(a.x, a.y, a.width, 24f), part.passengerCount < 0
+                ? "CLE_SetupFillFull".Translate(cap) : "CLE_SetupFillCount".Translate(people));
+            float v = Widgets.HorizontalSlider(new Rect(a.x, a.y + 26f, a.width, 20f), people, 0f, cap, false, null, null, null, 1f);
+            int nv = Mathf.RoundToInt(v);
+            part.passengerCount = nv >= cap ? -1 : nv;
+            Ends(a, "0", cap.ToString());
+
+            // Cargo worth, in silver: a range up to twice what the chosen ship (or the richest) carries.
+            float usual = Usual();
+            float top = Mathf.Max(1000f, Mathf.Round(usual * 2f / 500f) * 500f);
+            if (part.cargoSilver.max <= 0f)
+                part.cargoSilver = new FloatRange(Mathf.Round(usual * 0.8f / 100f) * 100f, Mathf.Round(usual * 1.2f / 100f) * 100f);
+            FloatRange worth = part.cargoSilver;
+            Widgets.Label(new Rect(b.x, b.y, b.width, 24f), "CLE_SetupCargoSilver".Translate(worth.min.ToStringMoney(), worth.max.ToStringMoney()));
+            Widgets.FloatRange(new Rect(b.x, b.y + 22f, b.width, 28f), 8820431, ref worth, 0f, top, null, ToStringStyle.Integer, 0f, GameFont.Tiny, Color.clear, 100f);
+            part.cargoSilver = worth;
+            Ends(b, 0f.ToStringMoney(), top.ToStringMoney());
+
+            // How hard it hit.
             Widgets.Label(new Rect(c.x, c.y, c.width, 24f), "CLE_SetupDamage".Translate(Mathf.RoundToInt(part.damage * 100f)));
-            part.damage = Widgets.HorizontalSlider(new Rect(c.x, c.y + 28f, c.width, 24f), part.damage, 0f, 1f, false, null, "CLE_SetupIntact".Translate(), "CLE_SetupWrecked".Translate(), 0.05f);
+            part.damage = Widgets.HorizontalSlider(new Rect(c.x, c.y + 26f, c.width, 20f), part.damage, 0f, 1f, false, null, null, null, 0.05f);
+            Ends(c, "CLE_SetupIntact".Translate(), "CLE_SetupWrecked".Translate());
 
             DoBottomButtons(rect);
+        }
+
+        /// <summary>The ends of a slider, small, under it.</summary>
+        static void Ends(Rect r, string lo, string hi)
+        {
+            Text.Font = GameFont.Tiny;
+            GUI.color = new Color(1f, 1f, 1f, 0.6f);
+            Widgets.Label(new Rect(r.x, r.y + 48f, r.width / 2f, 18f), lo);
+            Text.Anchor = TextAnchor.UpperRight;
+            Widgets.Label(new Rect(r.x + r.width / 2f, r.y + 48f, r.width / 2f, 18f), hi);
+            Text.Anchor = TextAnchor.UpperLeft;
+            GUI.color = Color.white;
+            Text.Font = GameFont.Small;
+        }
+
+        /// <summary>Plans for the ship picked (or every ship this scenario can have, if left to chance).</summary>
+        List<ShipPlan> Plans()
+        {
+            List<ShipPlan> plans = new List<ShipPlan>();
+            List<string> names = part.chosenShip.NullOrEmpty() ? part.designs : new List<string> { part.chosenShip };
+            foreach (string n in names)
+            {
+                if (n.StartsWith("BTD:"))
+                {
+                    if (n == BlueprintShip.Token)
+                        continue;
+                    BlueprintShip bs = BlueprintShip.Named(n.Substring(4));
+                    if (bs != null)
+                        plans.Add(ShipPlan.Of(bs));
+                    continue;
+                }
+                ShipDesignDef d = ShipDesignDef.Named(n);
+                if (d != null && !d.enemy)
+                    plans.Add(d.MakePlan());
+            }
+            return plans;
+        }
+
+        string plansFor;
+        int capacity;
+        float usualCargo;
+
+        void Measure()
+        {
+            if (plansFor == part.chosenShip)
+                return;
+            plansFor = part.chosenShip;
+            capacity = 1;
+            usualCargo = 0f;
+            List<ShipPlan> plans = Plans();
+            foreach (ShipPlan p in plans)
+            {
+                capacity = Math.Max(capacity, p.Capacity());
+                usualCargo = Math.Max(usualCargo, p.CargoValue());
+            }
+            if (usualCargo <= 0f)
+                usualCargo = 5000f;
+            // A different ship: the cargo range starts over at what it usually carries.
+            part.cargoSilver = new FloatRange(0f, 0f);
+        }
+
+        int Capacity()
+        {
+            Measure();
+            return capacity;
+        }
+
+        float Usual()
+        {
+            Measure();
+            return usualCargo;
         }
 
         void Row(Rect r, string key, string text)

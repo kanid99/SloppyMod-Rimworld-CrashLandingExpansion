@@ -208,4 +208,7 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Reason_TemporalAnomaly_Text>The {0} passed through a temporal anomaly on its approach. When it came out the other side, everyone aboard it was someone else: men, women and children out of the seventeenth century, in homespun and leather, some with a sword or a bow, none with any idea what a starship is.\n\nYour own colonists among them: they remember nothing of the ship. They know farming, animals and handwork; next to nothing of science, and nothing of guns.</CLE_Reason_TemporalAnomaly_Text>
   <CLE_Reason_AnomalyOutbreak>Something got loose aboard</CLE_Reason_AnomalyOutbreak>
   <CLE_Reason_AnomalyOutbreak_Text>Something the {0} was carrying got out. The crew lost the ship fighting it, and some of them were already changed when it came down.\n\nThe dead in the wreckage may not stay dead, something may still be prowling the pieces, and not every survivor you pull out is only what they seem. Be careful who you take in.</CLE_Reason_AnomalyOutbreak_Text>
+  <CLE_SetupFillFull>Passengers aboard: all it holds (about {0})</CLE_SetupFillFull>
+  <CLE_SetupFillCount>Passengers aboard: {0}</CLE_SetupFillCount>
+  <CLE_SetupCargoSilver>Cargo worth: {0} to {1}</CLE_SetupCargoSilver>
 </LanguageData>

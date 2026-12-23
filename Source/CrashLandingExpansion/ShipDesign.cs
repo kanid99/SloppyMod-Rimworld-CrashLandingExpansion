@@ -128,6 +128,64 @@ namespace CrashLandingExpansion
         public IncidentDef bow, stern;
         public List<PlanFrame> frames = new List<PlanFrame>();
 
+        IEnumerable<IncidentDef> AllModules()
+        {
+            if (bow != null) yield return bow;
+            foreach (PlanFrame f in frames)
+            {
+                foreach (IncidentDef d in f.north) yield return d;
+                foreach (IncidentDef d in f.south) yield return d;
+            }
+            if (stern != null) yield return stern;
+        }
+
+        /// <summary>About how many people a ship like this carries (sleepers and crew, everything aboard full).</summary>
+        public int Capacity()
+        {
+            if (blueprint != null)
+            {
+                int n = 0;
+                foreach (BlueprintShip.Cell c in blueprint.cells)
+                    foreach (BlueprintShip.Building b in c.buildings)
+                        if (b.def.Contains("Casket") || b.def.Contains("Bed") || b.def.Contains("Sleep"))
+                            n++;
+                return Math.Max(4, n);
+            }
+            int total = 0;
+            foreach (IncidentDef d in AllModules())
+            {
+                ModuleCrashExtension ext = d.GetModExtension<ModuleCrashExtension>();
+                if (ext == null) continue;
+                switch (ext.contents)
+                {
+                    case ModuleContents.Cryptosleep: total += Mathf.RoundToInt(ext.crew.Average); break;
+                    case ModuleContents.Habitat: case ModuleContents.Medical: case ModuleContents.Bridge: case ModuleContents.Dining: total += 4; break;
+                }
+            }
+            return Math.Max(1, total);
+        }
+
+        /// <summary>About what its cargo is worth, in silver, as usual.</summary>
+        public float CargoValue()
+        {
+            if (blueprint != null)
+                return 4000f;
+            float total = 0f;
+            foreach (IncidentDef d in AllModules())
+            {
+                ModuleCrashExtension ext = d.GetModExtension<ModuleCrashExtension>();
+                if (ext == null) continue;
+                switch (ext.contents)
+                {
+                    case ModuleContents.Goods: total += ext.goodsValue.Average; break;
+                    case ModuleContents.Cargo: case ModuleContents.ResourceHold: case ModuleContents.FoodStore: case ModuleContents.Armory:
+                    case ModuleContents.Treasure: case ModuleContents.Livestock: case ModuleContents.Fuel: total += 1500f; break;
+                    default: if (ext.loot != null) total += 800f; break;
+                }
+            }
+            return Math.Max(500f, total);
+        }
+
         /// <summary>The first frame with a cryptosleep bay in it (where the colonists ride down), or -1.</summary>
         public int BayFrame()
         {
