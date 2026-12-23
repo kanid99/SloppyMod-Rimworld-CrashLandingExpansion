@@ -97,17 +97,30 @@ namespace CrashLandingExpansion
                     }
                     break;
                 case CrashReason.Emp:
-                    // Every circuit fried: machines broken down, batteries flat, nothing burning.
+                    // Every circuit fried: anything that ran on power is burnt out (scorched, half wrecked,
+                    // broken down if it can break down, switched off), batteries flat, and nothing burning.
+                    ThingDef ash = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Ash");
                     foreach (Building b in buildings)
                     {
                         if (b.Destroyed)
                             continue;
+                        bool powered = b.TryGetComp<CompPower>() != null;
                         CompBreakdownable br = b.TryGetComp<CompBreakdownable>();
                         if (br != null && !br.BrokenDown)
                             br.DoBreakdown();
                         CompPowerBattery bat = b.TryGetComp<CompPowerBattery>();
                         if (bat != null && bat.StoredEnergy > 0f)
                             bat.DrawPower(bat.StoredEnergy);
+                        if (!powered)
+                            continue;
+                        CompFlickable flick = b.TryGetComp<CompFlickable>();
+                        if (flick != null && flick.SwitchIsOn)
+                            flick.SwitchIsOn = false;
+                        if (b.def.useHitPoints)
+                            b.HitPoints = Mathf.Max(1, Mathf.Min(b.HitPoints, Mathf.RoundToInt(b.MaxHitPoints * Mathf.Lerp(1f, Rand.Range(0.25f, 0.6f), CrashSettings.Damage))));
+                        if (ash != null)
+                            FilthMaker.TryMakeFilth(b.OccupiedRect().RandomCell, map, ash, Rand.RangeInclusive(1, 2));
+                        FleckMaker.ThrowMicroSparks(b.TrueCenter(), map);
                     }
                     foreach (IntVec3 c in area)
                     {
