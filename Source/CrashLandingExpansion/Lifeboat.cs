@@ -46,8 +46,9 @@ namespace CrashLandingExpansion
             List<Part> parts = new List<Part>();
             if (sos)
             {
-                parts.Add(new Part("Ship_Engine_Small", null, 2, 0, 2, 3, Rot4.South));
-                parts.Add(new Part("Ship_Engine_Small", null, 7, 0, 2, 3, Rot4.South));
+                // Save Our Ship 2's engines face the way they push: bow-ward, nozzles out of the stern.
+                parts.Add(new Part("Ship_Engine_Small", null, 2, 0, 2, 3, Rot4.North));
+                parts.Add(new Part("Ship_Engine_Small", null, 7, 0, 2, 3, Rot4.North));
                 parts.Add(new Part("ShipPilotSeatMini", null, 4, 10, 3, 1, Rot4.North));
                 parts.Add(new Part("Ship_Reactor_Small", null, 4, 4, 3, 3, Rot4.North));
                 parts.Add(new Part("ShipHeatsink", null, 1, 4, 2, 2, Rot4.North));
