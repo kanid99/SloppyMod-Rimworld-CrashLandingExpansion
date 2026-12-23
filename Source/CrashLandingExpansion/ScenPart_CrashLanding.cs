@@ -235,7 +235,7 @@ namespace CrashLandingExpansion
                     : plan != null && plan.design != null ? plan.design.passengers : PassengerType.Travellers;
             // Why it came down: Shot Down has its own story; otherwise as chosen, or one at random.
             CrashReason reason = enemyDesigns.Count > 0 ? CrashReason.PowerFailure
-                : crashReason == CrashReason.Random ? CrashReasons.Picks.RandomElement() : crashReason;
+                : crashReason == CrashReason.Random || !CrashReasons.Available(crashReason) ? CrashReasons.Picks.RandomElement() : crashReason;
             otherPlan = null;
             if (reason == CrashReason.Collision && plan != null)
             {

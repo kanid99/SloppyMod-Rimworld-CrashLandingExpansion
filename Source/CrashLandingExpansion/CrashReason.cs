@@ -8,7 +8,7 @@ using Verse.AI.Group;
 namespace CrashLandingExpansion
 {
     /// <summary>Why the ship came down (Shot Down has its own scenario).</summary>
-    public enum CrashReason { Random, PowerFailure, Collision, Asteroid, Emp, RogueAI, DeadPilot, TemporalAnomaly }
+    public enum CrashReason { Random, PowerFailure, Collision, Asteroid, Emp, RogueAI, DeadPilot, TemporalAnomaly, AnomalyOutbreak }
 
     /// <summary>
     /// What each reason leaves in the wreckage, applied to every piece as it lands: a second ship's pieces after a
@@ -17,7 +17,26 @@ namespace CrashLandingExpansion
     /// </summary>
     public static class CrashReasons
     {
-        public static readonly CrashReason[] Picks = { CrashReason.PowerFailure, CrashReason.Collision, CrashReason.Asteroid, CrashReason.Emp, CrashReason.RogueAI, CrashReason.DeadPilot, CrashReason.TemporalAnomaly };
+        static readonly CrashReason[] AllPicks = { CrashReason.PowerFailure, CrashReason.Collision, CrashReason.Asteroid, CrashReason.Emp, CrashReason.RogueAI, CrashReason.DeadPilot, CrashReason.TemporalAnomaly, CrashReason.AnomalyOutbreak };
+
+        /// <summary>Whether a reason can happen with the DLCs active (an outbreak needs Anomaly).</summary>
+        public static bool Available(CrashReason r)
+        {
+            return r != CrashReason.AnomalyOutbreak || ModsConfig.AnomalyActive;
+        }
+
+        /// <summary>The reasons a random crash can have.</summary>
+        public static List<CrashReason> Picks
+        {
+            get
+            {
+                List<CrashReason> list = new List<CrashReason>();
+                foreach (CrashReason r in AllPicks)
+                    if (Available(r))
+                        list.Add(r);
+                return list;
+            }
+        }
 
         public static CrashReason Current
         {
@@ -113,6 +132,9 @@ namespace CrashLandingExpansion
                 case CrashReason.DeadPilot:
                     DeadPilot(map, buildings);
                     break;
+                case CrashReason.AnomalyOutbreak:
+                    Outbreak(map, area);
+                    break;
             }
         }
 
@@ -129,9 +151,49 @@ namespace CrashLandingExpansion
             return found.Count > 0 ? found.RandomElement() : null;
         }
 
+        /// <summary>
+        /// Whatever got loose aboard: the dead getting up again as shamblers, and now and then an escaped entity
+        /// still prowling the wreck. (Some of the living carry a metalhorror: see CrewMaker.)
+        /// </summary>
+        static void Outbreak(Map map, CellRect area)
+        {
+            if (!ModsConfig.AnomalyActive)
+                return;
+            Faction entities = Faction.OfEntities;
+            List<Corpse> corpses = new List<Corpse>();
+            foreach (IntVec3 c in area)
+                foreach (Thing t in c.GetThingList(map))
+                {
+                    Corpse body = t as Corpse;
+                    if (body != null && body.InnerPawn != null && body.InnerPawn.RaceProps.Humanlike)
+                        corpses.Add(body);
+                }
+            foreach (Corpse body in corpses)
+            {
+                if (!Rand.Chance(0.5f))
+                    continue;
+                try
+                {
+                    if (MutantUtility.CanResurrectAsShambler(body, true))
+                        MutantUtility.ResurrectAsShambler(body.InnerPawn, -1, entities);
+                }
+                catch (Exception e)
+                {
+                    Log.Warning("[Crash Landing Expansion] Couldn't raise a shambler: " + e.Message);
+                }
+            }
+            if (entities != null && Rand.Chance(0.35f))
+                Guards(map, area, entities, new[] { "Sightstealer", "Fingerspike", "Toughspike", "Trispike", "Bulbfreak", "Gorehulk" }, Rand.RangeInclusive(1, 2));
+        }
+
         static void SecurityMechs(Map map, CellRect area, Faction mechs, int count)
         {
-            string[] kinds = { "Mech_Scyther", "Mech_Lancer", "Mech_Militor", "Mech_Pikeman" };
+            Guards(map, area, mechs, new[] { "Mech_Scyther", "Mech_Lancer", "Mech_Militor", "Mech_Pikeman" }, count);
+        }
+
+        /// <summary>A few hostile things holding a piece of the wreck.</summary>
+        static void Guards(Map map, CellRect area, Faction faction, string[] kinds, int count)
+        {
             List<PawnKindDef> found = new List<PawnKindDef>();
             foreach (string k in kinds)
             {
@@ -142,6 +204,7 @@ namespace CrashLandingExpansion
             if (found.Count == 0)
                 return;
             List<Pawn> pawns = new List<Pawn>();
+            Faction mechs = faction;
             for (int i = 0; i < count; i++)
             {
                 IntVec3 at;
@@ -154,7 +217,7 @@ namespace CrashLandingExpansion
                 }
                 catch (Exception e)
                 {
-                    Log.Warning("[Crash Landing Expansion] Couldn't generate a security mechanoid: " + e.Message);
+                    Log.Warning("[Crash Landing Expansion] Couldn't generate a guard for the wreck: " + e.Message);
                     break;
                 }
                 GenSpawn.Spawn(p, at, map);

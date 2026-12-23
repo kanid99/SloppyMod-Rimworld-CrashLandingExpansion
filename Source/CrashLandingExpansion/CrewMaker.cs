@@ -253,6 +253,18 @@ namespace CrashLandingExpansion
                 if (FromThePast)
                     Antiquate(p);
                 Prepare(p, shipFaction);
+                // An outbreak aboard: some of the survivors already carry what got loose.
+                if (ModsConfig.AnomalyActive && CrashReasons.Current == CrashReason.AnomalyOutbreak && !Override.HasValue && Rand.Chance(0.15f))
+                {
+                    try
+                    {
+                        MetalhorrorUtility.Infect(p, null, "InsectImplant", null);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Warning("[Crash Landing Expansion] Couldn't infect a passenger: " + e.Message);
+                    }
+                }
             }
             return people;
         }

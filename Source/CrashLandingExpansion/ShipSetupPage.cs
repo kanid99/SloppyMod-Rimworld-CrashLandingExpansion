@@ -96,6 +96,8 @@ namespace CrashLandingExpansion
             {
                 foreach (CrashReason r in Enum.GetValues(typeof(CrashReason)))
                 {
+                    if (!CrashReasons.Available(r))
+                        continue;
                     if (Widgets.RadioButtonLabeled(new Rect(left.x, ly, left.width, 26f), ("CLE_Reason_" + r).Translate(), part.crashReason == r))
                         part.crashReason = r;
                     ly += 28f;
