@@ -7,7 +7,7 @@ files.
 Scenarios (each one is a single "crash landing" scenario part, editable in the scenario editor):
 
 - **Crash Landing: Easy / Hard / Custom** (Easy and Hard replace Crash Landing's own).
-- **Lone Survivor**, **Colony Ship**, **Shot Down** (a follow-up attack on the wreck) and **Gravship Down**
+- **Lone Survivor**, **Ship Crash** (choose the ship and its passengers before choosing colonists), **Shot Down** (a follow-up attack on the wreck) and **Gravship Down**
   (Odyssey: your gravship lands wrecked, using the game's own gravship start).
 
 With Biotech:

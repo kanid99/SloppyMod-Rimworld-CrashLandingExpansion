@@ -16,10 +16,54 @@ namespace CrashLandingExpansion
     {
         const float FamilyChance = 0.4f;
 
+        static PassengerMode Passengers
+        {
+            get
+            {
+                ScenPart_CrashLanding s = ScenPart_CrashLanding.Current;
+                return s != null ? s.passengers : PassengerMode.Mixed;
+            }
+        }
+
+        static XenotypeMode Xenotypes
+        {
+            get
+            {
+                ScenPart_CrashLanding s = ScenPart_CrashLanding.Current;
+                return s != null && ModsConfig.BiotechActive ? s.xenotypes : XenotypeMode.Usual;
+            }
+        }
+
+        /// <summary>The xenotype the scenario asks for (null: as the generator would have it).</summary>
+        static XenotypeDef ForcedXenotype()
+        {
+            switch (Xenotypes)
+            {
+                case XenotypeMode.Baseliners:
+                    return XenotypeDefOf.Baseliner;
+                case XenotypeMode.Random:
+                    List<XenotypeDef> all = DefDatabase<XenotypeDef>.AllDefsListForReading;
+                    return all.Count > 0 ? all.RandomElement() : null;
+                default:
+                    return null;
+            }
+        }
+
+        static Pawn Stranger()
+        {
+            PawnGenerationRequest r = new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null);
+            XenotypeDef x = ForcedXenotype();
+            if (x != null)
+                r.ForcedXenotype = x;
+            return PawnGenerator.GeneratePawn(r);
+        }
+
         public static List<Pawn> Generate(int crewMin, int crewMax, int maxPeople, Faction shipFaction)
         {
             List<Pawn> people = null;
-            if (Rand.Chance(FamilyChance))
+            PassengerMode mode = Passengers;
+            float familyChance = mode == PassengerMode.Families ? 1f : mode == PassengerMode.Strangers ? 0f : FamilyChance;
+            if (Rand.Chance(familyChance))
             {
                 try
                 {
@@ -36,12 +80,29 @@ namespace CrashLandingExpansion
                 people = new List<Pawn>();
                 int n = Math.Min(maxPeople, Rand.RangeInclusive(crewMin, crewMax));
                 for (int i = 0; i < n; i++)
-                    people.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null)));
+                    people.Add(Stranger());
             }
-            // A family smaller than the crew asked for travelled with others.
+            // A family smaller than the crew asked for travelled with others: more families, if that's who was aboard.
             int want = Math.Min(maxPeople, crewMin);
             while (people.Count < want)
-                people.Add(PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.SpaceRefugee, null)));
+            {
+                List<Pawn> more = null;
+                if (mode == PassengerMode.Families && want - people.Count >= 2)
+                {
+                    try
+                    {
+                        more = Family(Math.Min(maxPeople, want) - people.Count);
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Warning("[Crash Landing Expansion] Couldn't generate a family: " + e.Message);
+                    }
+                }
+                if (more != null && more.Count > 0)
+                    people.AddRange(more);
+                else
+                    people.Add(Stranger());
+            }
             foreach (Pawn p in people)
                 Prepare(p, shipFaction);
             return people;
@@ -85,7 +146,11 @@ namespace CrashLandingExpansion
         {
             List<Pawn> family = new List<Pawn>();
             float fatherAge = Rand.Range(28f, 46f);
-            Pawn father = PawnGenerator.GeneratePawn(Request(Gender.Male, fatherAge, null));
+            PawnGenerationRequest fr = Request(Gender.Male, fatherAge, null);
+            XenotypeDef forced = ForcedXenotype();
+            if (forced != null)
+                fr.ForcedXenotype = forced;   // the mother takes the father's, the children inherit
+            Pawn father = PawnGenerator.GeneratePawn(fr);
             string surname = LastName(father);
 
             float motherAge = Mathf.Clamp(fatherAge + Rand.Range(-6f, 4f), 26f, 45f);

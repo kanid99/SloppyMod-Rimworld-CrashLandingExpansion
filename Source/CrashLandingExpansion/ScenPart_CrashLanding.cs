@@ -121,6 +121,14 @@ namespace CrashLandingExpansion
         public IntRange mainFrames = new IntRange(1, 2);
         /// <summary>Chance the ship got its lifeboat away: it lands whole later, with up to twelve aboard.</summary>
         public float lifeboatChance = 0.75f;
+        /// <summary>Offer the ship and passenger choices on their own page before the colonists are chosen.</summary>
+        public bool setupPage;
+        /// <summary>The ship the player picked on that page ("" for any of <see cref="designs"/>).</summary>
+        public string chosenShip = "";
+        /// <summary>Who else was aboard: families, strangers, or a mix.</summary>
+        public PassengerMode passengers = PassengerMode.Mixed;
+        /// <summary>The passengers' xenotypes (Biotech): baseliners, any at random, or as usual.</summary>
+        public XenotypeMode xenotypes = XenotypeMode.Usual;
         /// <summary>How many frames each slice after the main impact takes: smaller means more, smaller pieces.</summary>
         public IntRange sliceFrames = new IntRange(1, 2);
         /// <summary>Broken hull fragments falling with each slice, on average (Shot Down: a ship blown apart).</summary>
@@ -156,6 +164,10 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
             Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.75f);
+            Scribe_Values.Look(ref setupPage, "setupPage", false);
+            Scribe_Values.Look(ref chosenShip, "chosenShip", "");
+            Scribe_Values.Look(ref passengers, "passengers", PassengerMode.Mixed);
+            Scribe_Values.Look(ref xenotypes, "xenotypes", XenotypeMode.Usual);
             Scribe_Values.Look(ref sliceFrames, "sliceFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref fragments, "fragments", 0f);
             Scribe_Values.Look(ref scrapRate, "scrapRate", 1f);
@@ -197,7 +209,7 @@ namespace CrashLandingExpansion
                 return;
             // The colonists' own gravship arrival is a gravship, so that game's wreckage is too.
             ShipKind ours = ShipStyle.Decide(arrival == CrashArrival.Gravship ? ShipKind.Gravship : shipKind);
-            plan = PickPlan(designs);
+            plan = PickPlan(chosenShip.NullOrEmpty() ? designs : new List<string> { chosenShip });
             pendingOurs = null;
             if (enemyParts.Count > 0 || (enemyDesigns.Count > 0 && plan != null))
                 GameComponent_CrashBattle.StartBattle(map, ours);
@@ -546,6 +558,29 @@ namespace CrashLandingExpansion
         }
 
         // ------------------------------------------------------------------ scenario editor
+
+        public override IEnumerable<Page> GetConfigPages()
+        {
+            if (setupPage)
+                yield return new Page_ShipSetup(this);
+        }
+
+        /// <summary>This game's crash-landing settings (passengers, xenotypes), if it has any.</summary>
+        public static ScenPart_CrashLanding Current
+        {
+            get
+            {
+                if (Find.Scenario == null)
+                    return null;
+                foreach (ScenPart p in Find.Scenario.AllParts)
+                {
+                    ScenPart_CrashLanding c = p as ScenPart_CrashLanding;
+                    if (c != null)
+                        return c;
+                }
+                return null;
+            }
+        }
 
         public override string Summary(Scenario scen)
         {

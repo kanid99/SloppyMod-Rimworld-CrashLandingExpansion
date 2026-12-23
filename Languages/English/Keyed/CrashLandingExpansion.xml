@@ -132,7 +132,11 @@
   <CLE_HardStartDialog>The cryptosleep block slams into the ground. Some of your crew may not wake up.\n\nThe ship's engines and reactor are coming down too. Drag the wounded clear, fight the fires and grab what you can.</CLE_HardStartDialog>
   <CLE_CustomStartDialog>The ship is breaking apart over this world. What comes down, and what survives, is up to you.</CLE_CustomStartDialog>
   <CLE_LoneStartDialog>You wake alone in a smashed cryptosleep block. Smoke, fire, and silence.\n\nA few pieces of the ship came down nearby. Find them before you need them.</CLE_LoneStartDialog>
-  <CLE_ColonyStartDialog>The colony ship didn't break up: it came down. The great middle of the hull ploughed into the ground with your bay inside it, and its passenger decks are still falling around you.\n\nNinety settlers went to sleep for this voyage, eighteen to a bay, and every bay is still part of the hull. Most are still asleep in their caskets; some were thrown clear, hurt; some didn't make it. Every one you wake needs feeding, and there is not enough food. Wake them as you can support them.</CLE_ColonyStartDialog>
+  <CLE_ColonyStartDialog>The ship didn't break up: it came down. A great stretch of the hull ploughed into the ground with your bay inside it, and the rest of the ship is still falling around you.
+
+Most of the people aboard are still asleep in their caskets; some were thrown clear, hurt; some didn't make it. Everyone aboard is yours, and every one you wake needs feeding.
+
+Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_ShotDownStartDialog>Your ship was shot down, but not without a fight: the ship that attacked you is coming down too, in pieces, all around you.\n\nSome of its crew survived the fall, and they are armed. Deal with them, treat your wounded, and salvage what you can. Whoever sent them will be here for the wreck in a few days.</CLE_ShotDownStartDialog>
   <CLE_GravshipStartDialog>Your gravship lost power on the way down and hit the ground hard.\n\nFires are spreading across the deck and your crew is hurt. Put out the flames, tend the wounded, and get the ship flying again.</CLE_GravshipStartDialog>
   <CLE_EditDesign>Ship: {0}</CLE_EditDesign>
@@ -155,4 +159,18 @@
   <CLE_DesignAnyBlueprint>any blueprint ship (Gravship Blueprints)</CLE_DesignAnyBlueprint>
   <CLE_DesignBlueprint>{0} (Gravship Blueprints)</CLE_DesignBlueprint>
   <CLE_BlueprintText>{0} of the {1} has crashed, torn from the rest of the hull, its decks and machinery still in place.\n\nCheck it over. There may be survivors, salvage, or trouble.</CLE_BlueprintText>
+  <CLE_SetupTitle>Your ship</CLE_SetupTitle>
+  <CLE_SetupShip>The ship that crashed</CLE_SetupShip>
+  <CLE_SetupRandom>Any ship</CLE_SetupRandom>
+  <CLE_SetupRandomDesc>one of the ships below, chosen at random.</CLE_SetupRandomDesc>
+  <CLE_SetupBlueprint>(Gravship Blueprints)</CLE_SetupBlueprint>
+  <CLE_SetupPassengers>Who was aboard</CLE_SetupPassengers>
+  <CLE_SetupFamilies>Families: couples and their children</CLE_SetupFamilies>
+  <CLE_SetupStrangers>Strangers: unrelated passengers and crew</CLE_SetupStrangers>
+  <CLE_SetupMixed>A mix of families and strangers</CLE_SetupMixed>
+  <CLE_SetupXenotypes>Their xenotypes</CLE_SetupXenotypes>
+  <CLE_SetupBaseliners>Baseliners only</CLE_SetupBaseliners>
+  <CLE_SetupRandomXeno>Any xenotype, at random</CLE_SetupRandomXeno>
+  <CLE_SetupUsualXeno>As usual (mostly baseliners, some others)</CLE_SetupUsualXeno>
+  <CLE_SetupNote>These are the people you'll find aboard: the sleepers in the caskets, the crew and the lifeboat's survivors. Your starting colonists are chosen on the next page. Family members always share a xenotype, and children inherit their parents' genes.</CLE_SetupNote>
 </LanguageData>
