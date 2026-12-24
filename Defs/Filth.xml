@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Slopped out of a galley's paste dispenser in the crash. The game's own puddle, in paste beige. -->
+  <ThingDef ParentName="BaseFilth">
+    <defName>CLE_Filth_NutrientPaste</defName>
+    <label>spilled nutrient paste</label>
+    <statBases>
+      <Beauty>-20</Beauty>
+      <Cleanliness>-8</Cleanliness>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Filth/PoolSoft</texPath>
+      <color>(186, 158, 110, 210)</color>
+    </graphicData>
+    <filth>
+      <ignoreFilthMultiplierStat>true</ignoreFilthMultiplierStat>
+      <disappearsInDays>35~40</disappearsInDays>
+      <rainWashes>true</rainWashes>
+      <cleaningWorkToReduceThickness>70</cleaningWorkToReduceThickness>
+      <canFilthAttach>true</canFilthAttach>
+      <cleaningSound>Interact_CleanFilth_Fluid</cleaningSound>
+    </filth>
+  </ThingDef>
+</Defs>

@@ -17,6 +17,16 @@ namespace CrashLandingExpansion
         public List<string> south = new List<string>();
     }
 
+    /// <summary>What a ship like this can be carrying: its holds (HOLD in the frames) are filled from the list, in
+    /// a random order and over again if there are more holds than entries.</summary>
+    public class CargoKind
+    {
+        /// <summary>What the ship is called with this cargo ("medical freighter"); its design's label if none.</summary>
+        public string label;
+        public float weight = 1f;
+        public List<string> holds = new List<string>();
+    }
+
     /// <summary>
     /// A whole ship, bow to stern: a bow compartment (the bridge), frames of compartments either side of one
     /// corridor, and a stern compartment (the engines). It comes down in slices cut between frames: each slice
@@ -31,6 +41,26 @@ namespace CrashLandingExpansion
         public bool enemy;
         /// <summary>Who travels in a ship like this: its sleepers, crew and lifeboat survivors.</summary>
         public PassengerType passengers = PassengerType.Travellers;
+        /// <summary>One of these at random fills the slots marked HOLD.</summary>
+        public List<CargoKind> cargoes = new List<CargoKind>();
+        const string Hold = "HOLD";
+
+        /// <summary>The module for a slot: the one it names, or the next hold of this ship's cargo.</summary>
+        static IncidentDef Fill(string slot, CargoKind cargo, List<string> queue)
+        {
+            if (slot != Hold)
+                return Resolve(slot);
+            if (cargo == null || cargo.holds.Count == 0)
+                return null;
+            if (queue.Count == 0)
+            {
+                queue.AddRange(cargo.holds);
+                queue.Shuffle();
+            }
+            string next = queue[queue.Count - 1];
+            queue.RemoveAt(queue.Count - 1);
+            return Resolve(next);
+        }
 
         public static IncidentDef Resolve(string slot)
         {
@@ -62,17 +92,22 @@ namespace CrashLandingExpansion
             plan.design = this;
             plan.bow = First(bow);
             plan.stern = First(stern);
+            CargoKind cargo = null;
+            if (cargoes.Count > 0)
+                cargo = cargoes.RandomElementByWeight(delegate (CargoKind k) { return k.weight; });
+            plan.cargoLabel = cargo != null ? cargo.label : null;
+            List<string> queue = new List<string>();
             foreach (DesignFrame f in frames)
             {
                 PlanFrame pf = new PlanFrame();
                 foreach (string s in f.north)
                 {
-                    IncidentDef d = Resolve(s);
+                    IncidentDef d = Fill(s, cargo, queue);
                     if (d != null) pf.north.Add(d);
                 }
                 foreach (string s in f.south)
                 {
-                    IncidentDef d = Resolve(s);
+                    IncidentDef d = Fill(s, cargo, queue);
                     if (d != null) pf.south.Add(d);
                 }
                 if (pf.north.Count + pf.south.Count > 0)
@@ -100,9 +135,12 @@ namespace CrashLandingExpansion
         /// <summary>A ship from [BTD] Gravship Blueprints instead of a design: cut along its length.</summary>
         public BlueprintShip blueprint;
 
+        /// <summary>The ship's name for what it carries, if that varies.</summary>
+        public string cargoLabel;
+
         public string Label
         {
-            get { return blueprint != null ? blueprint.label : (design != null ? design.label : null); }
+            get { return blueprint != null ? blueprint.label : (!cargoLabel.NullOrEmpty() ? cargoLabel : (design != null ? design.label : null)); }
         }
 
         public static ShipPlan Of(BlueprintShip ship)
@@ -185,7 +223,16 @@ namespace CrashLandingExpansion
                 case ModuleContents.Goods: case ModuleContents.OreHold: return ext.goodsValue.Average;
                 case ModuleContents.Cargo: case ModuleContents.ResourceHold: case ModuleContents.FoodStore: case ModuleContents.Armory:
                 case ModuleContents.Treasure: case ModuleContents.Livestock: case ModuleContents.Fuel: return 1500f;
-                default: return ext.loot != null ? 800f : 0f;
+                default:
+                    float value = 0f;
+                    if (ext.loot != null)
+                        foreach (ModuleLoot l in ext.loot)
+                        {
+                            ThingDef t = DefDatabase<ThingDef>.GetNamedSilentFail(l.def);
+                            if (t != null)
+                                value += t.BaseMarketValue * l.count.Average * l.chance;
+                        }
+                    return value;
             }
         }
 
@@ -212,7 +259,7 @@ namespace CrashLandingExpansion
         public SliceSpec Slice(int first, int last)
         {
             SliceSpec s = new SliceSpec();
-            s.label = design != null ? design.label : null;
+            s.label = Label;
             s.enemy = design != null && design.enemy;
             s.frameCount = last - first + 1;
             if (first == 0 && bow != null)

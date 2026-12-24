@@ -103,6 +103,8 @@ namespace CrashLandingExpansion
         public string def;
         public IntRange count = new IntRange(1, 1);
         public float chance = 1f;
+        /// <summary>Goes in the module's hoppers, if any are left.</summary>
+        public bool hopper;
     }
 
     /// <summary>
@@ -554,7 +556,8 @@ namespace CrashLandingExpansion
             }
 
             if (ext.loot != null)
-                ModuleContentsMaker.Loot(map, floor, lookAt, ext.loot);
+                ModuleContentsMaker.Loot(map, spawned, floor, lookAt, ext.loot);
+            ModuleContentsMaker.SpillPaste(map, spawned);
             GameComponent_CrashBattle battleState = GameComponent_CrashBattle.For(map);
             if (ext.enemy)
             {

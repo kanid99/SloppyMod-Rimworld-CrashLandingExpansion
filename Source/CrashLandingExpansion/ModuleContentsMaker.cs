@@ -20,7 +20,7 @@ namespace CrashLandingExpansion
                 return;
             while (count > 0)
             {
-                Thing t = ThingMaker.MakeThing(def);
+                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
                 t.stackCount = Math.Min(count, def.stackLimit);
                 count -= t.stackCount;
                 Thing placed;
@@ -111,16 +111,58 @@ namespace CrashLandingExpansion
             Drop(ThingDefOf.InsectJelly, Rand.RangeInclusive(20, 60), map, floor, lookAt);
         }
 
-        /// <summary>A module's fixed loot.</summary>
-        public static void Loot(Map map, List<IntVec3> floor, List<Thing> lookAt, List<ModuleLoot> loot)
+        /// <summary>
+        /// A module's fixed loot: on its shelves, if it has any left, and on the floor otherwise. What a paste
+        /// dispenser runs on (raw food) goes in its hoppers first.
+        /// </summary>
+        public static void Loot(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, List<ModuleLoot> loot)
         {
+            List<IntVec3> hoppers = new List<IntVec3>();
+            foreach (Thing t in spawned)
+                if (!t.Destroyed && t.def.building != null && t.def.building.isHopper)
+                    hoppers.Add(t.Position);
+            List<IntVec3> spots = ShelfCells(spawned);
+            spots.RemoveAll(delegate (IntVec3 c) { return hoppers.Contains(c); });
+            if (spots.Count == 0)
+                spots = floor;
             foreach (ModuleLoot l in loot)
             {
                 if (!Rand.Chance(l.chance))
                     continue;
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(l.def);
-                if (def != null && ModuleLanding.FitsShip(def))
-                    Drop(def, l.count.RandomInRange, map, floor, lookAt);
+                if (def == null || !ModuleLanding.FitsShip(def))
+                    continue;
+                int n = l.count.RandomInRange;
+                if (l.hopper && hoppers.Count > 0)
+                {
+                    // Shared out, one stack at most in each.
+                    foreach (IntVec3 h in hoppers)
+                        Drop(def, Math.Min(n / hoppers.Count, def.stackLimit), map, new List<IntVec3> { h }, lookAt);
+                    continue;
+                }
+                Drop(def, n, map, spots, lookAt);
+            }
+        }
+
+        /// <summary>Nutrient paste slopped out of a dispenser that was thrown about: a pool at its front, spatter round it.</summary>
+        public static void SpillPaste(Map map, List<Thing> spawned)
+        {
+            ThingDef paste = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_Filth_NutrientPaste");
+            if (paste == null)
+                return;
+            foreach (Thing t in spawned)
+            {
+                Building_NutrientPasteDispenser d = t as Building_NutrientPasteDispenser;
+                if (d == null || d.Destroyed || !d.Spawned)
+                    continue;
+                foreach (IntVec3 c in GenRadial.RadialCellsAround(d.InteractionCell, 2.9f, true))
+                {
+                    if (!c.InBounds(map) || !c.Standable(map))
+                        continue;
+                    float near = c.DistanceTo(d.InteractionCell);
+                    if (near <= 1f || Rand.Chance(near < 2f ? 0.6f : 0.25f))
+                        FilthMaker.TryMakeFilth(c, map, paste, near <= 1f ? Rand.RangeInclusive(2, 3) : 1);
+                }
             }
         }
 

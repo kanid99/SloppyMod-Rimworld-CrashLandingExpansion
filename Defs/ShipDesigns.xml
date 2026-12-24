@@ -6,7 +6,7 @@
      bow / stern: the compartments at the corridor's two ends (the bridge faces out of the bow, the engines out of
      the stern). frames: the compartments either side of the corridor, one stretch of the ship at a time; the
      modules of one frame line up across the corridor. An entry can list alternatives separated by |: the first
-     that exists is used. -->
+     that exists is used. HOLD is a hold for whatever the ship carries, from its cargoes: one of them, at random. -->
 <Defs>
 
   <CrashLandingExpansion.ShipDesignDef>
@@ -33,17 +33,28 @@
   <CrashLandingExpansion.ShipDesignDef>
     <defName>CLE_Design_Freighter</defName>
     <label>freighter</label>
-    <description>A bulk freighter: a small crew forward, holds and a vehicle bay filling the hull, heavy engines aft.</description>
+    <description>A bulk freighter: a small crew forward, holds and a vehicle bay filling the hull, heavy engines aft. It may carry mixed goods or one kind only: food, medicine, textiles, building materials, machine parts, furniture or arms.</description>
     <passengers>Commercial</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
+    <!-- Mixed goods, or every hold full of one trade. -->
+    <cargoes>
+      <li><weight>5</weight><holds><li>CLE_CargoHoldCrashIncident</li><li>CLE_CargoHoldCrashIncident</li><li>CLE_ResourceHoldCrashIncident</li><li>CLE_FurnitureHoldCrashIncident</li><li>CLE_ArtHoldCrashIncident</li><li>CLE_ApparelHoldCrashIncident</li><li>CLE_FoodStoreCrashIncident</li><li>CLE_TextileHoldCrashIncident</li><li>CLE_MedicalStoreCrashIncident</li><li>CLE_PartsHoldCrashIncident</li></holds></li>
+      <li><label>food freighter</label><weight>1</weight><holds><li>CLE_GrainHoldCrashIncident</li><li>CLE_GrainHoldCrashIncident</li><li>CLE_FoodStoreCrashIncident</li></holds></li>
+      <li><label>medical freighter</label><weight>1</weight><holds><li>CLE_MedicalStoreCrashIncident</li></holds></li>
+      <li><label>textile freighter</label><weight>1</weight><holds><li>CLE_TextileHoldCrashIncident</li><li>CLE_TextileHoldCrashIncident</li><li>CLE_ApparelHoldCrashIncident</li></holds></li>
+      <li><label>construction freighter</label><weight>1</weight><holds><li>CLE_BuildingHoldCrashIncident</li></holds></li>
+      <li><label>machine parts freighter</label><weight>1</weight><holds><li>CLE_PartsHoldCrashIncident</li></holds></li>
+      <li><label>furniture freighter</label><weight>1</weight><holds><li>CLE_FurnitureHoldCrashIncident</li><li>CLE_FurnitureHoldCrashIncident</li><li>CLE_ArtHoldCrashIncident</li></holds></li>
+      <li><label>arms freighter</label><weight>1</weight><holds><li>CLE_ArmoryCrashIncident</li><li>CLE_ArmoryCrashIncident</li><li>CLE_MilitarySupplyCrashIncident</li></holds></li>
+    </cargoes>
     <frames>
       <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
-      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_CargoHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_FurnitureHoldCrashIncident</li></north><south><li>CLE_ArtHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_ApparelHoldCrashIncident</li></north><south><li>CLE_ContrabandHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_CargoHoldCrashIncident</li></north><south><li>CLE_FoodStoreCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>HOLD</li></south></li>
+      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>HOLD</li></south></li>
+      <li><north><li>HOLD</li></north><south><li>HOLD</li></south></li>
+      <li><north><li>HOLD</li></north><south><li>HOLD</li></south></li>
+      <li><north><li>HOLD</li></north><south><li>HOLD</li></south></li>
       <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
@@ -59,7 +70,7 @@
       <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_AICoreCrashIncident</li></south></li>
       <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
       <li><north><li>CLE_PrisonBlockCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
-      <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_MilitarySupplyCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
       <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_ReactorRoomCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
@@ -74,7 +85,7 @@
     <frames>
       <li><north><li>CLE_AICoreCrashIncident</li></north><south><li>CLE_NeuroVaultCrashIncident</li></south></li>
       <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
-      <li><north><li>CLE_AnomalyModuleCrashIncident|CLE_TreasureVaultCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
+      <li><north><li>CLE_AnomalyModuleCrashIncident|CLE_LaboratoryCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
       <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
@@ -126,7 +137,7 @@
       <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
       <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
       <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_VehicleBayCrashIncident</li></south></li>
-      <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_ArmoryCrashIncident</li></north><south><li>CLE_MilitarySupplyCrashIncident</li></south></li>
       <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
@@ -143,7 +154,7 @@
       <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
       <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_PrisonBlockCrashIncident</li></south></li>
       <li><north><li>CLE_FabricationModuleCrashIncident</li></north><south><li>CLE_ProductionModuleCrashIncident</li></south></li>
-      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_VehicleBayCrashIncident</li></north><south><li>CLE_MilitarySupplyCrashIncident</li></south></li>
       <li><north><li>CLE_ReactorRoomCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
       <li><north><li>CLE_FuelModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
     </frames>
@@ -176,8 +187,8 @@
       <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
       <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
       <li><north><li>CLE_LivestockHoldCrashIncident</li></north><south><li>CLE_LivestockHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_LivestockHoldCrashIncident</li></north><south><li>CLE_FoodStoreCrashIncident</li></south></li>
-      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_ProductionModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_LivestockHoldCrashIncident</li></north><south><li>CLE_FeedStoreCrashIncident</li></south></li>
+      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_LivestockHoldCrashIncident</li></south></li>
       <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>
@@ -242,7 +253,7 @@
       <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_HabitatCrashIncident</li></south></li>
       <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_MedicalBayCrashIncident</li></south></li>
       <li><north><li>CLE_MedicalBayCrashIncident</li></north><south><li>CLE_CryptosleepBayCrashIncident</li></south></li>
-      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_NeuroVaultCrashIncident</li></south></li>
+      <li><north><li>CLE_FoodStoreCrashIncident</li></north><south><li>CLE_MedicalStoreCrashIncident</li></south></li>
       <li><north><li>CLE_PowerModuleCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>

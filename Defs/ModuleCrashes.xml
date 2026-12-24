@@ -531,6 +531,269 @@
   </IncidentDef>
 
   <IncidentDef>
+    <defName>CLE_GrainHoldCrashIncident</defName>
+    <label>grain hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_GrainHoldLabel</letterLabel>
+        <letterText>CLE_GrainHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>RawRice</def><count>200~400</count></li>
+          <li><def>RawCorn</def><count>200~400</count></li>
+          <li><def>RawPotatoes</def><count>150~300</count><chance>0.7</chance></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_FeedStoreCrashIncident</defName>
+    <label>feed store crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_FeedStoreLabel</letterLabel>
+        <letterText>CLE_FeedStoreText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>Hay</def><count>300~600</count></li>
+          <li><def>Kibble</def><count>100~250</count></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_MedicalStoreCrashIncident</defName>
+    <label>medical store crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_MedicalStoreLabel</letterLabel>
+        <letterText>CLE_MedicalStoreText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>MedicineIndustrial</def><count>25~50</count></li>
+          <li><def>MedicineHerbal</def><count>20~50</count></li>
+          <li><def>MedicineUltratech</def><count>1~4</count><chance>0.5</chance></li>
+          <li><def>Neutroamine</def><count>25~60</count><chance>0.8</chance></li>
+          <li><def>SimpleProstheticLeg</def><count>1~2</count><chance>0.6</chance></li>
+          <li><def>SimpleProstheticArm</def><count>1~2</count><chance>0.6</chance></li>
+          <li><def>CochlearImplant</def><count>1~1</count><chance>0.3</chance></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_TextileHoldCrashIncident</defName>
+    <label>textile hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_TextileHoldLabel</letterLabel>
+        <letterText>CLE_TextileHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>Cloth</def><count>150~400</count></li>
+          <li><def>WoolSheep</def><count>50~150</count><chance>0.8</chance></li>
+          <li><def>WoolAlpaca</def><count>40~100</count><chance>0.5</chance></li>
+          <li><def>Leather_Plain</def><count>60~150</count><chance>0.8</chance></li>
+          <li><def>Synthread</def><count>30~90</count><chance>0.6</chance></li>
+          <li><def>DevilstrandCloth</def><count>20~60</count><chance>0.25</chance></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_BuildingHoldCrashIncident</defName>
+    <label>building materials hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_BuildingHoldLabel</letterLabel>
+        <letterText>CLE_BuildingHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>Steel</def><count>200~400</count></li>
+          <li><def>WoodLog</def><count>150~300</count></li>
+          <li><def>BlocksGranite</def><count>100~250</count></li>
+          <li><def>Plasteel</def><count>20~50</count><chance>0.6</chance></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_PartsHoldCrashIncident</defName>
+    <label>machine parts hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_PartsHoldLabel</letterLabel>
+        <letterText>CLE_PartsHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>ComponentIndustrial</def><count>15~30</count></li>
+          <li><def>ComponentSpacer</def><count>1~4</count><chance>0.6</chance></li>
+          <li><def>Steel</def><count>75~200</count></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_MilitarySupplyCrashIncident</defName>
+    <label>military supply hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>None</contents>
+        <fires>3</fires>
+        <letterLabel>CLE_MilitarySupplyLabel</letterLabel>
+        <letterText>CLE_MilitarySupplyText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>MealSurvivalPack</def><count>15~30</count></li>
+          <li><def>MedicineIndustrial</def><count>10~20</count></li>
+          <li><def>Apparel_FlakVest</def><count>1~3</count></li>
+          <li><def>Apparel_FlakPants</def><count>1~3</count><chance>0.7</chance></li>
+          <li><def>Steel</def><count>75~200</count></li>
+          <li><def>ComponentIndustrial</def><count>4~10</count></li>
+        </loot>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
+    <defName>CLE_LaboratoryCrashIncident</defName>
+    <label>laboratory crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_Laboratory</prefab>
+        <size>(11, 9)</size>
+        <contents>None</contents>
+        <fires>2</fires>
+        <wallBreakChance>0.12</wallBreakChance>
+        <letterLabel>CLE_LaboratoryLabel</letterLabel>
+        <letterText>CLE_LaboratoryText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <loot>
+          <li><def>ComponentIndustrial</def><count>2~6</count></li>
+          <li><def>ComponentSpacer</def><count>1~3</count><chance>0.6</chance></li>
+          <li><def>Neutroamine</def><count>10~25</count><chance>0.6</chance></li>
+        </loot>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
     <defName>CLE_OreHoldCrashIncident</defName>
     <label>ore hold crash (Crash Landing Expansion)</label>
     <category>ShipChunkDrop</category>
@@ -935,8 +1198,9 @@
         <letterText>CLE_GalleyText</letterText>
         <letterDef>PositiveEvent</letterDef>
         <loot>
-          <li><def>MealNutrientPaste</def><count>20~60</count></li>
-          <li><def>RawRice</def><count>40~120</count><chance>0.6</chance></li>
+          <li><def>MealNutrientPaste</def><count>3~8</count></li>
+          <li><def>MealSurvivalPack</def><count>4~10</count></li>
+          <li><def>RawRice</def><count>40~120</count><hopper>true</hopper></li>
         </loot>
       </li>
     </modExtensions>
@@ -2648,6 +2912,67 @@
       <ToolCabinet>
         <position>(3,0,7)</position>
       </ToolCabinet>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(8,0,1)</position>
+      </Shelf>
+    </things>
+    <terrain>
+      <Substructure>
+        <rects>
+          <li>(0,0,10,8)</li>
+        </rects>
+      </Substructure>
+    </terrain>
+  </PrefabDef>
+
+  <!-- A laboratory: two research benches, and a shelf by the door. -->
+  <PrefabDef MayRequire="Ludeon.RimWorld.Odyssey">
+    <defName>CLE_Prefab_Laboratory</defName>
+    <size>(11,9)</size>
+    <things>
+      <GravshipHull>
+        <stuff>Steel</stuff>
+        <rects>
+          <li>(0,0,4,0)</li>
+          <li>(6,0,10,0)</li>
+          <li>(0,1,0,1)</li>
+          <li>(10,1,10,1)</li>
+          <li>(0,2,0,2)</li>
+          <li>(10,2,10,2)</li>
+          <li>(0,3,0,3)</li>
+          <li>(10,3,10,3)</li>
+          <li>(0,4,0,4)</li>
+          <li>(10,4,10,4)</li>
+          <li>(0,5,0,5)</li>
+          <li>(10,5,10,5)</li>
+          <li>(0,6,0,6)</li>
+          <li>(10,6,10,6)</li>
+          <li>(0,7,0,7)</li>
+          <li>(10,7,10,7)</li>
+          <li>(0,8,10,8)</li>
+        </rects>
+      </GravshipHull>
+      <Door>
+        <stuff>Steel</stuff>
+        <position>(5,0,0)</position>
+      </Door>
+      <HiTechResearchBench>
+        <stuff>Steel</stuff>
+        <position>(7,0,6)</position>
+      </HiTechResearchBench>
+      <HiTechResearchBench>
+        <stuff>Steel</stuff>
+        <position>(2,0,3)</position>
+        <relativeRotation>Counterclockwise</relativeRotation>
+      </HiTechResearchBench>
+      <ToolCabinet>
+        <position>(3,0,7)</position>
+      </ToolCabinet>
+      <Shelf>
+        <stuff>Steel</stuff>
+        <position>(8,0,1)</position>
+      </Shelf>
     </things>
     <terrain>
       <Substructure>

@@ -91,7 +91,7 @@
   <CLE_ProductionModuleLabel>Production module</CLE_ProductionModuleLabel>
   <CLE_ProductionModuleText>The ship's machine shop has come down, its machining table and smelter still bolted to the deck.</CLE_ProductionModuleText>
   <CLE_GalleyLabel>Galley</CLE_GalleyLabel>
-  <CLE_GalleyText>The ship's galley has come down: its nutrient paste dispenser, hoppers, and the meals that were ready to serve.</CLE_GalleyText>
+  <CLE_GalleyText>The ship's galley has come down: its nutrient paste dispenser and hoppers, a shelf of packaged meals, and paste slopped all over the floor.</CLE_GalleyText>
   <CLE_AICoreLabel>AI core vault</CLE_AICoreLabel>
   <CLE_AICoreText>The armoured housing of the ship's AI has come down. The persona core inside came through intact.</CLE_AICoreText>
   <CLE_InfestedHoldLabel>Infested hold</CLE_InfestedHoldLabel>
@@ -224,4 +224,20 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_RecorderNothing>nothing more to learn from it</CLE_RecorderNothing>
   <CLE_RecorderNoFix>The recorder's log gives no position you could reach from here.</CLE_RecorderNoFix>
   <CLE_LostPieceLabel>piece of the {0}</CLE_LostPieceLabel>
+  <CLE_GrainHoldLabel>Grain hold</CLE_GrainHoldLabel>
+  <CLE_GrainHoldText>A grain hold has crashed, with sacks of rice, corn and potatoes on its shelves.</CLE_GrainHoldText>
+  <CLE_FeedStoreLabel>Feed store</CLE_FeedStoreLabel>
+  <CLE_FeedStoreText>A feed store has crashed: hay and kibble, meant for the animals aboard.</CLE_FeedStoreText>
+  <CLE_MedicalStoreLabel>Medical store</CLE_MedicalStoreLabel>
+  <CLE_MedicalStoreText>A medical store has crashed with its shelves of medicine, drug stock and prosthetics mostly intact.</CLE_MedicalStoreText>
+  <CLE_TextileHoldLabel>Textile hold</CLE_TextileHoldLabel>
+  <CLE_TextileHoldText>A textile hold has crashed, stacked with cloth, wool and leather.</CLE_TextileHoldText>
+  <CLE_BuildingHoldLabel>Building materials</CLE_BuildingHoldLabel>
+  <CLE_BuildingHoldText>A hold of building materials has crashed: steel, timber, stone blocks and a little plasteel.</CLE_BuildingHoldText>
+  <CLE_PartsHoldLabel>Machine parts</CLE_PartsHoldLabel>
+  <CLE_PartsHoldText>A hold of machine parts has crashed, its shelves full of components.</CLE_PartsHoldText>
+  <CLE_MilitarySupplyLabel>Military supplies</CLE_MilitarySupplyLabel>
+  <CLE_MilitarySupplyText>A military supply hold has crashed: rations, medicine, armor, and steel and components for repairs.</CLE_MilitarySupplyText>
+  <CLE_LaboratoryLabel>Laboratory</CLE_LaboratoryLabel>
+  <CLE_LaboratoryText>One of the ship's laboratories has come down with its research benches still bolted to the deck. Battered, but they can be put back to work.</CLE_LaboratoryText>
 </LanguageData>
