@@ -193,7 +193,7 @@ namespace CrashLandingExpansion
 
         public override void TickRare()
         {
-            base.TickRare();
+            // Not base.TickRare(): for a plain Thing the game only throws there.
             if (Spawned && Gone())
             {
                 // Destroyed for good: forget it. Moved (uninstalled): keep it burnt out; the marks come back with it.
