@@ -446,6 +446,7 @@ namespace CrashLandingExpansion
             }
             Aboard(map, slice, open, area, lookAt, shipFaction);
 
+            LooseItems.Tidy(map, area, firstNew);
             CrashReasons.Apply(map, area.ExpandedBy(1), firstNew);
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
                 if (c.Fogged(map))

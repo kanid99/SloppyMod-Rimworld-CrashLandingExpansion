@@ -15,7 +15,7 @@ namespace CrashLandingExpansion
 
         static void Drop(ThingDef def, int count, Map map, List<IntVec3> floor, List<Thing> lookAt)
         {
-            count = CrashSettings.Goods(count);
+            count = CrashSettings.Goods(def, count);
             if (def == null || count <= 0 || floor.Count == 0)
                 return;
             while (count > 0)
@@ -1092,7 +1092,7 @@ namespace CrashLandingExpansion
 
         static void Loot(Map map, List<IntVec3> floor, ThingDef def, int count, List<Thing> lookAt, bool look)
         {
-            count = CrashSettings.Goods(count);
+            count = CrashSettings.Goods(def, count);
             if (def == null || count < 1)
                 return;
             Thing t = ThingMaker.MakeThing(def);

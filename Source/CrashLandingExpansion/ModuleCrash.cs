@@ -593,7 +593,10 @@ namespace CrashLandingExpansion
 
             // A section applies the crash's reason once over the whole section; a module alone, here.
             if (!inSection)
+            {
+                LooseItems.Tidy(map, CellRect.CenteredOn(center, radius), firstNew);
                 CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew);
+            }
             if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {
                 List<Thing> mine = lookAt.GetRange(firstLook, lookAt.Count - firstLook);

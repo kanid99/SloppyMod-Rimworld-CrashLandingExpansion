@@ -38,6 +38,13 @@ namespace CrashLandingExpansion
             return Mathf.RoundToInt(n * Fill);
         }
 
+        /// <summary>As below, but one-off things that don't stack (a persona core, a prosthetic) never multiply.</summary>
+        public static int Goods(ThingDef def, int n)
+        {
+            int r = Goods(n);
+            return def != null && def.stackLimit <= 1 ? Math.Min(r, n) : r;
+        }
+
         /// <summary>A count of goods scaled by the cargo's worth (at least one, unless it scaled to nothing).</summary>
         public static int Goods(int n)
         {

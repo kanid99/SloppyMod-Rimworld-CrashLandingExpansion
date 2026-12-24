@@ -520,9 +520,10 @@ namespace CrashLandingExpansion
             Debris(map, area);
             List<IntVec3> open = new List<IntVec3>();
             foreach (IntVec3 c in area.ClipInsideMap(map))
-                if (c.Standable(map) && c.GetTerrain(map).IsSubstructure)
+                if (c.Standable(map) && SectionHull.IsDeck(map, c))
                     open.Add(c);
             BlueprintLanding.Aboard(map, slice, open, area, lookAt, shipFaction);
+            LooseItems.Tidy(map, area, firstNew);
             CrashReasons.Apply(map, area.ExpandedBy(1), firstNew);
             // Seen coming down: nothing of it is hidden in fog.
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
