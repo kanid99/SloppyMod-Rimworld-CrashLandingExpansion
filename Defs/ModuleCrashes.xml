@@ -531,6 +531,34 @@
   </IncidentDef>
 
   <IncidentDef>
+    <defName>CLE_OreHoldCrashIncident</defName>
+    <label>ore hold crash (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_ModuleCrash</workerClass>
+    <baseChance>0</baseChance>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.ModuleCrashExtension">
+        <skyfaller>CLE_ModuleIncoming</skyfaller>
+        <prefab>CLE_Prefab_CargoHold</prefab>
+        <size>(9, 9)</size>
+        <contents>OreHold</contents>
+        <goodsValue>1000~1500</goodsValue>
+        <fires>3</fires>
+        <letterLabel>CLE_OreHoldLabel</letterLabel>
+        <letterText>CLE_OreHoldText</letterText>
+        <letterDef>PositiveEvent</letterDef>
+        <!-- Fittings from other mods and ship kinds, each in its set place in the layout. -->
+        <extras>
+          <li><def>ShipChunkSalvage</def><chance>0.6</chance><cells><li>(1,0,1)</li></cells></li>
+        </extras>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef>
     <defName>CLE_MedicalBayCrashIncident</defName>
     <label>sickbay crash (Crash Landing Expansion)</label>
     <category>ShipChunkDrop</category>

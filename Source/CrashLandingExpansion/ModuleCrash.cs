@@ -28,7 +28,8 @@ namespace CrashLandingExpansion
         Bridge,
         Power,
         Goods,
-        Infested
+        Infested,
+        OreHold
     }
 
     /// <summary>
@@ -524,6 +525,9 @@ namespace CrashLandingExpansion
                     break;
                 case ModuleContents.ResourceHold:
                     ModuleContentsMaker.ResourceHold(map, spawned, floor, lookAt);
+                    break;
+                case ModuleContents.OreHold:
+                    ModuleContentsMaker.OreHold(map, spawned, floor, lookAt, ext);
                     break;
                 case ModuleContents.Medical:
                     ModuleContentsMaker.Medical(map, spawned, floor, lookAt, shipFaction);

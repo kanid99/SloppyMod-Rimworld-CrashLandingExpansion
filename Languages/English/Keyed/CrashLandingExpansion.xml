@@ -116,6 +116,8 @@
   <CLE_ReactorRoomTextSOS2>The ship's reactor room has come down still in one piece, walls and all. Inside is a fission reactor: cracked, almost out of fuel pods, but intact.\n\nClaim it, put out the fires and repair it. Run a conduit to it and keep it fed with uranium fuel pods and it will put out 10,000 W. It runs hot: give it ventilation, and keep it from being damaged further, or it may go up.</CLE_ReactorRoomTextSOS2>
   <CLE_FoodStoreLabel>Food stores</CLE_FoodStoreLabel>
   <CLE_FoodStoreText>The ship's food stores have come down: survival meals, pemmican and sacks of grain, still on their shelves. Put the fires out before they get to it.</CLE_FoodStoreText>
+  <CLE_OreHoldLabel>Ore hold</CLE_OreHoldLabel>
+  <CLE_OreHoldText>An ore hold has crashed, still loaded with what the ship had mined. Waste rock has spilled across its deck.</CLE_OreHoldText>
   <CLE_ResourceHoldLabel>Resource hold</CLE_ResourceHoldLabel>
   <CLE_ResourceHoldText>A resource hold has crashed with its shelves of steel, components, plasteel, cloth and timber mostly intact.</CLE_ResourceHoldText>
   <CLE_MedicalBayLabel>Sickbay</CLE_MedicalBayLabel>

@@ -202,16 +202,16 @@
   <CrashLandingExpansion.ShipDesignDef>
     <defName>CLE_Design_OreHauler</defName>
     <label>ore hauler</label>
-    <description>A mining ship: a hard-working crew, a refinery, and holds full of ore and metal.</description>
+    <description>A mining ship: a small, hard-working crew forward, then hold after hold of ore on its way to the refineries.</description>
     <passengers>Commercial</passengers>
     <bow><li>CLE_BridgeCrashIncident</li></bow>
     <stern><li>CLE_EngineSectionCrashIncident</li></stern>
     <frames>
       <li><north><li>CLE_HabitatCrashIncident</li></north><south><li>CLE_GalleyCrashIncident</li></south></li>
-      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_FabricationModuleCrashIncident</li></south></li>
-      <li><north><li>CLE_ResourceHoldCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_ResourceHoldCrashIncident</li></north><south><li>CLE_ResourceHoldCrashIncident</li></south></li>
-      <li><north><li>CLE_ProductionModuleCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
+      <li><north><li>CLE_CryptosleepBayCrashIncident</li></north><south><li>CLE_OreHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_OreHoldCrashIncident</li></north><south><li>CLE_OreHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_OreHoldCrashIncident</li></north><south><li>CLE_OreHoldCrashIncident</li></south></li>
+      <li><north><li>CLE_OreHoldCrashIncident</li></north><south><li>CLE_PowerModuleCrashIncident</li></south></li>
       <li><north><li>CLE_ReactorRoomCrashIncident</li></north><south><li>CLE_FuelModuleCrashIncident</li></south></li>
     </frames>
   </CrashLandingExpansion.ShipDesignDef>

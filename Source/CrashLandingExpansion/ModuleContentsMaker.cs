@@ -642,6 +642,58 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
+        /// An ore hold: what comes out of the ground and nothing else. Mostly one ore, some of a second, and loose
+        /// rock on the deck. The ores are whatever this game's mountains hold, so other mods' ores turn up too.
+        /// </summary>
+        public static void OreHold(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, ModuleCrashExtension ext)
+        {
+            if (floor.Count == 0)
+                return;
+            Dictionary<ThingDef, float> ores = new Dictionary<ThingDef, float>();
+            ThingCategoryDef made = DefDatabase<ThingCategoryDef>.GetNamedSilentFail("Manufactured");
+            foreach (ThingDef rock in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (rock.building == null || !rock.building.isResourceRock || rock.building.mineableThing == null)
+                    continue;
+                ThingDef ore = rock.building.mineableThing;
+                // Compacted machinery is dug up too, but it's no ore.
+                if (rock.building.mineableScatterCommonality <= 0f || ore.BaseMarketValue <= 0f || ore == ThingDefOf.ComponentIndustrial
+                    || (made != null && ore.thingCategories != null && ore.thingCategories.Contains(made)))
+                    continue;
+                float w;
+                ores.TryGetValue(ore, out w);
+                ores[ore] = w + rock.building.mineableScatterCommonality;
+            }
+            if (ores.Count == 0)
+                ores[ThingDefOf.Steel] = 1f;
+            List<IntVec3> spots = ShelfCells(spawned);
+            if (spots.Count == 0)
+                spots = floor;
+            float value = ext.goodsValue.RandomInRange;
+            ThingDef main = ores.Keys.RandomElementByWeight(delegate (ThingDef d) { return ores[d]; });
+            ores.Remove(main);
+            bool mixed = ores.Count > 0;
+            Drop(main, OreCount(main, value * (mixed ? 0.75f : 1f)), map, spots, lookAt);
+            if (mixed)
+            {
+                ThingDef second = ores.Keys.RandomElementByWeight(delegate (ThingDef d) { return ores[d]; });
+                Drop(second, OreCount(second, value * 0.25f), map, spots, lookAt);
+            }
+            // Waste rock that was still to be sorted out.
+            List<ThingDef> chunks = new List<ThingDef>();
+            foreach (ThingDef d in DefDatabase<ThingDef>.AllDefsListForReading)
+                if (d.thingCategories != null && d.thingCategories.Contains(ThingCategoryDefOf.StoneChunks))
+                    chunks.Add(d);
+            if (chunks.Count > 0)
+                Drop(chunks.RandomElement(), Rand.RangeInclusive(3, 6), map, floor, lookAt);
+        }
+
+        static int OreCount(ThingDef ore, float value)
+        {
+            return Mathf.Clamp(Mathf.RoundToInt(value / ore.BaseMarketValue), 1, ore.stackLimit * 8);
+        }
+
+        /// <summary>
         /// The ship's sickbay: medicine on the shelf, and now and then the ship's doctor or a patient, hurt, in one
         /// of the beds.
         /// </summary>

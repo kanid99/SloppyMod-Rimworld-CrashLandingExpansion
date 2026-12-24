@@ -182,7 +182,7 @@ namespace CrashLandingExpansion
                 return 0f;
             switch (ext.contents)
             {
-                case ModuleContents.Goods: return ext.goodsValue.Average;
+                case ModuleContents.Goods: case ModuleContents.OreHold: return ext.goodsValue.Average;
                 case ModuleContents.Cargo: case ModuleContents.ResourceHold: case ModuleContents.FoodStore: case ModuleContents.Armory:
                 case ModuleContents.Treasure: case ModuleContents.Livestock: case ModuleContents.Fuel: return 1500f;
                 default: return ext.loot != null ? 800f : 0f;
