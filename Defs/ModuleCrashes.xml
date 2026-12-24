@@ -2385,12 +2385,12 @@
         <position>(6,0,7)</position>
       </DiningChair>
       <CommsConsole>
-        <position>(2,0,5)</position>
+        <position>(2,0,4)</position>
         <relativeRotation>Clockwise</relativeRotation>
       </CommsConsole>
       <DiningChair>
         <stuff>Steel</stuff>
-        <position>(4,0,5)</position>
+        <position>(4,0,4)</position>
         <relativeRotation>Counterclockwise</relativeRotation>
       </DiningChair>
       <Table2x2c>
@@ -2448,35 +2448,35 @@
         <position>(6,0,7)</position>
       </DiningChair>
       <VGE_CopilotConsole>
-        <position>(2,0,9)</position>
+        <position>(4,0,7)</position>
       </VGE_CopilotConsole>
       <DiningChair>
         <stuff>Steel</stuff>
-        <position>(2,0,8)</position>
+        <position>(4,0,6)</position>
       </DiningChair>
       <VGE_CopilotConsole>
-        <position>(10,0,9)</position>
+        <position>(8,0,7)</position>
       </VGE_CopilotConsole>
       <DiningChair>
         <stuff>Steel</stuff>
-        <position>(10,0,8)</position>
+        <position>(8,0,6)</position>
       </DiningChair>
       <VGE_CommsTerminal>
-        <position>(1,0,5)</position>
+        <position>(1,0,4)</position>
         <relativeRotation>Clockwise</relativeRotation>
       </VGE_CommsTerminal>
       <DiningChair>
         <stuff>Steel</stuff>
-        <position>(2,0,5)</position>
+        <position>(2,0,4)</position>
         <relativeRotation>Counterclockwise</relativeRotation>
       </DiningChair>
       <VGE_CopilotConsole>
-        <position>(11,0,5)</position>
+        <position>(11,0,4)</position>
         <relativeRotation>Clockwise</relativeRotation>
       </VGE_CopilotConsole>
       <DiningChair>
         <stuff>Steel</stuff>
-        <position>(10,0,5)</position>
+        <position>(10,0,4)</position>
         <relativeRotation>Clockwise</relativeRotation>
       </DiningChair>
       <VGE_FlightComputer>
@@ -2547,12 +2547,12 @@
         <relativeRotation>Clockwise</relativeRotation>
       </DiningChair>
       <CLE_ShipDeadComputerCore>
-        <position>(2,0,8)</position>
+        <position>(2,0,2)</position>
       </CLE_ShipDeadComputerCore>
       <Ship_SensorCluster>
         <positions>
-          <li>(10,0,9)</li>
-          <li>(11,0,9)</li>
+          <li>(10,0,1)</li>
+          <li>(11,0,1)</li>
         </positions>
       </Ship_SensorCluster>
       <DiningChair>

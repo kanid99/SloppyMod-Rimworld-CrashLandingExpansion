@@ -242,6 +242,18 @@ namespace CrashLandingExpansion
                         cells.Add(c);
                     }
                 }
+                // The new hull runs along the cut, two thick: a fitting standing there would be left as part of the
+                // outside of the ship, with a gap either side of it.
+                for (int i = 0; i <= d + 1 && ok; i++)
+                {
+                    for (int j = Math.Max(0, d - i); i + j <= d + 1 && ok; j++)
+                    {
+                        IntVec3 c = new IntVec3(cx + i * sx, 0, cz + j * sz);
+                        Building b = shape.Contains(c) && c.InBounds(map) ? c.GetEdifice(map) : null;
+                        if (b != null && !IsHull(b))
+                            ok = false;
+                    }
+                }
                 if (!ok)
                     continue;
                 foreach (IntVec3 c in cells)
