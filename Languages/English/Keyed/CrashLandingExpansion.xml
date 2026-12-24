@@ -240,4 +240,7 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_MilitarySupplyText>A military supply hold has crashed: rations, medicine, armor, and steel and components for repairs.</CLE_MilitarySupplyText>
   <CLE_LaboratoryLabel>Laboratory</CLE_LaboratoryLabel>
   <CLE_LaboratoryText>One of the ship's laboratories has come down with its research benches still bolted to the deck. Battered, but they can be put back to work.</CLE_LaboratoryText>
+  <CLE_CrashOverLabel>Large wreckage down</CLE_CrashOverLabel>
+  <CLE_CrashOverText>The last large piece of the {0} has come down.\n\nSmaller debris is still falling and could keep coming for days, though less and less of it. Some of it is burning, and it can hurt anyone it lands near. It won't come through a roof.</CLE_CrashOverText>
+  <CLE_StraysOver>The last of the debris from the crash has fallen.</CLE_StraysOver>
 </LanguageData>

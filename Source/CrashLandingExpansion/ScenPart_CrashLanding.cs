@@ -120,7 +120,7 @@ namespace CrashLandingExpansion
         /// <summary>How many frames of the ship the main impact (the slice the colonists ride down in) takes.</summary>
         public IntRange mainFrames = new IntRange(1, 2);
         /// <summary>Chance the ship got its lifeboat away: it lands whole later, with up to twelve aboard.</summary>
-        public float lifeboatChance = 0.75f;
+        public float lifeboatChance = 0.1f;
         /// <summary>Offer the ship and passenger choices on their own page before the colonists are chosen.</summary>
         public bool setupPage;
         /// <summary>The ship the player picked on that page ("" for any of <see cref="designs"/>).</summary>
@@ -181,7 +181,7 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref designs, "designs", LookMode.Value);
             Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
             Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
-            Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.75f);
+            Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.1f);
             Scribe_Values.Look(ref setupPage, "setupPage", false);
             Scribe_Values.Look(ref chosenShip, "chosenShip", "");
             Scribe_Values.Look(ref passengers, "passengers", PassengerMode.Mixed);

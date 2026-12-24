@@ -89,22 +89,39 @@ namespace CrashLandingExpansion
                 CrashReasons.DropRock(map, ours);
             int n = Rand.RangeInclusive(0, 2);
             for (int i = 0; i < n; i++)
+                DropScrap(map, ours, faller, slag, PickKind());
+        }
+
+        /// <summary>After the crash is over: one small piece at a time, nothing that bursts or leaks.</summary>
+        public static void DropStray(Map map)
+        {
+            ThingDef faller = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_ScrapIncoming");
+            ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
+            if (faller == null || slag == null)
+                return;
+            List<Pawn> ours = map.mapPawns.FreeColonistsSpawned;
+            if (Rand.Chance(0.35f))
+                DropDebris(map, ours);
+            else
+                DropScrap(map, ours, faller, slag, Rand.Chance(0.25f) ? Kind.Burning : Kind.Slag);
+        }
+
+        static void DropScrap(Map map, List<Pawn> ours, ThingDef faller, ThingDef slag, Kind kind)
+        {
+            IntVec3 cell;
+            if (!CellFinderLoose.TryGetRandomCellWith(delegate (IntVec3 c)
             {
-                IntVec3 cell;
-                if (!CellFinderLoose.TryGetRandomCellWith(delegate (IntVec3 c)
-                {
-                    if (!c.Standable(map) || c.Roofed(map) || c.GetEdifice(map) != null)
+                if (!c.Standable(map) || c.Roofed(map) || c.GetEdifice(map) != null)
+                    return false;
+                foreach (Pawn p in ours)
+                    if (p.Position.InHorDistOf(c, 4f))
                         return false;
-                    foreach (Pawn p in ours)
-                        if (p.Position.InHorDistOf(c, 4f))
-                            return false;
-                    return true;
-                }, map, 200, out cell))
-                    continue;
-                ScrapSkyfaller s = (ScrapSkyfaller)SkyfallerMaker.MakeSkyfaller(faller, ThingMaker.MakeThing(slag));
-                s.kind = PickKind();
-                GenSpawn.Spawn(s, cell, map);
-            }
+                return true;
+            }, map, 200, out cell))
+                return;
+            ScrapSkyfaller s = (ScrapSkyfaller)SkyfallerMaker.MakeSkyfaller(faller, ThingMaker.MakeThing(slag));
+            s.kind = kind;
+            GenSpawn.Spawn(s, cell, map);
         }
 
         static Kind PickKind()

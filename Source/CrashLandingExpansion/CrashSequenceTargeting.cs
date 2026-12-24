@@ -131,7 +131,11 @@ namespace CrashLandingExpansion
                 else
                 {
                     destroyIt.SetValue(__instance, true);
-                    Find.LetterStack.ReceiveLetter("LetterLabelMain_BigShipCrash_Ends".Translate(), "Main_BigShipCrash_Ends".Translate(), LetterDefOf.NeutralEvent);
+                    GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+                    if (wreck != null && wreck.StartStrays(map))
+                        Find.LetterStack.ReceiveLetter("CLE_CrashOverLabel".Translate(), "CLE_CrashOverText".Translate(wreck.shipLabel.NullOrEmpty() ? "ship" : wreck.shipLabel), LetterDefOf.NeutralEvent);
+                    else
+                        Find.LetterStack.ReceiveLetter("LetterLabelMain_BigShipCrash_Ends".Translate(), "Main_BigShipCrash_Ends".Translate(), LetterDefOf.NeutralEvent);
                     timeDelay.SetValue(__instance, Mathf.RoundToInt(2500f * RainDelayDays()));
                 }
                 if (disableRain != null && (bool)disableRain.GetValue(__instance))

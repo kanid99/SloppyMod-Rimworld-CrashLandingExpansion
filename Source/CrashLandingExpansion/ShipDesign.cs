@@ -506,14 +506,31 @@ namespace CrashLandingExpansion
 
         int scrapMap = -1, scrapUntil, scrapLatest, nextScrap;
         float scrapRate = 1f;
+        /// <summary>The map the ship came down on, and when the last large piece landed (-1: not yet): after that,
+        /// stray debris for a few days, less and less of it.</summary>
+        int crashMap = -1, tailFrom = -1;
 
         public void StartScrap(Map map, int duration, float rate)
         {
             scrapMap = map.uniqueID;
+            crashMap = scrapMap;
+            tailFrom = -1;
             scrapRate = rate;
             nextScrap = Find.TickManager.TicksGame + 600;
             scrapUntil = Find.TickManager.TicksGame + duration;
             scrapLatest = Find.TickManager.TicksGame + duration * 2;
+        }
+
+        /// <summary>The last large piece is down. True if small debris goes on falling on this map.</summary>
+        public bool StartStrays(Map map)
+        {
+            if (map == null || scrapRate <= 0f || (map.uniqueID != crashMap && map.uniqueID != scrapMap))
+                return false;
+            scrapMap = map.uniqueID;
+            tailFrom = Find.TickManager.TicksGame;
+            scrapUntil = tailFrom + Mathf.RoundToInt(Rand.Range(2f, 3f) * GenDate.TicksPerDay);
+            nextScrap = tailFrom + Rand.Range(600, 2500);
+            return true;
         }
 
         public override void GameComponentTick()
@@ -522,23 +539,31 @@ namespace CrashLandingExpansion
                 return;
             int now = Find.TickManager.TicksGame;
             // Still coming down while slices remain to fall.
-            if (ours.Count > 0 || enemy.Count > 0 || other.Count > 0)
+            if (tailFrom < 0 && (ours.Count > 0 || enemy.Count > 0 || other.Count > 0))
                 scrapUntil = Math.Min(scrapLatest, Math.Max(scrapUntil, now + 2500));
             if (now > scrapUntil)
             {
                 scrapMap = -1;
+                if (tailFrom >= 0)
+                    Messages.Message("CLE_StraysOver".Translate(), MessageTypeDefOf.NeutralEvent, false);
                 return;
             }
             if (now < nextScrap)
                 return;
-            nextScrap = now + Mathf.RoundToInt(Rand.Range(200f, 800f) / Math.Max(0.1f, scrapRate));
+            float wait = Rand.Range(200f, 800f) / Math.Max(0.1f, scrapRate);
+            if (tailFrom >= 0)
+                wait = Rand.Range(200f, 800f) / Mathf.Clamp(scrapRate, 0.1f, 1.5f) * Mathf.Lerp(5f, 20f, (now - tailFrom) / (float)Math.Max(1, scrapUntil - tailFrom));
+            nextScrap = now + Mathf.RoundToInt(wait);
             Map map = Find.Maps.Find(delegate (Map m) { return m.uniqueID == scrapMap; });
             if (map == null)
             {
                 scrapMap = -1;
                 return;
             }
-            ScrapRain.Drop(map);
+            if (tailFrom >= 0)
+                ScrapRain.DropStray(map);
+            else
+                ScrapRain.Drop(map);
         }
 
         public static GameComponent_ShipWreck Get()
@@ -560,6 +585,8 @@ namespace CrashLandingExpansion
             Scribe_Deep.Look(ref missing, "missing");
             Scribe_Values.Look(ref missingFound, "missingFound", false);
             Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
+            Scribe_Values.Look(ref crashMap, "crashMap", -1);
+            Scribe_Values.Look(ref tailFrom, "tailFrom", -1);
             Scribe_Values.Look(ref scrapUntil, "scrapUntil", 0);
             Scribe_Values.Look(ref nextScrap, "nextScrap", 0);
             Scribe_Values.Look(ref scrapLatest, "scrapLatest", 0);
