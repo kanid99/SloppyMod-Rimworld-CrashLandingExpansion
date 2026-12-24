@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The EMP's burnt-out overlay: printed over a fried machine, gone once it is repaired (BurntOutMark). -->
+  <ThingDef>
+    <defName>CLE_BurntOutMark</defName>
+    <label>burn marks</label>
+    <thingClass>CrashLandingExpansion.BurntOutMark</thingClass>
+    <category>Ethereal</category>
+    <graphicData>
+      <texPath>Things/Overlay/CLE_BurntOut_a</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Rare</tickerType>
+    <selectable>false</selectable>
+    <useHitPoints>false</useHitPoints>
+    <rotatable>false</rotatable>
+    <saveCompressible>false</saveCompressible>
+  </ThingDef>
+</Defs>
