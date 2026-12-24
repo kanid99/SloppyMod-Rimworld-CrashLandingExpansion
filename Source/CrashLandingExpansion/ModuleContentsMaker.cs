@@ -297,7 +297,7 @@ namespace CrashLandingExpansion
                 return;
             List<IntVec3> beds = new List<IntVec3>();
             foreach (Thing t in spawned)
-                if (t is Building_Bed && !t.Destroyed)
+                if (t is Building_Bed && !t.Destroyed && t.Position.GetFirstPawn(map) == null)
                     beds.Add(t.Position);
             List<Pawn> people = CrewMaker.Generate(3, 6, Math.Max(2, beds.Count), shipFaction);
             List<Thing> bodies = new List<Thing>();
@@ -368,10 +368,10 @@ namespace CrashLandingExpansion
         /// the rest were thrown clear, hurt as badly as the scenario's injury setting says. The starting gear
         /// landed with them.
         /// </summary>
-        static void StartingBay(Map map, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, List<Thing> lookAt, StartingCrew crew)
+        static void StartingBay(Map map, List<Thing> spawned, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, List<Thing> lookAt, StartingCrew crew)
         {
             float severity = Mathf.Clamp01(crew.injury / 100f);
-            // Everyone came down in a casket: if the bay was built for fewer, the rest stood in the free deck.
+            // Too few caskets for everyone: more are fitted into the bay's rows, as far as there is room.
             MoreCaskets(map, caskets, floor, crew.colonists.Count);
             // Most caskets held: about half the colonists are still asleep, never fewer than one in three.
             int n = crew.colonists.Count;
@@ -384,7 +384,7 @@ namespace CrashLandingExpansion
                     continue;
                 // Thrown out: the casket burst open and is wrecked. One casket per sleeper, so the bay shows
                 // exactly who was in it: a sealed casket for each sleeper, wreckage for each one thrown clear.
-                IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
+                IntVec3 at = casket != null ? casket.Position : Berth(map, spawned, floor);
                 WreckCasket(casket, map);
                 if (Rand.Chance(severity * 0.6f))
                     CrewMaker.Down(p, false);
@@ -406,43 +406,68 @@ namespace CrashLandingExpansion
             }
         }
 
-        /// <summary>Adds caskets like the bay's own on free deck until there are <paramref name="wanted"/>, as far as they fit.</summary>
+        /// <summary>
+        /// More caskets for a bay that is short of them, until there are <paramref name="wanted"/> or no more fit:
+        /// each beside one of the bay's own, in line with it and facing the same way, clear of doors and of the
+        /// spot each casket is opened from. A ship with no caskets in it gets none: its people were in their bunks.
+        /// </summary>
         static void MoreCaskets(Map map, List<Building_CryptosleepCasket> caskets, List<IntVec3> floor, int wanted)
         {
-            if (caskets.Count >= wanted || floor.Count == 0)
-                return;
-            ThingDef def = caskets.Count > 0 ? caskets[0].def
-                : (ShipStyle.SosActive ? DefDatabase<ThingDef>.GetNamedSilentFail("Ship_CryptosleepCasket") : null) ?? DefDatabase<ThingDef>.GetNamedSilentFail("CryptosleepCasket");
-            if (def == null)
-                return;
-            Rot4 rot = caskets.Count > 0 ? caskets[0].Rotation : Rot4.North;
             HashSet<IntVec3> space = new HashSet<IntVec3>(floor);
-            foreach (IntVec3 c in floor.InRandomOrder())
+            // Grows as it goes, so a row can carry on from a casket just added.
+            for (int i = 0; i < caskets.Count && caskets.Count < wanted; i++)
             {
-                if (caskets.Count >= wanted)
-                    break;
-                bool fits = true;
-                foreach (IntVec3 o in GenAdj.OccupiedRect(c, rot, def.size))
+                Building_CryptosleepCasket own = caskets[i];
+                IntVec3 side = own.Rotation.RighthandCell;
+                for (int k = 0; k < 2 && caskets.Count < wanted; k++)
                 {
-                    if (!space.Contains(o) || !o.Standable(map) || o.GetEdifice(map) != null || o.GetFirstPawn(map) != null)
-                    {
-                        fits = false;
-                        break;
-                    }
+                    IntVec3 c = own.Position + (k == 0 ? side : -side);
+                    if (!CasketFits(map, own.def, c, own.Rotation, space, caskets))
+                        continue;
+                    Thing t = ThingMaker.MakeThing(own.def, own.Stuff);
+                    if (t.def.CanHaveFaction)
+                        t.SetFaction(Faction.OfPlayer);
+                    Building_CryptosleepCasket casket = GenSpawn.Spawn(t, c, map, own.Rotation) as Building_CryptosleepCasket;
+                    if (casket != null)
+                        caskets.Add(casket);
                 }
-                if (!fits)
-                    continue;
-                Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
-                if (t.def.CanHaveFaction)
-                    t.SetFaction(Faction.OfPlayer);
-                Building_CryptosleepCasket casket = GenSpawn.Spawn(t, c, map, rot) as Building_CryptosleepCasket;
-                if (casket == null)
-                    continue;
-                // Keep a walkway: the cells round it are no longer free for another.
-                foreach (IntVec3 o in casket.OccupiedRect().ExpandedBy(1))
-                    space.Remove(o);
-                caskets.Add(casket);
             }
+        }
+
+        static bool CasketFits(Map map, ThingDef def, IntVec3 at, Rot4 rot, HashSet<IntVec3> space, List<Building_CryptosleepCasket> caskets)
+        {
+            CellRect rect = GenAdj.OccupiedRect(at, rot, def.size);
+            foreach (IntVec3 c in rect)
+            {
+                if (!c.InBounds(map) || !space.Contains(c) || !c.Standable(map) || c.GetEdifice(map) != null || c.GetFirstPawn(map) != null)
+                    return false;
+                foreach (Building_CryptosleepCasket o in caskets)
+                    if (o.def.hasInteractionCell && o.InteractionCell == c)
+                        return false;
+            }
+            foreach (IntVec3 c in rect.ExpandedBy(1))
+                if (c.InBounds(map) && c.GetEdifice(map) is Building_Door)
+                    return false;
+            // The way in from a door stays open: caskets block the way, and a full row would shut off the far side.
+            for (int i = -8; i <= 8; i++)
+            {
+                IntVec3 c = at + rot.FacingCell * i;
+                if (c.InBounds(map) && c.GetEdifice(map) is Building_Door)
+                    return false;
+            }
+            if (!def.hasInteractionCell)
+                return true;
+            IntVec3 open = ThingUtility.InteractionCellWhenAt(def, at, rot, map);
+            return open.InBounds(map) && open.Standable(map);
+        }
+
+        /// <summary>Where someone with no casket was when it came down: a bunk nobody else is in, or somewhere on deck.</summary>
+        static IntVec3 Berth(Map map, List<Thing> spawned, List<IntVec3> floor)
+        {
+            foreach (Thing t in spawned)
+                if (t is Building_Bed && !t.Destroyed && t.Spawned && t.Position.GetFirstPawn(map) == null)
+                    return t.Position;
+            return floor.RandomElement();
         }
 
         public static void Cryptosleep(Map map, List<Thing> spawned, List<IntVec3> floor, List<Thing> lookAt, Faction shipFaction, ModuleCrashExtension ext)
@@ -464,7 +489,7 @@ namespace CrashLandingExpansion
             {
                 StartingCrew crew = Starting;
                 Starting = null;
-                StartingBay(map, caskets, floor, lookAt, crew);
+                StartingBay(map, spawned, caskets, floor, lookAt, crew);
                 return;
             }
             IntRange aboard = ext != null ? ext.crew : new IntRange(3, 6);
@@ -489,7 +514,7 @@ namespace CrashLandingExpansion
                     }
                 }
                 // Thrown out: the casket is wrecked.
-                IntVec3 at = casket != null ? casket.Position : floor.RandomElement();
+                IntVec3 at = casket != null ? casket.Position : Berth(map, spawned, floor);
                 WreckCasket(casket, map);
                 if (p.Spawned || p.Dead)
                     continue;
