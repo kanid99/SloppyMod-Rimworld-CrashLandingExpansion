@@ -121,7 +121,7 @@ namespace CrashLandingExpansion
                         if (ash != null)
                             FilthMaker.TryMakeFilth(b.OccupiedRect().RandomCell, map, ash, Rand.RangeInclusive(1, 2));
                         FleckMaker.ThrowMicroSparks(b.TrueCenter(), map);
-                        BurntOutMark.Mark(b);
+                        BurntOut.Burn(b);
                     }
                     foreach (IntVec3 c in area)
                     {
