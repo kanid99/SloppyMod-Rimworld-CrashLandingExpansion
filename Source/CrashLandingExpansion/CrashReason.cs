@@ -49,8 +49,28 @@ namespace CrashLandingExpansion
 
         static readonly HashSet<string> PilotSeats = new HashSet<string> { "PilotConsole", "ShipPilotSeatMini", "CLE_ShipDeadPilotSeat", "VGE_PilotCockpit", "VGE_PilotBridge" };
 
+        /// <summary>Of the machines an EMP hits, how many were shielded and still work.</summary>
+        const float ShieldedChance = 0.12f;
+
+        public static bool IsPilotSeat(ThingDef def)
+        {
+            return def != null && PilotSeats.Contains(def.defName);
+        }
+
+        public static bool IsPilotSeat(string defName)
+        {
+            return defName != null && PilotSeats.Contains(defName);
+        }
+
+        /// <summary>Call before a piece is put down: everything made after has this id or a later one, so
+        /// <see cref="Apply"/> can tell the wreck from what stood there already, whoever owns either.</summary>
+        public static int Mark()
+        {
+            return Find.UniqueIDsManager.GetNextThingID();
+        }
+
         /// <summary>The reason's mark on a piece of the ship that has just landed on <paramref name="area"/>.</summary>
-        public static void Apply(Map map, CellRect area)
+        public static void Apply(Map map, CellRect area, int firstNew)
         {
             CrashReason reason = Current;
             if (reason == CrashReason.PowerFailure || reason == CrashReason.Random)
@@ -63,7 +83,7 @@ namespace CrashLandingExpansion
                 foreach (Thing t in c.GetThingList(map))
                 {
                     Building b = t as Building;
-                    if (b != null && !seen.Contains(b) && b.Faction != Faction.OfPlayer)
+                    if (b != null && b.thingIDNumber >= firstNew && !seen.Contains(b))
                     {
                         seen.Add(b);
                         buildings.Add(b);
@@ -97,25 +117,26 @@ namespace CrashLandingExpansion
                     }
                     break;
                 case CrashReason.Emp:
-                    // Every circuit fried: anything that ran on power is burnt out (scorched, half wrecked,
-                    // broken down if it can break down, switched off), batteries flat, and nothing burning.
+                    // Every circuit fried: nearly anything that ran on power is burnt out for good (scorched, half
+                    // wrecked, never to be powered again), batteries flat, and nothing burning.
                     ThingDef ash = DefDatabase<ThingDef>.GetNamedSilentFail("Filth_Ash");
                     foreach (Building b in buildings)
                     {
                         if (b.Destroyed)
                             continue;
-                        bool powered = b.TryGetComp<CompPower>() != null;
-                        CompBreakdownable br = b.TryGetComp<CompBreakdownable>();
-                        if (br != null && !br.BrokenDown)
-                            br.DoBreakdown();
+                        CompPower power = b.TryGetComp<CompPower>();
                         CompPowerBattery bat = b.TryGetComp<CompPowerBattery>();
                         if (bat != null && bat.StoredEnergy > 0f)
                             bat.DrawPower(bat.StoredEnergy);
-                        if (!powered)
+                        // Bare cable has nothing in it to burn, and the caskets run on their own cells.
+                        if (power == null || power is CompPowerTransmitter || b is Building_Casket)
                             continue;
-                        CompFlickable flick = b.TryGetComp<CompFlickable>();
-                        if (flick != null && flick.SwitchIsOn)
-                            flick.SwitchIsOn = false;
+                        // Now and then something was shielded well enough to come through.
+                        if (Rand.Chance(ShieldedChance))
+                            continue;
+                        CompBreakdownable br = b.TryGetComp<CompBreakdownable>();
+                        if (br != null && !br.BrokenDown)
+                            br.DoBreakdown();
                         if (b.def.useHitPoints)
                             b.HitPoints = Mathf.Max(1, Mathf.Min(b.HitPoints, Mathf.RoundToInt(b.MaxHitPoints * Mathf.Lerp(1f, Rand.Range(0.25f, 0.6f), CrashSettings.Damage))));
                         if (ash != null)

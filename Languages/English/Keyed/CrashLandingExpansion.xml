@@ -194,7 +194,7 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Reason_PowerFailure_Text>The {0} lost power on its final approach and fell out of orbit. Whatever failed, it failed everywhere at once.</CLE_Reason_PowerFailure_Text>
   <CLE_Reason_Collision_Text>The {0} collided with {1} in orbit. Both ships came apart, and both are coming down: watch for the other ship's wreckage, and its survivors, among your own.</CLE_Reason_Collision_Text>
   <CLE_Reason_Asteroid_Text>A rock tore through the {0} in orbit. The hull came down holed and broken, and the asteroid's own fragments are still falling with the wreckage.</CLE_Reason_Asteroid_Text>
-  <CLE_Reason_Emp_Text>A powerful electromagnetic pulse burnt out every circuit aboard the {0}. It fell dark and silent: in every piece that comes down, anything that ran on power is burnt out for good. It can't be repaired or switched back on, only deconstructed for what's left, and its batteries are flat. But there are few fires.</CLE_Reason_Emp_Text>
+  <CLE_Reason_Emp_Text>A powerful electromagnetic pulse burnt out the {0}'s circuits. It fell dark and silent: in every piece that comes down, nearly everything that ran on power is burnt out for good. It can't be repaired or powered again, only deconstructed for parts, and every battery is flat. A few shielded machines may have come through, and there are few fires.</CLE_Reason_Emp_Text>
   <CLE_Reason_RogueAI_Text>The {0}'s computer turned on its crew: it sealed the doors and set its security machines loose before it flew the ship into the ground. Some of those doors are still locked, and some of those machines are still working.</CLE_Reason_RogueAI_Text>
   <CLE_Reason_DeadPilot_Text>The {0}'s pilot died at the controls, behind a cockpit door locked from the inside, and no one could get in to take over. Somewhere in the wreck the cockpit is still sealed, the pilot still in their seat.</CLE_Reason_DeadPilot_Text>
   <CLE_SetupFill>Passengers aboard: {0}% of capacity</CLE_SetupFill>
@@ -208,8 +208,18 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Reason_TemporalAnomaly_Text>The {0} passed through a temporal anomaly on its approach. When it came out the other side, everyone aboard it was someone else: men, women and children out of the seventeenth century, in homespun and leather, some with a sword or a bow, none with any idea what a starship is.\n\nYour own colonists among them: they remember nothing of the ship. They know farming, animals and handwork; next to nothing of science, and nothing of guns.</CLE_Reason_TemporalAnomaly_Text>
   <CLE_Reason_AnomalyOutbreak>Something got loose aboard</CLE_Reason_AnomalyOutbreak>
   <CLE_Reason_AnomalyOutbreak_Text>Something the {0} was carrying got out. The crew lost the ship fighting it, and some of them were already changed when it came down.\n\nThe dead in the wreckage may not stay dead, something may still be prowling the pieces, and not every survivor you pull out is only what they seem. Be careful who you take in.</CLE_Reason_AnomalyOutbreak_Text>
-  <CLE_SetupFillFull>Passengers aboard: all it holds (about {0})</CLE_SetupFillFull>
+  <CLE_SetupFillFull>Passengers aboard: all it holds ({0})</CLE_SetupFillFull>
   <CLE_SetupFillCount>Passengers aboard: {0}</CLE_SetupFillCount>
   <CLE_SetupCargoSilver>Cargo worth: {0} to {1}</CLE_SetupCargoSilver>
-  <CLE_BurntOutInspect>Burnt out by the EMP: it can't be repaired or switched on. Deconstruct it for what's left.</CLE_BurntOutInspect>
+  <CLE_BurntOutInspect>Burnt out by the EMP: it can't be repaired or powered again. Deconstruct it for parts.</CLE_BurntOutInspect>
+  <CLE_SetupFillTip>How many people were aboard besides your own colonists, counting the ones who reached the lifeboat. Not all of them will survive the crash. Prisoners in a brig aren't counted.</CLE_SetupFillTip>
+  <CLE_SurvivorsJoinLabel>Survivors</CLE_SurvivorsJoinLabel>
+  <CLE_SurvivorsJoinText>{0} survived in this piece of the {1}, counting anyone still asleep in a casket, and they ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt or asleep stays where they are.</CLE_SurvivorsJoinText>
+  <CLE_RecorderFoundLabel>Flight recorder</CLE_RecorderFoundLabel>
+  <CLE_RecorderFoundText>The ship's flight recorder came through the crash. One large piece of the ship broke away early and hasn't come down here; the recorder logged where it fell.\n\nSelect the recorder, or right-click it with a colonist selected, to read it.</CLE_RecorderFoundText>
+  <CLE_RecorderLabel>Lost piece located</CLE_RecorderLabel>
+  <CLE_RecorderText>{1} read the flight recorder. A piece of the {0} came down not far from here, with its cargo still aboard. No one there is left alive.\n\nIt's marked on the world map. In about {2} days there will be nothing left worth the trip.</CLE_RecorderText>
+  <CLE_RecorderNothing>nothing more to learn from it</CLE_RecorderNothing>
+  <CLE_RecorderNoFix>The recorder's log gives no position you could reach from here.</CLE_RecorderNoFix>
+  <CLE_LostPieceLabel>piece of the {0}</CLE_LostPieceLabel>
 </LanguageData>

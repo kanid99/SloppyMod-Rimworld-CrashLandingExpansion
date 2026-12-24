@@ -653,7 +653,7 @@ namespace CrashLandingExpansion
             Drop(ThingDefOf.MedicineIndustrial, Rand.RangeInclusive(10, 25), map, spots, lookAt);
             Drop(ThingDefOf.MedicineHerbal, Rand.RangeInclusive(5, 20), map, spots, lookAt);
             Drop(ThingDefOf.MedicineUltratech, Rand.RangeInclusive(0, 3), map, spots, lookAt);
-            if (!Rand.Chance(0.5f))
+            if (!CrewMaker.Quota.HasValue && !Rand.Chance(0.5f))
                 return;
             List<IntVec3> beds = new List<IntVec3>();
             foreach (Thing t in spawned)

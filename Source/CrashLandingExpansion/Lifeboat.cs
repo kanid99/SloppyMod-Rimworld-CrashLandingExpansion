@@ -250,7 +250,15 @@ namespace CrashLandingExpansion
             List<Pawn> people = new List<Pawn>();
             if (aboard <= 0 || floor.Count == 0)
                 return people;
-            people = CrewMaker.Generate(aboard, aboard, aboard, shipFaction);
+            CrewMaker.Quota = aboard;
+            try
+            {
+                people = CrewMaker.Generate(aboard, aboard, aboard, shipFaction);
+            }
+            finally
+            {
+                CrewMaker.Quota = null;
+            }
             for (int i = 0; i < people.Count; i++)
             {
                 Pawn p = people[i];
@@ -283,12 +291,20 @@ namespace CrashLandingExpansion
             LifeboatExtension ext = def.GetModExtension<LifeboatExtension>();
             if (map == null || ext == null || ext.skyfaller == null)
                 return false;
+            GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+            int listed = wreck != null ? wreck.boatPeople : -1;
+            if (wreck != null)
+                wreck.boatPeople = -1;
             IntVec3 cell;
-            if (!ModuleLanding.TryFindSite(map, parms.spawnCenter, Lifeboat.Size, out cell))
+            if (!ModuleLanding.TryFindSite(map, parms.spawnCenter, Lifeboat.Size, out cell)
+                && !ModuleLanding.TryFindSite(map, IntVec3.Invalid, Lifeboat.Size, out cell))
+            {
+                CrewManifest.Strand(listed);
                 return false;
+            }
             LifeboatSkyfaller faller = (LifeboatSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller);
             faller.shipFaction = parms.faction;
-            faller.aboard = CrashSettings.People(Rand.RangeInclusive(0, Lifeboat.MaxAboard));
+            faller.aboard = listed >= 0 ? listed : CrashSettings.People(Rand.RangeInclusive(0, Lifeboat.MaxAboard));
             faller.boatRot = Rot4.Random;
             faller.shipLabel = GameComponent_ShipWreck.Get() != null ? GameComponent_ShipWreck.Get().shipLabel : null;
             GenSpawn.Spawn(faller, cell, map);
@@ -421,6 +437,21 @@ namespace CrashLandingExpansion
                 yield return refuse;
                 yield return Option_Postpone;
             }
+        }
+
+        /// <summary>A piece of the ship came down with people who aren't the colony's: those still alive ask to join.</summary>
+        public static void Offer(List<Pawn> aboard, Map map, string ship)
+        {
+            List<Pawn> asking = new List<Pawn>();
+            foreach (Pawn p in aboard)
+                if (p != null && !p.Dead && !p.Destroyed && p.Faction == null && (p.Spawned || p.ParentHolder is Building_Casket))
+                    asking.Add(p);
+            if (asking.Count == 0)
+                return;
+            Letter_LifeboatJoin letter = new Letter_LifeboatJoin(asking, map);
+            letter.Label = "CLE_SurvivorsJoinLabel".Translate();
+            letter.Text = "CLE_SurvivorsJoinText".Translate(asking.Count, ship.NullOrEmpty() ? "ship" : ship);
+            Find.LetterStack.ReceiveLetter(letter);
         }
 
         static void SetOff(Pawn p)

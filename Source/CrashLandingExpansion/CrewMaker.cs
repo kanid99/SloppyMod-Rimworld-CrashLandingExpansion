@@ -197,18 +197,32 @@ namespace CrashLandingExpansion
             return PawnGenerator.GeneratePawn(r);
         }
 
+        /// <summary>Exactly how many people the room being filled gets, from the passenger list (null: as usual).</summary>
+        public static int? Quota;
+
+        /// <summary>While a piece lands: everyone generated for it.</summary>
+        public static List<Pawn> Landed;
+
         public static List<Pawn> Generate(int crewMin, int crewMax, int maxPeople, Faction shipFaction)
         {
-            // As full as the ship was.
-            crewMin = CrashSettings.People(crewMin);
-            crewMax = Math.Max(crewMin, CrashSettings.People(crewMax));
-            maxPeople = Math.Min(maxPeople, Math.Max(crewMax, 0));
+            if (Quota.HasValue)
+            {
+                crewMin = crewMax = maxPeople = Quota.Value;
+                Quota = 0;
+            }
+            else
+            {
+                // As full as the ship was.
+                crewMin = CrashSettings.People(crewMin);
+                crewMax = Math.Max(crewMin, CrashSettings.People(crewMax));
+                maxPeople = Math.Min(maxPeople, Math.Max(crewMax, 0));
+            }
             if (maxPeople <= 0 || crewMax <= 0)
                 return new List<Pawn>();
             List<Pawn> people = null;
             PassengerMode mode = Passengers;
             float familyChance = mode == PassengerMode.Families ? 1f : mode == PassengerMode.Strangers ? 0f : FamilyChance;
-            if (Rand.Chance(familyChance))
+            if (maxPeople >= 2 && Rand.Chance(familyChance))
             {
                 try
                 {
@@ -266,6 +280,8 @@ namespace CrashLandingExpansion
                     }
                 }
             }
+            if (Landed != null)
+                Landed.AddRange(people);
             return people;
         }
 

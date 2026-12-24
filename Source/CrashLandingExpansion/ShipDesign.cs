@@ -145,24 +145,22 @@ namespace CrashLandingExpansion
             if (blueprint != null)
             {
                 int n = 0;
-                foreach (BlueprintShip.Cell c in blueprint.cells)
-                    foreach (BlueprintShip.Building b in c.buildings)
-                        if (b.def.Contains("Casket") || b.def.Contains("Bed") || b.def.Contains("Sleep"))
-                            n++;
+                n = blueprint.Berths(0, blueprint.Length - 1);
                 return Math.Max(4, n);
             }
             int total = 0;
+            bool colonists = false;
             foreach (IncidentDef d in AllModules())
             {
-                ModuleCrashExtension ext = d.GetModExtension<ModuleCrashExtension>();
-                if (ext == null) continue;
-                switch (ext.contents)
+                // One cryptosleep bay is the colonists' own.
+                if (!colonists && CrewManifest.IsBay(d))
                 {
-                    case ModuleContents.Cryptosleep: total += Mathf.RoundToInt(ext.crew.Average); break;
-                    case ModuleContents.Habitat: case ModuleContents.Medical: case ModuleContents.Bridge: case ModuleContents.Dining: total += 4; break;
+                    colonists = true;
+                    continue;
                 }
+                total += CrewManifest.RoomSize(d);
             }
-            return Math.Max(1, total);
+            return Math.Max(4, total);
         }
 
         /// <summary>About what its cargo is worth, in silver, as usual.</summary>
@@ -172,18 +170,23 @@ namespace CrashLandingExpansion
                 return 4000f;
             float total = 0f;
             foreach (IncidentDef d in AllModules())
-            {
-                ModuleCrashExtension ext = d.GetModExtension<ModuleCrashExtension>();
-                if (ext == null) continue;
-                switch (ext.contents)
-                {
-                    case ModuleContents.Goods: total += ext.goodsValue.Average; break;
-                    case ModuleContents.Cargo: case ModuleContents.ResourceHold: case ModuleContents.FoodStore: case ModuleContents.Armory:
-                    case ModuleContents.Treasure: case ModuleContents.Livestock: case ModuleContents.Fuel: total += 1500f; break;
-                    default: if (ext.loot != null) total += 800f; break;
-                }
-            }
+                total += CargoOf(d);
             return Math.Max(500f, total);
+        }
+
+        /// <summary>About what one module's cargo is worth, in silver.</summary>
+        public static float CargoOf(IncidentDef d)
+        {
+            ModuleCrashExtension ext = d.GetModExtension<ModuleCrashExtension>();
+            if (ext == null)
+                return 0f;
+            switch (ext.contents)
+            {
+                case ModuleContents.Goods: return ext.goodsValue.Average;
+                case ModuleContents.Cargo: case ModuleContents.ResourceHold: case ModuleContents.FoodStore: case ModuleContents.Armory:
+                case ModuleContents.Treasure: case ModuleContents.Livestock: case ModuleContents.Fuel: return 1500f;
+                default: return ext.loot != null ? 800f : 0f;
+            }
         }
 
         /// <summary>The first frame with a cryptosleep bay in it (where the colonists ride down), or -1.</summary>
@@ -339,6 +342,24 @@ namespace CrashLandingExpansion
         public bool flipped;
         /// <summary>Who was aboard this piece, if not this game's ship's people (-1): the other ship in a collision.</summary>
         public int passengers = -1;
+        /// <summary>How many people each module holds, from the passenger list (null: as usual); one entry for a blueprint's piece.</summary>
+        public List<int> crew;
+        /// <summary>People aboard a piece with no quarters.</summary>
+        public int spare;
+        /// <summary>The flight recorder is in this piece.</summary>
+        public bool recorder;
+
+        public int People
+        {
+            get
+            {
+                int n = spare;
+                if (crew != null)
+                    foreach (int c in crew)
+                        n += c;
+                return n;
+            }
+        }
 
         public bool Empty
         {
@@ -388,6 +409,9 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref bpTo, "bpTo", 0);
             Scribe_Values.Look(ref flipped, "flipped", false);
             Scribe_Values.Look(ref passengers, "passengers", -1);
+            Scribe_Collections.Look(ref crew, "crew", LookMode.Value);
+            Scribe_Values.Look(ref spare, "spare", 0);
+            Scribe_Values.Look(ref recorder, "recorder", false);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (modules == null) modules = new List<IncidentDef>();
@@ -401,6 +425,7 @@ namespace CrashLandingExpansion
                         modules.RemoveAt(i);
                         if (i < sides.Count) sides.RemoveAt(i);
                         if (i < frames.Count) frames.RemoveAt(i);
+                        if (crew != null && i < crew.Count) crew.RemoveAt(i);
                     }
                 }
             }
@@ -419,6 +444,12 @@ namespace CrashLandingExpansion
         /// <summary>Why it came down, and whether the dead pilot has been found yet.</summary>
         public CrashReason reason = CrashReason.PowerFailure;
         public bool pilotFound;
+        /// <summary>People in the lifeboat still to land (-1: any number), and those whose piece was lost.</summary>
+        public int boatPeople = -1;
+        public int stranded;
+        /// <summary>The piece that came down somewhere else, and whether the flight recorder has been read.</summary>
+        public SliceSpec missing;
+        public bool missingFound;
         /// <summary>The other ship's slices, after a collision: not hostile, just wrecked.</summary>
         public List<SliceSpec> other = new List<SliceSpec>();
 
@@ -477,6 +508,10 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref reason, "reason", CrashReason.PowerFailure);
             Scribe_Values.Look(ref pilotFound, "pilotFound", false);
             Scribe_Collections.Look(ref other, "other", LookMode.Deep);
+            Scribe_Values.Look(ref boatPeople, "boatPeople", -1);
+            Scribe_Values.Look(ref stranded, "stranded", 0);
+            Scribe_Deep.Look(ref missing, "missing");
+            Scribe_Values.Look(ref missingFound, "missingFound", false);
             Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
             Scribe_Values.Look(ref scrapUntil, "scrapUntil", 0);
             Scribe_Values.Look(ref nextScrap, "nextScrap", 0);
@@ -522,7 +557,13 @@ namespace CrashLandingExpansion
             // Anywhere on the map if not near where Crash Landing aimed it; if nowhere at all, it's lost.
             if (!ModuleLanding.TryFindSectionSite(map, parms.spawnCenter, size, out cell, out turned)
                 && !ModuleLanding.TryFindSectionSite(map, IntVec3.Invalid, size, out cell, out turned))
+            {
+                // Its people, and the flight recorder, are in the next piece instead.
+                CrewManifest.Strand(slice.People);
+                if (slice.recorder && queue.Count > 0)
+                    queue[0].recorder = true;
                 return false;
+            }
             SectionSkyfaller faller = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(ext.skyfaller, ThingDefOf.ShipChunk);
             faller.slice = slice;
             faller.modules = new List<IncidentDef>(slice.modules);

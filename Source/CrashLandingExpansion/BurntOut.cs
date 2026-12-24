@@ -9,7 +9,7 @@ namespace CrashLandingExpansion
 {
     /// <summary>
     /// Machines an EMP burnt out for good: they can't be repaired, fixed or switched back on, only deconstructed
-    /// (which, at their low health, gives back little). Kept by thing id so it survives saving and reinstalling.
+    /// for the usual share of their materials. Kept by thing id so it survives saving and reinstalling.
     /// </summary>
     public class GameComponent_BurntOut : GameComponent
     {
@@ -47,6 +47,13 @@ namespace CrashLandingExpansion
                 flick.SwitchIsOn = false;
                 Traverse.Create(flick).Field("wantSwitchOn").SetValue(false);
             }
+            // Some machines have no switch and can't break down (batteries, some generators): off all the same.
+            CompPowerTrader power = b.TryGetComp<CompPowerTrader>();
+            if (power != null)
+            {
+                power.PowerOn = false;
+                power.PowerOutput = 0f;
+            }
             if (b.Map != null)
             {
                 b.Map.designationManager.RemoveAllDesignationsOn(b);
@@ -60,6 +67,9 @@ namespace CrashLandingExpansion
             HarmonyMethod no = new HarmonyMethod(typeof(BurntOut), "NoJob");
             harmony.Patch(AccessTools.Method(typeof(WorkGiver_Repair), "HasJobOnThing"), postfix: no);
             harmony.Patch(AccessTools.Method(typeof(WorkGiver_FixBrokenDownBuilding), "HasJobOnThing"), postfix: no);
+            // The game asks this before it charges a battery, runs a generator or powers a machine.
+            harmony.Patch(AccessTools.Method(typeof(BreakdownableUtility), "IsBrokenDown"), postfix: new HarmonyMethod(typeof(BurntOut), "Broken"));
+            harmony.Patch(AccessTools.PropertySetter(typeof(CompPowerTrader), "PowerOn"), prefix: new HarmonyMethod(typeof(BurntOut), "NoPower"));
             harmony.Patch(AccessTools.PropertySetter(typeof(CompFlickable), "SwitchIsOn"), prefix: new HarmonyMethod(typeof(BurntOut), "StayOff"));
             harmony.Patch(AccessTools.Method(typeof(CompFlickable), "WantsFlick"), postfix: new HarmonyMethod(typeof(BurntOut), "NoFlick"));
             harmony.Patch(AccessTools.Method(typeof(CompFlickable), "CompGetGizmosExtra"), postfix: new HarmonyMethod(typeof(BurntOut), "NoSwitch"));
@@ -71,6 +81,17 @@ namespace CrashLandingExpansion
         {
             if (__result && Is(t))
                 __result = false;
+        }
+
+        static void Broken(Thing t, ref bool __result)
+        {
+            if (!__result && Is(t))
+                __result = true;
+        }
+
+        static bool NoPower(CompPowerTrader __instance, bool value)
+        {
+            return !(value && Is(__instance.parent));
         }
 
         static bool StayOff(CompFlickable __instance, bool value)
@@ -120,6 +141,7 @@ namespace CrashLandingExpansion
     /// map mesh (printed once, nothing drawn per frame) and goes with the machine: gone when it is destroyed, and
     /// put back if it is moved and reinstalled. Works for any machine from any mod, since it draws over its own art.
     /// </summary>
+    [StaticConstructorOnStartup]
     public class BurntOutMark : Thing
     {
         private Building target;

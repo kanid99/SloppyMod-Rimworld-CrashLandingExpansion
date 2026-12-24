@@ -231,6 +231,36 @@ namespace CrashLandingExpansion
             return best;
         }
 
+        /// <summary>Caskets and beds in the piece from..to.</summary>
+        public int Berths(int from, int to)
+        {
+            int n = 0;
+            foreach (Cell c in cells)
+            {
+                int a = Along(c.x, c.z);
+                if (a < from || a > to)
+                    continue;
+                foreach (Building b in c.buildings)
+                    if (b.def.Contains("Casket") || b.def.Contains("Bed") || b.def.Contains("Sleep"))
+                        n++;
+            }
+            return n;
+        }
+
+        public bool HasPilotSeat(int from, int to)
+        {
+            foreach (Cell c in cells)
+            {
+                int a = Along(c.x, c.z);
+                if (a < from || a > to)
+                    continue;
+                foreach (Building b in c.buildings)
+                    if (CrashReasons.IsPilotSeat(b.def))
+                        return true;
+            }
+            return false;
+        }
+
         /// <summary>The size of the piece from..to (positions along the length), lying east-west or north-south.</summary>
         public IntVec2 SliceSize(int from, int to, bool turned)
         {
@@ -249,6 +279,7 @@ namespace CrashLandingExpansion
             BlueprintShip ship = BlueprintShip.Named(slice.blueprint);
             if (ship == null)
                 return;
+            int firstNew = CrashReasons.Mark();
             int from = slice.bpFrom, to = slice.bpTo;
             IntVec2 size = ship.SliceSize(from, to, turned);
             IntVec3 origin = new IntVec3(center.x - size.x / 2, 0, center.z - size.z / 2);
@@ -397,15 +428,25 @@ namespace CrashLandingExpansion
                 if (t is Building_CryptosleepCasket) caskets = true;
                 else if (t is Building_Bed) beds = true;
             }
-            if (open.Count > 0)
+            CrewManifest.TakeStranded(slice, ModuleContentsMaker.Starting != null);
+            CrewManifest.Begin(slice, 0);
+            try
             {
-                if (caskets || ModuleContentsMaker.Starting != null)
-                    ModuleContentsMaker.Cryptosleep(map, spawned, open, lookAt, shipFaction, null);
-                if (beds && Rand.Chance(0.6f))
-                    ModuleContentsMaker.Habitat(map, spawned, open, lookAt, shipFaction);
+                if (open.Count > 0)
+                {
+                    if (caskets || ModuleContentsMaker.Starting != null)
+                        ModuleContentsMaker.Cryptosleep(map, spawned, open, lookAt, shipFaction, null);
+                    if (CrewMaker.Quota.HasValue ? CrewMaker.Quota.Value > 0 : beds && Rand.Chance(0.6f))
+                        ModuleContentsMaker.Habitat(map, spawned, open, lookAt, shipFaction);
+                }
             }
+            finally
+            {
+                CrewManifest.End();
+            }
+            Aboard(map, slice, open, area, lookAt, shipFaction);
 
-            CrashReasons.Apply(map, area.ExpandedBy(1));
+            CrashReasons.Apply(map, area.ExpandedBy(1), firstNew);
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
                 if (c.Fogged(map))
                     map.fogGrid.Unfog(c);
@@ -419,6 +460,25 @@ namespace CrashLandingExpansion
             string sizeLabel = (to - from + 1) >= ship.Length / 2 ? "CLE_SectionHuge" : "CLE_SectionLarge";
             Find.LetterStack.ReceiveLetter("CLE_SectionLabel".Translate(label.CapitalizeFirst()),
                 "CLE_BlueprintText".Translate(sizeLabel.Translate(), label), LetterDefOf.ThreatBig, targets);
+        }
+
+        /// <summary>What else a piece carries whatever its shape: people with no quarters, and the flight recorder.</summary>
+        public static void Aboard(Map map, SliceSpec slice, List<IntVec3> floor, CellRect area, List<Thing> lookAt, Faction shipFaction)
+        {
+            if (slice.spare > 0 && floor.Count > 0)
+            {
+                CrewMaker.Quota = slice.spare;
+                try
+                {
+                    ModuleContentsMaker.Habitat(map, new List<Thing>(), floor, lookAt, shipFaction);
+                }
+                finally
+                {
+                    CrewMaker.Quota = null;
+                }
+            }
+            if (slice.recorder)
+                CompUseEffect_FlightRecorder.Place(map, area);
         }
 
         /// <summary>

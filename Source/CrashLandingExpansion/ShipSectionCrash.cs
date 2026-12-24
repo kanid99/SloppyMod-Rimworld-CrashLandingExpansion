@@ -204,6 +204,9 @@ namespace CrashLandingExpansion
             {
                 string label = slice != null ? slice.label : (shipType != null ? shipType.label : null);
                 CrewMaker.Override = slice != null && slice.passengers >= 0 ? (PassengerType?)slice.passengers : null;
+                // Not the colony's people: once they're down, the survivors ask to join it.
+                List<Pawn> aboard = slice != null && !slice.enemy && shipFaction != Faction.OfPlayer ? new List<Pawn>() : null;
+                CrewMaker.Landed = aboard;
                 try
                 {
                     if (slice != null && !slice.blueprint.NullOrEmpty())
@@ -214,7 +217,10 @@ namespace CrashLandingExpansion
                 finally
                 {
                     CrewMaker.Override = null;
+                    CrewMaker.Landed = null;
                 }
+                if (aboard != null)
+                    Letter_LifeboatJoin.Offer(aboard, map, label);
             }
             finally
             {
@@ -427,6 +433,8 @@ namespace CrashLandingExpansion
 
         public static void Land(Map map, IntVec3 center, string typeLabel, SliceSpec slice, string sizeLabel, Faction shipFaction, bool sendLetter, bool turned)
         {
+            int firstNew = CrashReasons.Mark();
+            CrewManifest.TakeStranded(slice, ModuleContentsMaker.Starting != null);
             List<IncidentDef> modules = slice.modules;
             SectionLayout layout = SectionLayout.Make(slice, turned);
             IntVec3 origin = new IntVec3(center.x - layout.size.x / 2, 0, center.z - layout.size.z / 2);
@@ -439,9 +447,17 @@ namespace CrashLandingExpansion
                 CellRect rect = layout.rects[i].MovedBy(origin.ToIntVec2);
                 Rot4 rot = layout.rots[i];
                 IntVec3 pos = PositionFor(rect, rot, SectionLayout.ModuleSize(modules[i]));
-                if (!pos.InBounds(map))
-                    continue;
-                if (ModuleLanding.LandModule(modules[i], map, pos, rot, shipFaction, lookAt, false, true))
+                CrewManifest.Begin(slice, i);
+                bool down;
+                try
+                {
+                    down = pos.InBounds(map) && ModuleLanding.LandModule(modules[i], map, pos, rot, shipFaction, lookAt, false, true);
+                }
+                finally
+                {
+                    CrewManifest.End();
+                }
+                if (down)
                 {
                     ModuleCrashExtension ext = modules[i].GetModExtension<ModuleCrashExtension>();
                     if (ext != null && !ext.letterLabel.NullOrEmpty())
@@ -502,7 +518,12 @@ namespace CrashLandingExpansion
                 }
             }
             Debris(map, area);
-            CrashReasons.Apply(map, area.ExpandedBy(1));
+            List<IntVec3> open = new List<IntVec3>();
+            foreach (IntVec3 c in area.ClipInsideMap(map))
+                if (c.Standable(map) && c.GetTerrain(map).IsSubstructure)
+                    open.Add(c);
+            BlueprintLanding.Aboard(map, slice, open, area, lookAt, shipFaction);
+            CrashReasons.Apply(map, area.ExpandedBy(1), firstNew);
             // Seen coming down: nothing of it is hidden in fog.
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
             {

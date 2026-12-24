@@ -145,6 +145,7 @@ namespace CrashLandingExpansion
             int people = part.passengerCount < 0 ? cap : Math.Min(part.passengerCount, cap);
             Widgets.Label(new Rect(a.x, a.y, a.width, 24f), part.passengerCount < 0
                 ? "CLE_SetupFillFull".Translate(cap) : "CLE_SetupFillCount".Translate(people));
+            TooltipHandler.TipRegion(a, "CLE_SetupFillTip".Translate());
             float v = Widgets.HorizontalSlider(new Rect(a.x, a.y + 26f, a.width, 20f), people, 0f, cap, false, null, null, null, 1f);
             int nv = Mathf.RoundToInt(v);
             part.passengerCount = nv >= cap ? -1 : nv;
@@ -213,6 +214,7 @@ namespace CrashLandingExpansion
         {
             if (plansFor == part.chosenShip)
                 return;
+            bool back = plansFor == null;   // the page just opened: keep what was set on it before
             plansFor = part.chosenShip;
             capacity = 1;
             usualCargo = 0f;
@@ -225,7 +227,8 @@ namespace CrashLandingExpansion
             if (usualCargo <= 0f)
                 usualCargo = 5000f;
             // A different ship: the cargo range starts over at what it usually carries.
-            part.cargoSilver = new FloatRange(0f, 0f);
+            if (!back)
+                part.cargoSilver = new FloatRange(0f, 0f);
         }
 
         int Capacity()

@@ -423,6 +423,7 @@ namespace CrashLandingExpansion
             ModuleCrashExtension ext = module.GetModExtension<ModuleCrashExtension>();
             if (ext == null)
                 return false;
+            int firstNew = CrashReasons.Mark();
             int firstLook = lookAt.Count;
             int radius = Math.Max(ext.size.x, ext.size.z) + 7;   // room for the hull's pods, nose and struts
             // Seen coming down: nothing of it is hidden in fog.
@@ -585,7 +586,7 @@ namespace CrashLandingExpansion
 
             // A section applies the crash's reason once over the whole section; a module alone, here.
             if (!inSection)
-                CrashReasons.Apply(map, CellRect.CenteredOn(center, radius));
+                CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew);
             if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {
                 List<Thing> mine = lookAt.GetRange(firstLook, lookAt.Count - firstLook);

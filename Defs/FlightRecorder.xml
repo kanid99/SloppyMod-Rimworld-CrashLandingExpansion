@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- In the wreck of the bridge: read it to find the piece of the ship that came down somewhere else. -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>CLE_FlightRecorder</defName>
+    <label>flight recorder</label>
+    <description>The ship's flight recorder, in a scorched armored case. It logged every piece of the hull as it broke away. A colonist can read it to find out where the piece that didn't come down here fell.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Item/CLE_FlightRecorder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.9,0.9)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <tradeability>None</tradeability>
+    <thingCategories>
+      <li>Items</li>
+    </thingCategories>
+    <statBases>
+      <Mass>5</Mass>
+      <MarketValue>50</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>UseArtifact</useJob>
+        <useLabel>Read {0_label}</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+        <useDuration>600</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CrashLandingExpansion.CompUseEffect_FlightRecorder</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <SitePartDef>
+    <defName>CLE_LostPiece</defName>
+    <label>crashed ship piece</label>
+    <description>A piece of your ship that broke away early and came down here.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>11</forceExitAndRemoveMapCountdownDurationDays>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>CLE_LostPiece</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>CLE_LostPiece</defName>
+    <linkWithSite>CLE_LostPiece</linkWithSite>
+    <order>900</order>
+    <genStep Class="CrashLandingExpansion.GenStep_LostPiece" />
+  </GenStepDef>
+</Defs>

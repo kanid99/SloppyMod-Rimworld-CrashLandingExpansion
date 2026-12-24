@@ -155,6 +155,7 @@ namespace CrashLandingExpansion
 
         [Unsaved] List<SliceSpec> pendingOurs;
         [Unsaved] ShipPlan plan;
+        [Unsaved] SliceSpec mainSlice;
 
         static FieldInfo arriveMethodField;
 
@@ -272,6 +273,7 @@ namespace CrashLandingExpansion
             if (setupPage && enemyDesigns.Count == 0 && plan != null)
                 CrashReasons.Announce(reason, plan.Label, otherPlan != null ? otherPlan.Label : null);
             pendingOurs = null;
+            mainSlice = null;
             if (enemyParts.Count > 0 || (enemyDesigns.Count > 0 && plan != null))
                 GameComponent_CrashBattle.StartBattle(map, ours);
             else if (sturdyHull > 0f)
@@ -352,6 +354,7 @@ namespace CrashLandingExpansion
                 {
                     SectionSkyfaller ship = (SectionSkyfaller)SkyfallerMaker.MakeSkyfaller(DefDatabase<ThingDef>.GetNamed("CLE_MainImpactIncoming"));
                     ship.slice = slice;
+                    mainSlice = slice;
                     ship.modules = new List<IncidentDef>(slice.modules);
                     ship.shipFaction = crewArePlayers ? Faction.OfPlayer : null;
                     ship.kind = ShipStyle.Current;
@@ -505,12 +508,26 @@ namespace CrashLandingExpansion
                 return list;
             List<SliceSpec> ours = new List<SliceSpec>(pendingOurs ?? new List<SliceSpec>());
             ours.Shuffle();
+            wreck.stranded = 0;
+            wreck.boatPeople = -1;
+            wreck.missing = null;
+            wreck.missingFound = false;
+            HideOne(wreck, ours);
             wreck.ours = ours;
             wreck.shipLabel = plan != null ? plan.Label : null;
             foreach (SliceSpec s in ours)
                 list.Add(ourDef);
             IncidentDef lifeboat = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_LifeboatIncident");
-            if (lifeboat != null && Rand.Chance(lifeboatChance))
+            bool boat = lifeboat != null && Rand.Chance(lifeboatChance);
+            // The number of people chosen on the setup page, exactly: so many in the lifeboat, the rest in the pieces.
+            if (setupPage && plan != null)
+            {
+                int cap = plan.Capacity();
+                int inBoat = CrewManifest.Assign(passengerCount < 0 ? cap : Math.Min(passengerCount, cap), mainSlice, ours, boat);
+                if (boat)
+                    wreck.boatPeople = inBoat;
+            }
+            if (boat)
                 list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), lifeboat);
             ShipPlan enemyPlan = PickPlan(chosenEnemy.NullOrEmpty() ? enemyDesigns : new List<string> { chosenEnemy });
             // After a collision, the other ship's pieces come down too: wrecked, not hostile, with their own people.
@@ -540,6 +557,42 @@ namespace CrashLandingExpansion
                     list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), fragment);
             }
             return list;
+        }
+
+        /// <summary>
+        /// One piece of the ship broke away early and came down somewhere else; the flight recorder, in the bridge's
+        /// wreck if there is one, says where. Only if enough of the ship is left to fall here.
+        /// </summary>
+        void HideOne(GameComponent_ShipWreck wreck, List<SliceSpec> ours)
+        {
+            if (ours.Count < 4)
+                return;
+            SliceSpec holder = mainSlice != null && CrewManifest.HasBridge(mainSlice) ? mainSlice : ours.Find(CrewManifest.HasBridge);
+            if (holder == null)
+                holder = mainSlice ?? ours[0];
+            List<SliceSpec> others = ours.FindAll(delegate (SliceSpec s) { return s != holder && !s.Empty; });
+            if (others.Count == 0)
+                return;
+            // Something worth the trip: the best stocked of them.
+            SliceSpec best = null;
+            float bestValue = -1f;
+            foreach (SliceSpec s in others)
+            {
+                float v = Rand.Value * 200f;
+                foreach (IncidentDef m in s.modules)
+                    v += ShipPlan.CargoOf(m);
+                if (!s.blueprint.NullOrEmpty())
+                    v += (s.bpTo - s.bpFrom) * 50f;
+                if (v > bestValue)
+                {
+                    bestValue = v;
+                    best = s;
+                }
+            }
+            holder.recorder = true;
+            ours.Remove(best);
+            CrewManifest.Empty(best);
+            wreck.missing = best;
         }
 
         public override void PostMapGenerate(Map map)
