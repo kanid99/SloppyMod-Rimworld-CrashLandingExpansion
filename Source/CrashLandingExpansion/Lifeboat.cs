@@ -145,7 +145,7 @@ namespace CrashLandingExpansion
                 ThingDef stuff = def.MadeFromStuff ? (DefDatabase<ThingDef>.GetNamedSilentFail(p.stuff ?? "Steel") ?? GenStuff.DefaultStuffFor(def)) : null;
                 CellRect local = new CellRect(p.x, p.z, p.w, p.h);
                 CellRect world = Turn(local, origin, rot, size);
-                Rot4 r = new Rot4((p.rot.AsInt + rot.AsInt) % 4);
+                Rot4 r = BlueprintLanding.Facing(def, p.rot.AsInt, rot.AsInt);
                 IntVec3 pos = PositionFor(world, r, def.size);
                 if (!pos.InBounds(map))
                     continue;

@@ -343,7 +343,7 @@ namespace CrashLandingExpansion
                     IntVec3 p0 = World(ship, rect.minX, rect.minZ, from, to, quarter, origin, size);
                     IntVec3 p1 = World(ship, rect.maxX, rect.maxZ, from, to, quarter, origin, size);
                     CellRect wr = CellRect.FromLimits(Math.Min(p0.x, p1.x), Math.Min(p0.z, p1.z), Math.Max(p0.x, p1.x), Math.Max(p0.z, p1.z));
-                    Rot4 rot = new Rot4((b.rot + quarter) % 4);
+                    Rot4 rot = Facing(def, b.rot, quarter);
                     bool fits = true;
                     foreach (IntVec3 x in wr)
                         if (!x.InBounds(map) || !ModuleLanding.Holds(map, x))
@@ -520,6 +520,18 @@ namespace CrashLandingExpansion
             }
             int ox = Math.Min(ax, bx), oz = Math.Min(az, bz);
             return origin + new IntVec3(rx - ox, 0, rz - oz);
+        }
+
+        /// <summary>
+        /// The way a fitting faces once its ship is turned. A building the game never turns has one picture, drawn
+        /// from one side: it stays upright, as it does when a gravship lands turned. Only one that is longer than it
+        /// is wide has to follow a quarter turn, to fit where it stood.
+        /// </summary>
+        public static Rot4 Facing(ThingDef def, int designRot, int quarter)
+        {
+            if (!def.rotatable && (def.size.x == def.size.z || quarter % 2 == 0))
+                return def.defaultPlacingRot;
+            return new Rot4((designRot + quarter) % 4);
         }
 
         static IntVec3 PositionFor(CellRect rect, Rot4 rot, IntVec2 size)
