@@ -58,13 +58,13 @@
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/Misc/CommsConsole</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(5,4)</drawSize>
-      <color>(0.8,0.78,0.74)</color>
+      <texPath>Things/Building/CLE_SignalConsole</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2.39)</drawSize>
+      <drawOffset>(0,0,0.15)</drawOffset>
     </graphicData>
     <size>(3,2)</size>
-    <rotatable>true</rotatable>
+    <rotatable>false</rotatable>
     <altitudeLayer>Building</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <pathCost>50</pathCost>

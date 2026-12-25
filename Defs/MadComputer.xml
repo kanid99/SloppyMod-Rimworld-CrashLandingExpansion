@@ -8,10 +8,9 @@
     <thingClass>CrashLandingExpansion.Building_MadComputer</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/Ship/ShipComputerCore</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
+      <texPath>Things/Building/CLE_MadComputer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
-      <color>(1,0.72,0.68)</color>
     </graphicData>
     <size>(2,2)</size>
     <rotatable>false</rotatable>

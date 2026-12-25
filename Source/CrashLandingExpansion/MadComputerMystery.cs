@@ -242,7 +242,7 @@ namespace CrashLandingExpansion
             }
             ThingDef console = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_SignalConsole");
             if (console != null)
-                GenSpawn.Spawn(ThingMaker.MakeThing(console), new IntVec3(rect.CenterCell.x, 0, rect.maxZ - 3), map, Rot4.South);
+                GenSpawn.Spawn(ThingMaker.MakeThing(console), new IntVec3(rect.CenterCell.x, 0, rect.maxZ - 3), map, Rot4.North);
             // What the place was, by what stands in it.
             string[] fittings = cause == MadCause.Laboratory ? new[] { "SimpleResearchBench", "ToolCabinet", "Shelf" }
                 : cause == MadCause.Sabotage ? new[] { "Shelf", "Bedroll", "Bedroll" } : new[] { "ToolCabinet", "Shelf" };
