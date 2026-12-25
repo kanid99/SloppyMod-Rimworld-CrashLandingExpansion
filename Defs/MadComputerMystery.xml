@@ -23,7 +23,7 @@
     <graphicData>
       <texPath>Things/Item/CLE_MadCore</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(0.95,0.95)</drawSize>
+      <drawSize>(0.85,0.85)</drawSize>
     </graphicData>
     <stackLimit>1</stackLimit>
     <useHitPoints>false</useHitPoints>
@@ -60,8 +60,8 @@
     <graphicData>
       <texPath>Things/Building/CLE_SignalConsole</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,2.06)</drawSize>
-      <drawOffset>(0,0,0.15)</drawOffset>
+      <drawSize>(3,2.37)</drawSize>
+      <drawOffset>(0,0,0.17)</drawOffset>
     </graphicData>
     <size>(3,2)</size>
     <rotatable>false</rotatable>

@@ -6,16 +6,22 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..", "Textures", "Things")
-# name, texture, canvas (w, h or None to follow the picture), share of the width filled, brightness
+# name, texture, canvas (w, h or None to follow the picture), share of the width filled, brightness,
+# plain bands of the picture (first row, last row, new height) made taller or shorter to suit the footprint
 JOBS = [
-    ("mad_computer",   "Building/CLE_MadComputer.png",   256, 256,  .97, 1.00),
-    ("mad_core",       "Item/CLE_MadCore.png",           128, 128,  .84, 1.18),
-    ("signal_console", "Building/CLE_SignalConsole.png", 384, None, .985, 1.00),
+    ("mad_computer",   "Building/CLE_MadComputer.png",   256, 256,  .985, 1.00, [(572, 678, 211), (1333, 1351, 123)]),
+    ("mad_core",       "Item/CLE_MadCore.png",           128, 128,  .90, 1.12, []),
+    ("signal_console", "Building/CLE_SignalConsole.png", 384, None, .985, 1.00, [(945, 1198, 40)]),
 ]
 
-def cut(path):
+def bands(im, rows):
+    for y0, y1, new in sorted(rows, reverse=True):
+        im = np.vstack([im[:y0], np.asarray(Image.fromarray(im[y0:y1]).resize((im.shape[1], new), Image.BILINEAR)), im[y1:]])
+    return im
+
+def cut(path, rows):
     """Alpha from how green a pixel is; the green is then taken back out of the edge."""
-    im = np.asarray(Image.open(path).convert("RGB")).astype(np.float32)
+    im = bands(np.asarray(Image.open(path).convert("RGB")), rows).astype(np.float32)
     r, g, b = im[..., 0], im[..., 1], im[..., 2]
     spill = g - np.maximum(r, b)
     a = np.clip(1 - (spill - 70) / 130, 0, 1)            # the green screens on the console stay under 70
@@ -35,8 +41,8 @@ def scale(rgb, a, w, h):
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else ROOT
-    for name, tex, W, H, fill, bright in JOBS:
-        rgb, a = cut(os.path.join(HERE, "source", name + ".png"))
+    for name, tex, W, H, fill, bright, rows in JOBS:
+        rgb, a = cut(os.path.join(HERE, "source", name + ".png"), rows)
         rgb = np.clip(rgb * bright, 0, 255)
         h, w = a.shape
         k = W * fill / w
