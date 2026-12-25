@@ -60,7 +60,7 @@
     <graphicData>
       <texPath>Things/Building/CLE_SignalConsole</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(3,2.39)</drawSize>
+      <drawSize>(3,2.37)</drawSize>
       <drawOffset>(0,0,0.15)</drawOffset>
     </graphicData>
     <size>(3,2)</size>
