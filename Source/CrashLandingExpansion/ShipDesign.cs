@@ -502,6 +502,11 @@ namespace CrashLandingExpansion
         public int aiFailTick = -1;
         public bool aiDead, aiPlaced;
         public List<Pawn> aiMechs = new List<Pawn>();
+        /// <summary>Why it went mad, who was behind it (sabotage), and how far the player has got in finding out.</summary>
+        public MadCause aiCause;
+        public Faction aiCulprit;
+        public float aiSitePoints;
+        public bool aiSourceFound, aiAnswered;
         /// <summary>The other ship's slices, after a collision: not hostile, just wrecked.</summary>
         public List<SliceSpec> other = new List<SliceSpec>();
 
@@ -594,6 +599,11 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref aiDead, "aiDead", false);
             Scribe_Values.Look(ref aiPlaced, "aiPlaced", false);
             Scribe_Collections.Look(ref aiMechs, "aiMechs", LookMode.Reference);
+            Scribe_Values.Look(ref aiCause, "aiCause", MadCause.Hive);
+            Scribe_References.Look(ref aiCulprit, "aiCulprit");
+            Scribe_Values.Look(ref aiSitePoints, "aiSitePoints", 0f);
+            Scribe_Values.Look(ref aiSourceFound, "aiSourceFound", false);
+            Scribe_Values.Look(ref aiAnswered, "aiAnswered", false);
             Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
             Scribe_Values.Look(ref crashMap, "crashMap", -1);
             Scribe_Values.Look(ref tailFrom, "tailFrom", -1);

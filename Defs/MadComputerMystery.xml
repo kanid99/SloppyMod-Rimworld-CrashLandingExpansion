@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- An optional lead: study the mad computer's burnt core to find out where the signal that changed it came from. -->
+  <JobDef>
+    <defName>CLE_StudyCore</defName>
+    <driverClass>JobDriver_UseItemResearchBench</driverClass>
+    <reportString>studying TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>CLE_ReadConsole</defName>
+    <driverClass>JobDriver_UseItem</driverClass>
+    <reportString>reading TargetA.</reportString>
+  </JobDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>CLE_MadCore</defName>
+    <label>burnt computer core</label>
+    <description>The core of the computer that brought the ship down. It's dead, but its last memories can still be read at a research bench. They may show what made it turn on its crew.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Item/CLE_MadCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>Items</li>
+    </thingCategories>
+    <statBases>
+      <Mass>8</Mass>
+      <MarketValue>150</MarketValue>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <compClass>CrashLandingExpansion.CompUsable_AtBench</compClass>
+        <useJob>CLE_StudyCore</useJob>
+        <useLabel>Study {0_label} at a research bench</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+        <useDuration>5000</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CrashLandingExpansion.CompUseEffect_StudyCore</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>CLE_SignalConsole</defName>
+    <label>signal console</label>
+    <description>The console of an old transmitter. The signal that reached the ship's computer was sent from here, and its logs should say why.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Misc/CommsConsole</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,4)</drawSize>
+      <color>(0.8,0.78,0.74)</color>
+    </graphicData>
+    <size>(3,2)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <tickerType>Never</tickerType>
+    <useHitPoints>false</useHitPoints>
+    <statBases>
+      <WorkToBuild>2200</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+    </building>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>CLE_ReadConsole</useJob>
+        <useLabel>Read the logs</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+        <useDuration>900</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CrashLandingExpansion.CompUseEffect_SignalConsole</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <SitePartDef>
+    <defName>CLE_SignalSource</defName>
+    <label>signal source</label>
+    <description>The signal that changed the ship's computer was sent from here.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <forceExitAndRemoveMapCountdownDurationDays>11</forceExitAndRemoveMapCountdownDurationDays>
+    <considerEnteringAsAttack>false</considerEnteringAsAttack>
+    <gravShipsCanLandOn>true</gravShipsCanLandOn>
+    <tags>
+      <li>CLE_SignalSource</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>CLE_SignalSource</defName>
+    <linkWithSite>CLE_SignalSource</linkWithSite>
+    <order>900</order>
+    <genStep Class="CrashLandingExpansion.GenStep_SignalSource" />
+  </GenStepDef>
+</Defs>

@@ -33,7 +33,10 @@ namespace CrashLandingExpansion
             IntVec3 at = Position;
             base.Destroy(mode);
             if (map != null && mode != DestroyMode.Vanish)
+            {
                 RogueAI.Fail(map, at);
+                MadComputerMystery.DropCore(map, at);
+            }
         }
     }
 

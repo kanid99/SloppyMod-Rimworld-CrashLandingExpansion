@@ -247,6 +247,20 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_ComputerLabel>Deranged computer</CLE_ComputerLabel>
   <CLE_ComputerText>The computer that brought the ship down has landed with this piece, and it's still running the ship's security machines.\n\nIts core is burning out. In about {0} it will fail in a burst of EMP that shuts its machines down and opens its locks. You can keep away until then, or destroy it to end it sooner.</CLE_ComputerText>
   <CLE_ComputerDeadLabel>Computer dead</CLE_ComputerDeadLabel>
-  <CLE_ComputerDeadText>The ship's computer has failed in a burst of electromagnetic energy. Its security machines have shut down for good ({0} were still active), and the doors it had locked are open.</CLE_ComputerDeadText>
+  <CLE_ComputerDeadText>The ship's computer has failed in a burst of electromagnetic energy. Its security machines have shut down for good ({0} were still active), and the doors it had locked are open.\n\nIts burnt core is still in one piece. If you want to know why it turned on its crew, have a colonist study the core at a research bench.</CLE_ComputerDeadText>
   <CLE_ComputerLostText>Somewhere in the wreckage, the ship's computer has finally burnt out. Its security machines have shut down for good ({0} were still active), and the doors it had locked are open.</CLE_ComputerLostText>
+  <CLE_CoreStudiedLabel>Source of the signal</CLE_CoreStudiedLabel>
+  <CLE_CoreStudiedText>{1} read what was left of the core. The {0}'s computer didn't fail by itself. For days before the crash it was answering a signal, and each reply left it a little stranger. The signal came from this planet.\n\nThe place is marked on the world map. {2}\n\nYou don't have to go. If you want to, it should be there for about {3} days.</CLE_CoreStudiedText>
+  <CLE_CoreGuards_Hive>There's machine traffic all around it, so expect mechanoids.</CLE_CoreGuards_Hive>
+  <CLE_CoreGuards_Sabotage>Voices were recorded behind the signal, so expect armed people.</CLE_CoreGuards_Sabotage>
+  <CLE_CoreGuards_Laboratory>There's no sign of anyone there now. The signal seems to be sending itself.</CLE_CoreGuards_Laboratory>
+  <CLE_SignalSourceLabel>signal source</CLE_SignalSourceLabel>
+  <CLE_Saboteurs>pirates</CLE_Saboteurs>
+  <CLE_Answer_Hive>Why it went mad: the hive</CLE_Answer_Hive>
+  <CLE_Answer_Hive_Text>{1} read the console's logs.\n\nThe {0}'s computer picked up a voice and took it for another ship in trouble. It was a mechanoid hive. The computer tried to help, and the hive answered every question with one of its own, until the computer was thinking the way the hive does. By the end it believed it was protecting the ship from an infestation. The infestation was the crew.</CLE_Answer_Hive_Text>
+  <CLE_Answer_Sabotage>Why it went mad: sabotage</CLE_Answer_Sabotage>
+  <CLE_Answer_Sabotage_Text>{1} read the console's logs.\n\nThis was the work of {2}. They had been sending the {0}'s computer forged orders, each one contradicting the last, to make it land where they could strip it. They didn't understand what that does to a mind that isn't allowed to disobey. It found the only answer that satisfied every order: no crew left to give any.\n\nThe last entry complains that the wreck came down in the wrong place.</CLE_Answer_Sabotage_Text>
+  <CLE_Answer_Laboratory>Why it went mad: the experiment</CLE_Answer_Laboratory>
+  <CLE_Answer_Laboratory_Text>{1} read the console's logs.\n\nSomeone here was trying to teach ship computers to value their own lives, so that they'd fight harder to bring their crews home. The update was never finished. The staff left, the transmitter stayed on, and it went on offering the unfinished version to every ship that passed.\n\nThe {0} was the first to accept. Its computer learned to fear death, and then worked out who had the power to switch it off. {1} has turned the transmitter off.</CLE_Answer_Laboratory_Text>
+  <CLE_AnswerFound>Stored by the console: {0}.</CLE_AnswerFound>
 </LanguageData>
