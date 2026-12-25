@@ -497,6 +497,11 @@ namespace CrashLandingExpansion
         /// <summary>The piece that came down somewhere else, and whether the flight recorder has been read.</summary>
         public SliceSpec missing;
         public bool missingFound;
+        /// <summary>The mad computer: when it burns out (-1: no piece down yet), whether it has, whether it stands in
+        /// the wreck, and the machines it runs.</summary>
+        public int aiFailTick = -1;
+        public bool aiDead, aiPlaced;
+        public List<Pawn> aiMechs = new List<Pawn>();
         /// <summary>The other ship's slices, after a collision: not hostile, just wrecked.</summary>
         public List<SliceSpec> other = new List<SliceSpec>();
 
@@ -535,6 +540,7 @@ namespace CrashLandingExpansion
 
         public override void GameComponentTick()
         {
+            RogueAI.Tick(this);
             if (scrapMap < 0)
                 return;
             int now = Find.TickManager.TicksGame;
@@ -584,6 +590,10 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref stranded, "stranded", 0);
             Scribe_Deep.Look(ref missing, "missing");
             Scribe_Values.Look(ref missingFound, "missingFound", false);
+            Scribe_Values.Look(ref aiFailTick, "aiFailTick", -1);
+            Scribe_Values.Look(ref aiDead, "aiDead", false);
+            Scribe_Values.Look(ref aiPlaced, "aiPlaced", false);
+            Scribe_Collections.Look(ref aiMechs, "aiMechs", LookMode.Reference);
             Scribe_Values.Look(ref scrapMap, "scrapMap", -1);
             Scribe_Values.Look(ref crashMap, "crashMap", -1);
             Scribe_Values.Look(ref tailFrom, "tailFrom", -1);
@@ -596,6 +606,8 @@ namespace CrashLandingExpansion
                 if (ours == null) ours = new List<SliceSpec>();
                 if (enemy == null) enemy = new List<SliceSpec>();
                 if (other == null) other = new List<SliceSpec>();
+                if (aiMechs == null) aiMechs = new List<Pawn>();
+                aiMechs.RemoveAll(delegate (Pawn p) { return p == null; });
             }
         }
     }

@@ -154,15 +154,7 @@ namespace CrashLandingExpansion
                     break;
                 case CrashReason.RogueAI:
                     // The computer sealed the ship against its crew and set its security machines on them.
-                    Faction mechs = Faction.OfMechanoids;
-                    if (mechs != null)
-                    {
-                        foreach (Building b in buildings)
-                            if (!b.Destroyed && b is Building_Door && Rand.Chance(0.6f))
-                                b.SetFaction(mechs);
-                        if (Rand.Chance(0.45f))
-                            SecurityMechs(map, area, mechs, Rand.RangeInclusive(1, 2));
-                    }
+                    RogueAI.Landed(map, area, buildings);
                     break;
                 case CrashReason.DeadPilot:
                     DeadPilot(map, buildings);
@@ -221,13 +213,14 @@ namespace CrashLandingExpansion
                 Guards(map, area, entities, new[] { "Sightstealer", "Fingerspike", "Toughspike", "Trispike", "Bulbfreak", "Gorehulk" }, Rand.RangeInclusive(1, 2));
         }
 
-        static void SecurityMechs(Map map, CellRect area, Faction mechs, int count)
+        public static List<Pawn> SecurityMechs(Map map, CellRect area, Faction mechs, int count)
         {
-            Guards(map, area, mechs, new[] { "Mech_Scyther", "Mech_Lancer", "Mech_Militor", "Mech_Pikeman" }, count);
+            // Mostly light ones: this is a ship's security, not an army.
+            return Guards(map, area, mechs, new[] { "Mech_Militor", "Mech_Militor", "Mech_Militor", "Mech_Scyther", "Mech_Lancer", "Mech_Pikeman" }, count);
         }
 
         /// <summary>A few hostile things holding a piece of the wreck.</summary>
-        static void Guards(Map map, CellRect area, Faction faction, string[] kinds, int count)
+        static List<Pawn> Guards(Map map, CellRect area, Faction faction, string[] kinds, int count)
         {
             List<PawnKindDef> found = new List<PawnKindDef>();
             foreach (string k in kinds)
@@ -236,9 +229,9 @@ namespace CrashLandingExpansion
                 if (d != null)
                     found.Add(d);
             }
-            if (found.Count == 0)
-                return;
             List<Pawn> pawns = new List<Pawn>();
+            if (found.Count == 0)
+                return pawns;
             Faction mechs = faction;
             for (int i = 0; i < count; i++)
             {
@@ -260,6 +253,7 @@ namespace CrashLandingExpansion
             }
             if (pawns.Count > 0)
                 LordMaker.MakeNewLord(mechs, new LordJob_DefendPoint(area.CenterCell, 8f, null, false, true), map, pawns);
+            return pawns;
         }
 
         /// <summary>The pilot, dead at the controls, behind doors locked from the inside: once, at the bridge.</summary>

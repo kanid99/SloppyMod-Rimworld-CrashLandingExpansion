@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- The computer that brought the ship down (crash reason: the ship's computer went mad). See MadComputer.cs. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CLE_MadComputer</defName>
+    <label>deranged ship computer</label>
+    <description>The ship's computer, still running and still certain that the crew is the problem. It controls the ship's security machines and the locks on its doors. Its core is burning out: before long it will fail in a burst of electromagnetic energy and take its machines with it. Destroying it will do the same, sooner.</description>
+    <thingClass>CrashLandingExpansion.Building_MadComputer</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Ship/ShipComputerCore</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <color>(1,0.72,0.68)</color>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Never</tickerType>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <killedLeavings>
+      <ChunkSlagSteel>2</ChunkSlagSteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <ComponentSpacer>1</ComponentSpacer>
+    </killedLeavings>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(210,50,40,0)</glowColor>
+      </li>
+    </comps>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <ai_chillDestination>false</ai_chillDestination>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+  </ThingDef>
+</Defs>

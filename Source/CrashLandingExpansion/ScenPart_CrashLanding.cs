@@ -512,6 +512,10 @@ namespace CrashLandingExpansion
             wreck.boatPeople = -1;
             wreck.missing = null;
             wreck.missingFound = false;
+            wreck.aiFailTick = -1;
+            wreck.aiDead = false;
+            wreck.aiPlaced = false;
+            wreck.aiMechs.Clear();
             HideOne(wreck, ours);
             wreck.ours = ours;
             wreck.shipLabel = plan != null ? plan.Label : null;
