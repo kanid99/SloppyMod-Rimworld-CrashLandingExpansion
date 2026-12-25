@@ -46,7 +46,7 @@ namespace CrashLandingExpansion
             if (!s.blueprint.NullOrEmpty())
             {
                 BlueprintShip ship = BlueprintShip.Named(s.blueprint);
-                return ship != null && ship.HasPilotSeat(s.bpFrom, s.bpTo);
+                return ship != null && ship.HasPilotSeat(s);
             }
             foreach (IncidentDef m in s.modules)
                 if (IsBridge(m))
@@ -62,7 +62,7 @@ namespace CrashLandingExpansion
             if (!s.blueprint.NullOrEmpty())
             {
                 BlueprintShip ship = BlueprintShip.Named(s.blueprint);
-                rooms.Add(ship != null ? ship.Berths(s.bpFrom, s.bpTo) : 0);
+                rooms.Add(ship != null ? ship.Berths(s) : 0);
                 return rooms;
             }
             bool taken = !colonistsAboard;

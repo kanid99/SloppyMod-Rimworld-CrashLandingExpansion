@@ -134,6 +134,8 @@ namespace CrashLandingExpansion
         public ShipDesignDef design;
         /// <summary>A ship from [BTD] Gravship Blueprints instead of a design: cut along its length.</summary>
         public BlueprintShip blueprint;
+        /// <summary>The pieces a blueprint ship last broke into (<see cref="Main"/>).</summary>
+        List<SliceSpec> broken;
 
         /// <summary>The ship's name for what it carries, if that varies.</summary>
         public string cargoLabel;
@@ -150,19 +152,6 @@ namespace CrashLandingExpansion
             return p;
         }
 
-        SliceSpec Piece(int from, int to)
-        {
-            SliceSpec s = new SliceSpec();
-            s.blueprint = blueprint.id;
-            s.label = blueprint.label;
-            s.bpFrom = from;
-            s.bpTo = to;
-            s.flipped = Rand.Bool;
-            s.tornBow = from > 0;
-            s.tornStern = to < blueprint.Length - 1;
-            s.frameCount = Math.Max(1, (to - from + 1) / 10);
-            return s;
-        }
         public IncidentDef bow, stern;
         public List<PlanFrame> frames = new List<PlanFrame>();
 
@@ -183,7 +172,7 @@ namespace CrashLandingExpansion
             if (blueprint != null)
             {
                 int n = 0;
-                n = blueprint.Berths(0, blueprint.Length - 1);
+                n = blueprint.Berths(null);
                 return Math.Max(4, n);
             }
             int total = 0;
@@ -303,14 +292,12 @@ namespace CrashLandingExpansion
         {
             if (blueprint != null)
             {
-                // A share of the hull that grows with the frames asked for: a third for one, over half for five.
-                int len = blueprint.Length;
-                int m = Mathf.Clamp(Mathf.RoundToInt(len * Mathf.Clamp(0.2f + 0.08f * count, 0.25f, 0.6f)), Math.Min(len, 8), len);
-                int start = Rand.RangeInclusive(0, len - m);
-                first = start == 0 ? 0 : blueprint.BestCut(start, 1, len - 1);
-                last = start + m >= len ? len - 1 : blueprint.BestCut(start + m, first + 4, len - 1) - 1;
-                last = Math.Max(first, Math.Min(len - 1, last));
-                return Piece(first, last);
+                // One piece among many, not half the ship: longer when more frames are asked for.
+                broken = blueprint.Break(Mathf.Clamp(12 + Mathf.RoundToInt(1.5f * count), 14, 19), new IntRange(9, 13), out first);
+                if (first < 0)
+                    first = 0;
+                last = first;
+                return broken[first];
             }
             int bay = Math.Max(0, BayFrame());
             count = Mathf.Clamp(count, 1, frames.Count);
@@ -332,30 +319,20 @@ namespace CrashLandingExpansion
             List<SliceSpec> list = new List<SliceSpec>();
             if (blueprint != null)
             {
-                CutHull(0, first - 1, list, size);
-                CutHull(last + 1, blueprint.Length - 1, list, size);
+                if (first < 0 || broken == null)
+                {
+                    int none;
+                    int step = Mathf.Clamp(Mathf.RoundToInt(size.Average * 7f), 7, 14);
+                    return blueprint.Break(0, new IntRange(step - 1, step + 3), out none);
+                }
+                for (int i = 0; i < broken.Count; i++)
+                    if (i != first)
+                        list.Add(broken[i]);
                 return list;
             }
             Cut(0, first - 1, list, size);
             Cut(last + 1, frames.Count - 1, list, size);
             return list;
-        }
-
-        /// <summary>A blueprint ship's hull from..to in pieces of about seven cells per frame of <paramref name="size"/>.</summary>
-        void CutHull(int from, int to, List<SliceSpec> list, IntRange size)
-        {
-            int a = from;
-            while (a <= to)
-            {
-                int n = Math.Max(1, size.RandomInRange) * Rand.RangeInclusive(6, 9);
-                int end = a + n - 1;
-                if (end >= to - 3)
-                    end = to;
-                else
-                    end = blueprint.BestCut(end + 1, a + 4, to - 3) - 1;
-                list.Add(Piece(a, end));
-                a = end + 1;
-            }
         }
 
         void Cut(int from, int to, List<SliceSpec> list, IntRange size)
@@ -386,6 +363,8 @@ namespace CrashLandingExpansion
         /// <summary>A piece of a blueprint ship (its id), from bpFrom to bpTo along its length; flipped end for end.</summary>
         public string blueprint;
         public int bpFrom, bpTo;
+        /// <summary>Its limits across the ship (bpHi -1: all the way).</summary>
+        public int bpLo, bpHi = -1;
         public bool flipped;
         /// <summary>Who was aboard this piece, if not this game's ship's people (-1): the other ship in a collision.</summary>
         public int passengers = -1;
@@ -418,7 +397,7 @@ namespace CrashLandingExpansion
             if (!blueprint.NullOrEmpty())
             {
                 BlueprintShip ship = BlueprintShip.Named(blueprint);
-                return ship != null ? ship.SliceSize(bpFrom, bpTo, turned) : new IntVec2(9, 9);
+                return ship != null ? ship.SliceSize(this, turned) : new IntVec2(9, 9);
             }
             return SectionLayout.Make(this, turned).size;
         }
@@ -454,6 +433,8 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref blueprint, "blueprint");
             Scribe_Values.Look(ref bpFrom, "bpFrom", 0);
             Scribe_Values.Look(ref bpTo, "bpTo", 0);
+            Scribe_Values.Look(ref bpLo, "bpLo", 0);
+            Scribe_Values.Look(ref bpHi, "bpHi", -1);
             Scribe_Values.Look(ref flipped, "flipped", false);
             Scribe_Values.Look(ref passengers, "passengers", -1);
             Scribe_Collections.Look(ref crew, "crew", LookMode.Value);

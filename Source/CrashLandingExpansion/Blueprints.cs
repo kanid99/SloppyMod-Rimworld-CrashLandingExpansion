@@ -190,38 +190,81 @@ namespace CrashLandingExpansion
             return GenAdj.OccupiedRect(new IntVec3(c.x, 0, c.z), new Rot4(b.rot), def.size);
         }
 
-        int[] crossings;
+        HashSet<IntVec3> occupied;
 
-        /// <summary>How many buildings a cut just before position <paramref name="at"/> would split.</summary>
-        int Crossing(int at)
+        /// <summary>Whether the ship has a cell here (the design's own coordinates).</summary>
+        public bool Has(int x, int z)
         {
-            if (crossings == null)
+            if (occupied == null)
             {
-                crossings = new int[Length + 1];
+                occupied = new HashSet<IntVec3>();
                 foreach (Cell c in cells)
-                {
-                    foreach (Building b in c.buildings)
-                    {
-                        ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(b.def);
-                        if (def == null || (def.size.x == 1 && def.size.z == 1))
-                            continue;
-                        CellRect r = Footprint(c, b, def);
-                        int lo = AlongX ? r.minX - minX : r.minZ - minZ, hi = AlongX ? r.maxX - minX : r.maxZ - minZ;
-                        for (int a = Math.Max(1, lo + 1); a <= Math.Min(Length - 1, hi); a++)
-                            crossings[a]++;
-                    }
-                }
+                    occupied.Add(new IntVec3(c.x, 0, c.z));
             }
-            return at <= 0 || at >= Length ? 0 : crossings[at];
+            return occupied.Contains(new IntVec3(x, 0, z));
         }
 
-        /// <summary>Where to cut near <paramref name="target"/> (within lo..hi): through the fewest machines.</summary>
-        public int BestCut(int target, int lo, int hi)
+        /// <summary>Position across the ship, from 0 at one side.</summary>
+        public int Across(int x, int z)
         {
-            int best = Mathf.Clamp(target, lo, hi), cost = int.MaxValue;
-            for (int a = Math.Max(lo, target - 3); a <= Math.Min(hi, target + 3); a++)
+            return AlongX ? z - minZ : x - minX;
+        }
+
+        public int Beam { get { return AlongX ? Height : Width; } }
+
+        /// <summary>Whether a cell of the design belongs to a piece.</summary>
+        public bool In(SliceSpec s, int x, int z)
+        {
+            int a = Along(x, z), c = Across(x, z);
+            return a >= s.bpFrom && a <= s.bpTo && c >= s.bpLo && c <= (s.bpHi < 0 ? Beam - 1 : s.bpHi);
+        }
+
+        public int CellsIn(SliceSpec s)
+        {
+            int n = 0;
+            foreach (Cell c in cells)
+                if (In(s, c.x, c.z))
+                    n++;
+            return n;
+        }
+
+        /// <summary>
+        /// What a cut just before <paramref name="at"/> goes through, along the ship or across it, counting only
+        /// from..to the other way: machines most of all, then how much hull. The cheapest cuts are at its necks.
+        /// </summary>
+        float CutCost(bool across, int at, int from, int to)
+        {
+            float cost = 0f;
+            foreach (Cell c in cells)
             {
-                int c = Crossing(a) * 10 + Math.Abs(a - target);
+                int p = across ? Across(c.x, c.z) : Along(c.x, c.z), q = across ? Along(c.x, c.z) : Across(c.x, c.z);
+                if (q < from || q > to)
+                    continue;
+                if (p == at)
+                    cost += across ? 1f : 0.3f;
+                if (Math.Abs(p - at) > 8)
+                    continue;
+                foreach (Building b in c.buildings)
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(b.def);
+                    if (def == null || (def.size.x == 1 && def.size.z == 1))
+                        continue;
+                    CellRect r = Footprint(c, b, def);
+                    int lo = across ? Across(r.minX, r.minZ) : Along(r.minX, r.minZ), hi = across ? Across(r.maxX, r.maxZ) : Along(r.maxX, r.maxZ);
+                    if (lo < at && at <= hi)
+                        cost += 6f;
+                }
+            }
+            return cost;
+        }
+
+        int BestCut(bool across, int target, int lo, int hi, int reach, int from, int to)
+        {
+            int best = Mathf.Max(lo, Mathf.Min(target, hi));
+            float cost = float.MaxValue;
+            for (int a = Math.Max(lo, target - reach); a <= Math.Min(hi, target + reach); a++)
+            {
+                float c = CutCost(across, a, from, to) + Math.Abs(a - target);
                 if (c < cost)
                 {
                     cost = c;
@@ -231,14 +274,133 @@ namespace CrashLandingExpansion
             return best;
         }
 
-        /// <summary>Caskets and beds in the piece from..to.</summary>
-        public int Berths(int from, int to)
+        /// <summary>
+        /// The whole ship broken into pieces: across its length into bands, and each wide band again into its middle
+        /// and its sides. With a <paramref name="mainLength"/>, one band of about that length is where the biggest
+        /// piece comes from: <paramref name="main"/> is its index (-1 if none was asked for).
+        /// </summary>
+        public List<SliceSpec> Break(int mainLength, IntRange bandLength, out int main)
+        {
+            const int WidestWhole = 22, SideBySide = 16, Smallest = 14;
+            main = -1;
+            int len = Length;
+            List<IntVec3> bands = new List<IntVec3>();   // from, whether the main one, to (exclusive)
+            int start = 0, end = 0;
+            if (mainLength > 0)
+            {
+                mainLength = Math.Min(mainLength, len);
+                start = Rand.RangeInclusive(0, len - mainLength);
+                if (start < 6)
+                    start = 0;
+                else if (len - (start + mainLength) < 6)
+                    start = len - mainLength;
+                if (start > 0)
+                    start = BestCut(false, start, 1, len - 1, 4, 0, Beam - 1);
+                end = start + mainLength >= len ? len : BestCut(false, start + mainLength, Math.Min(len, start + 6), len, 4, 0, Beam - 1);
+            }
+            Bands(bands, 0, start, bandLength);
+            if (end > start)
+                bands.Add(new IntVec3(start, 1, end));
+            Bands(bands, end, len, bandLength);
+
+            List<SliceSpec> pieces = new List<SliceSpec>();
+            int mainCells = 0;
+            foreach (IntVec3 band in bands)
+            {
+                int from = band.x, to = band.z - 1, lo = int.MaxValue, hi = -1;
+                foreach (Cell c in cells)
+                {
+                    int a = Along(c.x, c.z);
+                    if (a < from || a > to)
+                        continue;
+                    lo = Math.Min(lo, Across(c.x, c.z));
+                    hi = Math.Max(hi, Across(c.x, c.z));
+                }
+                if (hi < 0)
+                    continue;
+                int width = hi - lo + 1, n = width > WidestWhole ? Mathf.CeilToInt(width / (float)SideBySide) : 1, at = lo;
+                for (int i = 1; i <= n; i++)
+                {
+                    int next = i == n ? hi + 1 : BestCut(true, lo + width * i / n, at + 4, hi - 3, 5, from, to);
+                    SliceSpec s = Piece(from, to, at, next - 1);
+                    at = next;
+                    if (s == null)
+                        continue;
+                    int size = CellsIn(s);
+                    if (size < Smallest)
+                        continue;   // nothing left of it by the time it's down
+                    if (band.y == 1 && size > mainCells)
+                    {
+                        mainCells = size;
+                        main = pieces.Count;
+                    }
+                    pieces.Add(s);
+                }
+            }
+            return pieces;
+        }
+
+        void Bands(List<IntVec3> bands, int from, int to, IntRange length)
+        {
+            while (from < to)
+            {
+                int n = Math.Max(5, length.RandomInRange);
+                int next = from + n >= to - 4 ? to : BestCut(false, from + n, from + 5, to - 4, 4, 0, Beam - 1);
+                bands.Add(new IntVec3(from, 0, next));
+                from = next;
+            }
+        }
+
+        /// <summary>The piece within these limits, drawn in to what is really there (null if nothing is).</summary>
+        SliceSpec Piece(int from, int to, int lo, int hi)
+        {
+            int a0 = int.MaxValue, a1 = -1, c0 = int.MaxValue, c1 = -1;
+            foreach (Cell c in cells)
+            {
+                int a = Along(c.x, c.z), k = Across(c.x, c.z);
+                if (a < from || a > to || k < lo || k > hi)
+                    continue;
+                a0 = Math.Min(a0, a);
+                a1 = Math.Max(a1, a);
+                c0 = Math.Min(c0, k);
+                c1 = Math.Max(c1, k);
+            }
+            if (a1 < 0)
+                return null;
+            SliceSpec s = new SliceSpec();
+            s.blueprint = id;
+            s.label = label;
+            s.bpFrom = a0;
+            s.bpTo = a1;
+            s.bpLo = c0;
+            s.bpHi = c1;
+            s.tornBow = a0 > 0;
+            s.tornStern = a1 < Length - 1;
+            s.flipped = Rand.Bool;
+            s.frameCount = Math.Max(1, (a1 - a0 + 1) / 10);
+            return s;
+        }
+
+        /// <summary>Whether the hull was torn here: more of the ship goes on past this cell, but not in this piece.</summary>
+        public bool Torn(SliceSpec s, int x, int z)
+        {
+            for (int i = 1; i <= 2; i++)
+                foreach (IntVec3 d in GenAdj.CardinalDirections)
+                {
+                    int nx = x + d.x * i, nz = z + d.z * i;
+                    if (Has(nx, nz) && !In(s, nx, nz))
+                        return true;
+                }
+            return false;
+        }
+
+        /// <summary>Caskets and beds in a piece (null: in the whole ship).</summary>
+        public int Berths(SliceSpec s)
         {
             int n = 0;
             foreach (Cell c in cells)
             {
-                int a = Along(c.x, c.z);
-                if (a < from || a > to)
+                if (s != null && !In(s, c.x, c.z))
                     continue;
                 foreach (Building b in c.buildings)
                     if (b.def.Contains("Casket") || b.def.Contains("Bed") || b.def.Contains("Sleep"))
@@ -247,12 +409,11 @@ namespace CrashLandingExpansion
             return n;
         }
 
-        public bool HasPilotSeat(int from, int to)
+        public bool HasPilotSeat(SliceSpec s)
         {
             foreach (Cell c in cells)
             {
-                int a = Along(c.x, c.z);
-                if (a < from || a > to)
+                if (s != null && !In(s, c.x, c.z))
                     continue;
                 foreach (Building b in c.buildings)
                     if (CrashReasons.IsPilotSeat(b.def))
@@ -261,13 +422,11 @@ namespace CrashLandingExpansion
             return false;
         }
 
-        /// <summary>The size of the piece from..to (positions along the length), lying east-west or north-south.</summary>
-        public IntVec2 SliceSize(int from, int to, bool turned)
+        /// <summary>The size of a piece, lying with its length east-west or (turned) north-south.</summary>
+        public IntVec2 SliceSize(SliceSpec s, bool turned)
         {
-            int along = to - from + 1, across = AlongX ? Height : Width;
-            // Lying with its length east-west, unless turned.
-            IntVec2 s = new IntVec2(along, across);
-            return turned ? new IntVec2(s.z, s.x) : s;
+            int along = s.bpTo - s.bpFrom + 1, across = (s.bpHi < 0 ? Beam - 1 : s.bpHi) - s.bpLo + 1;
+            return turned ? new IntVec2(across, along) : new IntVec2(along, across);
         }
     }
 
@@ -281,7 +440,7 @@ namespace CrashLandingExpansion
                 return;
             int firstNew = CrashReasons.Mark();
             int from = slice.bpFrom, to = slice.bpTo;
-            IntVec2 size = ship.SliceSize(from, to, turned);
+            IntVec2 size = ship.SliceSize(slice, turned);
             IntVec3 origin = new IntVec3(center.x - size.x / 2, 0, center.z - size.z / 2);
             // Laid east-west along its length, then turned a quarter if it lies north-south, and maybe end for end.
             int quarter = (ship.AlongX ? 0 : 1) + (turned ? 1 : 0) + (slice.flipped ? 2 : 0);
@@ -293,10 +452,9 @@ namespace CrashLandingExpansion
             // Clear the ground the piece comes down on.
             foreach (BlueprintShip.Cell c in ship.cells)
             {
-                int a = ship.Along(c.x, c.z);
-                if (a < from || a > to)
+                if (!ship.In(slice, c.x, c.z))
                     continue;
-                IntVec3 w = World(ship, c.x, c.z, from, to, quarter, origin, size);
+                IntVec3 w = World(ship, c.x, c.z, slice, quarter, origin);
                 if (!w.InBounds(map))
                     continue;
                 List<Thing> things = new List<Thing>(w.GetThingList(map));
@@ -309,7 +467,7 @@ namespace CrashLandingExpansion
                         || (t.def.thingCategories != null && t.def.thingCategories.Contains(ThingCategoryDefOf.Chunks)))
                         t.Destroy(DestroyMode.Vanish);
                 }
-                bool cutEdge = (from > 0 && a - from < 2) || (to < ship.Length - 1 && to - a < 2);
+                bool cutEdge = ship.Torn(slice, c.x, c.z);
                 if (cutEdge)
                     torn.Add(w);
                 if (!ModuleLanding.Holds(map, w))
@@ -337,11 +495,10 @@ namespace CrashLandingExpansion
                     if (def == null || def.category != ThingCategory.Building)
                         continue;
                     CellRect rect = BlueprintShip.Footprint(c, b, def);
-                    int a = ship.Along(rect.CenterCell.x, rect.CenterCell.z);
-                    if (a < from || a > to)
+                    if (!ship.In(slice, rect.CenterCell.x, rect.CenterCell.z))
                         continue;
-                    IntVec3 p0 = World(ship, rect.minX, rect.minZ, from, to, quarter, origin, size);
-                    IntVec3 p1 = World(ship, rect.maxX, rect.maxZ, from, to, quarter, origin, size);
+                    IntVec3 p0 = World(ship, rect.minX, rect.minZ, slice, quarter, origin);
+                    IntVec3 p1 = World(ship, rect.maxX, rect.maxZ, slice, quarter, origin);
                     CellRect wr = CellRect.FromLimits(Math.Min(p0.x, p1.x), Math.Min(p0.z, p1.z), Math.Max(p0.x, p1.x), Math.Max(p0.z, p1.z));
                     Rot4 rot = Facing(def, b.rot, quarter);
                     bool fits = true;
@@ -483,10 +640,10 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
-        /// A cell of the design, where it lies: the piece from..to laid along x, turned by <paramref name="quarter"/>
+        /// A cell of the design, where it lies: the piece laid along x, turned by <paramref name="quarter"/>
         /// quarter turns, its south-west corner at <paramref name="origin"/>.
         /// </summary>
-        static IntVec3 World(BlueprintShip ship, int x, int z, int from, int to, int quarter, IntVec3 origin, IntVec2 size)
+        static IntVec3 World(BlueprintShip ship, int x, int z, SliceSpec slice, int quarter, IntVec3 origin)
         {
             // Into the piece's own frame: (along, across) from its corner, with the design's long axis along x.
             int lx = x - ship.minX, lz = z - ship.minZ;
@@ -505,8 +662,9 @@ namespace CrashLandingExpansion
             }
             // ...then keep only the piece: its cells' offset from the piece's first cell along the length.
             // The piece starts where 'from' lands after turning; find that by turning its corner the same way.
-            int fx = ship.AlongX ? from : 0, fz = ship.AlongX ? 0 : from;
-            int tx = ship.AlongX ? to : w - 1, tz = ship.AlongX ? h - 1 : to;
+            int from = slice.bpFrom, to = slice.bpTo, lo = slice.bpLo, hi = slice.bpHi < 0 ? ship.Beam - 1 : slice.bpHi;
+            int fx = ship.AlongX ? from : lo, fz = ship.AlongX ? lo : from;
+            int tx = ship.AlongX ? to : hi, tz = ship.AlongX ? hi : to;
             int ax = fx, az = fz, bx = tx, bz = tz, aw = w, ah = h;
             for (int i = 0; i < q; i++)
             {

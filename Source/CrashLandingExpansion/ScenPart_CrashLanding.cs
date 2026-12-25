@@ -589,7 +589,7 @@ namespace CrashLandingExpansion
                 foreach (IncidentDef m in s.modules)
                     v += ShipPlan.CargoOf(m);
                 if (!s.blueprint.NullOrEmpty())
-                    v += (s.bpTo - s.bpFrom) * 50f;
+                    v += BlueprintShip.Named(s.blueprint) != null ? BlueprintShip.Named(s.blueprint).CellsIn(s) * 3f : 0f;
                 if (v > bestValue)
                 {
                     bestValue = v;
