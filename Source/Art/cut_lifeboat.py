@@ -16,6 +16,23 @@ def sheet(name):
     im[..., 1] = np.minimum(g, np.maximum(r, b))        # no green anywhere on it
     return im, a
 
+def lower_edge(rgb, mine, box, facing, side):
+    """The game looks down from a little to the south, so the hull shows a thin darker side along its lower edge.
+       The nose-up picture has its own (the engines); this gives the other facings theirs. Not the fins: they are flat."""
+    core = ndimage.binary_erosion(ndimage.binary_fill_holes(mine), iterations=int(side * .026))   # inside the outline
+    top, h = box[0].start, box[0].stop - box[0].start
+    rows = np.zeros(core.shape[0], bool)
+    if facing == "south":
+        rows[top + int(h * .50):] = True        # below the fins
+    else:
+        rows[top + int(h * .50):top + int(h * .842)] = True       # down to where the lower fin leaves the hull
+    deep, seam = int(side * .045), max(2, int(side * .005))
+    def band(k):
+        up = np.zeros_like(core); up[:-k] = core[k:]
+        return core & ~up & rows[:, None]
+    shade = np.where(band(deep), .64, np.where(band(deep + seam), .52, 1.)).astype(np.float32)
+    return rgb * ndimage.gaussian_filter(shade, 1.0)[..., None]
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else ROOT
     boxes = None
@@ -32,9 +49,10 @@ if __name__ == "__main__":
             keep = ndimage.binary_dilation(mine, iterations=3)
             h, w = box[0].stop - box[0].start, box[1].stop - box[1].start
             pad = 3
+            pic = rgb if facing == "north" else lower_edge(rgb, mine, box, facing, side)
             sl = (slice(box[0].start - pad, box[0].stop + pad), slice(box[1].start - pad, box[1].stop + pad))
             k = SIZE * FILL / side
-            s = scale(rgb[sl], (a * keep)[sl], int(round((w + 2 * pad) * k)), int(round((h + 2 * pad) * k)))
+            s = scale(pic[sl], (a * keep)[sl], int(round((w + 2 * pad) * k)), int(round((h + 2 * pad) * k)))
             c = Image.new("RGBA", (SIZE, SIZE), (30, 30, 30, 0))
             c.paste(s, ((SIZE - s.width) // 2, (SIZE - s.height) // 2))
             p = os.path.join(out, "Building", tex, "%s_%s.png" % (tex, facing))
