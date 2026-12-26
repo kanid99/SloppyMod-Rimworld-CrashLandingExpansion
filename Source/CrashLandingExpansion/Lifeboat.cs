@@ -8,247 +8,74 @@ using Verse.AI;
 namespace CrashLandingExpansion
 {
     /// <summary>
-    /// The ship's lifeboat: the smallest working craft of its kind (a gravship, or a Save Our Ship 2 ship), fitted
-    /// for eight. It comes down under power and lands whole, with anyone from nobody to twelve aboard: more than
-    /// eight, and the ones without a bunk are hurt in the landing.
+    /// The ship's lifeboat: a small craft fitted for eight. It comes down under power and lands whole, with anyone
+    /// from nobody to twelve aboard: more than eight, and the ones without a couch are hurt in the landing.
     /// </summary>
     public static class Lifeboat
     {
         public const int Seats = 8, MaxAboard = 12;
 
-        /// <summary>The craft's footprint, bow north: hull, plus the engines under the stern.</summary>
+        public static ThingDef Def
+        {
+            get { return DefDatabase<ThingDef>.GetNamedSilentFail("CLE_Lifeboat"); }
+        }
+
+        /// <summary>The room it needs to land, turned any way, its fins included.</summary>
         public static IntVec2 Size
         {
-            get { return new IntVec2(9, 9); }
+            get { return new IntVec2(7, 7); }
         }
 
-        struct Part
+        /// <summary>Sets the lifeboat down on <paramref name="at"/>, crushing the plants, rocks and debris under it.</summary>
+        public static Building_Lifeboat Land(Map map, IntVec3 at, Rot4 rot, Faction owner)
         {
-            public string def;
-            public string stuff;
-            public int x, z, w, h;
-            public Rot4 rot;
-            public Part(string def, string stuff, int x, int z, int w, int h, Rot4 rot)
-            {
-                this.def = def; this.stuff = stuff; this.x = x; this.z = z; this.w = w; this.h = h; this.rot = rot;
-            }
-        }
-
-        /// <summary>
-        /// Builds the lifeboat with its south-west corner (bow north) at <paramref name="origin"/>, turned by
-        /// <paramref name="rot"/>. Returns its free floor, where the people aboard stand.
-        /// </summary>
-        public static List<IntVec3> Build(Map map, IntVec3 origin, Rot4 rot, Faction owner, List<Thing> built)
-        {
-            bool sos = ShipStyle.SosActive && DefDatabase<ThingDef>.GetNamedSilentFail("Ship_Beam") != null;
-            // A small boat: a 9 by 7 hull, its engines (for show: it won't fly again) under the stern.
-            IntVec2 size = new IntVec2(9, 9);
-            int wall0 = 2, wallTop = size.z - 1;
-            List<Part> parts = new List<Part>();
-            if (sos)
-            {
-                parts.Add(new Part("CLE_LifeboatRocket", null, 2, 0, 1, 2, Rot4.North));
-                parts.Add(new Part("CLE_LifeboatRocket", null, 6, 0, 1, 2, Rot4.North));
-                parts.Add(new Part("CLE_ShipDeadPilotSeat", null, 3, 7, 3, 1, Rot4.North));
-            }
-            else
-            {
-                parts.Add(new Part("SmallThruster", null, 2, 0, 1, 2, Rot4.South));
-                parts.Add(new Part("SmallThruster", null, 6, 0, 1, 2, Rot4.South));
-                parts.Add(new Part("PilotConsole", null, 3, 6, 3, 2, Rot4.North));
-            }
-            // Bunks for eight in the four corners, a shelf of meals and a medical kit between them.
-            parts.Add(new Part("BedrollDouble", "Cloth", 1, 6, 2, 2, Rot4.North));
-            parts.Add(new Part("BedrollDouble", "Cloth", 6, 6, 2, 2, Rot4.North));
-            parts.Add(new Part("BedrollDouble", "Cloth", 1, 3, 2, 2, Rot4.South));
-            parts.Add(new Part("BedrollDouble", "Cloth", 6, 3, 2, 2, Rot4.South));
-            parts.Add(new Part("Shelf", "Steel", 3, 3, 2, 1, Rot4.South));
-            parts.Add(new Part("ShelfSmall", "Steel", 5, 3, 1, 1, Rot4.South));
-            IntVec3 door = new IntVec3(0, 0, 5);
-
-            // Clear the ground: plants, rocks and debris under it are crushed.
-            List<IntVec3> cells = new List<IntVec3>();
-            for (int x = 0; x < size.x; x++)
-                for (int z = 0; z < size.z; z++)
-                    cells.Add(At(origin, rot, size, x, z));
-            foreach (IntVec3 c in cells)
+            ThingDef def = Def;
+            if (def == null)
+                return null;
+            CellRect rect = GenAdj.OccupiedRect(at, rot, def.size);
+            List<Pawn> under = new List<Pawn>();
+            foreach (IntVec3 c in rect)
             {
                 if (!c.InBounds(map))
-                    continue;
+                    return null;
                 List<Thing> things = new List<Thing>(c.GetThingList(map));
                 foreach (Thing t in things)
                 {
-                    if (t is Pawn || t.Destroyed)
-                        continue;
-                    if (t.def.category == ThingCategory.Plant || t.def.category == ThingCategory.Building || t.def.category == ThingCategory.Filth || (t.def.thingCategories != null && t.def.thingCategories.Contains(ThingCategoryDefOf.Chunks)))
+                    Pawn p = t as Pawn;
+                    if (p != null)
+                        under.Add(p);
+                    else if (!t.Destroyed && (t.def.category == ThingCategory.Plant || t.def.category == ThingCategory.Building || t.def.category == ThingCategory.Filth
+                        || (t.def.thingCategories != null && t.def.thingCategories.Contains(ThingCategoryDefOf.Chunks))))
                         t.Destroy(DestroyMode.Vanish);
                 }
                 RoofDef roof = c.GetRoof(map);
                 if (roof != null && !roof.isThickRoof)
                     map.roofGrid.SetRoof(c, null);
             }
-
-            // The deck: substructure under a gravship, hull plating inside a Save Our Ship 2 ship.
-            TerrainDef sub = DefDatabase<TerrainDef>.GetNamedSilentFail("Substructure");
-            ThingDef tile = DefDatabase<ThingDef>.GetNamedSilentFail("ShipHullTile");
-            for (int x = 0; x < size.x; x++)
+            Building_Lifeboat boat = (Building_Lifeboat)ThingMaker.MakeThing(def);
+            if (owner != null)
+                boat.SetFaction(owner);
+            GenSpawn.Spawn(boat, at, map, rot, WipeMode.VanishOrMoveAside);
+            // Anyone under it got out of the way.
+            foreach (Pawn p in under)
             {
-                for (int z = 0; z < size.z; z++)
-                {
-                    IntVec3 c = At(origin, rot, size, x, z);
-                    if (!c.InBounds(map))
-                        continue;
-                    bool hullBox = z >= wall0;
-                    if (!sos)
-                    {
-                        if (sub != null && map.terrainGrid.FoundationAt(c) == null && map.terrainGrid.UnderTerrainAt(c) == null)
-                            map.terrainGrid.SetTerrain(c, sub);
-                    }
-                    else if (tile != null)
-                    {
-                        bool underEngine = z < wall0 && (x == 2 || x == 6);
-                        bool inside = hullBox && x > 0 && x < size.x - 1 && z < wallTop;
-                        if (inside || underEngine)
-                            Spawn(map, tile, null, c, Rot4.North, owner, built);
-                    }
-                }
-            }
-
-            // The hull, with its airlock on the port side.
-            ThingDef hull = DefDatabase<ThingDef>.GetNamedSilentFail(sos ? "Ship_Beam" : "GravshipHull");
-            for (int x = 0; x < size.x; x++)
-            {
-                for (int z = wall0; z <= wallTop; z++)
-                {
-                    if (x != 0 && x != size.x - 1 && z != wall0 && z != wallTop)
-                        continue;
-                    IntVec3 c = At(origin, rot, size, x, z);
-                    if (!c.InBounds(map))
-                        continue;
-                    if (x == door.x && z == door.z)
-                    {
-                        ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(sos ? "ShipAirlock" : "VGE_AirlockDoor") ?? ThingDefOf.Door;
-                        Spawn(map, d, d.MadeFromStuff ? ThingDefOf.Steel : null, c, Rot4.North, owner, built);
-                    }
-                    else if (hull != null)
-                    {
-                        Spawn(map, hull, hull.MadeFromStuff ? ThingDefOf.Steel : null, c, Rot4.North, owner, built);
-                    }
-                }
-            }
-
-            foreach (Part p in parts)
-            {
-                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(p.def);
-                if (def == null)
+                if (!p.Spawned)
                     continue;
-                ThingDef stuff = def.MadeFromStuff ? (DefDatabase<ThingDef>.GetNamedSilentFail(p.stuff ?? "Steel") ?? GenStuff.DefaultStuffFor(def)) : null;
-                CellRect local = new CellRect(p.x, p.z, p.w, p.h);
-                CellRect world = Turn(local, origin, rot, size);
-                Rot4 r = BlueprintLanding.Facing(def, p.rot.AsInt, rot.AsInt);
-                IntVec3 pos = PositionFor(world, r, def.size);
-                if (!pos.InBounds(map))
-                    continue;
-                Thing t = Spawn(map, def, stuff, pos, r, owner, built);
-                Fuel(t);
+                p.Position = boat.CellBeside();
+                p.Notify_Teleported(true, false);
             }
-
-            // Provisions for eight: survival meals for a fortnight on the shelves, a medical kit.
-            List<IntVec3> floor = new List<IntVec3>();
-            for (int x = 1; x < size.x - 1; x++)
-            {
-                for (int z = wall0 + 1; z < wallTop; z++)
-                {
-                    IntVec3 c = At(origin, rot, size, x, z);
-                    if (c.InBounds(map) && c.Standable(map) && c.GetEdifice(map) == null)
-                        floor.Add(c);
-                }
-            }
-            foreach (Thing t in built)
-            {
-                Building_Storage shelf = t as Building_Storage;
-                if (shelf == null)
-                    continue;
-                ThingDef what = t.def.size.x > 1 ? ThingDefOf.MealSurvivalPack : ThingDefOf.MedicineIndustrial;
-                int count = what == ThingDefOf.MealSurvivalPack ? Seats * 14 : Seats;
-                while (count > 0)
-                {
-                    Thing stack = ThingMaker.MakeThing(what);
-                    stack.stackCount = Math.Min(count, what.stackLimit);
-                    count -= stack.stackCount;
-                    GenPlace.TryPlaceThing(stack, t.Position, map, ThingPlaceMode.Near);
-                }
-            }
-            map.mapDrawer.MapMeshDirty(origin, MapMeshFlagDefOf.Things);
-            return floor;
-        }
-
-        static void Fuel(Thing t)
-        {
-            ThingWithComps tw = t as ThingWithComps;
-            if (tw == null)
-                return;
-            CompRefuelable fuel = tw.GetComp<CompRefuelable>();
-            if (fuel != null && fuel.Fuel < fuel.Props.fuelCapacity)
-                fuel.Refuel(fuel.Props.fuelCapacity - fuel.Fuel);
-            CompPowerBattery battery = tw.GetComp<CompPowerBattery>();
-            if (battery != null)
-                battery.AddEnergy(battery.Props.storedEnergyMax);
-        }
-
-        static Thing Spawn(Map map, ThingDef def, ThingDef stuff, IntVec3 c, Rot4 rot, Faction owner, List<Thing> built)
-        {
-            Thing t = ThingMaker.MakeThing(def, stuff);
-            if (owner != null && def.CanHaveFaction)
-                t.SetFaction(owner);
-            Thing s = GenSpawn.Spawn(t, c, map, rot, WipeMode.VanishOrMoveAside);
-            built.Add(s);
-            return s;
-        }
-
-        /// <summary>A cell of the lifeboat laid out bow north, where it lies turned by <paramref name="rot"/>.</summary>
-        static IntVec3 At(IntVec3 origin, Rot4 rot, IntVec2 size, int x, int z)
-        {
-            switch (rot.AsInt)
-            {
-                case 1: return origin + new IntVec3(z, 0, size.x - 1 - x);              // bow east
-                case 2: return origin + new IntVec3(size.x - 1 - x, 0, size.z - 1 - z); // bow south
-                case 3: return origin + new IntVec3(size.z - 1 - z, 0, x);              // bow west
-                default: return origin + new IntVec3(x, 0, z);
-            }
-        }
-
-        static CellRect Turn(CellRect local, IntVec3 origin, Rot4 rot, IntVec2 size)
-        {
-            IntVec3 a = At(origin, rot, size, local.minX, local.minZ);
-            IntVec3 b = At(origin, rot, size, local.maxX, local.maxZ);
-            return CellRect.FromLimits(Math.Min(a.x, b.x), Math.Min(a.z, b.z), Math.Max(a.x, b.x), Math.Max(a.z, b.z));
-        }
-
-        static IntVec3 PositionFor(CellRect rect, Rot4 rot, IntVec2 size)
-        {
-            IntVec3 c = rect.CenterCell;
-            for (int dx = -1; dx <= 1; dx++)
-            {
-                for (int dz = -1; dz <= 1; dz++)
-                {
-                    IntVec3 p = new IntVec3(c.x + dx, 0, c.z + dz);
-                    CellRect r = GenAdj.OccupiedRect(p, rot, size);
-                    if (r.minX == rect.minX && r.minZ == rect.minZ && r.maxX == rect.maxX && r.maxZ == rect.maxZ)
-                        return p;
-                }
-            }
-            return c;
+            boat.Stock();
+            return boat;
         }
 
         /// <summary>
-        /// The people aboard: the first eight had bunks and straps and come through unhurt; the rest were thrown
+        /// The people aboard: the first eight had couches and straps and come through unhurt; the rest were thrown
         /// about in the landing.
         /// </summary>
-        public static List<Pawn> Crew(Map map, List<IntVec3> floor, Faction shipFaction, int aboard)
+        public static List<Pawn> Crew(Faction shipFaction, int aboard)
         {
             List<Pawn> people = new List<Pawn>();
-            if (aboard <= 0 || floor.Count == 0)
+            if (aboard <= 0)
                 return people;
             CrewMaker.Quota = aboard;
             try
@@ -267,13 +94,253 @@ namespace CrashLandingExpansion
                     if (Rand.Chance(0.4f))
                         CrewMaker.Down(p, true);
                     CrewMaker.Hurt(p, Rand.RangeInclusive(2, 4), 10);
-                    if (p.Dead)
-                        continue;
                 }
-                CrewMaker.Spawn(p, floor[i % floor.Count], map);
             }
-            people.RemoveAll(delegate (Pawn p) { return p.Dead || !p.Spawned; });
+            people.RemoveAll(delegate (Pawn p) { return p.Dead; });
             return people;
+        }
+    }
+
+    /// <summary>How the landed lifeboat looks with its hatch open.</summary>
+    public class LifeboatHullExtension : DefModExtension
+    {
+        public GraphicData openGraphic;
+    }
+
+    /// <summary>
+    /// The lifeboat on the ground. A moment after it lands the hatch opens and the people aboard climb out, one by
+    /// one; its stores stay packed inside until a colonist unloads them or the hull is taken apart.
+    /// </summary>
+    public class Building_Lifeboat : Building, IThingHolder
+    {
+        const int OpensAfter = 150, Between = 45;
+
+        ThingOwner<Thing> aboard;
+        /// <summary>Everyone who came down in it.</summary>
+        List<Pawn> people = new List<Pawn>();
+        bool open;
+        bool askToJoin;
+        int nextTick = -1;
+
+        public Building_Lifeboat()
+        {
+            aboard = new ThingOwner<Thing>(this, false);
+        }
+
+        public ThingOwner GetDirectlyHeldThings()
+        {
+            return aboard;
+        }
+
+        public void GetChildHolders(List<IThingHolder> outChildren)
+        {
+            ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, GetDirectlyHeldThings());
+        }
+
+        public bool Open
+        {
+            get { return open; }
+        }
+
+        public int StoreCount
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; i < aboard.Count; i++)
+                    if (!(aboard[i] is Pawn))
+                        n++;
+                return n;
+            }
+        }
+
+        public override Graphic Graphic
+        {
+            get
+            {
+                LifeboatHullExtension ext = open ? def.GetModExtension<LifeboatHullExtension>() : null;
+                return ext != null && ext.openGraphic != null ? ext.openGraphic.Graphic : base.Graphic;
+            }
+        }
+
+        /// <summary>Provisions for eight: survival meals for a fortnight, medicine, rolled-up bedding.</summary>
+        public void Stock()
+        {
+            Pack(ThingDefOf.MealSurvivalPack, null, Lifeboat.Seats * 14);
+            Pack(ThingDefOf.MedicineIndustrial, null, Lifeboat.Seats);
+            ThingDef bed = DefDatabase<ThingDef>.GetNamedSilentFail("BedrollDouble");
+            for (int i = 0; bed != null && bed.Minifiable && i < Lifeboat.Seats / 2; i++)
+            {
+                Thing roll = ThingMaker.MakeThing(bed, bed.MadeFromStuff ? ThingDefOf.Cloth : null);
+                aboard.TryAdd(roll.MakeMinified(), false);
+            }
+        }
+
+        void Pack(ThingDef what, ThingDef stuff, int count)
+        {
+            while (count > 0)
+            {
+                Thing stack = ThingMaker.MakeThing(what, stuff);
+                stack.stackCount = Math.Min(count, what.stackLimit);
+                count -= stack.stackCount;
+                aboard.TryAdd(stack, false);
+            }
+        }
+
+        public void Board(List<Pawn> crew, bool ask)
+        {
+            people = new List<Pawn>(crew);
+            askToJoin = ask;
+            foreach (Pawn p in crew)
+                aboard.TryAdd(p, false);
+            nextTick = Find.TickManager.TicksGame + OpensAfter;
+        }
+
+        /// <summary>A free cell next to the hull.</summary>
+        public IntVec3 CellBeside()
+        {
+            List<IntVec3> free = new List<IntVec3>();
+            foreach (IntVec3 c in GenAdj.CellsAdjacent8Way(this))
+                if (c.InBounds(Map) && c.Standable(Map) && c.GetFirstPawn(Map) == null)
+                    free.Add(c);
+            if (free.Count > 0)
+                return free.RandomElement();
+            CellRect rect = this.OccupiedRect();
+            IntVec3 found;
+            if (CellFinder.TryFindRandomCellNear(Position, Map, 12, delegate (IntVec3 c) { return c.Standable(Map) && !rect.Contains(c); }, out found))
+                return found;
+            return CellFinder.RandomClosewalkCellNear(rect.ExpandedBy(1).RandomCell.ClampInsideMap(Map), Map, 12);
+        }
+
+        Pawn NextOut()
+        {
+            for (int i = 0; i < aboard.Count; i++)
+            {
+                Pawn p = aboard[i] as Pawn;
+                if (p != null)
+                    return p;
+            }
+            return null;
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (nextTick < 0 || !Spawned || Find.TickManager.TicksGame < nextTick)
+                return;
+            nextTick = Find.TickManager.TicksGame + Between;
+            if (!open)
+            {
+                open = true;
+                DirtyMapMesh(Map);
+                for (int i = 0; i < 4; i++)
+                    FleckMaker.ThrowAirPuffUp(DrawPos, Map);
+                return;
+            }
+            Pawn p = NextOut();
+            if (p != null)
+            {
+                aboard.Remove(p);
+                GenSpawn.Spawn(p, CellBeside(), Map);
+                return;
+            }
+            nextTick = -1;
+            AskToJoin();
+        }
+
+        void AskToJoin()
+        {
+            if (!askToJoin)
+                return;
+            askToJoin = false;
+            List<Pawn> asking = new List<Pawn>();
+            foreach (Pawn p in people)
+                if (p != null && !p.Dead && !p.Destroyed && p.Faction != Faction.OfPlayer)
+                    asking.Add(p);
+            if (asking.Count > 0)
+                Find.LetterStack.ReceiveLetter(new Letter_LifeboatJoin(asking, Map));
+        }
+
+        /// <summary>The stores are handed out beside whoever unloads them.</summary>
+        public void Unload(IntVec3 at, Map map)
+        {
+            List<Thing> stores = new List<Thing>();
+            for (int i = 0; i < aboard.Count; i++)
+                if (!(aboard[i] is Pawn))
+                    stores.Add(aboard[i]);
+            foreach (Thing t in stores)
+            {
+                Thing dropped;
+                aboard.TryDrop(t, at, map, ThingPlaceMode.Near, out dropped);
+            }
+        }
+
+        public override void Destroy(DestroyMode mode = DestroyMode.Vanish)
+        {
+            Map map = Spawned ? Map : null;
+            IntVec3 at = Position;
+            if (map != null)
+            {
+                // Nobody is lost with it, however it goes.
+                Pawn p;
+                while ((p = NextOut()) != null)
+                {
+                    aboard.Remove(p);
+                    GenSpawn.Spawn(p, CellBeside(), map);
+                }
+                AskToJoin();
+            }
+            base.Destroy(mode);
+            if (map != null && mode != DestroyMode.Vanish)
+                Unload(at, map);
+            aboard.ClearAndDestroyContents();
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            string line = null;
+            if (!open && nextTick >= 0)
+                line = "CLE_LifeboatOpening".Translate();
+            else if (StoreCount > 0)
+                line = "CLE_LifeboatStocked".Translate();
+            if (line == null)
+                return s;
+            return s.NullOrEmpty() ? line : s + "\n" + line;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Deep.Look(ref aboard, "aboard", this);
+            Scribe_Collections.Look(ref people, "people", LookMode.Reference);
+            Scribe_Values.Look(ref open, "open", false);
+            Scribe_Values.Look(ref askToJoin, "askToJoin", false);
+            Scribe_Values.Look(ref nextTick, "nextTick", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit && people == null)
+                people = new List<Pawn>();
+        }
+    }
+
+    /// <summary>A colonist takes the stores out of the lifeboat.</summary>
+    public class CompUseEffect_UnloadLifeboat : CompUseEffect
+    {
+        public override AcceptanceReport CanBeUsedBy(Pawn p)
+        {
+            Building_Lifeboat boat = parent as Building_Lifeboat;
+            if (boat == null || boat.StoreCount == 0)
+                return "CLE_LifeboatBare".Translate().ToString();
+            if (!boat.Open)
+                return "CLE_LifeboatOpening".Translate().ToString();
+            return true;
+        }
+
+        public override void DoEffect(Pawn usedBy)
+        {
+            base.DoEffect(usedBy);
+            Building_Lifeboat boat = parent as Building_Lifeboat;
+            if (boat != null && usedBy.Map != null)
+                boat.Unload(usedBy.Position, usedBy.Map);
         }
     }
 
@@ -319,19 +386,10 @@ namespace CrashLandingExpansion
         public Rot4 boatRot = Rot4.North;
         public string shipLabel;
 
-        IntVec2 Footprint
-        {
-            get
-            {
-                IntVec2 s = Lifeboat.Size;
-                return boatRot.IsHorizontal ? new IntVec2(s.z, s.x) : s;
-            }
-        }
-
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             // Coming down level under its own engines: no tumble.
-            CrashFall.Draw(drawLoc, Position, Footprint, 0f, TimeInAnimation, thingIDNumber, CrashFall.Art.Habitat);
+            CrashFall.DrawBoat(drawLoc, Position, boatRot, TimeInAnimation, thingIDNumber);
         }
 
         public override void ExposeData()
@@ -355,9 +413,7 @@ namespace CrashLandingExpansion
             base.Impact();
             if (map == null)
                 return;
-            IntVec2 size = Footprint;
-            IntVec3 origin = new IntVec3(cell.x - size.x / 2, 0, cell.z - size.z / 2);
-            CellRect rect = new CellRect(origin.x, origin.z, size.x, size.z);
+            CellRect rect = CellRect.CenteredOn(cell, Lifeboat.Size.x, Lifeboat.Size.z);
             foreach (IntVec3 c in rect.ExpandedBy(4).ClipInsideMap(map))
             {
                 if (c.Fogged(map))
@@ -366,9 +422,14 @@ namespace CrashLandingExpansion
             for (int i = 0; i < 12; i++)
                 FleckMaker.ThrowDustPuffThick(rect.RandomCell.ToVector3Shifted(), map, Rand.Range(1.5f, 3f), new Color(0.75f, 0.7f, 0.6f));
             Faction owner = shipFaction == Faction.OfPlayer ? Faction.OfPlayer : null;
-            List<Thing> built = new List<Thing>();
-            List<IntVec3> floor = Lifeboat.Build(map, origin, boatRot, owner, built);
-            List<Pawn> people = Lifeboat.Crew(map, floor, shipFaction, aboard);
+            Building_Lifeboat boat = Lifeboat.Land(map, cell, boatRot, owner);
+            if (boat == null)
+            {
+                CrewManifest.Strand(aboard);
+                return;
+            }
+            List<Pawn> people = Lifeboat.Crew(shipFaction, aboard);
+            boat.Board(people, shipFaction != Faction.OfPlayer);
 
             string ship = shipLabel.NullOrEmpty() ? "ship" : shipLabel;
             string text;
@@ -378,11 +439,8 @@ namespace CrashLandingExpansion
                 text = "CLE_LifeboatCrowded".Translate(ship, people.Count, aboard - Lifeboat.Seats);
             else
                 text = "CLE_LifeboatCrew".Translate(ship, people.Count);
-            text += "\n\n" + (owner == Faction.OfPlayer ? "CLE_LifeboatYours" : "CLE_LifeboatClaim").Translate();
-            LookTargets look = people.Count > 0 ? new LookTargets(people) : new LookTargets(new TargetInfo(cell, map));
-            Find.LetterStack.ReceiveLetter("CLE_LifeboatLabel".Translate(), text, LetterDefOf.PositiveEvent, look);
-            if (people.Count > 0 && shipFaction != Faction.OfPlayer)
-                Find.LetterStack.ReceiveLetter(new Letter_LifeboatJoin(people, map));
+            text += "\n\n" + "CLE_LifeboatStores".Translate();
+            Find.LetterStack.ReceiveLetter("CLE_LifeboatLabel".Translate(), text, LetterDefOf.PositiveEvent, new LookTargets(boat));
         }
     }
 

@@ -345,7 +345,65 @@
     </modExtensions>
   </IncidentDef>
 
-  <!-- The ship's lifeboat: a working craft fitted for eight, landing whole under its own power. -->
+  <!-- The ship's lifeboat: a small craft fitted for eight, landing whole under its own power. -->
+  <JobDef>
+    <defName>CLE_UnloadLifeboat</defName>
+    <driverClass>JobDriver_UseItem</driverClass>
+    <reportString>unloading TargetA.</reportString>
+  </JobDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>CLE_Lifeboat</defName>
+    <label>lifeboat</label>
+    <description>A ship's lifeboat, with seats for eight and stores to keep them alive for a fortnight. Its engines burnt out bringing it down and won't fire again, but the hull can be taken apart for its metal and components.</description>
+    <thingClass>CrashLandingExpansion.Building_Lifeboat</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/CLE_Lifeboat/CLE_Lifeboat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(7,7)</drawSize>
+    </graphicData>
+    <size>(5,7)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>1200</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0.5</resourcesFractionWhenDeconstructed>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>CLE_UnloadLifeboat</useJob>
+        <useLabel>Unload the lifeboat</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+        <useDuration>400</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CrashLandingExpansion.CompUseEffect_UnloadLifeboat</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.LifeboatHullExtension">
+        <openGraphic>
+          <texPath>Things/Building/CLE_LifeboatOpen/CLE_LifeboatOpen</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(7,7)</drawSize>
+        </openGraphic>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <ThingDef ParentName="SkyfallerBase">
     <defName>CLE_LifeboatIncoming</defName>
     <label>lifeboat (incoming)</label>

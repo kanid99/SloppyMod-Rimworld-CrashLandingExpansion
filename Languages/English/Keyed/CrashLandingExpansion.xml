@@ -149,9 +149,11 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_LifeboatLabel>Lifeboat landed</CLE_LifeboatLabel>
   <CLE_LifeboatEmpty>The {0}'s lifeboat has come down under its own power, whole, but there's no one aboard: it launched itself, or its crew never reached it.</CLE_LifeboatEmpty>
   <CLE_LifeboatCrew>The {0}'s lifeboat has come down under its own power, whole, with {1} aboard, all unhurt.</CLE_LifeboatCrew>
-  <CLE_LifeboatCrowded>The {0}'s lifeboat has come down under its own power, whole, with {1} aboard. It's built for eight: the {2} without a bunk were thrown about in the landing and need care.</CLE_LifeboatCrowded>
-  <CLE_LifeboatYours>Its engines burnt out bringing it down, but it is stocked with bedding, survival meals and medicine for eight.</CLE_LifeboatYours>
-  <CLE_LifeboatClaim>Its engines burnt out bringing it down, but it is stocked with bedding, survival meals and medicine for eight. Claim it to make it yours.</CLE_LifeboatClaim>
+  <CLE_LifeboatCrowded>The {0}'s lifeboat has come down under its own power, whole, with {1} aboard. It's built for eight: the {2} without a seat were thrown about in the landing and need care.</CLE_LifeboatCrowded>
+  <CLE_LifeboatStores>Its engines burnt out bringing it down, so it won't fly again. Survival meals, medicine and bedding for eight are packed inside: send a colonist to unload them. The hull can then be taken apart for its metal and components.</CLE_LifeboatStores>
+  <CLE_LifeboatOpening>Hatch opening</CLE_LifeboatOpening>
+  <CLE_LifeboatStocked>Survival stores packed inside</CLE_LifeboatStocked>
+  <CLE_LifeboatBare>nothing left inside</CLE_LifeboatBare>
   <CLE_LifeboatJoinLabel>Lifeboat survivors</CLE_LifeboatJoinLabel>
   <CLE_LifeboatJoinText>The {0} from the lifeboat ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt stays where they are.</CLE_LifeboatJoinText>
   <CLE_LifeboatAccept>Take them in</CLE_LifeboatAccept>

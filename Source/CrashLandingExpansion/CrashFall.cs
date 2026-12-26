@@ -82,6 +82,34 @@ namespace CrashLandingExpansion
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowPos, Quaternion.identity, new Vector3(footprint.x * s, 1f, footprint.z * s)), Shadow, 0);
         }
 
+        static readonly Material Flame = MaterialPool.MatFrom("Things/Skyfaller/CLE_LifeboatFlame", ShaderDatabase.MoteGlow);
+
+        /// <summary>The lifeboat, coming down level under its own engines.</summary>
+        public static void DrawBoat(Vector3 at, IntVec3 ground, Rot4 boatRot, float progress, int seed)
+        {
+            ThingDef def = Lifeboat.Def;
+            if (def == null)
+                return;
+            Vector3 pos = at;
+            pos.y = AltitudeLayer.Skyfaller.AltitudeFor();
+            Graphic g = def.graphicData.Graphic;
+            Graphics.DrawMesh(g.MeshAt(boatRot), pos, Quaternion.identity, g.MatAt(boatRot), 0);
+            // Its two engines, burning harder the nearer the ground.
+            Quaternion turned = Quaternion.AngleAxis(boatRot.AsAngle, Vector3.up);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float flicker = 0.8f + 0.4f * Mathf.PerlinNoise(Time.realtimeSinceStartup * 14f, seed % 100 + side * 5f);
+                float length = Mathf.Lerp(2.2f, 3.6f, progress) * flicker;
+                Vector3 f = pos + turned * new Vector3(side * 1.11f, 0f, -(3.2f + length / 2f));
+                f.y -= 0.01f;
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(f, turned, new Vector3(2.4f, 1f, length)), Flame, 0);
+            }
+            Vector3 shadowPos = ground.ToVector3Shifted();
+            shadowPos.y = AltitudeLayer.Shadows.AltitudeFor();
+            float s = Mathf.Lerp(2.5f, 6.5f, progress);
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(shadowPos, Quaternion.identity, new Vector3(s, 1f, s)), Shadow, 0);
+        }
+
         /// <summary>Smoke, fire and sparks streaming behind it.</summary>
         public static void Trail(Vector3 at, Map map, IntVec2 footprint, int age)
         {

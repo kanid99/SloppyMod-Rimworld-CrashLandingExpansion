@@ -4,3 +4,4 @@ dist/
 obj/
 bin/
 *.user
+__pycache__/
