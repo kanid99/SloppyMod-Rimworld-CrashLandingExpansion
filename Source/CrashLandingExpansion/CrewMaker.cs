@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -66,25 +67,51 @@ namespace CrashLandingExpansion
         public static PassengerType? Override;
 
         /// <summary>After a temporal anomaly: everyone aboard is from the 17th century.</summary>
-        static bool FromThePast
+        public static bool FromThePast
         {
             get { return CrashReasons.Current == CrashReason.TemporalAnomaly && !Override.HasValue; }
         }
 
-        static readonly string[] OldClothes = { "Apparel_BasicShirt", "Apparel_Pants" };
-        static readonly string[] OldCoats = { "Apparel_Duster", "Apparel_Cape", "Apparel_TribalA" };
-        static readonly string[] OldHats = { "Apparel_CowboyHat" };
-        static readonly string[] OldWeapons = { "MeleeWeapon_LongSword", "MeleeWeapon_Knife", "MeleeWeapon_Spear", "Bow_Recurve" };
+        static readonly string[] OldWeapons = { "MeleeWeapon_LongSword", "MeleeWeapon_Gladius", "MeleeWeapon_Mace", "MeleeWeapon_Knife", "MeleeWeapon_Spear", "Bow_Short", "Bow_Recurve", "Bow_Great" };
 
-        static void Wear(Pawn p, string name, string stuff)
+        /// <summary>Undyed wool and linen, and what bark, madder and woad make of them.</summary>
+        static readonly Color[] OldDyes =
+        {
+            new Color(0.62f, 0.54f, 0.42f), new Color(0.47f, 0.37f, 0.27f), new Color(0.36f, 0.29f, 0.23f), new Color(0.72f, 0.67f, 0.56f),
+            new Color(0.45f, 0.27f, 0.22f), new Color(0.33f, 0.38f, 0.30f), new Color(0.33f, 0.38f, 0.46f), new Color(0.40f, 0.39f, 0.37f),
+        };
+
+        static bool Wear(Pawn p, string name)
         {
             ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
-            if (def == null || p.apparel == null || !ApparelUtility.HasPartsToWear(p, def))
-                return;
-            ThingDef s = def.MadeFromStuff ? (DefDatabase<ThingDef>.GetNamedSilentFail(stuff) ?? GenStuff.DefaultStuffFor(def)) : null;
-            Apparel a = ThingMaker.MakeThing(def, s) as Apparel;
-            if (a != null && p.apparel.CanWearWithoutDroppingAnything(def))
-                p.apparel.Wear(a, false);
+            if (def == null || p.apparel == null || !def.IsApparel || !def.apparel.developmentalStageFilter.Has(p.DevelopmentalStage)
+                || !ApparelUtility.HasPartsToWear(p, def) || !p.apparel.CanWearWithoutDroppingAnything(def))
+                return false;
+            ThingDef stuff = null;
+            if (def.MadeFromStuff)
+            {
+                stuff = ThingDefOf.Cloth;
+                if (!GenStuff.AllowedStuffsFor(def).Contains(stuff))
+                    stuff = GenStuff.DefaultStuffFor(def);
+            }
+            Apparel a = ThingMaker.MakeThing(def, stuff) as Apparel;
+            if (a == null)
+                return false;
+            if (a.TryGetComp<CompColorable>() != null)
+                a.SetColor(OldDyes.RandomElement(), false);
+            p.apparel.Wear(a, false);
+            return true;
+        }
+
+        /// <summary>A homespun tunic, often a robe or a cloak over it, now and then a hood.</summary>
+        static void DressForThePast(Pawn p)
+        {
+            if (!Wear(p, "Apparel_TribalA"))
+                Wear(p, "Apparel_KidTribal");
+            if (Rand.Chance(0.75f))
+                Wear(p, Rand.Chance(0.6f) ? "Apparel_Robe" : "Apparel_Cape");
+            if (Rand.Chance(0.25f))
+                Wear(p, "Apparel_HatHood");
         }
 
         /// <summary>
@@ -102,12 +129,7 @@ namespace CrashLandingExpansion
                 p.equipment.DestroyAllEquipment();
             if (p.inventory != null)
                 p.inventory.DestroyAll();
-            foreach (string c in OldClothes)
-                Wear(p, c, "Cloth");
-            if (Rand.Chance(0.5f))
-                Wear(p, OldCoats.RandomElement(), Rand.Bool ? "Leather_Plain" : "Cloth");
-            if (Rand.Chance(0.3f))
-                Wear(p, OldHats.RandomElement(), "Leather_Plain");
+            DressForThePast(p);
             if (p.equipment != null && p.ageTracker.AgeBiologicalYears >= 16 && Rand.Chance(0.45f))
             {
                 ThingDef w = DefDatabase<ThingDef>.GetNamedSilentFail(OldWeapons.RandomElement());

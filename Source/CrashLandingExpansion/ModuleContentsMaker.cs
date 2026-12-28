@@ -890,6 +890,8 @@ namespace CrashLandingExpansion
             for (int i = 0; i < crew; i++)
             {
                 Pawn pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, null));
+                if (CrewMaker.FromThePast)
+                    CrewMaker.Antiquate(pawn);
                 GenSpawn.Spawn(pawn, floor.RandomElement(), map);
                 pawn.Kill(null);
                 if (pawn.Corpse != null)

@@ -563,6 +563,13 @@ namespace CrashLandingExpansion
             return Current.Game != null ? Current.Game.GetComponent<GameComponent_ShipWreck>() : null;
         }
 
+        public override void StartedNewGame()
+        {
+            base.StartedNewGame();
+            if (reason == CrashReason.TemporalAnomaly)
+                PastKnowledge.SetResearch();
+        }
+
         public override void ExposeData()
         {
             Scribe_Collections.Look(ref ours, "ours", LookMode.Deep);
