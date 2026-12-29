@@ -8,7 +8,7 @@ namespace CrashLandingExpansion
 {
     public enum PassengerMode { Mixed, Families, Strangers }
     public enum XenotypeMode { Usual, Baseliners, Random }
-    /// <summary>What sort of ship it was, and so what sort of people were aboard it.</summary>
+    /// <summary>What sort of people were aboard. Every ship of ours says so itself; only a blueprint ship has to be told.</summary>
     public enum PassengerType { Auto, Colonists, Travellers, Liner, Commercial, Military, Pirates }
 
     /// <summary>
@@ -65,31 +65,70 @@ namespace CrashLandingExpansion
             Widgets.Label(new Rect(left.x, left.y, left.width, 32f), "CLE_SetupShip".Translate());
             Text.Font = GameFont.Small;
             List<KeyValuePair<string, string>> list = Ships();
-            bool shotDown = part.enemyDesigns.Count > 0;
-            float below = shotDown ? 36f + 28f * (part.enemyDesigns.Count + 1) + 12f : 36f + 28f * Enum.GetValues(typeof(CrashReason)).Length + 12f;
-            Rect outer = new Rect(left.x, left.y + 36f, left.width, left.height - 36f - below);
-            float rowH = 54f;
-            Rect view = new Rect(0f, 0f, outer.width - 18f, rowH * (list.Count + 1));
-            Widgets.BeginScrollView(outer, ref scroll, view);
-            Row(new Rect(0f, 0f, view.width, rowH), "", "CLE_SetupRandom".Translate() + ": " + "CLE_SetupRandomDesc".Translate());
+            Rect outer = new Rect(left.x, left.y + 36f, left.width, left.height - 36f);
+            // Each ship's row is as tall as its description needs.
+            float wide = outer.width - 18f;
+            string any = "CLE_SetupRandom".Translate() + ": " + "CLE_SetupRandomDesc".Translate();
+            float tall = RowHeight(any, wide);
             for (int i = 0; i < list.Count; i++)
-                Row(new Rect(0f, rowH * (i + 1), view.width, rowH), list[i].Key, list[i].Value);
+                tall += RowHeight(list[i].Value, wide);
+            Widgets.BeginScrollView(outer, ref scroll, new Rect(0f, 0f, wide, tall));
+            float ry = RowHeight(any, wide);
+            Row(new Rect(0f, 0f, wide, ry), "", any);
+            for (int i = 0; i < list.Count; i++)
+            {
+                float h = RowHeight(list[i].Value, wide);
+                Row(new Rect(0f, ry, wide, h), list[i].Key, list[i].Value);
+                ry += h;
+            }
             Widgets.EndScrollView();
 
+            // Who was aboard.
+            float y = right.y;
+            Rect head = new Rect(right.x, y, right.width, 32f);
+            y = Heading(right, y, "CLE_SetupPassengers");
+            TooltipHandler.TipRegion(head, "CLE_SetupNote".Translate());
+            y = Radio(right, y, "CLE_SetupFamilies".Translate(), part.passengers == PassengerMode.Families, PassengerMode.Families);
+            y = Radio(right, y, "CLE_SetupStrangers".Translate(), part.passengers == PassengerMode.Strangers, PassengerMode.Strangers);
+            y = Radio(right, y, "CLE_SetupMixed".Translate(), part.passengers == PassengerMode.Mixed, PassengerMode.Mixed);
+            if (!part.chosenShip.NullOrEmpty() && part.chosenShip.StartsWith("BTD:"))
+            {
+                // A blueprint is only a hull: it doesn't say who flew it.
+                PassengerType now = part.passengerType == PassengerType.Auto ? PassengerType.Travellers : part.passengerType;
+                if (Widgets.ButtonText(new Rect(right.x, y, right.width, 26f), "CLE_SetupCrewType".Translate(("CLE_Passengers_" + now).Translate())))
+                {
+                    List<FloatMenuOption> sorts = new List<FloatMenuOption>();
+                    foreach (PassengerType t in Enum.GetValues(typeof(PassengerType)))
+                    {
+                        PassengerType local = t;
+                        if (t != PassengerType.Auto)
+                            sorts.Add(new FloatMenuOption(("CLE_Passengers_" + t).Translate(), delegate { part.passengerType = local; }));
+                    }
+                    Find.WindowStack.Add(new FloatMenu(sorts));
+                }
+                y += 28f;
+            }
+            y += 10f;
+            if (ModsConfig.BiotechActive)
+            {
+                y = Heading(right, y, "CLE_SetupXenotypes");
+                y = XenoRadio(right, y, "CLE_SetupBaseliners".Translate(), XenotypeMode.Baseliners);
+                y = XenoRadio(right, y, "CLE_SetupRandomXeno".Translate(), XenotypeMode.Random);
+                y = XenoRadio(right, y, "CLE_SetupUsualXeno".Translate(), XenotypeMode.Usual);
+                y += 10f;
+            }
+
             // Why it came down, or (Shot Down) who shot it down.
-            float ly = outer.yMax + 12f;
-            Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(left.x, ly, left.width, 32f), (shotDown ? "CLE_SetupAttacker" : "CLE_SetupReason").Translate());
-            Text.Font = GameFont.Small;
-            ly += 36f;
+            bool shotDown = part.enemyDesigns.Count > 0;
+            y = Heading(right, y, shotDown ? "CLE_SetupAttacker" : "CLE_SetupReason");
             if (shotDown)
             {
-                ly = EnemyRadio(left, ly, "", "CLE_SetupAnyAttacker".Translate());
+                y = EnemyRadio(right, y, "", "CLE_SetupAnyAttacker".Translate());
                 foreach (string name in part.enemyDesigns)
                 {
                     ShipDesignDef d = ShipDesignDef.Named(name);
                     if (d != null)
-                        ly = EnemyRadio(left, ly, name, d.LabelCap);
+                        y = EnemyRadio(right, y, name, d.LabelCap);
                 }
             }
             else
@@ -98,40 +137,10 @@ namespace CrashLandingExpansion
                 {
                     if (!CrashReasons.Available(r))
                         continue;
-                    if (Widgets.RadioButtonLabeled(new Rect(left.x, ly, left.width, 26f), ("CLE_Reason_" + r).Translate(), part.crashReason == r))
+                    if (Widgets.RadioButtonLabeled(new Rect(right.x, y, right.width, 24f), ("CLE_Reason_" + r).Translate(), part.crashReason == r))
                         part.crashReason = r;
-                    ly += 28f;
+                    y += Step;
                 }
-            }
-
-            // Who was aboard.
-            float y = right.y;
-            Text.Font = GameFont.Medium;
-            Rect head = new Rect(right.x, y, right.width, 32f);
-            Widgets.Label(head, "CLE_SetupPassengers".Translate());
-            TooltipHandler.TipRegion(head, "CLE_SetupNote".Translate());
-            Text.Font = GameFont.Small;
-            y += 36f;
-            y = Radio(right, y, "CLE_SetupFamilies".Translate(), part.passengers == PassengerMode.Families, PassengerMode.Families);
-            y = Radio(right, y, "CLE_SetupStrangers".Translate(), part.passengers == PassengerMode.Strangers, PassengerMode.Strangers);
-            y = Radio(right, y, "CLE_SetupMixed".Translate(), part.passengers == PassengerMode.Mixed, PassengerMode.Mixed);
-            y += 14f;
-            Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(right.x, y, right.width, 32f), "CLE_SetupType".Translate());
-            Text.Font = GameFont.Small;
-            y += 34f;
-            foreach (PassengerType t in Enum.GetValues(typeof(PassengerType)))
-                y = TypeRadio(right, y, ("CLE_Passengers_" + t).Translate(), t);
-            if (ModsConfig.BiotechActive)
-            {
-                y += 14f;
-                Text.Font = GameFont.Medium;
-                Widgets.Label(new Rect(right.x, y, right.width, 32f), "CLE_SetupXenotypes".Translate());
-                Text.Font = GameFont.Small;
-                y += 36f;
-                y = XenoRadio(right, y, "CLE_SetupBaseliners".Translate(), XenotypeMode.Baseliners);
-                y = XenoRadio(right, y, "CLE_SetupRandomXeno".Translate(), XenotypeMode.Random);
-                y = XenoRadio(right, y, "CLE_SetupUsualXeno".Translate(), XenotypeMode.Usual);
             }
 
             Widgets.DrawLineHorizontal(sliders.x, sliders.y - 8f, sliders.width);
@@ -243,6 +252,21 @@ namespace CrashLandingExpansion
             return usualCargo;
         }
 
+        const float Step = 26f;
+
+        static float Heading(Rect area, float y, string key)
+        {
+            Text.Font = GameFont.Medium;
+            Widgets.Label(new Rect(area.x, y, area.width, 32f), key.Translate());
+            Text.Font = GameFont.Small;
+            return y + 34f;
+        }
+
+        static float RowHeight(string text, float width)
+        {
+            return Mathf.Max(32f, Text.CalcHeight(text, width - 36f) + 10f);
+        }
+
         void Row(Rect r, string key, string text)
         {
             bool on = part.chosenShip == key;
@@ -259,30 +283,23 @@ namespace CrashLandingExpansion
 
         float Radio(Rect area, float y, string label, bool on, PassengerMode mode)
         {
-            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, on))
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 24f), label, on))
                 part.passengers = mode;
-            return y + 28f;
+            return y + Step;
         }
 
         float EnemyRadio(Rect area, float y, string key, string label)
         {
-            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, part.chosenEnemy == key))
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 24f), label, part.chosenEnemy == key))
                 part.chosenEnemy = key;
-            return y + 28f;
-        }
-
-        float TypeRadio(Rect area, float y, string label, PassengerType type)
-        {
-            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, part.passengerType == type))
-                part.passengerType = type;
-            return y + 28f;
+            return y + Step;
         }
 
         float XenoRadio(Rect area, float y, string label, XenotypeMode mode)
         {
-            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 26f), label, part.xenotypes == mode))
+            if (Widgets.RadioButtonLabeled(new Rect(area.x, y, area.width, 24f), label, part.xenotypes == mode))
                 part.xenotypes = mode;
-            return y + 28f;
+            return y + Step;
         }
     }
 }

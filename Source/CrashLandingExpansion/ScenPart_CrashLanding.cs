@@ -129,7 +129,7 @@ namespace CrashLandingExpansion
         public PassengerMode passengers = PassengerMode.Mixed;
         /// <summary>The passengers' xenotypes (Biotech): baseliners, any at random, or as usual.</summary>
         public XenotypeMode xenotypes = XenotypeMode.Usual;
-        /// <summary>What sort of people were aboard (Auto: whoever suits the ship).</summary>
+        /// <summary>What sort of people a blueprint ship carried (our own ships say so themselves).</summary>
         public PassengerType passengerType = PassengerType.Auto;
         /// <summary>Why the ship came down (Random: one of the reasons, picked at the start).</summary>
         public CrashReason crashReason = CrashReason.PowerFailure;
@@ -245,7 +245,7 @@ namespace CrashLandingExpansion
             }
             GameComponent_ShipWreck shipWreck = GameComponent_ShipWreck.Get();
             if (shipWreck != null)
-                shipWreck.passengers = passengerType != PassengerType.Auto ? passengerType
+                shipWreck.passengers = passengerType != PassengerType.Auto && !chosenShip.NullOrEmpty() && chosenShip.StartsWith("BTD:") ? passengerType   // a blueprint doesn't say who flew it
                     : plan != null && plan.design != null ? plan.design.passengers : PassengerType.Travellers;
             // Why it came down: Shot Down has its own story; otherwise as chosen, or one at random.
             CrashReason reason = enemyDesigns.Count > 0 ? CrashReason.PowerFailure
