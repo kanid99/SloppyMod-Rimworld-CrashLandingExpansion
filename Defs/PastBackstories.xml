@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Lives from the 17th century, for the people a temporal anomaly brings aboard. The game never deals them out by itself. -->
+
+  <BackstoryDef>
+    <defName>CLE_Past_FarmChild</defName>
+    <title>farm child</title>
+    <titleShort>farm child</titleShort>
+    <description>[PAWN_nameDef] was born on a farm that had fed the family for four generations. [PAWN_pronoun] scared crows, gathered eggs and led the ox at ploughing time, and could tell the weather from the way the cattle stood.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Plants>2</Plants>
+      <Animals>2</Animals>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_SmithyChild</defName>
+    <title>smith's child</title>
+    <titleShort>smith's child</titleShort>
+    <description>[PAWN_nameDef] grew up beside a forge, pumping the bellows as soon as [PAWN_pronoun] could reach them. [PAWN_pronoun] learned the colours of hot iron before [PAWN_pronoun] learned [PAWN_possessive] letters, and in the end never did learn all the letters.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Crafting>3</Crafting>
+      <Melee>1</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_GooseChild</defName>
+    <title>goose herd</title>
+    <titleShort>goose herd</titleShort>
+    <description>From the age of five [PAWN_nameDef] was sent out with the village geese, and later with the sheep. It was lonely work, with a stick, a heel of bread and a great deal of sky.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Animals>4</Animals>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_ParishScholar</defName>
+    <title>parish scholar</title>
+    <titleShort>scholar</titleShort>
+    <description>The parson noticed that [PAWN_nameDef] was quick and taught [PAWN_objective] to read from the only three books in the parish. [PAWN_pronoun] read all of them many times over, and argued with two.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Intellectual>3</Intellectual>
+      <Social>1</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_StreetChild</defName>
+    <title>street urchin</title>
+    <titleShort>urchin</titleShort>
+    <description>[PAWN_nameDef] was orphaned in a plague summer and grew up in the lanes behind a city market, running errands, begging, and now and then helping [PAWN_objective]self from a barrow.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Social>2</Social>
+      <Melee>2</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_WeaverChild</defName>
+    <title>weaver's child</title>
+    <titleShort>weaver's child</titleShort>
+    <description>The loom took up most of the one room [PAWN_nameDef] was born in. [PAWN_pronoun] carded and spun wool by firelight every winter evening, and learned patterns the way other children learn songs.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Crafting>2</Crafting>
+      <Artistic>2</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_FisherChild</defName>
+    <title>fisher's child</title>
+    <titleShort>fisher's child</titleShort>
+    <description>[PAWN_nameDef] grew up in a cottage that smelled of tar and herring. [PAWN_pronoun] mended nets, gutted the catch and watched the horizon with the others when a boat was late.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Animals>1</Animals>
+      <Cooking>2</Cooking>
+      <Construction>1</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_InnChild</defName>
+    <title>innkeeper's child</title>
+    <titleShort>inn child</titleShort>
+    <description>[PAWN_nameDef] was raised in a coaching inn, carrying ale and turning the spit, and heard travellers' tales from half the kingdom. [PAWN_pronoun] believed most of them.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Social>2</Social>
+      <Cooking>2</Cooking>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_MinerChild</defName>
+    <title>miner's child</title>
+    <titleShort>miner's child</titleShort>
+    <description>[PAWN_nameDef] was small enough to crawl where grown men couldn't, so [PAWN_pronoun] went down the lead mine at eight with a basket and a candle. [PAWN_pronoun] is still not afraid of the dark.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Mining>3</Mining>
+      <Construction>1</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_ManorChild</defName>
+    <title>child of the manor</title>
+    <titleShort>manor child</titleShort>
+    <description>[PAWN_nameDef] was a younger child of the gentry, with a tutor, a pony and very little prospect of inheriting anything. [PAWN_pronoun] learned manners, dancing and a little of the sword.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Social>3</Social>
+      <Melee>1</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_CarpenterChild</defName>
+    <title>carpenter's child</title>
+    <titleShort>joiner's child</titleShort>
+    <description>[PAWN_nameDef] played among wood shavings and was handed a plane as soon as [PAWN_pronoun] could be trusted with one. [PAWN_pronoun] helped build three barns and a church roof before [PAWN_pronoun] was grown.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Construction>3</Construction>
+      <Crafting>1</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_HerbChild</defName>
+    <title>herb gatherer</title>
+    <titleShort>herb gatherer</titleShort>
+    <description>[PAWN_nameDef] followed [PAWN_possessive] grandmother along the hedgerows, learning which leaf was for fevers and which was for wounds, and which ones not to mention to the magistrate.</description>
+    <slot>Childhood</slot>
+    <skillGains>
+      <Medicine>2</Medicine>
+      <Plants>2</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Yeoman</defName>
+    <title>yeoman farmer</title>
+    <titleShort>yeoman</titleShort>
+    <description>[PAWN_nameDef] worked [PAWN_possessive] own forty acres and owed nobody but the king. [PAWN_pronoun] knew every furrow of it, and could judge a harvest by the feel of one ear of wheat.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Plants>6</Plants>
+      <Animals>3</Animals>
+      <Construction>1</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Blacksmith</defName>
+    <title>village blacksmith</title>
+    <titleShort>blacksmith</titleShort>
+    <description>Ploughshares, hinges, horseshoes, and once a very good sword. If it was iron and within ten miles, [PAWN_nameDef] had made it or mended it.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Crafting>7</Crafting>
+      <Melee>2</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Weaver</defName>
+    <title>weaver</title>
+    <titleShort>weaver</titleShort>
+    <description>[PAWN_nameDef] wove broadcloth for a merchant who came round with wool on Mondays and with excuses on Saturdays. The cloth was better than the pay.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Crafting>5</Crafting>
+      <Artistic>3</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Pikeman</defName>
+    <title>pikeman</title>
+    <titleShort>pikeman</titleShort>
+    <description>[PAWN_nameDef] trailed a pike through eleven years of other people's wars, mostly marching, mostly hungry. [PAWN_pronoun] was in four battles, and does not talk about the third.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Melee>7</Melee>
+      <Medicine>1</Medicine>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.PastStoryExtension">
+        <gender>Male</gender>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_CampFollower</defName>
+    <title>camp follower</title>
+    <titleShort>camp follower</titleShort>
+    <description>[PAWN_nameDef] followed the army with a cooking pot and a bag of bandages. [PAWN_pronoun] fed the company on what could be found, and sewed up what came back.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Cooking>4</Cooking>
+      <Medicine>3</Medicine>
+      <Melee>1</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.PastStoryExtension">
+        <gender>Female</gender>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Sailor</defName>
+    <title>sailor</title>
+    <titleShort>sailor</titleShort>
+    <description>[PAWN_nameDef] went to sea for the wages and stayed because [PAWN_pronoun] could no longer sleep in a bed that kept still. [PAWN_pronoun] has been twice round the Cape and once shipwrecked, which [PAWN_pronoun] had thought would be enough.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Construction>3</Construction>
+      <Crafting>2</Crafting>
+      <Melee>3</Melee>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.PastStoryExtension">
+        <gender>Male</gender>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Midwife</defName>
+    <title>midwife</title>
+    <titleShort>midwife</titleShort>
+    <description>[PAWN_nameDef] brought half the parish into the world and sat with a good many as they left it. [PAWN_pronoun] trusted clean hands and hot water, though nobody had ever been able to tell [PAWN_objective] why.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Medicine>6</Medicine>
+      <Social>3</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.PastStoryExtension">
+        <gender>Female</gender>
+      </li>
+    </modExtensions>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_BarberSurgeon</defName>
+    <title>barber-surgeon</title>
+    <titleShort>surgeon</titleShort>
+    <description>[PAWN_nameDef] would shave a chin, draw a tooth or take off a leg, and charged for them in that order. [PAWN_pronoun] was quick, which in those days was the greater part of being good.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Medicine>6</Medicine>
+      <Crafting>1</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Carpenter</defName>
+    <title>carpenter</title>
+    <titleShort>carpenter</titleShort>
+    <description>[PAWN_nameDef] built barns, bridges and bedsteads, and pegged them so well that no nail was wanted. [PAWN_pronoun] measured twice, and spoke about as often.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Construction>6</Construction>
+      <Crafting>3</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Stonemason</defName>
+    <title>stonemason</title>
+    <titleShort>mason</titleShort>
+    <description>[PAWN_nameDef] spent nineteen years on one cathedral tower that [PAWN_possessive] grandfather had begun and [PAWN_possessive] own children would not see finished. There is a small carved mouse near the top that nobody asked for.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Construction>5</Construction>
+      <Mining>3</Mining>
+      <Artistic>2</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Shepherd</defName>
+    <title>shepherd</title>
+    <titleFemale>shepherdess</titleFemale>
+    <titleShort>shepherd</titleShort>
+    <titleShortFemale>shepherdess</titleShortFemale>
+    <description>[PAWN_nameDef] kept four hundred sheep on the high pasture and knew most of them to speak to. [PAWN_pronoun] had a good dog, a better flute, and saw other people about once a month.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Animals>7</Animals>
+      <Plants>1</Plants>
+      <Medicine>1</Medicine>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Cook</defName>
+    <title>manor cook</title>
+    <titleShort>cook</titleShort>
+    <description>[PAWN_nameDef] ruled a kitchen of twelve with a ladle. [PAWN_pronoun] could roast an ox for a hundred guests and have the pies out hot, and [PAWN_pronoun] never once wrote a recipe down.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Cooking>7</Cooking>
+      <Plants>1</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Brewer</defName>
+    <title>brewer</title>
+    <titleFemale>alewife</titleFemale>
+    <titleShort>brewer</titleShort>
+    <titleShortFemale>alewife</titleShortFemale>
+    <description>[PAWN_nameDef] brewed the best ale in three villages and sold it from [PAWN_possessive] own front room. [PAWN_pronoun] heard everything there was to hear, and repeated only the parts that were good for trade.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Cooking>4</Cooking>
+      <Social>3</Social>
+      <Plants>2</Plants>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Poacher</defName>
+    <title>poacher</title>
+    <titleShort>poacher</titleShort>
+    <description>The deer belonged to the lord of the manor, and [PAWN_nameDef] had never been asked for [PAWN_possessive] opinion on that. [PAWN_pronoun] was a very good shot with a bow, and quieter than the gamekeeper.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Shooting>5</Shooting>
+      <Animals>3</Animals>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Miner</defName>
+    <title>tin miner</title>
+    <titleShort>miner</titleShort>
+    <description>[PAWN_nameDef] followed the lode wherever it went, on [PAWN_possessive] back as often as not, with a pick and a tallow candle. [PAWN_pronoun] could hear bad rock before it moved.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Mining>7</Mining>
+      <Construction>2</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Clerk</defName>
+    <title>merchant's clerk</title>
+    <titleShort>clerk</titleShort>
+    <description>[PAWN_nameDef] kept a merchant's ledgers in a neat small hand: so much pepper, so much cloth, so many ships not yet come home. [PAWN_pronoun] has never been out by more than a farthing.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Intellectual>5</Intellectual>
+      <Social>2</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Priest</defName>
+    <title>country parson</title>
+    <titleFemale>lay sister</titleFemale>
+    <titleShort>parson</titleShort>
+    <titleShortFemale>sister</titleShortFemale>
+    <description>[PAWN_nameDef] baptised, married and buried the same few hundred people for twenty years, and prayed for all of them. [PAWN_pronoun] has a great many questions about what has happened, and only one person to put them to.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Social>5</Social>
+      <Intellectual>3</Intellectual>
+      <Medicine>1</Medicine>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Violent</li>
+    </workDisables>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Gentleman</defName>
+    <title>country gentleman</title>
+    <titleFemale>country gentlewoman</titleFemale>
+    <titleShort>gentleman</titleShort>
+    <titleShortFemale>gentlewoman</titleShortFemale>
+    <description>[PAWN_nameDef] had a modest estate, an immodest number of cousins and strong opinions about horses. [PAWN_pronoun] can fence, ride and carry a conversation, and has never in [PAWN_possessive] life swept a floor.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Social>5</Social>
+      <Melee>3</Melee>
+      <Animals>2</Animals>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <workDisables>
+      <li>Cleaning</li>
+    </workDisables>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_StrollingPlayer</defName>
+    <title>strolling player</title>
+    <titleShort>player</titleShort>
+    <description>[PAWN_nameDef] toured the market towns with a cart, a company of seven and one good cloak between them, playing kings, ghosts and the back half of a horse.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Social>4</Social>
+      <Artistic>5</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Highwayman</defName>
+    <title>highway robber</title>
+    <titleShort>robber</titleShort>
+    <description>There was a dark stretch of road through the forest where [PAWN_nameDef] used to introduce [PAWN_objective]self to travellers. [PAWN_pronoun] was always polite about it, and there was a price on [PAWN_possessive] head regardless.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Melee>5</Melee>
+      <Social>2</Social>
+      <Animals>2</Animals>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Tinker</defName>
+    <title>tinker</title>
+    <titleShort>tinker</titleShort>
+    <description>[PAWN_nameDef] walked from village to village with a pack of tools, mending pots and carrying news. [PAWN_pronoun] could fix nearly anything once, and was usually gone by the time it broke again.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Crafting>5</Crafting>
+      <Social>3</Social>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Tailor</defName>
+    <title>tailor</title>
+    <titleFemale>seamstress</titleFemale>
+    <titleShort>tailor</titleShort>
+    <titleShortFemale>seamstress</titleShortFemale>
+    <description>[PAWN_nameDef] could look at a stranger across a room and cut a coat to fit. [PAWN_pronoun] had sewn wedding clothes and shrouds for the same families, and took equal care over both.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Crafting>6</Crafting>
+      <Social>1</Social>
+      <Artistic>1</Artistic>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Printer</defName>
+    <title>printer</title>
+    <titleShort>printer</titleShort>
+    <description>[PAWN_nameDef] set type for almanacs, sermons and, after dark, pamphlets that the authorities would very much have liked to discuss with [PAWN_objective].</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Crafting>4</Crafting>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_Labourer</defName>
+    <title>day labourer</title>
+    <titleShort>labourer</titleShort>
+    <description>[PAWN_nameDef] hired out by the day for whatever wanted doing: ditches, harvests, walls. [PAWN_pronoun] owned one good spade and a strong back, and had never been given much reason to be curious.</description>
+    <slot>Adulthood</slot>
+    <skillGains>
+      <Mining>3</Mining>
+      <Plants>3</Plants>
+      <Construction>3</Construction>
+    </skillGains>
+    <spawnCategories>
+      <li>CLE_Past</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_CottageKid</defName>
+    <title>cottage child</title>
+    <titleShort>cottage child</titleShort>
+    <description>[PAWN_nameDef] is the child of country people. A little while ago there were chickens to feed and a well to stay away from; then there was a light, and then this place.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>CLE_PastChild</li>
+      <li>Child</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_TownKid</defName>
+    <title>town child</title>
+    <titleShort>town child</titleShort>
+    <description>[PAWN_nameDef] lived in a narrow street over a shop, and could name everybody in it. [PAWN_pronoun] keeps asking when the bells are going to ring.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>CLE_PastChild</li>
+      <li>Child</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>CLE_Past_RoadKid</defName>
+    <title>wandering child</title>
+    <titleShort>wandering child</titleShort>
+    <description>[PAWN_nameDef] has never lived anywhere for long. [PAWN_possessive] family walked from fair to fair, and [PAWN_pronoun] has decided that this is only a stranger fair than usual.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>CLE_PastChild</li>
+      <li>Child</li>
+    </spawnCategories>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+</Defs>

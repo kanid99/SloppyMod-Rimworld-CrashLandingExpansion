@@ -116,7 +116,7 @@ namespace CrashLandingExpansion
 
         /// <summary>
         /// Someone out of the 17th century: homespun clothes and a blade or a bow instead of their own gear, and
-        /// what they know to match: farming, animals and handwork, little of science, nothing of guns.
+        /// a life of that time behind them (PastLives), little of science, nothing of guns.
         /// </summary>
         public static void Antiquate(Pawn p)
         {
@@ -138,12 +138,10 @@ namespace CrashLandingExpansion
             }
             if (p.skills == null)
                 return;
-            Cap(p, SkillDefOf.Intellectual, 4);
-            Cap(p, SkillDefOf.Shooting, 3);
-            Boost(p, SkillDefOf.Plants, 3);
-            Boost(p, SkillDefOf.Animals, 2);
-            Boost(p, SkillDefOf.Crafting, 2);
-            Boost(p, SkillDefOf.Melee, 2);
+            PastLives.Give(p);
+            // Little of science and nothing of guns, unless their trade was books or the bow.
+            Cap(p, SkillDefOf.Intellectual, 4 + PastLives.Gain(p, SkillDefOf.Intellectual));
+            Cap(p, SkillDefOf.Shooting, 3 + PastLives.Gain(p, SkillDefOf.Shooting));
         }
 
         static void Cap(Pawn p, SkillDef def, int max)
@@ -151,13 +149,6 @@ namespace CrashLandingExpansion
             SkillRecord r = p.skills.GetSkill(def);
             if (r != null && !r.TotallyDisabled && r.Level > max)
                 r.Level = max;
-        }
-
-        static void Boost(Pawn p, SkillDef def, int by)
-        {
-            SkillRecord r = p.skills.GetSkill(def);
-            if (r != null && !r.TotallyDisabled)
-                r.Level = Math.Min(20, r.Level + by);
         }
 
         static PassengerType Type
