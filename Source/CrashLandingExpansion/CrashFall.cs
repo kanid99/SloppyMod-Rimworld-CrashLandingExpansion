@@ -85,9 +85,8 @@ namespace CrashLandingExpansion
         static readonly Material Flame = MaterialPool.MatFrom("Things/Skyfaller/CLE_LifeboatFlame", ShaderDatabase.MoteGlow);
 
         /// <summary>The lifeboat, coming down level under its own engines.</summary>
-        public static void DrawBoat(Vector3 at, IntVec3 ground, Rot4 boatRot, float progress, int seed)
+        public static void DrawBoat(ThingDef def, Vector3 at, IntVec3 ground, Rot4 boatRot, float progress, int seed)
         {
-            ThingDef def = Lifeboat.Def;
             if (def == null)
                 return;
             Vector3 pos = at;

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Marines who answer the distress call after something gets loose aboard: they land in a craft like the lifeboat,
+       hunt it down beside the colony, then fly out again. See Marines.cs. -->
+
+  <FactionDef ParentName="FactionBase">
+    <defName>CLE_Marines</defName>
+    <label>marine patrol</label>
+    <description>Marines from a patrol ship passing through the system.</description>
+    <pawnSingular>marine</pawnSingular>
+    <pawnsPlural>marines</pawnsPlural>
+    <categoryTag>CLE_Marines</categoryTag>
+    <fixedName>Marine patrol</fixedName>
+    <hidden>true</hidden>
+    <requiredCountAtGameStart>0</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>0</maxConfigurableAtWorldCreation>
+    <displayInFactionSelection>false</displayInFactionSelection>
+    <canGenerateQuestSites>false</canGenerateQuestSites>
+    <canSiege>false</canSiege>
+    <canStageAttacks>false</canStageAttacks>
+    <raidsForbidden>true</raidsForbidden>
+    <rescueesCanJoin>false</rescueesCanJoin>
+    <autoFlee>false</autoFlee>
+    <mustStartOneEnemy>false</mustStartOneEnemy>
+    <generateNewLeaderFromMapMembersOnly>true</generateNewLeaderFromMapMembersOnly>
+    <leaderTitle>sergeant</leaderTitle>
+    <techLevel>Spacer</techLevel>
+    <factionIconPath>World/WorldObjects/Expanding/Sites/DownedRefugee</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <basicMemberKind>CLE_Marine</basicMemberKind>
+    <colorSpectrum>
+      <li>(0.45, 0.55, 0.40)</li>
+    </colorSpectrum>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Offworld</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+  </FactionDef>
+
+  <PawnKindDef>
+    <defName>CLE_Marine</defName>
+    <label>marine</label>
+    <labelPlural>marines</labelPlural>
+    <race>Human</race>
+    <defaultFactionDef>CLE_Marines</defaultFactionDef>
+    <combatPower>180</combatPower>
+    <minGenerationAge>21</minGenerationAge>
+    <maxGenerationAge>45</maxGenerationAge>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <fleeHealthThresholdRange>0~0.1</fleeHealthThresholdRange>
+    <chemicalAddictionChance>0</chemicalAddictionChance>
+    <invNutrition>3.5</invNutrition>
+    <gearHealthRange>1~1</gearHealthRange>
+    <itemQuality>Good</itemQuality>
+    <apparelMoney>200~500</apparelMoney>
+    <apparelAllowHeadgearChance>0</apparelAllowHeadgearChance>
+    <apparelTags>
+      <li>IndustrialBasic</li>
+    </apparelTags>
+    <weaponMoney>0~0</weaponMoney>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>12~17</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>7~12</range>
+      </li>
+      <li>
+        <skill>Medicine</skill>
+        <range>4~8</range>
+      </li>
+    </skills>
+    <fixedInventory>
+      <MedicineIndustrial>3</MedicineIndustrial>
+    </fixedInventory>
+    <initialWillRange>8~12</initialWillRange>
+    <initialResistanceRange>40~60</initialResistanceRange>
+  </PawnKindDef>
+
+  <!-- Fight whatever is hostile, near or far; between fights, tend wounds, eat and rest near the craft. -->
+  <DutyDef>
+    <defName>CLE_MarineHunt</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_AIGotoNearestHostile" />
+        <li Class="JobGiver_SelfTend" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>SatisfyBasicNeeds</treeDef>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>9</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>CLE_MarineCraft</defName>
+    <label>marine landing craft</label>
+    <description>A small landing craft, built on the same hull as a ship's lifeboat but with engines that will lift it off again. It waits for its marines.</description>
+    <thingClass>CrashLandingExpansion.Building_MarineCraft</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/CLE_Lifeboat/CLE_Lifeboat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(7,7)</drawSize>
+      <color>(168, 178, 150)</color>
+    </graphicData>
+    <size>(5,7)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0.5</resourcesFractionWhenDeconstructed>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.LifeboatHullExtension">
+        <openGraphic>
+          <texPath>Things/Building/CLE_LifeboatOpen/CLE_LifeboatOpen</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(7,7)</drawSize>
+          <color>(168, 178, 150)</color>
+        </openGraphic>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_MarineCraftIncoming</defName>
+    <label>marine landing craft (incoming)</label>
+    <thingClass>CrashLandingExpansion.MarineCraftSkyfaller</thingClass>
+    <size>(5, 5)</size>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(10, 10)</shadowSize>
+      <movementType>Decelerate</movementType>
+      <cameraShake>1</cameraShake>
+      <ticksToImpactRange>220~260</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_MarineCraftLeaving</defName>
+    <label>marine landing craft (leaving)</label>
+    <thingClass>CrashLandingExpansion.MarineCraftLeaving</thingClass>
+    <size>(5, 5)</size>
+    <skyfaller>
+      <reversed>true</reversed>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(10, 10)</shadowSize>
+      <movementType>Decelerate</movementType>
+      <ticksToDiscardInReverse>260~260</ticksToDiscardInReverse>
+    </skyfaller>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>CLE_MarinesIncident</defName>
+    <label>marines landing (Crash Landing Expansion)</label>
+    <category>ShipChunkDrop</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_Marines</workerClass>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+</Defs>

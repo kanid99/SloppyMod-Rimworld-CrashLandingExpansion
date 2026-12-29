@@ -121,6 +121,8 @@ namespace CrashLandingExpansion
         public IntRange mainFrames = new IntRange(1, 2);
         /// <summary>Chance the ship got its lifeboat away: it lands whole later, with up to twelve aboard.</summary>
         public float lifeboatChance = 0.1f;
+        /// <summary>After an outbreak: the chance marines answer the ship's distress call. No lifeboat gets away then.</summary>
+        public float marineChance = 0.35f;
         /// <summary>Offer the ship and passenger choices on their own page before the colonists are chosen.</summary>
         public bool setupPage;
         /// <summary>The ship the player picked on that page ("" for any of <see cref="designs"/>).</summary>
@@ -182,6 +184,7 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
             Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.1f);
+            Scribe_Values.Look(ref marineChance, "marineChance", 0.35f);
             Scribe_Values.Look(ref setupPage, "setupPage", false);
             Scribe_Values.Look(ref chosenShip, "chosenShip", "");
             Scribe_Values.Look(ref passengers, "passengers", PassengerMode.Mixed);
@@ -529,7 +532,10 @@ namespace CrashLandingExpansion
             foreach (SliceSpec s in ours)
                 list.Add(ourDef);
             IncidentDef lifeboat = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_LifeboatIncident");
-            bool boat = lifeboat != null && Rand.Chance(lifeboatChance);
+            // Something got loose aboard: marines may answer the distress call, in place of a lifeboat.
+            IncidentDef marines = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_MarinesIncident");
+            bool rescue = marines != null && ModsConfig.AnomalyActive && wreck.reason == CrashReason.AnomalyOutbreak && Rand.Chance(marineChance);
+            bool boat = !rescue && lifeboat != null && Rand.Chance(lifeboatChance);
             // The number of people chosen on the setup page, exactly: so many in the lifeboat, the rest in the pieces.
             if (setupPage && plan != null)
             {
@@ -540,6 +546,8 @@ namespace CrashLandingExpansion
             }
             if (boat)
                 list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), lifeboat);
+            if (rescue)
+                list.Insert(Rand.RangeInclusive((list.Count + 1) / 2, list.Count), marines);   // once there's something to fight
             ShipPlan enemyPlan = PickPlan(chosenEnemy.NullOrEmpty() ? enemyDesigns : new List<string> { chosenEnemy });
             // After a collision, the other ship's pieces come down too: wrecked, not hostile, with their own people.
             IncidentDef otherDef = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_OtherSliceIncident");
@@ -747,7 +755,7 @@ namespace CrashLandingExpansion
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
             List<IncidentDef> known = CrashLandingBridge.KnownParts();
-            float rows = 14 + known.Count + 1;
+            float rows = 14 + known.Count + 1 + (ModsConfig.AnomalyActive ? 1 : 0);
             Rect rect = listing.GetScenPartRect(this, rows * RowHeight);
             editRect = rect;
             editRow = 0;
@@ -825,6 +833,12 @@ namespace CrashLandingExpansion
             int boat = Mathf.RoundToInt(lifeboatChance * 100f);
             Stepper(Row(), "CLE_EditLifeboat".Translate(boat), ref boat, 25, 0, 100);
             lifeboatChance = boat / 100f;
+            if (ModsConfig.AnomalyActive)
+            {
+                int squad = Mathf.RoundToInt(marineChance * 100f);
+                Stepper(Row(), "CLE_EditMarines".Translate(squad), ref squad, 5, 0, 100);
+                marineChance = squad / 100f;
+            }
             Stepper(Row(), "CLE_EditInjury".Translate(injury), ref injury, 5, 0, 100);
             Stepper(Row(), "CLE_EditExtraCrew".Translate(extraCrew), ref extraCrew, 1, 0, 8);
             int min = randomParts.min, max = randomParts.max;

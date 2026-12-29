@@ -1,0 +1,439 @@
+using System;
+using System.Collections.Generic;
+using RimWorld;
+using RimWorld.Planet;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace CrashLandingExpansion
+{
+    /// <summary>
+    /// After something gets loose aboard, marines may answer the ship's distress call: three of them, in a craft like
+    /// the lifeboat. They fight whatever is hostile to the colony, then go back to the craft and fly out. They are a
+    /// small hidden faction of their own, always allied, whoever else the colony has fallen out with.
+    /// </summary>
+    public static class Marines
+    {
+        public const int Squad = 3;
+
+        static readonly string[] Guns = { "Gun_ChargeRifle", "Gun_ChargeRifle", "Gun_ChargeLance" };
+
+        public static ThingDef Craft
+        {
+            get { return DefDatabase<ThingDef>.GetNamedSilentFail("CLE_MarineCraft"); }
+        }
+
+        public static Faction Patrol()
+        {
+            FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail("CLE_Marines");
+            if (def == null)
+                return null;
+            Faction patrol = Find.FactionManager.FirstFactionOfDef(def);
+            if (patrol == null)
+            {
+                patrol = FactionGenerator.NewGeneratedFactionWithRelations(def, new List<FactionRelation>(), true);
+                Find.FactionManager.Add(patrol);
+            }
+            foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
+            {
+                if (f == patrol)
+                    continue;
+                // The colony's enemies are theirs, for as long as they're here.
+                FactionRelationKind kind = f.IsPlayer ? FactionRelationKind.Ally
+                    : f.HostileTo(Faction.OfPlayer) || f.def.PermanentlyHostileTo(def) ? FactionRelationKind.Hostile : FactionRelationKind.Neutral;
+                if (patrol.RelationKindWith(f) != kind)
+                    patrol.SetRelation(new FactionRelation(f, kind));
+            }
+            return patrol;
+        }
+
+        public static List<Pawn> Generate(Faction patrol)
+        {
+            List<Pawn> squad = new List<Pawn>();
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("CLE_Marine");
+            if (kind == null || patrol == null)
+                return squad;
+            for (int i = 0; i < Squad; i++)
+            {
+                try
+                {
+                    PawnGenerationRequest r = new PawnGenerationRequest(kind, patrol, PawnGenerationContext.NonPlayer, null, true);
+                    r.MustBeCapableOfViolence = true;
+                    r.CanGeneratePawnRelations = false;
+                    r.AllowDowned = false;
+                    Pawn p = PawnGenerator.GeneratePawn(r);
+                    Arm(p, Guns[i]);
+                    squad.Add(p);
+                }
+                catch (Exception e)
+                {
+                    Log.Warning("[Crash Landing Expansion] Couldn't generate a marine: " + e.Message);
+                }
+            }
+            return squad;
+        }
+
+        /// <summary>Marine armor and a charge weapon, locked to whoever carries them: no use to anyone else.</summary>
+        static void Arm(Pawn p, string gun)
+        {
+            foreach (string name in new[] { "Apparel_PowerArmor", "Apparel_PowerArmorHelmet" })
+            {
+                ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                if (def == null || p.apparel == null || !ApparelUtility.HasPartsToWear(p, def))
+                    continue;
+                Apparel a = (Apparel)Make(def);
+                p.apparel.Wear(a, false);
+                Lock(a, p);
+            }
+            ThingDef weapon = DefDatabase<ThingDef>.GetNamedSilentFail(gun);
+            if (weapon == null || p.equipment == null)
+                return;
+            p.equipment.DestroyAllEquipment();
+            ThingWithComps w = (ThingWithComps)Make(weapon);
+            p.equipment.AddEquipment(w);
+            Lock(w, p);
+        }
+
+        static Thing Make(ThingDef def)
+        {
+            Thing t = ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+            CompQuality q = t.TryGetComp<CompQuality>();
+            if (q != null)
+                q.SetQuality(QualityCategory.Good, ArtGenerationContext.Outsider);
+            return t;
+        }
+
+        static void Lock(Thing t, Pawn p)
+        {
+            CompBiocodable code = t.TryGetComp<CompBiocodable>();
+            if (code != null && !code.Biocoded)
+                code.CodeFor(p);
+        }
+    }
+
+    /// <summary>The marines' craft comes down somewhere it can land whole.</summary>
+    public class IncidentWorker_Marines : IncidentWorker
+    {
+        protected override bool TryExecuteWorker(IncidentParms parms)
+        {
+            Map map = parms.target as Map;
+            ThingDef incoming = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_MarineCraftIncoming");
+            if (map == null || incoming == null || Marines.Craft == null)
+                return false;
+            IntVec3 cell;
+            if (!ModuleLanding.TryFindSite(map, parms.spawnCenter, Lifeboat.Size, out cell)
+                && !ModuleLanding.TryFindSite(map, IntVec3.Invalid, Lifeboat.Size, out cell))
+                return false;
+            MarineCraftSkyfaller faller = (MarineCraftSkyfaller)SkyfallerMaker.MakeSkyfaller(incoming);
+            faller.boatRot = Rot4.Random;
+            faller.shipLabel = GameComponent_ShipWreck.Get() != null ? GameComponent_ShipWreck.Get().shipLabel : null;
+            GenSpawn.Spawn(faller, cell, map);
+            return true;
+        }
+    }
+
+    public class MarineCraftSkyfaller : LifeboatSkyfaller
+    {
+        protected override void DrawAt(UnityEngine.Vector3 drawLoc, bool flip = false)
+        {
+            CrashFall.DrawBoat(Marines.Craft, drawLoc, Position, boatRot, TimeInAnimation, thingIDNumber);
+        }
+
+        protected override void Landed(Map map, IntVec3 cell)
+        {
+            Faction patrol = Marines.Patrol();
+            Building_MarineCraft craft = Lifeboat.Land(Marines.Craft, map, cell, boatRot, patrol) as Building_MarineCraft;
+            if (craft == null)
+                return;
+            craft.Board(Marines.Generate(patrol), false);
+            Find.LetterStack.ReceiveLetter("CLE_MarinesLabel".Translate(), "CLE_MarinesText".Translate(shipLabel.NullOrEmpty() ? "ship" : shipLabel),
+                LetterDefOf.PositiveEvent, new LookTargets(craft));
+        }
+    }
+
+    /// <summary>The craft lifting off again.</summary>
+    public class MarineCraftLeaving : LifeboatSkyfaller
+    {
+        public override void SpawnSetup(Map map, bool respawningAfterLoad)
+        {
+            base.SpawnSetup(map, respawningAfterLoad);
+            if (!respawningAfterLoad)
+                ticksToImpact = 0;   // from the ground up
+        }
+
+        protected override void DrawAt(UnityEngine.Vector3 drawLoc, bool flip = false)
+        {
+            CrashFall.DrawBoat(Marines.Craft, drawLoc, Position, boatRot, 1f - TimeInAnimation, thingIDNumber);
+        }
+    }
+
+    /// <summary>
+    /// The craft on the ground. Its marines climb out and go hunting; once they head back it takes them aboard one by
+    /// one, waits a while for anyone who is down, and lifts off.
+    /// </summary>
+    public class Building_MarineCraft : Building_Lifeboat
+    {
+        const int WaitForWounded = 15000, WaitForStragglers = 10000;
+
+        int boardingSince = -1;
+        bool out_;
+
+        public override void Stock()
+        {
+        }
+
+        /// <summary>Everyone is out: off they go.</summary>
+        protected override void AskToJoin()
+        {
+            out_ = true;
+            List<Pawn> squad = Loose(false);
+            if (squad.Count == 0)
+                return;
+            Map map = squad[0].Map;
+            IntVec3 spot = Spawned ? CellBeside() : squad[0].Position;
+            LordMaker.MakeNewLord(squad[0].Faction, new LordJob_Marines(Spawned ? this : null, spot), map, squad);
+        }
+
+        /// <summary>Marines on their feet on the map; with <paramref name="led"/>, whether or not they have orders.</summary>
+        List<Pawn> Loose(bool led)
+        {
+            List<Pawn> found = new List<Pawn>();
+            foreach (Pawn p in people)
+                if (OnMap(p) && !p.Downed && (led || p.GetLord() == null))
+                    found.Add(p);
+            return found;
+        }
+
+        static bool OnMap(Pawn p)
+        {
+            return p != null && !p.Dead && p.Spawned && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer;
+        }
+
+        int Aboard
+        {
+            get
+            {
+                int n = 0;
+                for (int i = 0; i < aboard.Count; i++)
+                    if (aboard[i] is Pawn)
+                        n++;
+                return n;
+            }
+        }
+
+        protected override void Tick()
+        {
+            base.Tick();
+            if (!Spawned || !out_ || Faction == null || Find.TickManager.TicksGame % 45 != 0)
+                return;
+            int now = Find.TickManager.TicksGame;
+            List<Pawn> up = Loose(true);
+            bool wounded = people.Exists(delegate (Pawn p) { return OnMap(p) && p.Downed; });
+            int inside = Aboard;
+            if (up.Count == 0 && !wounded && inside == 0)
+            {
+                // Nobody left to fly it.
+                SetFaction(null);
+                Messages.Message("CLE_MarinesLost".Translate(), this, MessageTypeDefOf.NeutralEvent);
+                return;
+            }
+            // Anyone back on their feet rejoins the others.
+            Lord lord = null;
+            foreach (Pawn p in up)
+                if (p.GetLord() != null)
+                    lord = p.GetLord();
+            foreach (Pawn p in Loose(false))
+            {
+                if (lord == null)
+                    lord = LordMaker.MakeNewLord(p.Faction, new LordJob_Marines(this, CellBeside()), Map);
+                lord.AddPawn(p);
+            }
+            bool boarding = inside > 0 || (lord != null && lord.CurLordToil is LordToil_MarinesBoard);
+            if (!boarding)
+            {
+                boardingSince = -1;
+                return;
+            }
+            if (boardingSince < 0)
+                boardingSince = now;
+            if (lord != null && lord.CurLordToil is LordToil_MarinesBoard)
+            {
+                CellRect near = this.OccupiedRect().ExpandedBy(4);
+                foreach (Pawn p in up)
+                {
+                    if (!near.Contains(p.Position))
+                        continue;
+                    Lord own = p.GetLord();
+                    if (own != null)
+                        own.Notify_PawnLost(p, PawnLostCondition.LeftVoluntarily);
+                    p.DeSpawn(DestroyMode.Vanish);
+                    aboard.TryAdd(p, false);
+                    return;   // one at a time
+                }
+            }
+            int waited = now - boardingSince;
+            if (inside > 0 && (up.Count == 0 || waited > WaitForStragglers) && (!wounded || waited > WaitForWounded))
+                LiftOff();
+        }
+
+        void LiftOff()
+        {
+            Map map = Map;
+            IntVec3 at = Position;
+            Rot4 rot = Rotation;
+            Pawn p;
+            while ((p = NextOut()) != null)
+            {
+                aboard.Remove(p);
+                Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Decide);
+            }
+            Destroy(DestroyMode.Vanish);
+            ThingDef leaving = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_MarineCraftLeaving");
+            if (leaving != null)
+            {
+                MarineCraftLeaving faller = (MarineCraftLeaving)SkyfallerMaker.MakeSkyfaller(leaving);
+                faller.boatRot = rot;
+                GenSpawn.Spawn(faller, at, map);
+            }
+            for (int i = 0; i < 10; i++)
+                FleckMaker.ThrowDustPuffThick(CellRect.CenteredOn(at, 3).RandomCell.ToVector3Shifted(), map, Rand.Range(1.5f, 3f), new UnityEngine.Color(0.75f, 0.7f, 0.6f));
+            Messages.Message("CLE_MarinesOut".Translate(), new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent);
+        }
+
+        public override string GetInspectString()
+        {
+            string s = base.GetInspectString();
+            if (!out_ || Faction == null)
+                return s;
+            string line = boardingSince >= 0 ? "CLE_MarineCraftWaiting".Translate(Aboard) : "CLE_MarineCraftHunting".Translate();
+            return s.NullOrEmpty() ? line : s + "\n" + line;
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref boardingSince, "boardingSince", -1);
+            Scribe_Values.Look(ref out_, "allOut", false);
+        }
+    }
+
+    /// <summary>
+    /// Hunt until the ship is all down and nothing hostile is about (never longer than two days), then back to the
+    /// craft; on foot off the map if it's gone.
+    /// </summary>
+    public class LordJob_Marines : LordJob
+    {
+        const int AtLeast = 15000, HiddenThreat = 60000, AtMost = 120000;
+
+        Building_MarineCraft craft;
+        IntVec3 spot;
+        int since = -1;
+
+        public LordJob_Marines()
+        {
+        }
+
+        public LordJob_Marines(Building_MarineCraft craft, IntVec3 spot)
+        {
+            this.craft = craft;
+            this.spot = spot;
+            since = Find.TickManager.TicksGame;
+        }
+
+        public override bool AddFleeToil
+        {
+            get { return false; }
+        }
+
+        bool HasCraft
+        {
+            get { return craft != null && !craft.Destroyed && craft.Spawned; }
+        }
+
+        bool Threat
+        {
+            get { return GenHostility.AnyHostileActiveThreatToPlayer(Map); }
+        }
+
+        int Age
+        {
+            get { return Find.TickManager.TicksGame - since; }
+        }
+
+        bool Done()
+        {
+            if (Age > AtMost)
+                return true;
+            GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
+            // A metalhorror takes its time to show itself: they stay a day for it.
+            int stay = w != null && w.reason == CrashReason.AnomalyOutbreak && w.Outbreak == OutbreakKind.Metalhorror ? HiddenThreat : AtLeast;
+            return Age > stay && (w == null || w.ours.Count == 0) && !Threat;
+        }
+
+        public override StateGraph CreateGraph()
+        {
+            StateGraph graph = new StateGraph();
+            LordToil hunt = new LordToil_MarinesHunt(spot);
+            graph.AddToil(hunt);
+            graph.StartingToil = hunt;
+            LordToil board = new LordToil_MarinesBoard(spot);
+            graph.AddToil(board);
+            LordToil exit = new LordToil_ExitMap(LocomotionUrgency.Jog, true);
+            graph.AddToil(exit);
+            Transition back = new Transition(hunt, board);
+            back.AddTrigger(new Trigger_TickCondition(delegate { return HasCraft && Done(); }, 120));
+            back.AddPreAction(new TransitionAction_Message("CLE_MarinesBoarding".Translate(), MessageTypeDefOf.NeutralEvent));
+            back.AddPostAction(new TransitionAction_EndAllJobs());
+            graph.AddTransition(back);
+            Transition again = new Transition(board, hunt);
+            again.AddTrigger(new Trigger_TickCondition(delegate { return HasCraft && Age <= AtMost && Threat; }, 120));
+            again.AddPostAction(new TransitionAction_EndAllJobs());
+            graph.AddTransition(again);
+            Transition walk = new Transition(hunt, exit);
+            walk.AddSource(board);
+            walk.AddTrigger(new Trigger_TickCondition(delegate { return !HasCraft && Done(); }, 120));
+            walk.AddPostAction(new TransitionAction_EndAllJobs());
+            graph.AddTransition(walk);
+            return graph;
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_References.Look(ref craft, "craft");
+            Scribe_Values.Look(ref spot, "spot");
+            Scribe_Values.Look(ref since, "since", -1);
+        }
+    }
+
+    public class LordToil_MarinesHunt : LordToil
+    {
+        readonly IntVec3 spot;
+
+        public LordToil_MarinesHunt(IntVec3 spot)
+        {
+            this.spot = spot;
+        }
+
+        public override IntVec3 FlagLoc
+        {
+            get { return spot; }
+        }
+
+        public override void UpdateAllDuties()
+        {
+            DutyDef hunt = DefDatabase<DutyDef>.GetNamed("CLE_MarineHunt");
+            foreach (Pawn p in lord.ownedPawns)
+                if (p.mindState != null)
+                    p.mindState.duty = new PawnDuty(hunt, spot);
+        }
+    }
+
+    /// <summary>Back beside the craft, still ready to fight; the craft takes them aboard.</summary>
+    public class LordToil_MarinesBoard : LordToil_DefendPoint
+    {
+        public LordToil_MarinesBoard(IntVec3 spot) : base(spot, 12f, 2f)
+        {
+        }
+    }
+}

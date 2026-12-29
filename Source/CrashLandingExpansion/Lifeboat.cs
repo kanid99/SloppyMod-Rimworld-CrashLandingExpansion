@@ -29,7 +29,11 @@ namespace CrashLandingExpansion
         /// <summary>Sets the lifeboat down on <paramref name="at"/>, crushing the plants, rocks and debris under it.</summary>
         public static Building_Lifeboat Land(Map map, IntVec3 at, Rot4 rot, Faction owner)
         {
-            ThingDef def = Def;
+            return Land(Def, map, at, rot, owner);
+        }
+
+        public static Building_Lifeboat Land(ThingDef def, Map map, IntVec3 at, Rot4 rot, Faction owner)
+        {
             if (def == null)
                 return null;
             CellRect rect = GenAdj.OccupiedRect(at, rot, def.size);
@@ -115,12 +119,12 @@ namespace CrashLandingExpansion
     {
         const int OpensAfter = 150, Between = 45;
 
-        ThingOwner<Thing> aboard;
+        protected ThingOwner<Thing> aboard;
         /// <summary>Everyone who came down in it.</summary>
-        List<Pawn> people = new List<Pawn>();
-        bool open;
+        protected List<Pawn> people = new List<Pawn>();
+        protected bool open;
         bool askToJoin;
-        int nextTick = -1;
+        protected int nextTick = -1;
 
         public Building_Lifeboat()
         {
@@ -164,7 +168,7 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>Provisions for eight: survival meals for a fortnight, medicine, rolled-up bedding.</summary>
-        public void Stock()
+        public virtual void Stock()
         {
             Pack(ThingDefOf.MealSurvivalPack, null, Lifeboat.Seats * 14);
             Pack(ThingDefOf.MedicineIndustrial, null, Lifeboat.Seats);
@@ -212,7 +216,7 @@ namespace CrashLandingExpansion
             return CellFinder.RandomClosewalkCellNear(rect.ExpandedBy(1).RandomCell.ClampInsideMap(Map), Map, 12);
         }
 
-        Pawn NextOut()
+        protected Pawn NextOut()
         {
             for (int i = 0; i < aboard.Count; i++)
             {
@@ -248,7 +252,8 @@ namespace CrashLandingExpansion
             AskToJoin();
         }
 
-        void AskToJoin()
+        /// <summary>Everyone aboard is out.</summary>
+        protected virtual void AskToJoin()
         {
             if (!askToJoin)
                 return;
@@ -389,7 +394,7 @@ namespace CrashLandingExpansion
         protected override void DrawAt(Vector3 drawLoc, bool flip = false)
         {
             // Coming down level under its own engines: no tumble.
-            CrashFall.DrawBoat(drawLoc, Position, boatRot, TimeInAnimation, thingIDNumber);
+            CrashFall.DrawBoat(Lifeboat.Def, drawLoc, Position, boatRot, TimeInAnimation, thingIDNumber);
         }
 
         public override void ExposeData()
@@ -421,6 +426,12 @@ namespace CrashLandingExpansion
             }
             for (int i = 0; i < 12; i++)
                 FleckMaker.ThrowDustPuffThick(rect.RandomCell.ToVector3Shifted(), map, Rand.Range(1.5f, 3f), new Color(0.75f, 0.7f, 0.6f));
+            Landed(map, cell);
+        }
+
+        /// <summary>Down: the boat itself, and who's in it.</summary>
+        protected virtual void Landed(Map map, IntVec3 cell)
+        {
             Faction owner = shipFaction == Faction.OfPlayer ? Faction.OfPlayer : null;
             Building_Lifeboat boat = Lifeboat.Land(map, cell, boatRot, owner);
             if (boat == null)
