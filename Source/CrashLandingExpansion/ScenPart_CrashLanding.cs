@@ -263,6 +263,7 @@ namespace CrashLandingExpansion
             if (shipWreck != null)
             {
                 shipWreck.reason = reason;
+                shipWreck.PickOutbreak();
                 shipWreck.pilotFound = false;
             }
             // A temporal anomaly swapped everyone aboard, your colonists too, for people out of the 17th century.

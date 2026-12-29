@@ -433,7 +433,7 @@ namespace CrashLandingExpansion
 
         public static void Land(Map map, IntVec3 center, string typeLabel, SliceSpec slice, string sizeLabel, Faction shipFaction, bool sendLetter, bool turned)
         {
-            int firstNew = CrashReasons.Mark();
+            int firstNew = CrashReasons.Mark(map);
             CrewManifest.TakeStranded(slice, ModuleContentsMaker.Starting != null);
             List<IncidentDef> modules = slice.modules;
             SectionLayout layout = SectionLayout.Make(slice, turned);

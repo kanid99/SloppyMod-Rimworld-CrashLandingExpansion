@@ -280,12 +280,15 @@ namespace CrashLandingExpansion
                 if (FromThePast)
                     Antiquate(p);
                 Prepare(p, shipFaction);
-                // An outbreak aboard: some of the survivors already carry what got loose.
-                if (ModsConfig.AnomalyActive && CrashReasons.Current == CrashReason.AnomalyOutbreak && !Override.HasValue && Rand.Chance(0.15f))
+                // A metalhorror aboard: some of the survivors already carry it, the first of them for certain.
+                GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+                if (ModsConfig.AnomalyActive && wreck != null && wreck.reason == CrashReason.AnomalyOutbreak && !Override.HasValue && shipFaction != Faction.OfPlayer   // never the crew who start with you
+                    && wreck.Outbreak == OutbreakKind.Metalhorror && (!wreck.outbreakSeen || Rand.Chance(0.15f)))
                 {
                     try
                     {
                         MetalhorrorUtility.Infect(p, null, "InsectImplant", null);
+                        wreck.outbreakSeen = true;
                     }
                     catch (Exception e)
                     {

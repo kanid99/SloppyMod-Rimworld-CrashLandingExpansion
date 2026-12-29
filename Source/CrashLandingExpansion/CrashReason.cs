@@ -10,6 +10,9 @@ namespace CrashLandingExpansion
     /// <summary>Why the ship came down (Shot Down has its own scenario).</summary>
     public enum CrashReason { Random, PowerFailure, Collision, Asteroid, Emp, RogueAI, DeadPilot, TemporalAnomaly, AnomalyOutbreak }
 
+    /// <summary>What got loose aboard, in an anomaly outbreak: one of these for the whole crash.</summary>
+    public enum OutbreakKind { None, Shamblers, Metalhorror, Sightstealers, Gorehulks, Fleshbeasts }
+
     /// <summary>
     /// What each reason leaves in the wreckage, applied to every piece as it lands: a second ship's pieces after a
     /// collision, rock and worse damage after an asteroid strike, burnt-out machines after an EMP, locked doors and
@@ -64,8 +67,11 @@ namespace CrashLandingExpansion
 
         /// <summary>Call before a piece is put down: everything made after has this id or a later one, so
         /// <see cref="Apply"/> can tell the wreck from what stood there already, whoever owns either.</summary>
-        public static int Mark()
+        public static int Mark(Map map)
         {
+            GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
+            if (w != null && w.reason == CrashReason.AnomalyOutbreak)
+                w.OutbreakLanding(map);
             return Find.UniqueIDsManager.GetNextThingID();
         }
 
@@ -179,39 +185,65 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>
-        /// Whatever got loose aboard: the dead getting up again as shamblers, and now and then an escaped entity
-        /// still prowling the wreck. (Some of the living carry a metalhorror: see CrewMaker.)
+        /// Whatever got loose aboard: one kind of thing for the whole crash, in the first piece for certain and in
+        /// most of the others. (A metalhorror hides in the living instead: see CrewMaker.)
         /// </summary>
         static void Outbreak(Map map, CellRect area)
         {
-            if (!ModsConfig.AnomalyActive)
+            GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
+            if (!ModsConfig.AnomalyActive || w == null)
                 return;
+            OutbreakKind kind = w.Outbreak;
             Faction entities = Faction.OfEntities;
-            List<Corpse> corpses = new List<Corpse>();
-            foreach (IntVec3 c in area)
-                foreach (Thing t in c.GetThingList(map))
-                {
-                    Corpse body = t as Corpse;
-                    if (body != null && body.InnerPawn != null && body.InnerPawn.RaceProps.Humanlike)
-                        corpses.Add(body);
-                }
-            foreach (Corpse body in corpses)
+            if (kind == OutbreakKind.Metalhorror || entities == null)
+                return;
+            bool first = !w.outbreakSeen;
+            if (kind == OutbreakKind.Shamblers)
             {
-                if (!Rand.Chance(0.5f))
-                    continue;
-                try
+                // The ship's own dead, getting up again.
+                int raised = 0;
+                List<Corpse> corpses = new List<Corpse>();
+                foreach (IntVec3 c in area)
+                    foreach (Thing t in c.GetThingList(map))
+                    {
+                        Corpse body = t as Corpse;
+                        if (body != null && body.InnerPawn != null && body.InnerPawn.RaceProps.Humanlike)
+                            corpses.Add(body);
+                    }
+                foreach (Corpse body in corpses)
                 {
-                    if (MutantUtility.CanResurrectAsShambler(body, true))
-                        MutantUtility.ResurrectAsShambler(body.InnerPawn, -1, entities);
+                    if (!Rand.Chance(0.6f))
+                        continue;
+                    try
+                    {
+                        if (MutantUtility.CanResurrectAsShambler(body, true))
+                        {
+                            MutantUtility.ResurrectAsShambler(body.InnerPawn, -1, entities);
+                            raised++;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        Log.Warning("[Crash Landing Expansion] Couldn't raise a shambler: " + e.Message);
+                    }
                 }
-                catch (Exception e)
-                {
-                    Log.Warning("[Crash Landing Expansion] Couldn't raise a shambler: " + e.Message);
-                }
+                if (raised == 0 && (first || Rand.Chance(OutbreakChance)))
+                    raised = Guards(map, area, entities, new[] { "ShamblerSwarmer" }, Rand.RangeInclusive(1, 2)).Count;
+                if (raised > 0)
+                    w.outbreakSeen = true;
+                return;
             }
-            if (entities != null && Rand.Chance(0.35f))
-                Guards(map, area, entities, new[] { "Sightstealer", "Fingerspike", "Toughspike", "Trispike", "Bulbfreak", "Gorehulk" }, Rand.RangeInclusive(1, 2));
+            if (!first && !Rand.Chance(OutbreakChance))
+                return;
+            string[] kinds = kind == OutbreakKind.Sightstealers ? new[] { "Sightstealer" }
+                : kind == OutbreakKind.Gorehulks ? new[] { "Gorehulk" }
+                : new[] { "Fingerspike", "Fingerspike", "Toughspike", "Trispike", "Bulbfreak" };
+            if (Guards(map, area, entities, kinds, Rand.RangeInclusive(1, 2)).Count > 0)
+                w.outbreakSeen = true;
         }
+
+        /// <summary>How many of the pieces after the first have the outbreak in them.</summary>
+        const float OutbreakChance = 0.6f;
 
         public static List<Pawn> SecurityMechs(Map map, CellRect area, Faction mechs, int count)
         {
@@ -337,6 +369,9 @@ namespace CrashLandingExpansion
             if (reason == CrashReason.Random)
                 return;
             string text = ("CLE_Reason_" + reason + "_Text").Translate(ship ?? "ship", other ?? "another ship");
+            GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
+            if (reason == CrashReason.AnomalyOutbreak && w != null)
+                text += "\n\n" + ("CLE_Outbreak_" + w.Outbreak).Translate();
             Find.LetterStack.ReceiveLetter(("CLE_Reason_" + reason).Translate(), text, LetterDefOf.NeutralEvent);
         }
     }

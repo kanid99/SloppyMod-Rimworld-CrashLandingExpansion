@@ -472,6 +472,38 @@ namespace CrashLandingExpansion
         /// <summary>Why it came down, and whether the dead pilot has been found yet.</summary>
         public CrashReason reason = CrashReason.PowerFailure;
         public bool pilotFound;
+        /// <summary>What got loose aboard (an outbreak): one kind for every piece of a crash, whether any of it has
+        /// turned up yet, and when a piece last landed.</summary>
+        OutbreakKind outbreak = OutbreakKind.None;
+        public bool outbreakSeen;
+        int outbreakTick = -1;
+
+        public OutbreakKind Outbreak
+        {
+            get
+            {
+                if (outbreak == OutbreakKind.None)
+                    PickOutbreak();
+                return outbreak;
+            }
+        }
+
+        public void PickOutbreak()
+        {
+            outbreak = (OutbreakKind)Rand.RangeInclusive(1, 5);
+            outbreakSeen = false;
+            outbreakTick = -1;
+        }
+
+        /// <summary>A piece is about to land. With the ship all down and a day gone by, a wreck falling on the colony
+        /// is another crash, with something else loose in it. (The missing piece lies on a map of its own: same ship.)</summary>
+        public void OutbreakLanding(Map map)
+        {
+            int now = Find.TickManager.TicksGame;
+            if (outbreakTick >= 0 && map != null && map.IsPlayerHome && ours.Count == 0 && now - outbreakTick > GenDate.TicksPerDay)
+                PickOutbreak();
+            outbreakTick = now;
+        }
         /// <summary>People in the lifeboat still to land (-1: any number), and those whose piece was lost.</summary>
         public int boatPeople = -1;
         public int stranded;
@@ -578,6 +610,9 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref passengers, "passengers", PassengerType.Travellers);
             Scribe_Values.Look(ref reason, "reason", CrashReason.PowerFailure);
             Scribe_Values.Look(ref pilotFound, "pilotFound", false);
+            Scribe_Values.Look(ref outbreak, "outbreak", OutbreakKind.None);
+            Scribe_Values.Look(ref outbreakSeen, "outbreakSeen", false);
+            Scribe_Values.Look(ref outbreakTick, "outbreakTick", -1);
             Scribe_Collections.Look(ref other, "other", LookMode.Deep);
             Scribe_Values.Look(ref boatPeople, "boatPeople", -1);
             Scribe_Values.Look(ref stranded, "stranded", 0);

@@ -438,7 +438,7 @@ namespace CrashLandingExpansion
             BlueprintShip ship = BlueprintShip.Named(slice.blueprint);
             if (ship == null)
                 return;
-            int firstNew = CrashReasons.Mark();
+            int firstNew = CrashReasons.Mark(map);
             int from = slice.bpFrom, to = slice.bpTo;
             IntVec2 size = ship.SliceSize(slice, turned);
             IntVec3 origin = new IntVec3(center.x - size.x / 2, 0, center.z - size.z / 2);

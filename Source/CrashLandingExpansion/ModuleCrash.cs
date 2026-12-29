@@ -426,7 +426,7 @@ namespace CrashLandingExpansion
             ModuleCrashExtension ext = module.GetModExtension<ModuleCrashExtension>();
             if (ext == null)
                 return false;
-            int firstNew = CrashReasons.Mark();
+            int firstNew = CrashReasons.Mark(map);
             int firstLook = lookAt.Count;
             int radius = Math.Max(ext.size.x, ext.size.z) + 7;   // room for the hull's pods, nose and struts
             // Seen coming down: nothing of it is hidden in fog.
