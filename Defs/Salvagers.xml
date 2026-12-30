@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Salvagers who come for the wreck a day or two after the crash: several craft land beside it, their crews steal,
+       strip and kidnap what they can, load it aboard and fly out. See Salvagers.cs. -->
+
+  <DutyDef>
+    <defName>CLE_SalvagerWork</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>16</targetAcquireRadius>
+          <targetKeepRadius>24</targetKeepRadius>
+        </li>
+        <li Class="CrashLandingExpansion.JobGiver_SalvagerWork" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>6</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <JobDef>
+    <defName>CLE_LoadSalvage</defName>
+    <driverClass>CrashLandingExpansion.JobDriver_LoadSalvage</driverClass>
+    <reportString>loading TargetA into TargetB.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <JobDef>
+    <defName>CLE_StripWreck</defName>
+    <driverClass>CrashLandingExpansion.JobDriver_StripWreck</driverClass>
+    <reportString>stripping TargetA for salvage.</reportString>
+    <suspendable>false</suspendable>
+  </JobDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>CLE_SalvagerCraft</defName>
+    <label>salvager craft</label>
+    <description>A salvager's working craft: an old lifeboat hull, stripped out to make room for other people's things.</description>
+    <thingClass>CrashLandingExpansion.Building_SalvagerCraft</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/CLE_Lifeboat/CLE_Lifeboat</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(7,7)</drawSize>
+      <color>(196, 142, 98)</color>
+    </graphicData>
+    <size>(5,7)</size>
+    <rotatable>true</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>220</Steel>
+      <Plasteel>60</Plasteel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0.5</resourcesFractionWhenDeconstructed>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>CLE_UnloadLifeboat</useJob>
+        <useLabel>Unload the salvager craft</useLabel>
+        <showUseGizmo>true</showUseGizmo>
+        <useDuration>400</useDuration>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>CrashLandingExpansion.CompUseEffect_UnloadLifeboat</compClass>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.LifeboatHullExtension">
+        <openGraphic>
+          <texPath>Things/Building/CLE_LifeboatOpen/CLE_LifeboatOpen</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(7,7)</drawSize>
+          <color>(196, 142, 98)</color>
+        </openGraphic>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_SalvagerCraftIncoming</defName>
+    <label>salvager craft (incoming)</label>
+    <thingClass>CrashLandingExpansion.SalvagerCraftSkyfaller</thingClass>
+    <size>(5, 5)</size>
+    <skyfaller>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(10, 10)</shadowSize>
+      <movementType>Decelerate</movementType>
+      <cameraShake>1</cameraShake>
+      <ticksToImpactRange>220~260</ticksToImpactRange>
+    </skyfaller>
+  </ThingDef>
+
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>CLE_SalvagerCraftLeaving</defName>
+    <label>salvager craft (leaving)</label>
+    <thingClass>CrashLandingExpansion.SalvagerCraftLeaving</thingClass>
+    <size>(5, 5)</size>
+    <skyfaller>
+      <reversed>true</reversed>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(10, 10)</shadowSize>
+      <movementType>Decelerate</movementType>
+      <ticksToDiscardInReverse>260~260</ticksToDiscardInReverse>
+    </skyfaller>
+  </ThingDef>
+
+  <!-- Never picked by the storyteller; the crash schedules it. Dev mode can start it by hand. -->
+  <IncidentDef>
+    <defName>CLE_SalvagersIncident</defName>
+    <label>salvagers landing (Crash Landing Expansion)</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_Salvagers</workerClass>
+    <baseChance>0</baseChance>
+  </IncidentDef>
+
+</Defs>

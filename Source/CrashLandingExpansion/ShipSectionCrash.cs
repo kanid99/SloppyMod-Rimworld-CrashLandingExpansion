@@ -221,9 +221,12 @@ namespace CrashLandingExpansion
                 }
                 if (aboard != null)
                     Letter_LifeboatJoin.Offer(aboard, map, label);
-                // One of our own ship's pieces: it may be the one with a weapons locker in it.
+                // One of our own ship's pieces: salvagers may come for it, and it may have a weapons locker in it.
                 if (slice != null && !slice.enemy && slice.passengers < 0)
+                {
+                    Salvagers.Wreck(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
                     WeaponsLocker.Landed(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
+                }
             }
             finally
             {

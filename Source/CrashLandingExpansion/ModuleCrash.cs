@@ -594,6 +594,8 @@ namespace CrashLandingExpansion
             // A section applies the crash's reason once over the whole section; a module alone, here.
             if (!inSection)
             {
+                if (!ext.enemy)
+                    Salvagers.Wreck(map, CellRect.CenteredOn(center, Math.Max(ext.size.x, ext.size.z) / 2 + 1));
                 LooseItems.Tidy(map, CellRect.CenteredOn(center, radius), firstNew);
                 CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew, module.defName != "CLE_HullFragmentCrashIncident");
             }

@@ -146,6 +146,18 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_DesignNone>none (separate parts, below)</CLE_DesignNone>
   <CLE_SummaryDesign>The ship ({0}) comes down in slices.</CLE_SummaryDesign>
   <CLE_EditLifeboat>Lifeboat gets away: {0}%</CLE_EditLifeboat>
+  <CLE_EditSalvagers>Salvagers come for the wreck: {0}%</CLE_EditSalvagers>
+  <CLE_LifeboatNotYours>its crew won't let you</CLE_LifeboatNotYours>
+  <CLE_SalvagersLabel>Salvagers</CLE_SalvagersLabel>
+  <CLE_SalvagersText>Salvagers from {0} have spotted the wreck, and {1} of their craft are coming down beside it.\n\nThey'll steal what they can carry, strip the wreckage, and drag off anyone they find lying helpless, then fly out again. They won't go looking for a fight, but they'll shoot at anyone who gets close.\n\nEverything they take goes into their craft. Stop them before they lift off and you'll get it back, people included.</CLE_SalvagersText>
+  <CLE_SalvagersLeaving>The salvagers are heading back to a craft with what they've got.</CLE_SalvagersLeaving>
+  <CLE_SalvagersGone>A salvager craft has lifted off, taking {0} loads from the wreck.</CLE_SalvagersGone>
+  <CLE_SalvagersGoneBare>A salvager craft has lifted off with nothing.</CLE_SalvagersGoneBare>
+  <CLE_SalvagersLost>None of this craft's salvagers are left. Whatever they took is still inside: send a colonist to unload it.</CLE_SalvagersLost>
+  <CLE_SalvagerTook>Salvagers took {0} away.</CLE_SalvagerTook>
+  <CLE_SalvagerCraftLoaded>Loot from the wreck inside</CLE_SalvagerCraftLoaded>
+  <CLE_SalvagerCraftWorking>Its salvagers are stripping the wreck</CLE_SalvagerCraftWorking>
+  <CLE_SalvagerCraftBoarding>Salvagers boarding: {0} aboard</CLE_SalvagerCraftBoarding>
   <CLE_EditMarines>Marines answer an outbreak: {0}%</CLE_EditMarines>
   <CLE_MarinesLabel>Marines landed</CLE_MarinesLabel>
   <CLE_MarinesText>A marine landing craft has answered the {0}'s distress call. Three marines are aboard, in full armor and heavily armed.\n\nThey're here for whatever got loose, and they'll fight beside you until it's dealt with. They won't join you: when the work's done they'll go back to their craft and fly out.</CLE_MarinesText>

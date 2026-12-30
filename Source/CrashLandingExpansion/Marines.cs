@@ -181,9 +181,14 @@ namespace CrashLandingExpansion
                 ticksToImpact = 0;   // from the ground up
         }
 
+        protected virtual ThingDef Craft
+        {
+            get { return Marines.Craft; }
+        }
+
         protected override void DrawAt(UnityEngine.Vector3 drawLoc, bool flip = false)
         {
-            CrashFall.DrawBoat(Marines.Craft, drawLoc, Position, boatRot, 1f - TimeInAnimation, thingIDNumber);
+            CrashFall.DrawBoat(Craft, drawLoc, Position, boatRot, 1f - TimeInAnimation, thingIDNumber);
         }
     }
 
@@ -193,7 +198,47 @@ namespace CrashLandingExpansion
     /// </summary>
     public class Building_MarineCraft : Building_Lifeboat
     {
-        const int WaitForWounded = 15000, WaitForStragglers = 10000;
+        /// <summary>How long it waits, once its people are boarding, for those who are down and those who are late.</summary>
+        protected virtual int WaitForWounded { get { return 15000; } }
+        protected virtual int WaitForStragglers { get { return 10000; } }
+
+        /// <summary>What its people do once they're out.</summary>
+        protected virtual LordJob Orders(IntVec3 spot, bool stands)
+        {
+            return new LordJob_Marines(stands ? this : null, spot);
+        }
+
+        protected virtual ThingDef Leaving
+        {
+            get { return DefDatabase<ThingDef>.GetNamedSilentFail("CLE_MarineCraftLeaving"); }
+        }
+
+        /// <summary>None of its people are left.</summary>
+        protected virtual void Abandoned()
+        {
+            Messages.Message("CLE_MarinesLost".Translate(), this, MessageTypeDefOf.NeutralEvent);
+        }
+
+        /// <summary>It is lifting off with <paramref name="p"/> inside.</summary>
+        protected virtual void Leave(Pawn p)
+        {
+            Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Decide);
+        }
+
+        protected virtual void Gone(IntVec3 at, Map map)
+        {
+            Messages.Message("CLE_MarinesOut".Translate(), new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent);
+        }
+
+        protected virtual string Working
+        {
+            get { return "CLE_MarineCraftHunting"; }
+        }
+
+        protected virtual string Boarding
+        {
+            get { return "CLE_MarineCraftWaiting"; }
+        }
 
         int boardingSince = -1;
         bool out_;
@@ -211,7 +256,7 @@ namespace CrashLandingExpansion
                 return;
             Map map = squad[0].Map;
             IntVec3 spot = Spawned ? CellBeside() : squad[0].Position;
-            LordMaker.MakeNewLord(squad[0].Faction, new LordJob_Marines(Spawned ? this : null, spot), map, squad);
+            LordMaker.MakeNewLord(squad[0].Faction, Orders(spot, Spawned), map, squad);
         }
 
         /// <summary>Marines on their feet on the map; with <paramref name="led"/>, whether or not they have orders.</summary>
@@ -235,8 +280,11 @@ namespace CrashLandingExpansion
             {
                 int n = 0;
                 for (int i = 0; i < aboard.Count; i++)
-                    if (aboard[i] is Pawn)
+                {
+                    Pawn p = aboard[i] as Pawn;
+                    if (p != null && !p.Dead && people.Contains(p))
                         n++;
+                }
                 return n;
             }
         }
@@ -250,11 +298,11 @@ namespace CrashLandingExpansion
             List<Pawn> up = Loose(true);
             bool wounded = people.Exists(delegate (Pawn p) { return OnMap(p) && p.Downed; });
             int inside = Aboard;
-            if (up.Count == 0 && !wounded && inside == 0)
+            if (up.Count == 0 && inside == 0 && (!wounded || WaitForWounded <= 0))
             {
                 // Nobody left to fly it.
                 SetFaction(null);
-                Messages.Message("CLE_MarinesLost".Translate(), this, MessageTypeDefOf.NeutralEvent);
+                Abandoned();
                 return;
             }
             // Anyone back on their feet rejoins the others.
@@ -265,7 +313,7 @@ namespace CrashLandingExpansion
             foreach (Pawn p in Loose(false))
             {
                 if (lord == null)
-                    lord = LordMaker.MakeNewLord(p.Faction, new LordJob_Marines(this, CellBeside()), Map);
+                    lord = LordMaker.MakeNewLord(p.Faction, Orders(CellBeside(), true), Map);
                 lord.AddPawn(p);
             }
             bool boarding = inside > 0 || (lord != null && lord.CurLordToil is LordToil_MarinesBoard);
@@ -286,6 +334,9 @@ namespace CrashLandingExpansion
                     Lord own = p.GetLord();
                     if (own != null)
                         own.Notify_PawnLost(p, PawnLostCondition.LeftVoluntarily);
+                    Thing load = p.carryTracker != null ? p.carryTracker.CarriedThing : null;
+                    if (load != null)
+                        p.carryTracker.innerContainer.TryTransferToContainer(load, aboard, load.stackCount);
                     p.DeSpawn(DestroyMode.Vanish);
                     aboard.TryAdd(p, false);
                     return;   // one at a time
@@ -305,19 +356,19 @@ namespace CrashLandingExpansion
             while ((p = NextOut()) != null)
             {
                 aboard.Remove(p);
-                Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.Decide);
+                Leave(p);
             }
             Destroy(DestroyMode.Vanish);
-            ThingDef leaving = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_MarineCraftLeaving");
+            ThingDef leaving = Leaving;
             if (leaving != null)
             {
                 MarineCraftLeaving faller = (MarineCraftLeaving)SkyfallerMaker.MakeSkyfaller(leaving);
                 faller.boatRot = rot;
                 GenSpawn.Spawn(faller, at, map);
             }
+            Gone(at, map);
             for (int i = 0; i < 10; i++)
                 FleckMaker.ThrowDustPuffThick(CellRect.CenteredOn(at, 3).RandomCell.ToVector3Shifted(), map, Rand.Range(1.5f, 3f), new UnityEngine.Color(0.75f, 0.7f, 0.6f));
-            Messages.Message("CLE_MarinesOut".Translate(), new TargetInfo(at, map), MessageTypeDefOf.NeutralEvent);
         }
 
         public override string GetInspectString()
@@ -325,7 +376,7 @@ namespace CrashLandingExpansion
             string s = base.GetInspectString();
             if (!out_ || Faction == null)
                 return s;
-            string line = boardingSince >= 0 ? "CLE_MarineCraftWaiting".Translate(Aboard) : "CLE_MarineCraftHunting".Translate();
+            string line = boardingSince >= 0 ? Boarding.Translate(Aboard) : Working.Translate();
             return s.NullOrEmpty() ? line : s + "\n" + line;
         }
 

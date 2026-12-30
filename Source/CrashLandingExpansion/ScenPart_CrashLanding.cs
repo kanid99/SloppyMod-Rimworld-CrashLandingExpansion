@@ -121,6 +121,8 @@ namespace CrashLandingExpansion
         public IntRange mainFrames = new IntRange(1, 2);
         /// <summary>Chance the ship got its lifeboat away: it lands whole later, with up to twelve aboard.</summary>
         public float lifeboatChance = 0.1f;
+        /// <summary>The chance salvagers come for the wreck, whatever brought it down.</summary>
+        public float salvagerChance = 0.35f;
         /// <summary>After an outbreak: the chance marines answer the ship's distress call. No lifeboat gets away then.</summary>
         public float marineChance = 0.35f;
         /// <summary>Offer the ship and passenger choices on their own page before the colonists are chosen.</summary>
@@ -184,6 +186,7 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref enemyDesigns, "enemyDesigns", LookMode.Value);
             Scribe_Values.Look(ref mainFrames, "mainFrames", new IntRange(1, 2));
             Scribe_Values.Look(ref lifeboatChance, "lifeboatChance", 0.1f);
+            Scribe_Values.Look(ref salvagerChance, "salvagerChance", 0.35f);
             Scribe_Values.Look(ref marineChance, "marineChance", 0.35f);
             Scribe_Values.Look(ref setupPage, "setupPage", false);
             Scribe_Values.Look(ref chosenShip, "chosenShip", "");
@@ -327,6 +330,8 @@ namespace CrashLandingExpansion
             // Scrap rains down for as long as the ship keeps falling: about as long as Crash Landing takes to drop
             // every part, an hour and a quarter each on average, and a while after.
             GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+            if (wreck != null)
+                Salvagers.Schedule(wreck, map, Mathf.RoundToInt(2500f * 1.25f * parts.Count), salvagerChance);
             if (wreck != null && scrapRate > 0f)
                 wreck.StartScrap(map, Mathf.RoundToInt(2500f * (1.25f * parts.Count + 3f)), scrapRate);
         }
@@ -760,7 +765,7 @@ namespace CrashLandingExpansion
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
             List<IncidentDef> known = CrashLandingBridge.KnownParts();
-            float rows = 14 + known.Count + 1 + (ModsConfig.AnomalyActive ? 1 : 0);
+            float rows = 15 + known.Count + 1 + (ModsConfig.AnomalyActive ? 1 : 0);
             Rect rect = listing.GetScenPartRect(this, rows * RowHeight);
             editRect = rect;
             editRow = 0;
@@ -838,6 +843,9 @@ namespace CrashLandingExpansion
             int boat = Mathf.RoundToInt(lifeboatChance * 100f);
             Stepper(Row(), "CLE_EditLifeboat".Translate(boat), ref boat, 25, 0, 100);
             lifeboatChance = boat / 100f;
+            int salvage = Mathf.RoundToInt(salvagerChance * 100f);
+            Stepper(Row(), "CLE_EditSalvagers".Translate(salvage), ref salvage, 5, 0, 100);
+            salvagerChance = salvage / 100f;
             if (ModsConfig.AnomalyActive)
             {
                 int squad = Mathf.RoundToInt(marineChance * 100f);

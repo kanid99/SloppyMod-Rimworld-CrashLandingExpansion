@@ -302,6 +302,11 @@ namespace CrashLandingExpansion
             aboard.ClearAndDestroyContents();
         }
 
+        protected virtual string Stocked
+        {
+            get { return "CLE_LifeboatStocked"; }
+        }
+
         public override string GetInspectString()
         {
             string s = base.GetInspectString();
@@ -309,7 +314,7 @@ namespace CrashLandingExpansion
             if (!open && nextTick >= 0)
                 line = "CLE_LifeboatOpening".Translate();
             else if (StoreCount > 0)
-                line = "CLE_LifeboatStocked".Translate();
+                line = Stocked.Translate();
             if (line == null)
                 return s;
             return s.NullOrEmpty() ? line : s + "\n" + line;
@@ -336,6 +341,8 @@ namespace CrashLandingExpansion
             Building_Lifeboat boat = parent as Building_Lifeboat;
             if (boat == null || boat.StoreCount == 0)
                 return "CLE_LifeboatBare".Translate().ToString();
+            if (boat.Faction != null && boat.Faction != p.Faction)
+                return "CLE_LifeboatNotYours".Translate().ToString();
             if (!boat.Open)
                 return "CLE_LifeboatOpening".Translate().ToString();
             return true;

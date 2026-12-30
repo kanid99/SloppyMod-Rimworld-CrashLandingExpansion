@@ -488,6 +488,12 @@ namespace CrashLandingExpansion
             }
         }
 
+        /// <summary>Where our ship's pieces lie, on the map they fell on; and the salvagers who may come for them: when
+        /// (-1: they won't), how many craft are still to land, and when the next one does.</summary>
+        public List<CellRect> wrecks = new List<CellRect>();
+        public int wreckMap = -1, salvagersAt = -1, salvagerCraft, nextCraft;
+        public Faction salvagers;
+
         /// <summary>Weapons lockers still to turn up in the wreckage.</summary>
         public int lockers;
 
@@ -571,6 +577,8 @@ namespace CrashLandingExpansion
         public override void GameComponentTick()
         {
             RogueAI.Tick(this);
+            if (salvagersAt >= 0 && Find.TickManager.TicksGame % 60 == 0)
+                Salvagers.Tick(this);
             if (guards.Count > 0 && Find.TickManager.TicksGame % 250 == 0)
                 ShipGuards.Tick(this);
             if (scrapMap < 0)
@@ -628,6 +636,12 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref outbreakSeen, "outbreakSeen", false);
             Scribe_Values.Look(ref outbreakTick, "outbreakTick", -1);
             Scribe_Values.Look(ref lockers, "lockers", 0);
+            Scribe_Collections.Look(ref wrecks, "wrecks", LookMode.Value);
+            Scribe_Values.Look(ref wreckMap, "wreckMap", -1);
+            Scribe_Values.Look(ref salvagersAt, "salvagersAt", -1);
+            Scribe_Values.Look(ref salvagerCraft, "salvagerCraft", 0);
+            Scribe_Values.Look(ref nextCraft, "nextCraft", 0);
+            Scribe_References.Look(ref salvagers, "salvagers");
             Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
             Scribe_Collections.Look(ref other, "other", LookMode.Deep);
             Scribe_Values.Look(ref boatPeople, "boatPeople", -1);
@@ -656,6 +670,7 @@ namespace CrashLandingExpansion
                 if (enemy == null) enemy = new List<SliceSpec>();
                 if (other == null) other = new List<SliceSpec>();
                 if (aiMechs == null) aiMechs = new List<Pawn>();
+                if (wrecks == null) wrecks = new List<CellRect>();
                 if (guards == null) guards = new List<Pawn>();
                 guards.RemoveAll(delegate (Pawn p) { return p == null; });
                 aiMechs.RemoveAll(delegate (Pawn p) { return p == null; });
