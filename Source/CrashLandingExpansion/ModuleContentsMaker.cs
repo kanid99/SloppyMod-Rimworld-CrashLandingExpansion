@@ -559,8 +559,14 @@ namespace CrashLandingExpansion
                 return;
             List<IntVec3> beds = new List<IntVec3>();
             foreach (Thing t in spawned)
-                if (t is Building_Bed && !t.Destroyed)
-                    beds.Add(t.Position);
+            {
+                Building_Bed bed = t as Building_Bed;
+                if (bed == null || bed.Destroyed)
+                    continue;
+                beds.Add(bed.Position);
+                // Prisoner beds, orange sheets and all, so the block looks like what it is.
+                bed.ForPrisoners = true;
+            }
             List<Pawn> convicts = Convicts.Generate(3, 6, 6);
             List<Thing> bodies = new List<Thing>();
             for (int i = 0; i < convicts.Count; i++)
