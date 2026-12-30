@@ -36,7 +36,8 @@ namespace CrashLandingExpansion
             if (def == null)
                 return null;
             Faction patrol = Find.FactionManager.FirstFactionOfDef(def);
-            if (patrol == null)
+            bool made = patrol == null;
+            if (made)
             {
                 patrol = FactionGenerator.NewGeneratedFactionWithRelations(def, new List<FactionRelation>(), true);
                 Find.FactionManager.Add(patrol);
@@ -48,8 +49,20 @@ namespace CrashLandingExpansion
                 // The colony's enemies are theirs, for as long as they're here.
                 FactionRelationKind kind = f.IsPlayer ? FactionRelationKind.Ally
                     : f.HostileTo(Faction.OfPlayer) || f.def.PermanentlyHostileTo(def) ? FactionRelationKind.Hostile : FactionRelationKind.Neutral;
-                if (patrol.RelationKindWith(f) != kind)
+                bool changed = patrol.RelationKindWith(f) != kind;
+                if (changed)
+                {
+                    int goodwill = kind == FactionRelationKind.Hostile ? -100 : kind == FactionRelationKind.Ally ? 100 : 0;
                     patrol.SetRelation(new FactionRelation(f, kind));
+                    patrol.RelationWith(f).baseGoodwill = goodwill;
+                    f.RelationWith(patrol).baseGoodwill = goodwill;
+                }
+                // Each map lists who a faction can attack as things appear on it. A faction newly made, or newly an
+                // enemy, isn't on the list for anything already there until the map is told to look again.
+                if (made || changed)
+                    foreach (Map map in Find.Maps)
+                        if (map.attackTargetsCache != null)
+                            map.attackTargetsCache.Notify_FactionHostilityChanged(patrol, f);
             }
             return patrol;
         }
