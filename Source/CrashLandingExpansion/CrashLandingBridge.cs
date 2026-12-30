@@ -111,7 +111,7 @@ namespace CrashLandingExpansion
         }
 
         /// <param name="crewArePlayers">Everyone aboard was the colony's: survivors are colonists already.</param>
-        public static bool StartPartSequence(Map map, IntVec3 center, List<IncidentDef> parts, bool crewArePlayers)
+        public static bool StartPartSequence(Map map, IntVec3 center, List<IncidentDef> parts, bool crewArePlayers, ShipKind kind = ShipKind.Random, string label = null, string text = null)
         {
             Init();
             ThingDef counterDef = DefDatabase<ThingDef>.GetNamedSilentFail("CrashLanding_MTcounter");
@@ -125,11 +125,11 @@ namespace CrashLandingExpansion
                 center = CellFinderLoose.RandomCellWith(delegate (IntVec3 c) { return c.Standable(map); }, map);
             Thing counter = ThingMaker.MakeThing(counterDef);
             GenSpawn.Spawn(counter, center, map);
-            ShipStyle.RegisterSequence(counter, ShipStyle.Decide(ShipKind.Random));   // the starting crash's own ship
+            ShipStyle.RegisterSequence(counter, kind != ShipKind.Random ? kind : ShipStyle.Decide(ShipKind.Random));   // the starting crash's own ship
             SetField(counter, "randomizedIncidents", parts);
             SetField(counter, "disableRain", SettingBool("disableRain", true) && GenDate.DaysPassed <= 2);
             SetField(counter, "shipFaction", crewArePlayers || SettingBool("allPawnsBelongToOneFaction", false) ? Faction.OfPlayer : null);
-            Find.LetterStack.ReceiveLetter("LetterLabelMain_BigShipCrash".Translate(), "Main_BigShipCrash".Translate(), LetterDefOf.ThreatBig);
+            Find.LetterStack.ReceiveLetter(label ?? "LetterLabelMain_BigShipCrash".Translate().ToString(), text ?? "Main_BigShipCrash".Translate().ToString(), LetterDefOf.ThreatBig, label != null ? new LookTargets(new TargetInfo(center, map)) : null);
             return true;
         }
 

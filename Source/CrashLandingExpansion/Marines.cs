@@ -38,7 +38,7 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>One of the small hidden factions on the colony's side, made the first time it's needed.</summary>
-        public static Faction Allies(string defName)
+        public static Faction Allies(string defName, FactionRelationKind colony = FactionRelationKind.Ally)
         {
             FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail(defName);
             if (def == null)
@@ -50,13 +50,14 @@ namespace CrashLandingExpansion
                 patrol = FactionGenerator.NewGeneratedFactionWithRelations(def, new List<FactionRelation>(), true);
                 Find.FactionManager.Add(patrol);
             }
-            BlueNames(patrol);
+            if (colony == FactionRelationKind.Ally)
+                BlueNames(patrol);
             foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
             {
                 if (f == patrol)
                     continue;
                 // The colony's enemies are theirs, for as long as they're here.
-                FactionRelationKind kind = f.IsPlayer ? FactionRelationKind.Ally
+                FactionRelationKind kind = f.IsPlayer ? colony
                     : f.HostileTo(Faction.OfPlayer) || f.def.PermanentlyHostileTo(def) ? FactionRelationKind.Hostile : FactionRelationKind.Neutral;
                 bool changed = patrol.RelationKindWith(f) != kind;
                 if (changed)

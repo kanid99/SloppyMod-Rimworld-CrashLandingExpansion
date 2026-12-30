@@ -54,6 +54,18 @@
     <basicMemberKind>CLE_ShipGuard</basicMemberKind>
   </FactionDef>
 
+  <!-- Whoever lives through a ship crash later in the game. See Survivors.cs. -->
+  <FactionDef ParentName="CLE_AlliesBase">
+    <defName>CLE_Survivors</defName>
+    <label>crash survivors</label>
+    <description>People whose ship fell out of the sky. They belong to nobody.</description>
+    <pawnSingular>survivor</pawnSingular>
+    <pawnsPlural>survivors</pawnsPlural>
+    <categoryTag>CLE_Survivors</categoryTag>
+    <fixedName>Crash survivors</fixedName>
+    <basicMemberKind>SpaceRefugee</basicMemberKind>
+  </FactionDef>
+
   <PawnKindDef Name="CLE_MarineBase">
     <defName>CLE_Marine</defName>
     <label>marine</label>
@@ -143,6 +155,27 @@
         <li Class="JobGiver_WanderNearDutyLocation">
           <wanderRadius>9</wanderRadius>
           <locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- Survivors of a later crash: they stay by the wreck until they've made up their minds. -->
+  <DutyDef>
+    <defName>CLE_StayByWreck</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="CrashLandingExpansion.JobGiver_ArmedFight">
+          <targetAcquireRadius>14</targetAcquireRadius>
+          <targetKeepRadius>18</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_SelfTend" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>SatisfyBasicNeeds</treeDef>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>7</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Walk</locomotionUrgencyOutsideRadius>
         </li>
       </subNodes>
     </thinkNode>

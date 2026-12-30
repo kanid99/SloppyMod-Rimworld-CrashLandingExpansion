@@ -501,6 +501,12 @@ namespace CrashLandingExpansion
         public int crewsToCome = -1;
         public IntVec3 salvageSpot = IntVec3.Invalid;
 
+        /// <summary>The settings of the ship that crashed last, if that was after the opening crash (null: it wasn't);
+        /// whether it is falling on the colony, the map, and until when its pieces keep clear of the colony.</summary>
+        public ScenPart_CrashLanding later;
+        public bool laterHits;
+        public int laterMap = -1, laterUntil = -1;
+
         /// <summary>Weapons lockers still to turn up in the wreckage.</summary>
         public int lockers;
 
@@ -656,6 +662,10 @@ namespace CrashLandingExpansion
             Scribe_Collections.Look(ref wrecks, "wrecks", LookMode.Value);
             Scribe_Values.Look(ref wreckMap, "wreckMap", -1);
             Scribe_Values.Look(ref fitted, "fitted", false);
+            Scribe_Deep.Look(ref later, "later");
+            Scribe_Values.Look(ref laterHits, "laterHits", false);
+            Scribe_Values.Look(ref laterMap, "laterMap", -1);
+            Scribe_Values.Look(ref laterUntil, "laterUntil", -1);
             Scribe_Values.Look(ref salvagersAt, "salvagersAt", -1);
             Scribe_Values.Look(ref salvagerCraft, "salvagerCraft", 0);
             Scribe_Values.Look(ref nextCraft, "nextCraft", 0);

@@ -308,4 +308,35 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_ModeRestartAsk>Crash Landing's version is chosen while RimWorld loads, so this takes effect after a restart.\n\nRestart now? Anything you haven't saved will be lost.</CLE_ModeRestartAsk>
   <CLE_ModeRestartNow>Restart now</CLE_ModeRestartNow>
   <CLE_ModeRestartLater>Later</CLE_ModeRestartLater>
+
+  <!-- Ships that crash later in the game: {0} the ship, {1} the other ship, or whoever it fought -->
+  <CLE_LaterLabel>Ship going down: {0}</CLE_LaterLabel>
+  <CLE_Later_PowerFailure>A {0} passing overhead has lost power and is falling out of orbit.</CLE_Later_PowerFailure>
+  <CLE_Later_Collision>A {0} and a {1} have collided in orbit. Both came apart, and wreckage of both is falling.</CLE_Later_Collision>
+  <CLE_Later_Asteroid>A rock has torn through a {0} in orbit. It's coming down holed and broken, with pieces of the asteroid falling around it.</CLE_Later_Asteroid>
+  <CLE_Later_Emp>A {0} has gone dark after a powerful electromagnetic pulse, and it's falling. Hardly anything aboard that ran on power will ever work again.</CLE_Later_Emp>
+  <CLE_Later_RogueAI>A {0} is flying itself into the ground: its computer has turned on its crew, sealed the doors and set its security machines loose. It's burning itself out and won't last the day, so keep clear of the wreckage until it does.</CLE_Later_RogueAI>
+  <CLE_Later_DeadPilot>A {0} is falling with nobody at the controls. Its pilot has died behind a locked cockpit door.</CLE_Later_DeadPilot>
+  <CLE_Later_TemporalAnomaly>A {0} has come out of a temporal anomaly and is falling. Whoever is aboard has no idea what a starship is: they were in the seventeenth century a moment ago.</CLE_Later_TemporalAnomaly>
+  <CLE_Later_AnomalyOutbreak>A {0} is going down with something loose aboard. Its crew lost the ship fighting it, and it's coming down with the wreckage. Any of the ship's guards who live through the fall will be on your side.</CLE_Later_AnomalyOutbreak>
+  <CLE_Later_Battle>A {0} has been shot down by {1}, but it fought back: both ships are falling. Expect armed survivors from {1}.</CLE_Later_Battle>
+  <CLE_Later_Victim>A {0} has been shot down by {1}. They saw where it fell, and they may come down to strip it.</CLE_Later_Victim>
+  <CLE_Later_Attacker>A {0} belonging to {1} picked the wrong target and lost. It's falling, with its armed crew aboard.</CLE_Later_Attacker>
+  <CLE_LaterSomeone>raiders</CLE_LaterSomeone>
+  <CLE_LaterPieces>A few pieces of it will reach the ground near you; the rest is coming down somewhere else.</CLE_LaterPieces>
+  <CLE_LaterWhole>The whole ship is coming down here, piece by piece.</CLE_LaterWhole>
+  <CLE_LaterMisses>It should miss your settlement.</CLE_LaterMisses>
+  <CLE_LaterHits>It's heading for your settlement: get everyone under a roof.</CLE_LaterHits>
+  <CLE_LaterSurvivors>Anyone who lives through it is a stranger with plans of their own. Some may ask to join you, and more of them if you help, but they don't have to.</CLE_LaterSurvivors>
+  <CLE_SurvivorsAsk>{0} of the {1}'s survivors have thought it over, and they ask to join your colony. If you turn them away, or don't answer within two days, they'll set off on foot.</CLE_SurvivorsAsk>
+  <CLE_SurvivorsLeave>Survivors of the {1} have decided to go their own way ({0} leaving).</CLE_SurvivorsLeave>
+  <CLE_GuardsLeave>The {1}'s guards have done what they stayed for, and they're moving on ({0} leaving).</CLE_GuardsLeave>
+  <CLE_LaterNever>Ships crashing later in the game: never</CLE_LaterNever>
+  <CLE_LaterFrequency>Ships crashing later in the game: {0} times as often as usual</CLE_LaterFrequency>
+  <CLE_LaterFrequencyTip>How likely the storyteller is to pick a ship crash. At 1 there are at least 30 days between them. No restart needed.</CLE_LaterFrequencyTip>
+  <CLE_LaterHitChance>Chance that a later ship falls on your settlement: {0}</CLE_LaterHitChance>
+  <CLE_LaterHitChanceTip>Otherwise it keeps clear of your home area, buildings, fields and stockpiles. Even when it does fall on you, pieces land between your buildings and not on them, but the impact and the fires can still do damage.</CLE_LaterHitChanceTip>
+  <CLE_LaterJoinChance>Chance that a later ship's survivors ask to join: {0}</CLE_LaterJoinChance>
+  <CLE_LaterJoinChanceTip>Rolled for each family or lone survivor once they're on their feet. If you took care of any of them in one of your beds, it's 30 points higher. The rest walk away.</CLE_LaterJoinChanceTip>
+  <CLE_LaterWholeShips>Once in a while, a whole ship comes down instead of a few pieces</CLE_LaterWholeShips>
 </LanguageData>

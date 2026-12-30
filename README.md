@@ -53,6 +53,15 @@ Always:
 
 Without Biotech, the reactor keeps Crash Landing's original radiation.
 
+## Later crashes
+
+Crash Landing's random ship crash is replaced in Deluxe by `LaterCrash.cs`: a `ScenPart_CrashLanding` made on the spot
+plans the ship (`FallLater`) and stays in `GameComponent_ShipWreck.later`, so everything that reads the scenario's
+settings (`ScenPart_CrashLanding.Current`) reads that ship's instead. A third of them are battles: both ships fall, only
+the one attacked, or only the attacker. Pieces keep clear of the settlement (`LaterCrash.Spared`) except for a small
+chance in the mod options. Their survivors belong to `CLE_Survivors`, a neutral hidden faction, and decide for
+themselves (`Survivors.cs`).
+
 ## Ship modules
 
 `Defs/ModuleCrashes.xml` defines crash parts that land as structures. Each is an IncidentDef run by

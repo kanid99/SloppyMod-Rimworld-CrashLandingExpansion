@@ -67,6 +67,17 @@ namespace CrashLandingExpansion
                 : ours;
         }
 
+        /// <summary>An ordinary crash: whatever battle came before has nothing to do with it.</summary>
+        public static void Over()
+        {
+            GameComponent_CrashBattle c = Get;
+            if (c == null)
+                return;
+            c.untilTick = 0;
+            c.battle = false;
+            c.wallFactor = 1f;
+        }
+
         /// <summary>Colony Ship: built to carry settlers, the hull holds together better than most.</summary>
         public static void StartSturdy(Map map, float wallFactor)
         {

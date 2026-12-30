@@ -31,6 +31,7 @@ namespace CrashLandingExpansion
             RemoveBulletPatch(harmony);
             CrashSequenceTargeting.Apply(harmony);
             OriginalFixes.Apply(harmony);
+            LaterCrash.Apply(harmony);
             BurntOut.Apply(harmony);
             if (CrashLandingExpansionMod.Pollution)
                 ReplaceRadiation(harmony);

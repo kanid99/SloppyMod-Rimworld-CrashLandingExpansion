@@ -57,7 +57,7 @@ namespace CrashLandingExpansion
             {
                 foreach (IntVec3 x in GenAdj.OccupiedRect(c, rot, def.size).ExpandedBy(1))
                 {
-                    if (!x.InBounds(map) || !x.Standable(map) || x.Roofed(map) || x.GetEdifice(map) != null)
+                    if (!x.InBounds(map) || !x.Standable(map) || x.Roofed(map) || x.GetEdifice(map) != null || LaterCrash.Spared(map, x))
                         return false;
                 }
                 foreach (Pawn p in ours)
@@ -111,7 +111,7 @@ namespace CrashLandingExpansion
             IntVec3 cell;
             if (!CellFinderLoose.TryGetRandomCellWith(delegate (IntVec3 c)
             {
-                if (!c.Standable(map) || c.Roofed(map) || c.GetEdifice(map) != null)
+                if (!c.Standable(map) || c.Roofed(map) || c.GetEdifice(map) != null || LaterCrash.Spared(map, c))
                     return false;
                 foreach (Pawn p in ours)
                     if (p.Position.InHorDistOf(c, 4f))

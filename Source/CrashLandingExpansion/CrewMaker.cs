@@ -309,6 +309,22 @@ namespace CrashLandingExpansion
                     p.SetFaction(Faction.OfPlayer);
                 return;
             }
+            if (GameComponent_Survivors.Independent)
+            {
+                // Off a later ship: nobody's but their own, with a few days' food on them.
+                Faction folk = GameComponent_Survivors.Folk();
+                if (p.Faction != folk)
+                    p.SetFaction(folk);
+                if (p.guest != null)
+                    p.guest.Recruitable = true;
+                if (p.inventory != null)
+                {
+                    Thing meals = ThingMaker.MakeThing(ThingDefOf.MealSurvivalPack);
+                    meals.stackCount = 3;
+                    p.inventory.innerContainer.TryAdd(meals);
+                }
+                return;
+            }
             if (p.Faction != null)
                 p.SetFaction(null);
             if (p.guest != null)

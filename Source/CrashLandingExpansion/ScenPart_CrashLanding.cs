@@ -336,6 +336,88 @@ namespace CrashLandingExpansion
                 wreck.StartScrap(map, Mathf.RoundToInt(2500f * (1.25f * parts.Count + 3f)), scrapRate);
         }
 
+        /// <summary>A later crash: how many pieces of each ship reach the ground here (0: this is the opening crash).</summary>
+        [Unsaved] int laterPieces;
+
+        void Trim(List<SliceSpec> slices)
+        {
+            if (laterPieces > 0 && slices.Count > laterPieces)
+                slices.RemoveRange(laterPieces, slices.Count - laterPieces);
+        }
+
+        /// <summary>
+        /// A ship that comes down later in the game (see <see cref="LaterCrash"/>), with nobody of the colony's
+        /// aboard. False if there's no such ship to build.
+        /// </summary>
+        /// <param name="victim">The ship itself falls (not only the one that attacked it).</param>
+        /// <param name="pieces">How many pieces of it; the rest came down somewhere else.</param>
+        public bool FallLater(Map map, IntVec3 center, bool victim, bool battle, int pieces, bool hits)
+        {
+            GameComponent_ShipWreck wreck = GameComponent_ShipWreck.Get();
+            if (wreck == null)
+                return false;
+            laterPieces = Math.Max(1, pieces);
+            ShipKind kind = ShipStyle.RandomKind();
+            ShipKind? outer = ShipStyle.Override;
+            ShipStyle.Override = kind;
+            try
+            {
+                plan = victim ? PickPlan(designs) : null;
+                // Blueprint ships are gravships: none of them can fall as a Save Our Ship 2 wreck.
+                if (victim && plan == null)
+                {
+                    designs = LaterCrash.Designs(false);
+                    plan = PickPlan(designs);
+                }
+                if (plan == null && enemyDesigns.Count == 0)
+                    return false;
+                otherPlan = null;
+                if (crashReason == CrashReason.Collision && plan != null)
+                {
+                    List<string> others = new List<string>();
+                    foreach (ShipDesignDef d in DefDatabase<ShipDesignDef>.AllDefsListForReading)
+                        if (!d.enemy && d != plan.design)
+                            others.Add(d.defName);
+                    otherPlan = PickPlan(others);
+                }
+                wreck.later = this;
+                wreck.laterHits = hits;
+                wreck.laterMap = map.uniqueID;
+                wreck.passengers = plan != null && plan.design != null ? plan.design.passengers : PassengerType.Travellers;
+                wreck.reason = crashReason;
+                wreck.PickOutbreak();
+                wreck.pilotFound = false;
+                mainSlice = null;
+                pendingOurs = plan != null ? plan.Rest(-1, -1, sliceFrames) : new List<SliceSpec>();
+                pendingOurs.Shuffle();
+                Trim(pendingOurs);
+                if (battle)
+                    GameComponent_CrashBattle.StartBattle(map, kind);
+                else
+                    GameComponent_CrashBattle.Over();
+                List<IncidentDef> parts = BuildSlices();
+                IncidentDef armory = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_ArmoryCrashIncident");
+                if (armory != null && ModsConfig.AnomalyActive && crashReason == CrashReason.AnomalyOutbreak)
+                    parts.Insert(Math.Min(Rand.RangeInclusive(0, 1), parts.Count), armory);
+                if (parts.Count == 0)
+                    return false;
+                int falling = Mathf.RoundToInt(2500f * 1.25f * parts.Count);
+                wreck.laterUntil = Find.TickManager.TicksGame + 2 * falling + 4 * GenDate.TicksPerDay;
+                string label = wreck.shipLabel.NullOrEmpty() ? "ship" : wreck.shipLabel;
+                string story = LaterCrash.Story(this, label, otherPlan != null ? otherPlan.Label : null, plan != null, battle, pieces > 20, hits);
+                if (!CrashLandingBridge.StartPartSequence(map, center, parts, false, kind, "CLE_LaterLabel".Translate(label.CapitalizeFirst()), story))
+                    return false;
+                Salvagers.Schedule(wreck, map, falling, salvagerChance);
+                if (scrapRate > 0f)
+                    wreck.StartScrap(map, falling + 7500, scrapRate);
+                return true;
+            }
+            finally
+            {
+                ShipStyle.Override = outer;
+            }
+        }
+
         /// <summary>The colonists, any extra crew and the starting gear come down together in a cryptosleep bay.</summary>
         bool LandInBay(Map map, ref IntVec3 center)
         {
@@ -527,16 +609,25 @@ namespace CrashLandingExpansion
             wreck.stranded = 0;
             wreck.lockers = Rand.RangeInclusive(1, 2);
             wreck.boatPeople = -1;
-            wreck.missing = null;
-            wreck.missingFound = false;
-            wreck.aiFailTick = -1;
-            wreck.aiDead = false;
-            wreck.aiPlaced = false;
-            wreck.aiMechs.Clear();
-            wreck.aiSourceFound = false;
-            wreck.aiAnswered = false;
-            wreck.aiCulprit = null;
-            HideOne(wreck, ours);
+            bool later = laterPieces > 0;
+            // A later crash leaves what the player may still be looking into: the lost piece, the mad computer.
+            if (!later)
+            {
+                wreck.missing = null;
+                wreck.missingFound = false;
+            }
+            if (!later || wreck.reason == CrashReason.RogueAI)
+            {
+                wreck.aiFailTick = -1;
+                wreck.aiDead = false;
+                wreck.aiPlaced = false;
+                wreck.aiMechs.Clear();
+                wreck.aiSourceFound = false;
+                wreck.aiAnswered = false;
+                wreck.aiCulprit = null;
+            }
+            if (!later)
+                HideOne(wreck, ours);
             wreck.ours = ours;
             wreck.shipLabel = plan != null ? plan.Label : null;
             foreach (SliceSpec s in ours)
@@ -563,6 +654,7 @@ namespace CrashLandingExpansion
             IncidentDef otherDef = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_OtherSliceIncident");
             wreck.other = otherPlan != null ? otherPlan.Rest(-1, -1, sliceFrames) : new List<SliceSpec>();
             wreck.other.Shuffle();
+            Trim(wreck.other);
             PassengerType otherPeople = otherPlan != null && otherPlan.design != null ? otherPlan.design.passengers : PassengerType.Travellers;
             foreach (SliceSpec s in wreck.other)
                 s.passengers = (int)otherPeople;
@@ -571,6 +663,9 @@ namespace CrashLandingExpansion
                     list.Insert(Rand.RangeInclusive(Math.Min(1, list.Count), list.Count), otherDef);
             wreck.enemy = enemyPlan != null ? enemyPlan.Rest(-1, -1, sliceFrames) : new List<SliceSpec>();
             wreck.enemy.Shuffle();
+            Trim(wreck.enemy);
+            if (plan == null && enemyPlan != null)
+                wreck.shipLabel = enemyPlan.Label;
             if (enemyDef != null)
                 foreach (SliceSpec s in wreck.enemy)
                     list.Insert(Rand.RangeInclusive(Math.Min(2, list.Count), list.Count), enemyDef);
@@ -723,6 +818,10 @@ namespace CrashLandingExpansion
         {
             get
             {
+                // A ship that crashed later in the game has settings of its own.
+                GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
+                if (w != null && w.later != null)
+                    return w.later;
                 if (Find.Scenario == null)
                     return null;
                 foreach (ScenPart p in Find.Scenario.AllParts)

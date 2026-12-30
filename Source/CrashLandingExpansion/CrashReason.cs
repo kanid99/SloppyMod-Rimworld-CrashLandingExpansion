@@ -339,7 +339,7 @@ namespace CrashLandingExpansion
             IntVec3 cell;
             if (!CellFinderLoose.TryGetRandomCellWith(delegate (IntVec3 c)
             {
-                if (!c.Standable(map) || c.Roofed(map) || c.GetEdifice(map) != null)
+                if (!c.Standable(map) || c.Roofed(map) || c.GetEdifice(map) != null || LaterCrash.Spared(map, c))
                     return false;
                 foreach (IntVec3 x in GenAdj.CellsAdjacent8Way(new TargetInfo(c, map)))
                     if (!x.InBounds(map) || x.GetEdifice(map) != null)

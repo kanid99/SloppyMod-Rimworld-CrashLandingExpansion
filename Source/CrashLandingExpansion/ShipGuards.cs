@@ -199,6 +199,14 @@ namespace CrashLandingExpansion
                 if (here.Count == 0 || GenHostility.AnyHostileActiveThreatToPlayer(map))
                     continue;
                 w.guards.RemoveAll(delegate (Pawn p) { return here.Contains(p); });
+                // Off a later ship they owe the colony nothing: they may just go.
+                if (GameComponent_Survivors.Independent && !Rand.Chance(CrashLandingExpansionMod.Settings.joinChance + 0.2f))
+                {
+                    Messages.Message("CLE_GuardsLeave".Translate(here.Count, w.shipLabel.NullOrEmpty() ? "ship" : w.shipLabel), new LookTargets(here), MessageTypeDefOf.NeutralEvent);
+                    foreach (Pawn p in here)
+                        Letter_LifeboatJoin.SetOff(p);
+                    return;
+                }
                 Letter_LifeboatJoin letter = new Letter_LifeboatJoin(here, map);
                 letter.Label = "CLE_GuardsJoinLabel".Translate();
                 letter.Text = "CLE_GuardsJoinText".Translate(here.Count, w.shipLabel.NullOrEmpty() ? "ship" : w.shipLabel);

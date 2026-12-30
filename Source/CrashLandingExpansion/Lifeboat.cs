@@ -267,6 +267,11 @@ namespace CrashLandingExpansion
             if (!askToJoin)
                 return;
             askToJoin = false;
+            if (GameComponent_Survivors.Independent)
+            {
+                GameComponent_Survivors.Track(people);
+                return;
+            }
             List<Pawn> asking = new List<Pawn>();
             foreach (Pawn p in people)
                 if (p != null && !p.Dead && !p.Destroyed && p.Faction != Faction.OfPlayer)
@@ -505,7 +510,7 @@ namespace CrashLandingExpansion
                 accept.action = delegate
                 {
                     foreach (Pawn p in people)
-                        if (p != null && !p.Dead && p.Faction != Faction.OfPlayer)
+                        if (p != null && !p.Dead && p.MapHeld != null && p.Faction != Faction.OfPlayer)   // gone is gone
                             p.SetFaction(Faction.OfPlayer);
                     Find.LetterStack.RemoveLetter(this);
                 };
@@ -527,6 +532,11 @@ namespace CrashLandingExpansion
         /// <summary>A piece of the ship came down with people who aren't the colony's: those still alive ask to join.</summary>
         public static void Offer(List<Pawn> aboard, Map map, string ship)
         {
+            if (GameComponent_Survivors.Independent)
+            {
+                GameComponent_Survivors.Track(aboard);
+                return;
+            }
             List<Pawn> asking = new List<Pawn>();
             foreach (Pawn p in aboard)
                 if (p != null && !p.Dead && !p.Destroyed && p.Faction == null && (p.Spawned || p.ParentHolder is Building_Casket))
@@ -539,7 +549,7 @@ namespace CrashLandingExpansion
             Find.LetterStack.ReceiveLetter(letter);
         }
 
-        static void SetOff(Pawn p)
+        public static void SetOff(Pawn p)
         {
             if (p == null || p.Dead || !p.Spawned || p.Downed || p.Faction == Faction.OfPlayer)
                 return;

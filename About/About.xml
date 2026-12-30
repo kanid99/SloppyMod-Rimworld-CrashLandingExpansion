@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.105</modVersion>
+  <modVersion>0.9.106</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.105
+  <description>Build 0.9.106
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -42,6 +42,8 @@ Scenarios:
 - Colony Ship - a big crew, a huge debris field and fire everywhere.
 - Shot Down - whoever shot you down comes to strip the wreck a few days later.
 - Gravship Down (Odyssey) - your gravship crash-lands wrecked and burning; repair it and fly again.
+
+Later in the game, any ship can fall: each has its own design, crew and reason, or lost a battle in orbit. It nearly always misses your settlement, and its survivors are strangers who may or may not ask to join.
 
 New ship modules (they can fall in any crash, including Crash Landing's own random ship crashes; with Odyssey they land as real structures - gravship deck, hull and door - with their contents inside):
 - Reactor room - the ship's reactor in its own hull room, cracked and nearly empty; repair and fuel it for 4000 W. It replaces the bare reactor in the starting crash.

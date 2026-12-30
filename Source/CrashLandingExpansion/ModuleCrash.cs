@@ -301,7 +301,7 @@ namespace CrashLandingExpansion
                 if (roof != null && roof.isThickRoof)
                     return -1;
                 Building b = x.GetEdifice(map);
-                if (b != null && b.Faction == Faction.OfPlayer)
+                if ((b != null && b.Faction == Faction.OfPlayer) || LaterCrash.Spared(map, x))
                     return -1;
                 if (!Holds(map, x))
                 {

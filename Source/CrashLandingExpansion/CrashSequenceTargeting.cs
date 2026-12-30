@@ -45,7 +45,7 @@ namespace CrashLandingExpansion
         {
             foreach (IntVec3 c in GenAdj.OccupiedRect(x, Rot4.North, new IntVec2(3, 3)))
             {
-                if (!c.InBounds(map) || c.Fogged(map) || !c.Standable(map))
+                if (!c.InBounds(map) || c.Fogged(map) || !c.Standable(map) || LaterCrash.Spared(map, c))
                     return false;
                 RoofDef roof = c.GetRoof(map);
                 if (roof != null && roof.isThickRoof)
