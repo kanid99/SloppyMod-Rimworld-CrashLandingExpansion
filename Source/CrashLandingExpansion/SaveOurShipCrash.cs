@@ -197,6 +197,7 @@ namespace CrashLandingExpansion
                     break;
                 }
             }
+            int firstNew = Find.UniqueIDsManager.GetNextThingID();
             if (def == null || !SaveOurShipBridge.Generate(def, map, southWest, Rand.RangeInclusive(3, 4)))
                 return;
             IntVec2 size = SaveOurShipBridge.Size(def);
@@ -207,6 +208,24 @@ namespace CrashLandingExpansion
                 if (c.InBounds(map))
                     FireUtility.TryStartFireIn(c, map, Rand.Range(0.3f, 0.8f), null);
             }
+            // Its hull is laid as buildings, tile by tile: wherever something of it stands is the ship.
+            List<IntVec3> deck = new List<IntVec3>();
+            int roofed = 0;
+            foreach (IntVec3 c in rect.ExpandedBy(2).ClipInsideMap(map))
+            {
+                foreach (Thing t in c.GetThingList(map))
+                    if (t is Building && t.thingIDNumber >= firstNew)
+                    {
+                        deck.Add(c);
+                        if (c.Roofed(map))
+                            roofed++;
+                        break;
+                    }
+            }
+            HullFittings.Wire(map, deck, true);
+            // Save Our Ship 2 may have roofed its wreck itself, holes included.
+            if (roofed < deck.Count / 4)
+                HullFittings.Roof(map, deck, true);
             Find.LetterStack.ReceiveLetter("CLE_StarshipLabel".Translate(def.LabelCap), "CLE_StarshipText".Translate(def.label),
                 LetterDefOf.ThreatBig, new LookTargets(new TargetInfo(rect.CenterCell, map)));
         }

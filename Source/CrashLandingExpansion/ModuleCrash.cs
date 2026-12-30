@@ -598,10 +598,10 @@ namespace CrashLandingExpansion
                     Salvagers.Wreck(map, CellRect.CenteredOn(center, Math.Max(ext.size.x, ext.size.z) / 2 + 1));
                 LooseItems.Tidy(map, CellRect.CenteredOn(center, radius), firstNew);
                 if (prefab != null)
-                    HullFittings.Wire(map, deck);
+                    HullFittings.Wire(map, deck, true);
                 CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew, module.defName != "CLE_HullFragmentCrashIncident");
                 if (prefab != null)
-                    HullFittings.Roof(map, deck);
+                    HullFittings.Roof(map, deck, true);
             }
             if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {

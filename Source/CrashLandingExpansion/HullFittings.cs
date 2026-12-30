@@ -69,14 +69,15 @@ namespace CrashLandingExpansion
         /// Hidden conduit from one thing to the next nearest, until everything on this stretch of deck that makes,
         /// stores or uses power is on one circuit. Pieces that landed apart stay apart.
         /// </summary>
-        public static void Wire(Map map, List<IntVec3> deck)
+        /// <param name="sure">The cells are known to be the ship's, whatever its deck is made of.</param>
+        public static void Wire(Map map, List<IntVec3> deck, bool sure = false, Faction owner = null)
         {
             ThingDef conduit = ThingDefOf.HiddenConduit;
             if (conduit == null || deck.Count == 0)
                 return;
             HashSet<IntVec3> cells = new HashSet<IntVec3>();
             foreach (IntVec3 c in deck)
-                if (OnDeck(map, c))
+                if (sure ? c.InBounds(map) : OnDeck(map, c))
                     cells.Add(c);
             List<Thing> ends = new List<Thing>();
             Dictionary<IntVec3, List<Thing>> at = new Dictionary<IntVec3, List<Thing>>();
@@ -167,7 +168,7 @@ namespace CrashLandingExpansion
                             break;
                     }
                     foreach (IntVec3 c in path)
-                        Lay(map, conduit, c);
+                        Lay(map, conduit, c, owner);
                     foreach (IntVec3 c in path)
                     {
                         net.Remove(c);
@@ -177,10 +178,14 @@ namespace CrashLandingExpansion
             }
         }
 
-        static void Lay(Map map, ThingDef conduit, IntVec3 c)
+        static void Lay(Map map, ThingDef conduit, IntVec3 c, Faction owner)
         {
-            if (!Transmits(map, c))
-                GenSpawn.Spawn(ThingMaker.MakeThing(conduit), c, map, Rot4.North, WipeMode.VanishOrMoveAside);
+            if (Transmits(map, c))
+                return;
+            Thing wire = ThingMaker.MakeThing(conduit);
+            if (owner != null)
+                wire.SetFaction(owner);
+            GenSpawn.Spawn(wire, c, map, Rot4.North, WipeMode.VanishOrMoveAside);
         }
 
         // ---- Roof ----
@@ -209,14 +214,15 @@ namespace CrashLandingExpansion
         /// random, open wherever the hull is breached and burnt through above fires. Call when nothing more of its
         /// hull will be taken away, or what it held up falls in on the people below.
         /// </summary>
-        public static void Roof(Map map, List<IntVec3> deck)
+        public static void Roof(Map map, List<IntVec3> deck, bool sure = false)
         {
             HashSet<IntVec3> whole = new HashSet<IntVec3>();
             foreach (IntVec3 c in deck)
-                if (OnDeck(map, c) && !c.Roofed(map) && !map.areaManager.NoRoof[c])
+                if ((sure ? c.InBounds(map) : OnDeck(map, c)) && !c.Roofed(map) && !map.areaManager.NoRoof[c])
                     whole.Add(c);
             if (whole.Count == 0)
                 return;
+            HashSet<IntVec3> shell = new HashSet<IntVec3>(deck);
             float damage = CrashSettings.Damage;
             HashSet<IntVec3> open = new HashSet<IntVec3>(), dry = new HashSet<IntVec3>();
             List<IntVec3> all = new List<IntVec3>(whole);
@@ -232,7 +238,7 @@ namespace CrashLandingExpansion
                     for (int i = 0; i < 4; i++)
                     {
                         IntVec3 n = c + GenAdj.CardinalDirections[i];
-                        if (n.InBounds(map) && !OnDeck(map, n) && n.GetEdifice(map) == null)
+                        if (n.InBounds(map) && !shell.Contains(n) && !OnDeck(map, n) && n.GetEdifice(map) == null)
                         {
                             Tear(open, c, Rand.Chance(damage) ? Rand.Range(0.9f, 2.3f) : 0.1f);
                             break;
@@ -284,18 +290,57 @@ namespace CrashLandingExpansion
                 open.Add(c);
         }
 
-        /// <summary>A game saved before 0.9.102: its wreck gets what it should have landed with, if that was lately.</summary>
+        /// <summary>A roof the ship came with, taken off so that <see cref="Roof"/> can put back what's left of it.</summary>
+        public static void Unroof(Map map, List<IntVec3> deck)
+        {
+            foreach (IntVec3 c in deck)
+            {
+                RoofDef roof = c.GetRoof(map);
+                if (roof != null && !roof.isThickRoof)
+                    map.roofGrid.SetRoof(c, null);
+            }
+        }
+
+        /// <summary>
+        /// A game saved before 0.9.102: everything that crashed gets what it should have landed with, if that was
+        /// lately. A gravship the colony flies is left alone.
+        /// </summary>
         public static void Refit(GameComponent_ShipWreck w)
         {
-            Map map = Find.Maps.Find(delegate (Map m) { return m.uniqueID == w.wreckMap; });
-            if (map == null || Find.TickManager.TicksGame > 10 * GenDate.TicksPerDay)
+            if (Find.TickManager.TicksGame > 10 * GenDate.TicksPerDay)
                 return;
-            HashSet<IntVec3> deck = new HashSet<IntVec3>();
-            foreach (CellRect r in w.wrecks)
-                deck.UnionWith(Deck(map, r));
-            List<IntVec3> cells = new List<IntVec3>(deck);
-            Wire(map, cells);
-            Roof(map, cells);
+            if (w.wreckMap < 0 && ScenPart_CrashLanding.Current == null)
+                return;
+            foreach (Map map in Find.Maps)
+            {
+                if (!map.IsPlayerHome)
+                    continue;
+                HashSet<IntVec3> deck = new HashSet<IntVec3>();
+                foreach (IntVec3 c in map.AllCells)
+                    if (OnDeck(map, c))
+                        deck.Add(c);
+                Queue<IntVec3> flown = new Queue<IntVec3>();
+                foreach (Building b in map.listerBuildings.allBuildingsColonist)
+                    if (b.def.defName == "GravEngine")
+                        foreach (IntVec3 c in b.OccupiedRect())
+                            if (deck.Remove(c))
+                                flown.Enqueue(c);
+                while (flown.Count > 0)
+                {
+                    IntVec3 c = flown.Dequeue();
+                    for (int i = 0; i < 4; i++)
+                    {
+                        IntVec3 n = c + GenAdj.CardinalDirections[i];
+                        if (deck.Remove(n))
+                            flown.Enqueue(n);
+                    }
+                }
+                if (deck.Count == 0)
+                    continue;
+                List<IntVec3> cells = new List<IntVec3>(deck);
+                Wire(map, cells);
+                Roof(map, cells);
+            }
         }
     }
 }

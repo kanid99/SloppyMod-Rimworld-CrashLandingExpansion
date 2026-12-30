@@ -37,6 +37,8 @@ namespace CrashLandingExpansion
                 }
             }
 
+            // Off before the hull goes, so that none of it falls in on the crew.
+            HullFittings.Unroof(map, deck);
             int broken = 0;
             foreach (Building b in new List<Building>(buildings))
             {
@@ -63,6 +65,9 @@ namespace CrashLandingExpansion
             int fires = Mathf.Clamp(deck.Count / 25, 4, 14);
             for (int i = 0; i < fires; i++)
                 FireUtility.TryStartFireIn(deck.RandomElement(), map, Rand.Range(0.3f, 0.8f), null);
+
+            HullFittings.Wire(map, deck, false, Faction.OfPlayer);
+            HullFittings.Roof(map, deck);
 
             ThingDef slag = DefDatabase<ThingDef>.GetNamedSilentFail("ChunkSlagSteel");
             if (slag != null)
