@@ -247,6 +247,26 @@ namespace CrashLandingExpansion
         {
         }
 
+        /// <summary>The foot of the ramp, behind it.</summary>
+        IntVec3 Ramp
+        {
+            get { return Position - Rotation.FacingCell * 4; }
+        }
+
+        /// <summary>Down the ramp, unless something is in the way.</summary>
+        protected override IntVec3 CellOutside()
+        {
+            IntVec3 across = Rotation.RighthandCell;
+            for (int back = 0; back <= 1; back++)
+                foreach (int side in new[] { 0, 1, -1 })
+                {
+                    IntVec3 c = Ramp - Rotation.FacingCell * back + across * side;
+                    if (c.InBounds(Map) && c.Standable(Map) && c.GetFirstPawn(Map) == null)
+                        return c;
+                }
+            return CellBeside();
+        }
+
         /// <summary>Everyone is out: off they go.</summary>
         protected override void AskToJoin()
         {
@@ -255,7 +275,7 @@ namespace CrashLandingExpansion
             if (squad.Count == 0)
                 return;
             Map map = squad[0].Map;
-            IntVec3 spot = Spawned ? CellBeside() : squad[0].Position;
+            IntVec3 spot = Spawned ? CellOutside() : squad[0].Position;
             LordMaker.MakeNewLord(squad[0].Faction, Orders(spot, Spawned), map, squad);
         }
 
@@ -313,7 +333,7 @@ namespace CrashLandingExpansion
             foreach (Pawn p in Loose(false))
             {
                 if (lord == null)
-                    lord = LordMaker.MakeNewLord(p.Faction, Orders(CellBeside(), true), Map);
+                    lord = LordMaker.MakeNewLord(p.Faction, Orders(CellOutside(), true), Map);
                 lord.AddPawn(p);
             }
             bool boarding = inside > 0 || (lord != null && lord.CurLordToil is LordToil_MarinesBoard);
@@ -329,7 +349,8 @@ namespace CrashLandingExpansion
                 CellRect near = this.OccupiedRect().ExpandedBy(4);
                 foreach (Pawn p in up)
                 {
-                    if (!near.Contains(p.Position))
+                    // Up the ramp; if that can't be reached, from beside it.
+                    if (!p.Position.InHorDistOf(Ramp, 3.9f) && (now - boardingSince < 1500 || !near.Contains(p.Position)))
                         continue;
                     Lord own = p.GetLord();
                     if (own != null)

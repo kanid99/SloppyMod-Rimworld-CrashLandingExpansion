@@ -110,6 +110,8 @@ namespace CrashLandingExpansion
     public class LifeboatHullExtension : DefModExtension
     {
         public GraphicData openGraphic;
+        /// <summary>Where its engines' flames start: out to each side, behind the middle, off the ground; and how wide.</summary>
+        public float flameSide = 1.11f, flameBack = 3.2f, flameLift = 0f, flameWidth = 2.4f;
     }
 
     /// <summary>
@@ -217,6 +219,12 @@ namespace CrashLandingExpansion
             return CellFinder.RandomClosewalkCellNear(rect.ExpandedBy(1).RandomCell.ClampInsideMap(Map), Map, 12);
         }
 
+        /// <summary>Where they step out.</summary>
+        protected virtual IntVec3 CellOutside()
+        {
+            return CellBeside();
+        }
+
         protected Pawn NextOut()
         {
             for (int i = 0; i < aboard.Count; i++)
@@ -246,7 +254,7 @@ namespace CrashLandingExpansion
             if (p != null)
             {
                 aboard.Remove(p);
-                GenSpawn.Spawn(p, CellBeside(), Map);
+                GenSpawn.Spawn(p, CellOutside(), Map);
                 return;
             }
             nextTick = -1;

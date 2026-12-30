@@ -92,16 +92,17 @@ namespace CrashLandingExpansion
             Vector3 pos = at;
             pos.y = AltitudeLayer.Skyfaller.AltitudeFor();
             Graphic g = def.graphicData.Graphic;
-            Graphics.DrawMesh(g.MeshAt(boatRot), pos, Quaternion.identity, g.MatAt(boatRot), 0);
+            Graphics.DrawMesh(g.MeshAt(boatRot), pos + def.graphicData.drawOffset, Quaternion.identity, g.MatAt(boatRot), 0);
+            LifeboatHullExtension hull = def.GetModExtension<LifeboatHullExtension>() ?? new LifeboatHullExtension();
             // Its two engines, burning harder the nearer the ground.
             Quaternion turned = Quaternion.AngleAxis(boatRot.AsAngle, Vector3.up);
             for (int side = -1; side <= 1; side += 2)
             {
                 float flicker = 0.8f + 0.4f * Mathf.PerlinNoise(Time.realtimeSinceStartup * 14f, seed % 100 + side * 5f);
                 float length = Mathf.Lerp(2.2f, 3.6f, progress) * flicker;
-                Vector3 f = pos + turned * new Vector3(side * 1.11f, 0f, -(3.2f + length / 2f));
+                Vector3 f = pos + turned * new Vector3(side * hull.flameSide, 0f, -(hull.flameBack + length / 2f)) + new Vector3(0f, 0f, hull.flameLift);
                 f.y -= 0.01f;
-                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(f, turned, new Vector3(2.4f, 1f, length)), Flame, 0);
+                Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(f, turned, new Vector3(hull.flameWidth, 1f, length)), Flame, 0);
             }
             Vector3 shadowPos = ground.ToVector3Shifted();
             shadowPos.y = AltitudeLayer.Shadows.AltitudeFor();

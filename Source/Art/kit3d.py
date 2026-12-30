@@ -11,6 +11,7 @@ from PIL import Image
 from scipy import ndimage as nd
 import scene3d as S
 FRAME, UP = 3.2, .32
+OUTLINE = .045                                       # of a cell: the black line round everything
 
 def light(name, c, strength=1.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
@@ -367,7 +368,7 @@ def shoot(name, view, OUT, PX):
     dome = lambda o: o["grp"].startswith("dome"); has = any(dome(o) for o in k.P)
     rgb, sil, _, _, _ = layer(sc, k.P, lambda o: not dome(o), name+"_"+view, PX, H); whole = sil
     if has: rd, sd, ld, _, _ = layer(sc, k.P, dome, name+"_"+view+"_dome", PX, H); whole = sil | sd
-    cell = PX/FRAME; black = np.clip(cell*.045 - nd.distance_transform_edt(~whole) + .5, 0, 1); soft = lambda m: nd.gaussian_filter(m.astype(np.float32), .7)
+    cell = PX/FRAME; black = np.clip(cell*OUTLINE - nd.distance_transform_edt(~whole) + .5, 0, 1); soft = lambda m: nd.gaussian_filter(m.astype(np.float32), .7)
     def save(rgb, a, blk, tag):
         A = np.maximum(a, blk); c = rgb*a[..., None]/np.maximum(A, 1e-3)[..., None]
         im = Image.fromarray(np.dstack([c, A*255]).clip(0, 255).astype(np.uint8), "RGBA"); im.save("%s/%s%s_%s.png" % (OUT, name, tag, view)); return im

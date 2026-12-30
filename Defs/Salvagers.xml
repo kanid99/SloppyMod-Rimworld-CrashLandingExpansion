@@ -37,14 +37,14 @@
   <ThingDef ParentName="BuildingBase">
     <defName>CLE_SalvagerCraft</defName>
     <label>salvager craft</label>
-    <description>A salvager's working craft: an old lifeboat hull, stripped out to make room for other people's things.</description>
+    <description>A salvager's working craft: a patched-up flatbed with a crane, and a cargo container strapped to its back for other people's things.</description>
     <thingClass>CrashLandingExpansion.Building_SalvagerCraft</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/CLE_Lifeboat/CLE_Lifeboat</texPath>
+      <texPath>Things/Building/CLE_SalvagerCraft/CLE_SalvagerCraft</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(7,7)</drawSize>
-      <color>(196, 142, 98)</color>
+      <drawSize>(10.4,10.4)</drawSize>
+      <drawOffset>(0,0,0.2)</drawOffset>
     </graphicData>
     <size>(5,7)</size>
     <rotatable>true</rotatable>
@@ -79,11 +79,15 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.LifeboatHullExtension">
         <openGraphic>
-          <texPath>Things/Building/CLE_LifeboatOpen/CLE_LifeboatOpen</texPath>
+          <texPath>Things/Building/CLE_SalvagerCraftOpen/CLE_SalvagerCraftOpen</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>(7,7)</drawSize>
-          <color>(196, 142, 98)</color>
+          <drawSize>(10.4,10.4)</drawSize>
+          <drawOffset>(0,0,0.2)</drawOffset>
         </openGraphic>
+        <flameSide>2.5</flameSide>
+        <flameBack>2.57</flameBack>
+        <flameLift>0.62</flameLift>
+        <flameWidth>1.5</flameWidth>
       </li>
     </modExtensions>
   </ThingDef>

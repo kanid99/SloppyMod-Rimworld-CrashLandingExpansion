@@ -150,14 +150,14 @@
   <ThingDef ParentName="BuildingBase">
     <defName>CLE_MarineCraft</defName>
     <label>marine landing craft</label>
-    <description>A small landing craft, built on the same hull as a ship's lifeboat but with engines that will lift it off again. It waits for its marines.</description>
+    <description>A marine patrol's landing craft: armored, with room for a squad and a ramp at the back. It waits for its marines.</description>
     <thingClass>CrashLandingExpansion.Building_MarineCraft</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/CLE_Lifeboat/CLE_Lifeboat</texPath>
+      <texPath>Things/Building/CLE_MarineCraft/CLE_MarineCraft</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(7,7)</drawSize>
-      <color>(168, 178, 150)</color>
+      <drawSize>(10.4,10.4)</drawSize>
+      <drawOffset>(0,0,0.2)</drawOffset>
     </graphicData>
     <size>(5,7)</size>
     <rotatable>true</rotatable>
@@ -181,11 +181,15 @@
     <modExtensions>
       <li Class="CrashLandingExpansion.LifeboatHullExtension">
         <openGraphic>
-          <texPath>Things/Building/CLE_LifeboatOpen/CLE_LifeboatOpen</texPath>
+          <texPath>Things/Building/CLE_MarineCraftOpen/CLE_MarineCraftOpen</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>(7,7)</drawSize>
-          <color>(168, 178, 150)</color>
+          <drawSize>(10.4,10.4)</drawSize>
+          <drawOffset>(0,0,0.2)</drawOffset>
         </openGraphic>
+        <flameSide>2.5</flameSide>
+        <flameBack>2.35</flameBack>
+        <flameLift>0.62</flameLift>
+        <flameWidth>1.5</flameWidth>
       </li>
     </modExtensions>
   </ThingDef>
