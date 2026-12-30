@@ -520,6 +520,7 @@ namespace CrashLandingExpansion
             List<SliceSpec> ours = new List<SliceSpec>(pendingOurs ?? new List<SliceSpec>());
             ours.Shuffle();
             wreck.stranded = 0;
+            wreck.lockers = Rand.RangeInclusive(1, 2);
             wreck.boatPeople = -1;
             wreck.missing = null;
             wreck.missingFound = false;

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- One or two of these turn up in the wreck of our own ship, whatever brought it down. See WeaponsLocker.cs. -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>CLE_WeaponsLocker</defName>
+    <label>weapons locker</label>
+    <description>A steel locker from the ship, with a few guns inside for emergencies. Anyone can open it.</description>
+    <thingClass>CrashLandingExpansion.Building_WeaponsLocker</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/CLE_WeaponsLocker/CLE_WeaponsLocker</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+      <drawOffset>(0,0,0.34)</drawOffset>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Mass>40</Mass>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0.5</resourcesFractionWhenDeconstructed>
+    <building>
+      <isInert>true</isInert>
+      <deconstructible>true</deconstructible>
+    </building>
+    <modExtensions>
+      <li Class="CrashLandingExpansion.LifeboatHullExtension">
+        <openGraphic>
+          <texPath>Things/Building/CLE_WeaponsLockerOpen/CLE_WeaponsLockerOpen</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>(2.2,2.2)</drawSize>
+          <drawOffset>(0,0,0.34)</drawOffset>
+        </openGraphic>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

@@ -52,6 +52,12 @@ namespace CrashLandingExpansion
             return found;
         }
 
+        /// <summary>What such a ship hands out to its people.</summary>
+        public static List<ThingDef> Issued(PassengerType type)
+        {
+            return Find_(Issue[type]);
+        }
+
         /// <summary>Everything such a ship keeps in its armory.</summary>
         public static List<ThingDef> Arms(PassengerType type)
         {

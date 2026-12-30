@@ -229,6 +229,7 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_SetupCargoSilver>Cargo worth: {0} to {1}</CLE_SetupCargoSilver>
   <CLE_BurntOutInspect>Burnt out by the EMP: it can't be repaired or powered again. Deconstruct it for parts.</CLE_BurntOutInspect>
   <CLE_SetupFillTip>How many people were aboard besides your own colonists, counting the ones who reached the lifeboat. Not all of them will survive the crash. Prisoners in a brig aren't counted, nor are the guards aboard when something got loose.</CLE_SetupFillTip>
+  <CLE_LockerFound>There's a weapons locker in the wreckage. A colonist can open it.</CLE_LockerFound>
   <CLE_GuardsJoinLabel>Ship's guards</CLE_GuardsJoinLabel>
   <CLE_GuardsJoinText>It's quiet at last. {0} of the {1}'s guards came through it, and with no ship left to guard they ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt stays where they are.</CLE_GuardsJoinText>
   <CLE_SurvivorsJoinLabel>Survivors</CLE_SurvivorsJoinLabel>

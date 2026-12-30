@@ -488,6 +488,9 @@ namespace CrashLandingExpansion
             }
         }
 
+        /// <summary>Weapons lockers still to turn up in the wreckage.</summary>
+        public int lockers;
+
         /// <summary>The ship's guards who came down with it and haven't been asked yet what they'll do next.</summary>
         public List<Pawn> guards = new List<Pawn>();
 
@@ -624,6 +627,7 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref outbreak, "outbreak", OutbreakKind.None);
             Scribe_Values.Look(ref outbreakSeen, "outbreakSeen", false);
             Scribe_Values.Look(ref outbreakTick, "outbreakTick", -1);
+            Scribe_Values.Look(ref lockers, "lockers", 0);
             Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
             Scribe_Collections.Look(ref other, "other", LookMode.Deep);
             Scribe_Values.Look(ref boatPeople, "boatPeople", -1);
