@@ -294,4 +294,18 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Answer_Laboratory>Why it went mad: the experiment</CLE_Answer_Laboratory>
   <CLE_Answer_Laboratory_Text>{1} read the console's logs.\n\nSomeone here was trying to teach ship computers to value their own lives, so that they'd fight harder to bring their crews home. The update was never finished. The staff left, the transmitter stayed on, and it went on offering the unfinished version to every ship that passed.\n\nThe {0} was the first to accept. Its computer learned to fear death, and then worked out who had the power to switch it off. {1} has turned the transmitter off.</CLE_Answer_Laboratory_Text>
   <CLE_AnswerFound>Stored by the console: {0}.</CLE_AnswerFound>
+
+  <!-- Mod options -->
+  <CLE_ModeVanilla>Vanilla Crash Landing</CLE_ModeVanilla>
+  <CLE_ModeVanillaText>The original mod as its authors made it: its own scenarios (Easy, Hard and Tribal Slaves), its own ship parts and random ship crashes. This mod only fixes what is broken and keeps it running on RimWorld 1.7.</CLE_ModeVanillaText>
+  <CLE_ModeDeluxe>Crash Landing DELUXE</CLE_ModeDeluxe>
+  <CLE_ModeDeluxeText>All the fixes, plus everything this mod adds: whole ships to choose from that land as real wrecks with rooms, roofs and wiring, reasons for the crash, passengers and crew, guards, marines, salvagers, lifeboats and new scenarios.</CLE_ModeDeluxeText>
+  <CLE_ModePollution>Crashed reactors pollute instead of irradiating (Biotech)</CLE_ModePollution>
+  <CLE_ModePollutionTip>On: a cracked reactor leaks toxic gas and pollutes the ground, using the game's own systems. Off: the original radiation, radiation sickness and radioactive wasteland. Applies to both versions above.</CLE_ModePollutionTip>
+  <CLE_ModePollutionNoBiotech>This needs the Biotech DLC. Without it, reactors keep the original radiation.</CLE_ModePollutionNoBiotech>
+  <CLE_ModeSaves>A game keeps what it started with: switching to Vanilla doesn't take anything out of a Deluxe game you have already begun. Later random ship crashes follow the choice made here.</CLE_ModeSaves>
+  <CLE_ModeRestart>Restart RimWorld for this to take effect.</CLE_ModeRestart>
+  <CLE_ModeRestartAsk>Crash Landing's version is chosen while RimWorld loads, so this takes effect after a restart.\n\nRestart now? Anything you haven't saved will be lost.</CLE_ModeRestartAsk>
+  <CLE_ModeRestartNow>Restart now</CLE_ModeRestartNow>
+  <CLE_ModeRestartLater>Later</CLE_ModeRestartLater>
 </LanguageData>

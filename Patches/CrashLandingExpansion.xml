@@ -1,8 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <!-- Replaces Crash Landing's radiation and wasteland with the game's own pollution and toxic gas. Biotech only:
-     without it the reactor keeps Crash Landing's radiation (the C# side checks the same). -->
-<Patch>
-  <Operation Class="PatchOperationFindMod">
+     without it the reactor keeps Crash Landing's radiation (the C# side checks the same). --><Patch>
+  <Operation Class="CrashLandingExpansion.PatchOperationWhen">
+    <when>Pollution</when>
+    <match Class="PatchOperationFindMod">
     <mods>
       <li>Crash Landing</li>
     </mods>
@@ -47,6 +48,7 @@ Claim it and repair it almost fully to seal it: the leak stops and it becomes a 
         </operations>
       </match>
     </match>
+  </match>
   </Operation>
 
   <!-- Crash Landing's invisible timers are made like buildings but can't belong to anyone, so dragging Claim over one

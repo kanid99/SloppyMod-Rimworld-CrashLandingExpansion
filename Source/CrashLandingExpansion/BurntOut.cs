@@ -66,6 +66,7 @@ namespace CrashLandingExpansion
         {
             HarmonyMethod no = new HarmonyMethod(typeof(BurntOut), "NoJob");
             harmony.Patch(AccessTools.Method(typeof(WorkGiver_Repair), "HasJobOnThing"), postfix: no);
+            harmony.Patch(AccessTools.Method(typeof(WorkGiver_Repair), "HasJobOnThing"), postfix: new HarmonyMethod(typeof(BurntOut), "NotYet"));
             harmony.Patch(AccessTools.Method(typeof(WorkGiver_FixBrokenDownBuilding), "HasJobOnThing"), postfix: no);
             // The game asks this before it charges a battery, runs a generator or powers a machine.
             harmony.Patch(AccessTools.Method(typeof(BreakdownableUtility), "IsBrokenDown"), postfix: new HarmonyMethod(typeof(BurntOut), "Broken"));
@@ -80,6 +81,17 @@ namespace CrashLandingExpansion
         static void NoJob(Thing t, ref bool __result)
         {
             if (__result && Is(t))
+                __result = false;
+        }
+
+        /// <summary>
+        /// The caskets a ship came down with are the colony's, so that they can be opened. For the first days nobody
+        /// leaves the wounded to patch them up, unless told to.
+        /// </summary>
+        static void NotYet(Thing t, bool forced, ref bool __result)
+        {
+            if (__result && !forced && t is Building_CryptosleepCasket && Find.TickManager.TicksGame - t.TickSpawned < 5 * GenDate.TicksPerDay
+                && HullFittings.OnDeck(t.Map, t.Position))
                 __result = false;
         }
 

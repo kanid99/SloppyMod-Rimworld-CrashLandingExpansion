@@ -4,6 +4,33 @@ An add-on for [Crash Landing](https://steamcommunity.com/sharedfiles/filedetails
 and Katavrik) for RimWorld 1.6 and 1.7. Load it after Crash Landing. It patches Crash Landing and never edits its
 files.
 
+## Vanilla or Deluxe
+
+The mod options choose what this runs as (`ModMode.cs`; read while loading, so it takes a restart):
+
+- **Vanilla Crash Landing**: the original, with its faults fixed. Its own scenarios and parts, nothing of ours.
+- **Crash Landing DELUXE** (default): the fixes and everything else in this repository.
+
+XML patches that belong to one of them are wrapped in `CrashLandingExpansion.PatchOperationWhen` (`<when>Deluxe</when>`,
+with `match` and `nomatch`). `<when>Pollution</when>` follows the separate option that replaces the reactor's radiation.
+Our defs load either way, so a Deluxe save still opens in Vanilla.
+
+Fixes to the original, in both (`OriginalFixes.cs` unless noted):
+
+- bullets fired without a shooter hit again (`CrashLandingExpansion.cs`)
+- parts no longer fall into a mountain corner when the middle of the map is all rock (`CrashSequenceTargeting.cs`)
+- its invisible timers can't be claimed (`Patches/CrashLandingExpansion.xml`)
+- the delay between parts, people per block and "fill the block" settings apply without a restart
+- "your tribals know nothing" no longer strips the starting research of every later tribal game in the session
+- no random ship crashes on maps in space
+- no error when the game has no faction of the sort a wreck's people need
+- escaped prisoners are called prisoners, not pirates
+- no error when the shot that destroys an engine also sets off its fuel
+- something destroyed during a radiation pulse no longer makes the reactor pulse again at once
+- the radiation shielding line in the reactor's inspect pane has a line of its own
+
+## Deluxe
+
 Scenarios (each one is a single "crash landing" scenario part, editable in the scenario editor):
 
 - **Crash Landing: Easy / Hard / Custom** (Easy and Hard replace Crash Landing's own).

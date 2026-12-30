@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <!-- Crash Landing's own crashes: its container and module parts (which scatter their contents and wreckage across
      the map) become this mod's structured modules with the same kind of contents. Only with Crash Landing loaded;
-     a part Crash Landing doesn't list is skipped. -->
-<Patch>
-  <Operation Class="PatchOperationFindMod">
+     a part Crash Landing doesn't list is skipped. --><Patch>
+  <Operation Class="CrashLandingExpansion.PatchOperationWhen">
+    <when>Deluxe</when>
+    <match Class="PatchOperationFindMod">
     <mods>
       <li>Crash Landing</li>
     </mods>
@@ -126,5 +127,6 @@
           </li>
       </operations>
     </match>
+  </match>
   </Operation>
 </Patch>

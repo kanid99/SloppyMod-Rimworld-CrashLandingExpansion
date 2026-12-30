@@ -636,6 +636,7 @@ namespace CrashLandingExpansion
         public override void StartedNewGame()
         {
             base.StartedNewGame();
+            OriginalFixes.RestoreTribe();
             if (reason == CrashReason.TemporalAnomaly)
                 PastKnowledge.SetResearch();
         }

@@ -13,7 +13,7 @@ namespace CrashLandingExpansion
     /// - Always: removes Crash Landing's prefix on Bullet.Impact, which skipped the impact of every bullet in the
     ///   game fired without a launcher (traps, events, other mods). Crash Landing's own debris projectiles replace
     ///   Impact entirely and never reached it.
-    /// - With Biotech: switches off the crashed reactor's radiation (its tick work, the shielding gizmo, the
+    /// - With Biotech, unless the mod options say otherwise: switches off the crashed reactor's radiation (its tick work, the shielding gizmo, the
     ///   40-cell danger ring and the shielding line in its inspect pane). The reactor's pollution and toxic gas come
     ///   from comps added in Patches/CrashLandingExpansion.xml.
     /// </summary>
@@ -30,11 +30,13 @@ namespace CrashLandingExpansion
             Harmony harmony = new Harmony("sloppymod.crashlandingexpansion");
             RemoveBulletPatch(harmony);
             CrashSequenceTargeting.Apply(harmony);
+            OriginalFixes.Apply(harmony);
             BurntOut.Apply(harmony);
-            if (ModsConfig.BiotechActive)
+            if (CrashLandingExpansionMod.Pollution)
                 ReplaceRadiation(harmony);
             else
-                Log.Message(Tag + "Biotech isn't active, so the crashed reactor keeps Crash Landing's own radiation.");
+                Log.Message(Tag + "The crashed reactor keeps Crash Landing's own radiation.");
+            Log.Message(Tag + "Running as " + (CrashLandingExpansionMod.Deluxe ? "Crash Landing DELUXE." : "Vanilla Crash Landing, with fixes."));
         }
 
         static void RemoveBulletPatch(Harmony harmony)

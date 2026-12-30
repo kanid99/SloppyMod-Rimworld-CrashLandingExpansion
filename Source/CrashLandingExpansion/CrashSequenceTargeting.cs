@@ -62,7 +62,8 @@ namespace CrashLandingExpansion
         {
             Map map = ticker.Map;
             Predicate<IntVec3> ok = delegate (IntVec3 c) { return Fits(c, map); };
-            if (CellFinder.TryFindRandomCellNear(ticker.Position, map, 45, ok, out cell))
+            // Vanilla spreads them over the middle of the map, as Crash Landing does.
+            if (CrashLandingExpansionMod.Deluxe && CellFinder.TryFindRandomCellNear(ticker.Position, map, 45, ok, out cell))
                 return true;
             if (CellFinderLoose.TryFindRandomNotEdgeCellWith(map.Size.x / 4, ok, map, out cell))
                 return true;
@@ -80,6 +81,7 @@ namespace CrashLandingExpansion
 
         static int NextDelay()
         {
+            OriginalFixes.FreshSettings();
             float k = coefficient != null ? (float)coefficient.GetValue(null) : 1f;
             return Mathf.RoundToInt(Rand.Range(0.5f, 1f) * 2500f * k * 1.5f);
         }
@@ -119,6 +121,7 @@ namespace CrashLandingExpansion
                     ShipStyle.Override = ShipStyle.ForSequence(__instance);
                     try
                     {
+                        OriginalFixes.FreshPart(parts[counter]);
                         parts[counter].Worker.TryExecute(parms);
                     }
                     finally

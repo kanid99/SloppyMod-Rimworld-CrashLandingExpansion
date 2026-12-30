@@ -1,7 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- This mod's Crash Landing: Easy and Hard replace Crash Landing's own. -->
-<Patch>
-  <Operation Class="PatchOperationFindMod">
+<?xml version='1.0' encoding='utf-8'?>
+<!-- This mod's Crash Landing: Easy and Hard replace Crash Landing's own. --><Patch>
+  <Operation Class="CrashLandingExpansion.PatchOperationWhen">
+    <when>Deluxe</when>
+    <match Class="PatchOperationFindMod">
     <mods>
       <li>Crash Landing</li>
     </mods>
@@ -12,5 +13,10 @@
         </li>
       </operations>
     </match>
+  </match>
+  <!-- Vanilla: only Crash Landing's own scenarios. -->
+    <nomatch Class="PatchOperationRemove">
+      <xpath>/Defs/ScenarioDef[starts-with(defName, "CLE_CrashLanding_")]</xpath>
+    </nomatch>
   </Operation>
 </Patch>

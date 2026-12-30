@@ -29,7 +29,7 @@ namespace CrashLandingExpansion
         public override void FinalizeInit()
         {
             base.FinalizeInit();
-            if (!ModsConfig.BiotechActive)
+            if (!CrashLandingExpansionMod.Pollution)
                 return;
             Dictionary<TerrainDef, TerrainDef> swap = new Dictionary<TerrainDef, TerrainDef>();
             foreach (KeyValuePair<string, string> pair in BaseTerrain)
