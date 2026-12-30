@@ -493,6 +493,11 @@ namespace CrashLandingExpansion
         public List<CellRect> wrecks = new List<CellRect>();
         public int wreckMap = -1, salvagersAt = -1, salvagerCraft, nextCraft;
         public Faction salvagers;
+        /// <summary>The crews who have come for this wreck so far (each an enemy of the others), how many more will
+        /// (-1: not drawn yet), and the part of it they're all after.</summary>
+        public List<Faction> crews = new List<Faction>();
+        public int crewsToCome = -1;
+        public IntVec3 salvageSpot = IntVec3.Invalid;
 
         /// <summary>Weapons lockers still to turn up in the wreckage.</summary>
         public int lockers;
@@ -642,6 +647,9 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref salvagerCraft, "salvagerCraft", 0);
             Scribe_Values.Look(ref nextCraft, "nextCraft", 0);
             Scribe_References.Look(ref salvagers, "salvagers");
+            Scribe_Collections.Look(ref crews, "crews", LookMode.Reference);
+            Scribe_Values.Look(ref crewsToCome, "crewsToCome", -1);
+            Scribe_Values.Look(ref salvageSpot, "salvageSpot", IntVec3.Invalid);
             Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
             Scribe_Collections.Look(ref other, "other", LookMode.Deep);
             Scribe_Values.Look(ref boatPeople, "boatPeople", -1);
@@ -671,6 +679,7 @@ namespace CrashLandingExpansion
                 if (other == null) other = new List<SliceSpec>();
                 if (aiMechs == null) aiMechs = new List<Pawn>();
                 if (wrecks == null) wrecks = new List<CellRect>();
+                if (crews == null) crews = new List<Faction>();
                 if (guards == null) guards = new List<Pawn>();
                 guards.RemoveAll(delegate (Pawn p) { return p == null; });
                 aiMechs.RemoveAll(delegate (Pawn p) { return p == null; });

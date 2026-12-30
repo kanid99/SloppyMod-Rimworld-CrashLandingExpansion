@@ -127,5 +127,16 @@
     <workerClass>CrashLandingExpansion.IncidentWorker_Salvagers</workerClass>
     <baseChance>0</baseChance>
   </IncidentDef>
+  <!-- For testing: the same, with a rival crew for certain. -->
+  <IncidentDef>
+    <defName>CLE_RivalSalvagersIncident</defName>
+    <label>rival salvagers landing (Crash Landing Expansion)</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>CrashLandingExpansion.IncidentWorker_Salvagers</workerClass>
+    <baseChance>0</baseChance>
+  </IncidentDef>
 
 </Defs>

@@ -150,6 +150,8 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_LifeboatNotYours>its crew won't let you</CLE_LifeboatNotYours>
   <CLE_SalvagersLabel>Salvagers</CLE_SalvagersLabel>
   <CLE_SalvagersText>Salvagers from {0} have spotted the wreck, and {1} of their craft are coming down beside it.\n\nThey'll steal what they can carry, strip the wreckage, and drag off anyone they find lying helpless, then fly out again. They won't go looking for a fight, but they'll shoot at anyone who gets close.\n\nEverything they take goes into their craft. Stop them before they lift off and you'll get it back, people included.</CLE_SalvagersText>
+  <CLE_RivalsLabel>Rival salvagers</CLE_RivalsLabel>
+  <CLE_RivalsText>Another crew is after the same wreck: {1} craft from {0} are coming down beside the first lot.\n\nThe two are enemies, and neither means to share. They'll fight each other over it, and whoever wins will empty the losers' craft. You could stay clear and let them get on with it.</CLE_RivalsText>
   <CLE_SalvagersLeaving>The salvagers are heading back to a craft with what they've got.</CLE_SalvagersLeaving>
   <CLE_SalvagersGone>A salvager craft has lifted off, taking {0} loads from the wreck.</CLE_SalvagersGone>
   <CLE_SalvagersGoneBare>A salvager craft has lifted off with nothing.</CLE_SalvagersGoneBare>

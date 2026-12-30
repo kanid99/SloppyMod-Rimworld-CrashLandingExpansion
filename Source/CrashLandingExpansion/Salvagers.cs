@@ -38,24 +38,47 @@ namespace CrashLandingExpansion
         {
             w.wrecks.Clear();
             w.wreckMap = map.uniqueID;
-            w.salvagers = null;
+            Reset(w);
             w.salvagerCraft = 0;
             w.salvagersAt = Rand.Chance(chance) ? Find.TickManager.TicksGame + falling + Rand.RangeInclusive(GenDate.TicksPerDay / 2, GenDate.TicksPerDay * 5 / 2) : -1;
         }
 
-        static Faction Pick()
+        /// <summary>A visit starts from nothing: nobody has come yet, and how many crews will is still to be drawn.</summary>
+        public static void Reset(GameComponent_ShipWreck w)
+        {
+            w.salvagers = null;
+            w.crews.Clear();
+            w.crewsToCome = -1;
+        }
+
+        /// <summary>How many crews come for the same wreck: mostly one, sometimes two, now and then three.</summary>
+        static int Crews()
+        {
+            return Rand.Chance(0.4f) ? (Rand.Chance(0.25f) ? 3 : 2) : 1;
+        }
+
+        /// <param name="before">Those already here: the next lot has to be an enemy of every one of them.</param>
+        static Faction Pick(List<Faction> before)
         {
             // Odyssey's own salvagers; without them, any gang with a grudge.
             FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail("Salvagers");
             Faction f = def != null ? Find.FactionManager.FirstFactionOfDef(def) : null;
-            if (f != null && !f.defeated && f.HostileTo(Faction.OfPlayer))
+            if (f != null && !f.defeated && f.HostileTo(Faction.OfPlayer) && Rivals(f, before))
                 return f;
             List<Faction> found = new List<Faction>();
             foreach (Faction o in Find.FactionManager.AllFactionsListForReading)
                 if (!o.IsPlayer && !o.defeated && !o.Hidden && !o.temporary && o.def.humanlikeFaction && o.def.techLevel >= TechLevel.Industrial
-                    && o.HostileTo(Faction.OfPlayer) && Kinds(o).Count > 0)
+                    && o.HostileTo(Faction.OfPlayer) && Rivals(o, before) && Kinds(o).Count > 0)
                     found.Add(o);
             return found.Count > 0 ? found.RandomElement() : null;
+        }
+
+        static bool Rivals(Faction f, List<Faction> before)
+        {
+            foreach (Faction b in before)
+                if (b == f || (b != null && !b.HostileTo(f)))
+                    return false;
+            return true;
         }
 
         /// <summary>Its rank and file: nobody heavily armed comes to strip a wreck.</summary>
@@ -115,16 +138,28 @@ namespace CrashLandingExpansion
             }
             if (w.salvagers == null)
             {
-                w.salvagers = Pick();
+                bool first = w.crews.Count == 0;
+                if (first)
+                {
+                    // All of them make for the same part of the wreck.
+                    w.salvageSpot = w.wrecks.Count > 0 ? w.wrecks.RandomElement().CenterCell : IntVec3.Invalid;
+                    if (w.crewsToCome < 0)
+                        w.crewsToCome = Crews();
+                }
+                w.salvagers = Pick(w.crews);
                 if (w.salvagers == null)
                 {
                     w.salvagersAt = -1;
                     return;
                 }
-                w.salvagerCraft = Math.Max(2, Math.Min(4, 1 + map.mapPawns.FreeColonistsSpawnedCount / 4));
+                w.crews.Add(w.salvagers);
+                w.crewsToCome--;
+                // Rivals who have to share a wreck come in smaller numbers.
+                w.salvagerCraft = !first || w.crewsToCome > 0 ? 2 : Math.Max(2, Math.Min(4, 1 + map.mapPawns.FreeColonistsSpawnedCount / 4));
                 w.nextCraft = now;
-                IntVec3 look = w.wrecks.Count > 0 ? w.wrecks.RandomElement().CenterCell : map.Center;
-                Find.LetterStack.ReceiveLetter("CLE_SalvagersLabel".Translate(), "CLE_SalvagersText".Translate(w.salvagers.Name, w.salvagerCraft),
+                IntVec3 look = w.salvageSpot.IsValid && w.salvageSpot.InBounds(map) ? w.salvageSpot : map.Center;
+                Find.LetterStack.ReceiveLetter((first ? "CLE_SalvagersLabel" : "CLE_RivalsLabel").Translate(),
+                    (first ? "CLE_SalvagersText" : "CLE_RivalsText").Translate(w.salvagers.Name, w.salvagerCraft),
                     LetterDefOf.ThreatSmall, new TargetInfo(look, map), w.salvagers);
             }
             if (now < w.nextCraft)
@@ -134,8 +169,9 @@ namespace CrashLandingExpansion
             w.nextCraft = now + Rand.RangeInclusive(300, 900);
             if (w.salvagerCraft <= 0)
             {
-                w.salvagersAt = -1;
                 w.salvagers = null;
+                // The next crew is close behind: while the first is still at work.
+                w.salvagersAt = w.crewsToCome > 0 ? now + Rand.RangeInclusive(1200, 3000) : -1;
             }
         }
 
@@ -144,10 +180,13 @@ namespace CrashLandingExpansion
             ThingDef incoming = DefDatabase<ThingDef>.GetNamedSilentFail("CLE_SalvagerCraftIncoming");
             if (incoming == null || Craft == null)
                 return;
-            IntVec3 near = w.wrecks.Count > 0 ? w.wrecks.RandomElement().CenterCell : IntVec3.Invalid;
+            IntVec3 near = w.salvageSpot;
             IntVec3 cell;
             if (!ModuleLanding.TryFindSite(map, near, Lifeboat.Size, out cell) && !ModuleLanding.TryFindSite(map, IntVec3.Invalid, Lifeboat.Size, out cell))
                 return;
+            // With no wreck on record, wherever the first one lands is where the rest are heading.
+            if (!w.salvageSpot.IsValid)
+                w.salvageSpot = cell;
             SalvagerCraftSkyfaller faller = (SalvagerCraftSkyfaller)SkyfallerMaker.MakeSkyfaller(incoming);
             faller.boatRot = Rot4.Random;
             faller.shipFaction = w.salvagers;
@@ -182,7 +221,9 @@ namespace CrashLandingExpansion
                 w.wrecks.Clear();
                 w.wreckMap = map.uniqueID;
             }
-            w.salvagers = null;
+            Salvagers.Reset(w);
+            if (def.defName == "CLE_RivalSalvagersIncident")
+                w.crewsToCome = 2;
             w.salvagersAt = Find.TickManager.TicksGame;
             return true;
         }
@@ -286,6 +327,12 @@ namespace CrashLandingExpansion
         /// <summary>A piece of the wreck, taken apart: about half of what it was made of goes in the hold.</summary>
         public void TakeApart(Building b)
         {
+            Building_SalvagerCraft other = b as Building_SalvagerCraft;
+            if (other != null)
+            {
+                other.HandOver(aboard);
+                return;
+            }
             List<ThingDefCountClass> cost = b.CostListAdjusted();
             if (cost != null)
                 foreach (ThingDefCountClass c in cost)
@@ -301,6 +348,23 @@ namespace CrashLandingExpansion
                 }
             pieces++;
             b.Destroy(DestroyMode.Vanish);
+        }
+
+        /// <summary>None of its crew are left and there's still loot in it.</summary>
+        public bool UpForGrabs
+        {
+            get { return Faction == null && Open && StoreCount > 0; }
+        }
+
+        /// <summary>One load of it goes to another crew.</summary>
+        void HandOver(ThingOwner to)
+        {
+            for (int i = 0; i < aboard.Count; i++)
+                if (!(aboard[i] is Pawn))
+                {
+                    aboard.TryTransferToContainer(aboard[i], to, aboard[i].stackCount);
+                    return;
+                }
         }
 
         protected override void Abandoned()
@@ -532,6 +596,13 @@ namespace CrashLandingExpansion
 
         static Job TakeApart(Pawn pawn, Building_SalvagerCraft craft)
         {
+            // A beaten crew's craft first: it's loaded already.
+            foreach (Thing t in pawn.Map.listerThings.ThingsOfDef(craft.def))
+            {
+                Building_SalvagerCraft other = t as Building_SalvagerCraft;
+                if (other != null && other != craft && other.UpForGrabs && other.Position.InHorDistOf(craft.Position, 60f) && pawn.CanReserveAndReach(other, PathEndMode.Touch, Danger.Some))
+                    return Make(Strip, other, craft, 1);
+            }
             GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
             if (w == null || w.wrecks.Count == 0 || w.wreckMap != pawn.Map.uniqueID)
                 return null;
@@ -586,7 +657,7 @@ namespace CrashLandingExpansion
         }
     }
 
-    /// <summary>Cut a piece out of the wreck.</summary>
+    /// <summary>Cut a piece out of the wreck, or empty a beaten rival's craft, a load at a time.</summary>
     public class JobDriver_StripWreck : JobDriver
     {
         const int Work = 420;
