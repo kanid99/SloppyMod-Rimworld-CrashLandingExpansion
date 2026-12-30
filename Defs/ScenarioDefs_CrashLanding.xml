@@ -477,6 +477,8 @@
           <li><part>CLE_EnemyEngineCrashIncident</part><count>1</count></li>
           </enemyParts>
           <followUpAttack>true</followUpAttack>
+          <!-- A battle in orbit is hard to miss: salvagers nearly always come. -->
+          <salvagerChance>0.8</salvagerChance>
           <attackDelayDays>2~4</attackDelayDays>
           <attacker>Either</attacker>
           <attackStrength>1.3</attackStrength>
