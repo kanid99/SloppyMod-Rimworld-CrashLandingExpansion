@@ -72,4 +72,4 @@ def helmet():
         place(rgb, a, {"south": 56, "north": 56, "east": 57}[view], {"south": 64, "north": 64, "east": 63.5}[view], 33.5, OUT+"CLE_GuardHelmet/CLE_GuardHelmet_"+view)
     rgb, m = cut(src, HEL["south"]); place(rgb, nd.gaussian_filter(m.astype(np.float32), 1.2), 104, 64, None, OUT+"CLE_GuardHelmet/CLE_GuardHelmet")
     rgb, m = cut(SRC, BOX["south"]); place(rgb, nd.gaussian_filter(m.astype(np.float32), 1.2), 84, 64, None, OUT+"CLE_GuardUniform/CLE_GuardUniform")
-uniform(); helmet()
+if __name__ == "__main__": uniform(); helmet()

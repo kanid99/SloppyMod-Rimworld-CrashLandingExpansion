@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- What a ship's guards wear, dyed in the ship's colors (ShipGuards.cs). Real clothing: guards who join keep it. -->
-  <ThingDef ParentName="ApparelBase">
+  <ThingDef Name="CLE_GuardUniformBase" ParentName="ApparelBase">
     <defName>CLE_GuardUniform</defName>
     <label>ship security uniform</label>
     <description>The uniform of a ship's security guard: a heavy one-piece suit under an armored chest plate, with a belt for everything a guard has to carry. It protects the whole body a little, and the chest rather better.</description>
@@ -61,7 +61,7 @@
     </tradeTags>
   </ThingDef>
 
-  <ThingDef ParentName="HatBase">
+  <ThingDef Name="CLE_GuardHelmetBase" ParentName="HatBase">
     <defName>CLE_GuardHelmet</defName>
     <label>ship security helmet</label>
     <description>A ship security guard's helmet, with goggles that push up out of the way.</description>
@@ -106,6 +106,175 @@
     <tradeTags>
       <li>Armor</li>
     </tradeTags>
+  </ThingDef>
+
+  <!-- Each line of ship dresses its guards its own way. -->
+  <ThingDef ParentName="CLE_GuardUniformBase">
+    <defName>CLE_GuardUniform_Liner</defName>
+    <label>liner security uniform</label>
+    <description>The dress uniform of a passenger liner's security staff: burgundy, with gold buttons and a white belt. Made to reassure the guests more than to stop bullets.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardUniform_Liner/CLE_GuardUniform_Liner</texPath>
+      <color>(118, 28, 45)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>380</MarketValue>
+      <Mass>3.5</Mass>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
+      <Insulation_Cold>18</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.05</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardUniform_Liner/CLE_GuardUniform_Liner</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardHelmetBase">
+    <defName>CLE_GuardHelmet_Liner</defName>
+    <label>liner security helmet</label>
+    <description>A liner security guard's helmet, in the line's own burgundy and gold.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardHelmet_Liner/CLE_GuardHelmet_Liner</texPath>
+      <color>(118, 28, 45)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>160</MarketValue>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.24</ArmorRating_Blunt>
+    </statBases>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardHelmet_Liner/CLE_GuardHelmet_Liner</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardUniformBase">
+    <defName>CLE_GuardUniform_Freighter</defName>
+    <label>freighter security outfit</label>
+    <description>What a freighter's guards wear, and most of its crew: a hard-wearing jumpsuit under a bright padded vest, with a belt of pouches.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardUniform_Freighter/CLE_GuardUniform_Freighter</texPath>
+      <color>(254, 115, 35)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>260</MarketValue>
+      <Mass>4.5</Mass>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.24</ArmorRating_Blunt>
+      <Insulation_Cold>14</Insulation_Cold>
+      <Insulation_Heat>6</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.06</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardUniform_Freighter/CLE_GuardUniform_Freighter</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardHelmetBase">
+    <defName>CLE_GuardHelmet_Freighter</defName>
+    <label>freighter security helmet</label>
+    <description>A bright orange helmet for guarding cargo decks. As good against falling crates as it is against anything else.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardHelmet_Freighter/CLE_GuardHelmet_Freighter</texPath>
+      <color>(254, 115, 35)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>130</MarketValue>
+      <ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.34</ArmorRating_Blunt>
+    </statBases>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardHelmet_Freighter/CLE_GuardHelmet_Freighter</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardUniformBase">
+    <defName>CLE_GuardUniform_Warship</defName>
+    <label>shipboard combat armor</label>
+    <description>Plate armor worn by the guards of warships, made for fighting in corridors. It is heavy, but it covers the whole body well.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardUniform_Warship/CLE_GuardUniform_Warship</texPath>
+      <color>(255, 255, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>620</MarketValue>
+      <Mass>9</Mass>
+      <ArmorRating_Sharp>0.90</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.36</ArmorRating_Blunt>
+      <Insulation_Cold>12</Insulation_Cold>
+      <Insulation_Heat>3</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.22</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardUniform_Warship/CLE_GuardUniform_Warship</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardHelmetBase">
+    <defName>CLE_GuardHelmet_Warship</defName>
+    <label>shipboard combat helmet</label>
+    <description>A closed-in helmet for fighting aboard ship, with armored cheeks.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardHelmet_Warship/CLE_GuardHelmet_Warship</texPath>
+      <color>(255, 255, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>240</MarketValue>
+      <ArmorRating_Sharp>0.85</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.36</ArmorRating_Blunt>
+    </statBases>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardHelmet_Warship/CLE_GuardHelmet_Warship</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardUniformBase">
+    <defName>CLE_GuardUniform_Smuggler</defName>
+    <label>smuggler's jacket</label>
+    <description>A black leather jacket with one steel shoulder and a red scarf, worn over whatever was clean. It isn't a uniform, and nobody would dare call it one.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardUniform_Smuggler/CLE_GuardUniform_Smuggler</texPath>
+      <color>(255, 255, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>300</MarketValue>
+      <Mass>4.5</Mass>
+      <ArmorRating_Sharp>0.58</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.22</ArmorRating_Blunt>
+      <Insulation_Cold>18</Insulation_Cold>
+      <Insulation_Heat>5</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.05</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardUniform_Smuggler/CLE_GuardUniform_Smuggler</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="CLE_GuardHelmetBase">
+    <defName>CLE_GuardHelmet_Smuggler</defName>
+    <label>smuggler's helmet</label>
+    <description>A scuffed black helmet, patched with a piece of plate where something came through it.</description>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardHelmet_Smuggler/CLE_GuardHelmet_Smuggler</texPath>
+      <color>(255, 255, 255)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>130</MarketValue>
+      <ArmorRating_Sharp>0.58</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+    </statBases>
+    <apparel>
+      <wornGraphicPath>Things/Apparel/CLE_GuardHelmet_Smuggler/CLE_GuardHelmet_Smuggler</wornGraphicPath>
+    </apparel>
   </ThingDef>
 
 </Defs>
