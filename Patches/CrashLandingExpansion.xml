@@ -48,4 +48,18 @@ Claim it and repair it almost fully to seal it: the leak stops and it becomes a 
       </match>
     </match>
   </Operation>
+
+  <!-- Crash Landing's invisible timers are made like buildings but can't belong to anyone, so dragging Claim over one
+       logged an error. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Crash Landing</li>
+    </mods>
+    <match Class="PatchOperationAdd">
+      <xpath>/Defs/ThingDef[defName="CrashLanding_MTcounter" or defName="CrashLanding_FireDelayer"]/building</xpath>
+      <value>
+        <claimable>false</claimable>
+      </value>
+    </match>
+  </Operation>
 </Patch>
