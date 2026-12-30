@@ -509,10 +509,12 @@ namespace CrashLandingExpansion
     public class LordToil_MarinesHunt : LordToil
     {
         readonly IntVec3 spot;
+        readonly string orders;
 
-        public LordToil_MarinesHunt(IntVec3 spot)
+        public LordToil_MarinesHunt(IntVec3 spot, string orders = "CLE_MarineHunt")
         {
             this.spot = spot;
+            this.orders = orders;
         }
 
         public override IntVec3 FlagLoc
@@ -522,7 +524,7 @@ namespace CrashLandingExpansion
 
         public override void UpdateAllDuties()
         {
-            DutyDef hunt = DefDatabase<DutyDef>.GetNamed("CLE_MarineHunt");
+            DutyDef hunt = DefDatabase<DutyDef>.GetNamed(orders);
             foreach (Pawn p in lord.ownedPawns)
                 if (p.mindState != null)
                     p.mindState.duty = new PawnDuty(hunt, spot);

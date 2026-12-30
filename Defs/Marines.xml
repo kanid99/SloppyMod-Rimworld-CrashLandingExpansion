@@ -148,6 +148,29 @@
     </thinkNode>
   </DutyDef>
 
+  <!-- The ship's guards: go after what got loose around the wreck; between fights, tend wounds and stay by their piece. -->
+  <DutyDef>
+    <defName>CLE_GuardHunt</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>40</targetAcquireRadius>
+          <targetKeepRadius>48</targetKeepRadius>
+        </li>
+        <li Class="CrashLandingExpansion.JobGiver_GuardHunt" />
+        <li Class="JobGiver_SelfTend" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>SatisfyBasicNeeds</treeDef>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>8</wanderRadius>
+          <locomotionUrgencyOutsideRadius>Jog</locomotionUrgencyOutsideRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
   <ThingDef ParentName="BuildingBase">
     <defName>CLE_MarineCraft</defName>
     <label>marine landing craft</label>

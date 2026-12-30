@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 using Verse.AI.Group;
 
 namespace CrashLandingExpansion
 {
     /// <summary>
     /// When something got loose aboard, each piece of the ship comes down with one or two of its guards still in it,
-    /// armed as that sort of ship arms them. They are on the colony's side: they hold their piece and fight. Once the
+    /// armed as that sort of ship arms them. They are on the colony's side: they hunt what got loose. Once the
     /// ship is all down and nothing hostile is left, they ask to join.
     /// </summary>
     public static class ShipGuards
@@ -166,7 +167,7 @@ namespace CrashLandingExpansion
             }
             if (squad.Count == 0)
                 return;
-            LordMaker.MakeNewLord(security, new LordJob_DefendPoint(area.CenterCell, 8f, 26f, false, false), map, squad);
+            LordMaker.MakeNewLord(security, new LordJob_ShipGuards(area.CenterCell), map, squad);
             w.guards.AddRange(squad);
         }
 
@@ -181,6 +182,15 @@ namespace CrashLandingExpansion
             });
             if (w.guards.Count > 0)
                 Marines.BlueNames(w.guards[0].Faction);
+            // Before 0.9.101 they only held their piece of the ship.
+            foreach (Pawn p in w.guards)
+            {
+                Lord lord = p.Spawned ? p.GetLord() : null;
+                if (lord == null || !(lord.LordJob is LordJob_DefendPoint))
+                    continue;
+                lord.Notify_PawnLost(p, PawnLostCondition.LeftVoluntarily);
+                LordMaker.MakeNewLord(p.Faction, new LordJob_ShipGuards(p.Position), p.Map, new List<Pawn> { p });
+            }
             if (w.guards.Count == 0 || w.ours.Count > 0 || w.QuietFor < Quiet)
                 return;
             foreach (Map map in Find.Maps)
@@ -195,6 +205,60 @@ namespace CrashLandingExpansion
                 Find.LetterStack.ReceiveLetter(letter);
                 return;
             }
+        }
+    }
+
+    /// <summary>A ship's guards: go after whatever is hostile around the wreck, and stay by their piece in between.</summary>
+    public class LordJob_ShipGuards : LordJob
+    {
+        IntVec3 spot;
+
+        public LordJob_ShipGuards()
+        {
+        }
+
+        public LordJob_ShipGuards(IntVec3 spot)
+        {
+            this.spot = spot;
+        }
+
+        public override bool AddFleeToil
+        {
+            get { return false; }
+        }
+
+        public override StateGraph CreateGraph()
+        {
+            StateGraph graph = new StateGraph();
+            LordToil hunt = new LordToil_MarinesHunt(spot, "CLE_GuardHunt");
+            graph.AddToil(hunt);
+            graph.StartingToil = hunt;
+            return graph;
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref spot, "spot");
+        }
+    }
+
+    /// <summary>Walk to the nearest enemy that has been seen, within reach of the wreck, unless badly hurt.</summary>
+    public class JobGiver_GuardHunt : JobGiver_AIGotoNearestHostile
+    {
+        const float Range = 75f, TooHurt = 0.45f;
+
+        protected override Job TryGiveJob(Pawn pawn)
+        {
+            if (pawn.health.summaryHealth.SummaryHealthPercent < TooHurt)
+                return null;
+            Job job = base.TryGiveJob(pawn);
+            Thing enemy = job != null ? job.targetA.Thing : null;
+            if (enemy == null || !enemy.Spawned || enemy.Position.Fogged(pawn.Map))
+                return null;
+            PawnDuty duty = pawn.mindState.duty;
+            if (duty != null && duty.focus.IsValid && !enemy.Position.InHorDistOf(duty.focus.Cell, Range))
+                return null;
+            return job;
         }
     }
 }
