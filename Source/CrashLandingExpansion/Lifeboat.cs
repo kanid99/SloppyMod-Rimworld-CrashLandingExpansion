@@ -4,6 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 using Verse.AI;
+using Verse.AI.Group;
 
 namespace CrashLandingExpansion
 {
@@ -527,6 +528,15 @@ namespace CrashLandingExpansion
         {
             if (p == null || p.Dead || !p.Spawned || p.Downed || p.Faction == Faction.OfPlayer)
                 return;
+            if (p.Faction != null)
+            {
+                // The ship's guards have orders to hold their piece of it: these replace them.
+                Lord orders = p.GetLord();
+                if (orders != null)
+                    orders.Notify_PawnLost(p, PawnLostCondition.LeftVoluntarily);
+                LordMaker.MakeNewLord(p.Faction, new LordJob_ExitMapBest(LocomotionUrgency.Walk, false, true), p.Map, new List<Pawn> { p });
+                return;
+            }
             IntVec3 edge;
             if (!RCellFinder.TryFindBestExitSpot(p, out edge, TraverseMode.ByPawn))
                 return;

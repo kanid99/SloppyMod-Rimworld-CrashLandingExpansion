@@ -218,7 +218,7 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_Reason_TemporalAnomaly>A temporal anomaly</CLE_Reason_TemporalAnomaly>
   <CLE_Reason_TemporalAnomaly_Text>The {0} passed through a temporal anomaly on its approach. When it came out the other side, everyone aboard it was someone else: men, women and children out of the seventeenth century, in homespun and leather, some with a sword or a bow, none with any idea what a starship is.\n\nYour own colonists among them: they remember nothing of the ship. They know the trades of their time; next to nothing of science, and nothing of guns.\n\nThe colony has the crafts of their age and no more. Electricity, machining and everything after will have to be researched from the start.</CLE_Reason_TemporalAnomaly_Text>
   <CLE_Reason_AnomalyOutbreak>Something got loose aboard</CLE_Reason_AnomalyOutbreak>
-  <CLE_Reason_AnomalyOutbreak_Text>Something the {0} was carrying got out, and the crew lost the ship fighting it. Whatever it was came down with the wreckage.</CLE_Reason_AnomalyOutbreak_Text>
+  <CLE_Reason_AnomalyOutbreak_Text>Something the {0} was carrying got out, and the crew lost the ship fighting it. Whatever it was came down with the wreckage. So did some of the ship's guards: they're still fighting, and they're on your side.</CLE_Reason_AnomalyOutbreak_Text>
   <CLE_Outbreak_Shamblers>The last call from the ship was cut short: the dead were getting up again. The bodies in the wreckage may not stay down.</CLE_Outbreak_Shamblers>
   <CLE_Outbreak_Metalhorror>The last call from the ship made no sense: someone aboard wasn't who they seemed, and no one could say who. Be careful which survivors you take in.</CLE_Outbreak_Metalhorror>
   <CLE_Outbreak_Sightstealers>The last call from the ship was cut short: people were dying, and no one could see what was killing them.</CLE_Outbreak_Sightstealers>
@@ -228,7 +228,9 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_SetupFillCount>Passengers aboard: {0}</CLE_SetupFillCount>
   <CLE_SetupCargoSilver>Cargo worth: {0} to {1}</CLE_SetupCargoSilver>
   <CLE_BurntOutInspect>Burnt out by the EMP: it can't be repaired or powered again. Deconstruct it for parts.</CLE_BurntOutInspect>
-  <CLE_SetupFillTip>How many people were aboard besides your own colonists, counting the ones who reached the lifeboat. Not all of them will survive the crash. Prisoners in a brig aren't counted.</CLE_SetupFillTip>
+  <CLE_SetupFillTip>How many people were aboard besides your own colonists, counting the ones who reached the lifeboat. Not all of them will survive the crash. Prisoners in a brig aren't counted, nor are the guards aboard when something got loose.</CLE_SetupFillTip>
+  <CLE_GuardsJoinLabel>Ship's guards</CLE_GuardsJoinLabel>
+  <CLE_GuardsJoinText>It's quiet at last. {0} of the {1}'s guards came through it, and with no ship left to guard they ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt stays where they are.</CLE_GuardsJoinText>
   <CLE_SurvivorsJoinLabel>Survivors</CLE_SurvivorsJoinLabel>
   <CLE_SurvivorsJoinText>{0} survived in this piece of the {1}, counting anyone still asleep in a casket, and they ask to join your colony. If you turn them away, the able-bodied set off on foot; anyone hurt or asleep stays where they are.</CLE_SurvivorsJoinText>
   <CLE_RecorderFoundLabel>Flight recorder</CLE_RecorderFoundLabel>

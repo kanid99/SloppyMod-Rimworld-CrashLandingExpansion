@@ -318,6 +318,10 @@ namespace CrashLandingExpansion
             if (plan != null && pendingOurs == null)
                 pendingOurs = plan.Rest(-1, -1, sliceFrames);
             List<IncidentDef> parts = plan != null ? BuildSlices() : BuildPartList();
+            // Something got loose aboard: the ship's armory came away on its own, and falls early on.
+            IncidentDef armory = DefDatabase<IncidentDef>.GetNamedSilentFail("CLE_ArmoryCrashIncident");
+            if (armory != null && ModsConfig.AnomalyActive && CrashReasons.Current == CrashReason.AnomalyOutbreak)
+                parts.Insert(Math.Min(Rand.RangeInclusive(0, 1), parts.Count), armory);
             if (parts.Count > 0)
                 CrashLandingBridge.StartPartSequence(map, center, parts, crewArePlayers);
             // Scrap rains down for as long as the ship keeps falling: about as long as Crash Landing takes to drop

@@ -26,7 +26,13 @@ namespace CrashLandingExpansion
 
         public static Faction Patrol()
         {
-            FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail("CLE_Marines");
+            return Allies("CLE_Marines");
+        }
+
+        /// <summary>One of the small hidden factions on the colony's side, made the first time it's needed.</summary>
+        public static Faction Allies(string defName)
+        {
+            FactionDef def = DefDatabase<FactionDef>.GetNamedSilentFail(defName);
             if (def == null)
                 return null;
             Faction patrol = Find.FactionManager.FirstFactionOfDef(def);

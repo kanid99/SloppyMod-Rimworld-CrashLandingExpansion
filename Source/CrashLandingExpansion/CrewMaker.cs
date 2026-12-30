@@ -36,7 +36,7 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>The xenotype the scenario asks for (null: as the generator would have it).</summary>
-        static XenotypeDef ForcedXenotype()
+        public static XenotypeDef ForcedXenotype()
         {
             if (FromThePast)
                 return ModsConfig.BiotechActive ? XenotypeDefOf.Baseliner : null;   // no gene work in 1650

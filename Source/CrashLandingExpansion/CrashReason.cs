@@ -76,7 +76,8 @@ namespace CrashLandingExpansion
         }
 
         /// <summary>The reason's mark on a piece of the ship that has just landed on <paramref name="area"/>.</summary>
-        public static void Apply(Map map, CellRect area, int firstNew)
+        /// <param name="guarded">Big enough to have had guards aboard (a torn-off stretch of hull isn't).</param>
+        public static void Apply(Map map, CellRect area, int firstNew, bool guarded = true)
         {
             CrashReason reason = Current;
             if (reason == CrashReason.PowerFailure || reason == CrashReason.Random)
@@ -166,6 +167,8 @@ namespace CrashLandingExpansion
                     DeadPilot(map, buildings);
                     break;
                 case CrashReason.AnomalyOutbreak:
+                    if (guarded)
+                        ShipGuards.Land(map, area);
                     Outbreak(map, area);
                     break;
             }

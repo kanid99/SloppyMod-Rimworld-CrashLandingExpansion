@@ -488,6 +488,15 @@ namespace CrashLandingExpansion
             }
         }
 
+        /// <summary>The ship's guards who came down with it and haven't been asked yet what they'll do next.</summary>
+        public List<Pawn> guards = new List<Pawn>();
+
+        /// <summary>How long since a piece last landed.</summary>
+        public int QuietFor
+        {
+            get { return outbreakTick < 0 ? int.MaxValue : Find.TickManager.TicksGame - outbreakTick; }
+        }
+
         public void PickOutbreak()
         {
             outbreak = (OutbreakKind)Rand.RangeInclusive(1, 5);
@@ -559,6 +568,8 @@ namespace CrashLandingExpansion
         public override void GameComponentTick()
         {
             RogueAI.Tick(this);
+            if (guards.Count > 0 && Find.TickManager.TicksGame % 250 == 0)
+                ShipGuards.Tick(this);
             if (scrapMap < 0)
                 return;
             int now = Find.TickManager.TicksGame;
@@ -613,6 +624,7 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref outbreak, "outbreak", OutbreakKind.None);
             Scribe_Values.Look(ref outbreakSeen, "outbreakSeen", false);
             Scribe_Values.Look(ref outbreakTick, "outbreakTick", -1);
+            Scribe_Collections.Look(ref guards, "guards", LookMode.Reference);
             Scribe_Collections.Look(ref other, "other", LookMode.Deep);
             Scribe_Values.Look(ref boatPeople, "boatPeople", -1);
             Scribe_Values.Look(ref stranded, "stranded", 0);
@@ -640,6 +652,8 @@ namespace CrashLandingExpansion
                 if (enemy == null) enemy = new List<SliceSpec>();
                 if (other == null) other = new List<SliceSpec>();
                 if (aiMechs == null) aiMechs = new List<Pawn>();
+                if (guards == null) guards = new List<Pawn>();
+                guards.RemoveAll(delegate (Pawn p) { return p == null; });
                 aiMechs.RemoveAll(delegate (Pawn p) { return p == null; });
             }
         }

@@ -661,6 +661,15 @@ namespace CrashLandingExpansion
                     && d.techLevel >= TechLevel.Industrial && d.techLevel <= TechLevel.Spacer && !d.destroyOnDrop
                     && d.BaseMarketValue < 1500f && d.equipmentType == EquipmentType.Primary;
             });
+            // After an outbreak the armory is the ship's own: what its guards were issued with.
+            bool issued = CrashReasons.Current == CrashReason.AnomalyOutbreak && ModsConfig.AnomalyActive;
+            if (issued)
+            {
+                List<ThingDef> own = ShipGuards.Arms(ShipGuards.ShipType);
+                if (own.Count > 0)
+                    weapons = own;
+                ShipGuards.StockArmor(map, spots);
+            }
             if (weapons.Count == 0)
                 return;
             int n = Rand.RangeInclusive(4, 8);

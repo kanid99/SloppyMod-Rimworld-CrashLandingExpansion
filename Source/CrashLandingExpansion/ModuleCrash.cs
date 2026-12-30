@@ -595,7 +595,7 @@ namespace CrashLandingExpansion
             if (!inSection)
             {
                 LooseItems.Tidy(map, CellRect.CenteredOn(center, radius), firstNew);
-                CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew);
+                CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew, module.defName != "CLE_HullFragmentCrashIncident");
             }
             if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {

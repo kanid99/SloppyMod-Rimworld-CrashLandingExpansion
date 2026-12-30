@@ -4,7 +4,7 @@
   <!-- Marines who answer the distress call after something gets loose aboard: they land in a craft like the lifeboat,
        hunt it down beside the colony, then fly out again. See Marines.cs. -->
 
-  <FactionDef ParentName="FactionBase">
+  <FactionDef Name="CLE_AlliesBase" ParentName="FactionBase">
     <defName>CLE_Marines</defName>
     <label>marine patrol</label>
     <description>Marines from a patrol ship passing through the system.</description>
@@ -41,7 +41,20 @@
     </backstoryFilters>
   </FactionDef>
 
-  <PawnKindDef>
+  <!-- The guards of a ship that something got loose on. See ShipGuards.cs. -->
+  <FactionDef ParentName="CLE_AlliesBase">
+    <defName>CLE_ShipSecurity</defName>
+    <label>ship security</label>
+    <description>What's left of the guards of a ship that crashed.</description>
+    <pawnSingular>guard</pawnSingular>
+    <pawnsPlural>guards</pawnsPlural>
+    <categoryTag>CLE_ShipSecurity</categoryTag>
+    <fixedName>Ship security</fixedName>
+    <rescueesCanJoin>true</rescueesCanJoin>
+    <basicMemberKind>CLE_ShipGuard</basicMemberKind>
+  </FactionDef>
+
+  <PawnKindDef Name="CLE_MarineBase">
     <defName>CLE_Marine</defName>
     <label>marine</label>
     <labelPlural>marines</labelPlural>
@@ -84,6 +97,31 @@
     </fixedInventory>
     <initialWillRange>8~12</initialWillRange>
     <initialResistanceRange>40~60</initialResistanceRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="CLE_MarineBase">
+    <defName>CLE_ShipGuard</defName>
+    <label>ship's guard</label>
+    <labelPlural>ship's guards</labelPlural>
+    <defaultFactionDef>CLE_ShipSecurity</defaultFactionDef>
+    <combatPower>80</combatPower>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.6~1</gearHealthRange>
+    <skills Inherit="False">
+      <li>
+        <skill>Shooting</skill>
+        <range>7~12</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>4~9</range>
+      </li>
+    </skills>
+    <fixedInventory Inherit="False">
+      <MedicineIndustrial>1</MedicineIndustrial>
+    </fixedInventory>
+    <initialWillRange>2~4</initialWillRange>
+    <initialResistanceRange>10~18</initialResistanceRange>
   </PawnKindDef>
 
   <!-- Fight whatever is hostile, near or far; between fights, tend wounds, eat and rest near the craft. -->
