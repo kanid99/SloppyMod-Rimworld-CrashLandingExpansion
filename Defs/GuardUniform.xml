@@ -6,6 +6,10 @@
     <defName>CLE_GuardUniform</defName>
     <label>ship security uniform</label>
     <description>The uniform of a ship's security guard: a heavy one-piece suit under an armored chest plate, with a belt for everything a guard has to carry. It protects the whole body a little, and the chest rather better.</description>
+    <!-- They cannot be made, so what smelting gives back has to be said here. -->
+    <smeltProducts>
+      <Steel>12</Steel>
+    </smeltProducts>
     <techLevel>Industrial</techLevel>
     <tradeability>Sellable</tradeability>
     <graphicData>
@@ -65,6 +69,10 @@
     <defName>CLE_GuardHelmet</defName>
     <label>ship security helmet</label>
     <description>A ship security guard's helmet, with goggles that push up out of the way.</description>
+    <!-- They cannot be made, so what smelting gives back has to be said here. -->
+    <smeltProducts>
+      <Steel>5</Steel>
+    </smeltProducts>
     <techLevel>Industrial</techLevel>
     <tradeability>Sellable</tradeability>
     <graphicData>
