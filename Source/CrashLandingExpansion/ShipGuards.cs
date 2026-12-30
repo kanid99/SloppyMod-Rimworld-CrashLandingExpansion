@@ -179,6 +179,8 @@ namespace CrashLandingExpansion
             {
                 return p == null || p.Dead || p.Destroyed || p.Faction == null || p.Faction == Faction.OfPlayer || p.IsPrisoner;
             });
+            if (w.guards.Count > 0)
+                Marines.BlueNames(w.guards[0].Faction);
             if (w.guards.Count == 0 || w.ours.Count > 0 || w.QuietFor < Quiet)
                 return;
             foreach (Map map in Find.Maps)

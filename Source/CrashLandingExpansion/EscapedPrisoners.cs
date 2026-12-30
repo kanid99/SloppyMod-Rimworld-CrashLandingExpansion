@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI;
 using Verse.AI.Group;
@@ -26,7 +27,7 @@ namespace CrashLandingExpansion
         {
             List<Pawn> list = new List<Pawn>();
             Faction faction = HostileFaction();
-            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("Pirate") ?? PawnKindDefOf.SpaceRefugee;
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamedSilentFail("CLE_Convict") ?? PawnKindDefOf.SpaceRefugee;
             int n = Math.Min(cap, Rand.RangeInclusive(min, max));
             for (int i = 0; i < n; i++)
             {
@@ -41,6 +42,9 @@ namespace CrashLandingExpansion
             return list;
         }
 
+        /// <summary>Prison orange, so nobody takes them for the ship's people.</summary>
+        static readonly Color Orange = new Color(0.86f, 0.42f, 0.13f);
+
         static void Dress(Pawn p)
         {
             if (p.equipment != null)
@@ -49,12 +53,13 @@ namespace CrashLandingExpansion
                 p.inventory.DestroyAll();
             if (p.apparel == null)
                 return;
-            foreach (string name in new string[] { "Apparel_Pants_Prisoner", "Apparel_BasicShirt_Prisoner" })
+            foreach (string name in new string[] { "Apparel_Pants", "Apparel_BasicShirt" })
             {
                 ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
                 if (def == null || !ApparelUtility.HasPartsToWear(p, def))
                     continue;
                 Apparel a = (Apparel)ThingMaker.MakeThing(def, def.MadeFromStuff ? GenStuff.DefaultStuffFor(def) : null);
+                a.SetColor(Orange, false);
                 p.apparel.Wear(a, false);
             }
         }
@@ -196,6 +201,11 @@ namespace CrashLandingExpansion
                 if (convicts == null)
                     convicts = new List<Pawn>();
                 convicts.RemoveAll(delegate (Pawn p) { return p == null; });
+                // Before 0.9.98 they went by the game's own pirate kind.
+                PawnKindDef convict = DefDatabase<PawnKindDef>.GetNamedSilentFail("CLE_Convict");
+                foreach (Pawn p in convicts)
+                    if (convict != null && p.kindDef != null && p.kindDef.defName == "Pirate")
+                        p.kindDef = convict;
             }
         }
     }

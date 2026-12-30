@@ -399,6 +399,22 @@
     </modExtensions>
   </IncidentDef>
 
+  <PawnKindDef ParentName="PirateBase">
+    <defName>CLE_Convict</defName>
+    <label>escaped convict</label>
+    <labelPlural>escaped convicts</labelPlural>
+    <defaultFactionDef>AncientsHostile</defaultFactionDef>
+    <combatPower>35</combatPower>
+    <appearsRandomlyInCombatGroups>false</appearsRandomlyInCombatGroups>
+    <invNutrition>0</invNutrition>
+    <biocodeWeaponChance>0</biocodeWeaponChance>
+    <gearHealthRange>0.4~0.9</gearHealthRange>
+    <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
+    <initialWillRange>1~3</initialWillRange>
+    <initialResistanceRange>10~17</initialResistanceRange>
+  </PawnKindDef>
+
   <!-- Convicts from a crashed prison module: go for the nearest weapon. -->
   <DutyDef>
     <defName>CLE_ArmUp</defName>

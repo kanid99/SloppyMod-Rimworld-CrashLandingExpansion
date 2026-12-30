@@ -29,6 +29,14 @@ namespace CrashLandingExpansion
             return Allies("CLE_Marines");
         }
 
+        /// <summary>The game tints a friendly name by a number each faction draws at random, and some of the tints are
+        /// pale. This picks the plainest blue.</summary>
+        public static void BlueNames(Faction f)
+        {
+            if (f != null && f.randomKey % 10 != 2)
+                f.randomKey = f.randomKey - f.randomKey % 10 + 2;
+        }
+
         /// <summary>One of the small hidden factions on the colony's side, made the first time it's needed.</summary>
         public static Faction Allies(string defName)
         {
@@ -42,6 +50,7 @@ namespace CrashLandingExpansion
                 patrol = FactionGenerator.NewGeneratedFactionWithRelations(def, new List<FactionRelation>(), true);
                 Find.FactionManager.Add(patrol);
             }
+            BlueNames(patrol);
             foreach (Faction f in Find.FactionManager.AllFactionsListForReading)
             {
                 if (f == patrol)
