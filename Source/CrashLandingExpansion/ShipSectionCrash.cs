@@ -445,6 +445,7 @@ namespace CrashLandingExpansion
             SectionLayout layout = SectionLayout.Make(slice, turned);
             IntVec3 origin = new IntVec3(center.x - layout.size.x / 2, 0, center.z - layout.size.z / 2);
             bool structure = ModsConfig.OdysseyActive;
+            HashSet<IntVec3> before = new HashSet<IntVec3>(HullFittings.Deck(map, new CellRect(origin.x, origin.z, layout.size.x, layout.size.z).ExpandedBy(1)));
             List<Thing> lookAt = new List<Thing>();
             List<string> landed = new List<string>();
 
@@ -530,7 +531,14 @@ namespace CrashLandingExpansion
                     open.Add(c);
             BlueprintLanding.Aboard(map, slice, open, area, lookAt, shipFaction);
             LooseItems.Tidy(map, area, firstNew);
+            // Its own deck only: a piece it landed against has its roof, or the holes in it, already.
+            List<IntVec3> mine = HullFittings.Deck(map, area.ExpandedBy(1));
+            mine.RemoveAll(delegate (IntVec3 c) { return before.Contains(c); });
+            if (structure)
+                HullFittings.Wire(map, mine);
             CrashReasons.Apply(map, area.ExpandedBy(1), firstNew);
+            if (structure)
+                HullFittings.Roof(map, mine);
             // Seen coming down: nothing of it is hidden in fog.
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
             {

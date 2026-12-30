@@ -430,7 +430,7 @@ namespace CrashLandingExpansion
         }
     }
 
-    /// <summary>Lands a piece of a blueprint ship: deck, roof and fittings as designed, then broken by the crash.</summary>
+    /// <summary>Lands a piece of a blueprint ship: deck and fittings as designed, then broken by the crash.</summary>
     public static class BlueprintLanding
     {
         public static void Land(Map map, IntVec3 center, SliceSpec slice, bool turned, Faction shipFaction, bool sendLetter)
@@ -478,10 +478,6 @@ namespace CrashLandingExpansion
                 TerrainDef top = c.floor.NullOrEmpty() ? null : DefDatabase<TerrainDef>.GetNamedSilentFail(c.floor);
                 if (top != null && Rand.Chance(0.85f))
                     map.terrainGrid.SetTerrain(w, top);
-                RoofDef roof = c.roof.NullOrEmpty() ? null : DefDatabase<RoofDef>.GetNamedSilentFail(c.roof);
-                RoofDef here = w.GetRoof(map);
-                if (roof != null && (here == null || !here.isThickRoof) && Rand.Chance(cutEdge ? 0.2f : 0.75f))
-                    map.roofGrid.SetRoof(w, roof);
                 floor.Add(w);
             }
 
@@ -604,7 +600,9 @@ namespace CrashLandingExpansion
             Aboard(map, slice, open, area, lookAt, shipFaction);
 
             LooseItems.Tidy(map, area, firstNew);
+            HullFittings.Wire(map, floor);
             CrashReasons.Apply(map, area.ExpandedBy(1), firstNew);
+            HullFittings.Roof(map, floor);
             foreach (IntVec3 c in area.ExpandedBy(6).ClipInsideMap(map))
                 if (c.Fogged(map))
                     map.fogGrid.Unfog(c);

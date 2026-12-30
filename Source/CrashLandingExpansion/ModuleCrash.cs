@@ -597,7 +597,11 @@ namespace CrashLandingExpansion
                 if (!ext.enemy)
                     Salvagers.Wreck(map, CellRect.CenteredOn(center, Math.Max(ext.size.x, ext.size.z) / 2 + 1));
                 LooseItems.Tidy(map, CellRect.CenteredOn(center, radius), firstNew);
+                if (prefab != null)
+                    HullFittings.Wire(map, deck);
                 CrashReasons.Apply(map, CellRect.CenteredOn(center, radius), firstNew, module.defName != "CLE_HullFragmentCrashIncident");
+                if (prefab != null)
+                    HullFittings.Roof(map, deck);
             }
             if (sendLetter && !ext.letterLabel.NullOrEmpty())
             {

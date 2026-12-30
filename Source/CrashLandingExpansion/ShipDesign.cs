@@ -491,6 +491,8 @@ namespace CrashLandingExpansion
         /// <summary>Where our ship's pieces lie, on the map they fell on; and the salvagers who may come for them: when
         /// (-1: they won't), how many craft are still to land, and when the next one does.</summary>
         public List<CellRect> wrecks = new List<CellRect>();
+        /// <summary>Its pieces landed with wiring and roofs (since 0.9.102).</summary>
+        public bool fitted = true;
         public int wreckMap = -1, salvagersAt = -1, salvagerCraft, nextCraft;
         public Faction salvagers;
         /// <summary>The crews who have come for this wreck so far (each an enemy of the others), how many more will
@@ -622,6 +624,15 @@ namespace CrashLandingExpansion
             return Current.Game != null ? Current.Game.GetComponent<GameComponent_ShipWreck>() : null;
         }
 
+        public override void LoadedGame()
+        {
+            base.LoadedGame();
+            if (fitted)
+                return;
+            fitted = true;
+            HullFittings.Refit(this);
+        }
+
         public override void StartedNewGame()
         {
             base.StartedNewGame();
@@ -643,6 +654,7 @@ namespace CrashLandingExpansion
             Scribe_Values.Look(ref lockers, "lockers", 0);
             Scribe_Collections.Look(ref wrecks, "wrecks", LookMode.Value);
             Scribe_Values.Look(ref wreckMap, "wreckMap", -1);
+            Scribe_Values.Look(ref fitted, "fitted", false);
             Scribe_Values.Look(ref salvagersAt, "salvagersAt", -1);
             Scribe_Values.Look(ref salvagerCraft, "salvagerCraft", 0);
             Scribe_Values.Look(ref nextCraft, "nextCraft", 0);
