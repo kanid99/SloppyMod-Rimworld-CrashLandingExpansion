@@ -107,6 +107,7 @@
     <combatPower>80</combatPower>
     <itemQuality>Normal</itemQuality>
     <gearHealthRange>0.6~1</gearHealthRange>
+    <apparelMoney>0~0</apparelMoney>
     <skills Inherit="False">
       <li>
         <skill>Shooting</skill>

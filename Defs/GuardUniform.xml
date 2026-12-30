@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- What a ship's guards wear, dyed in the ship's colors (ShipGuards.cs). Real clothing: guards who join keep it. -->
+  <ThingDef ParentName="ApparelBase">
+    <defName>CLE_GuardUniform</defName>
+    <label>ship security uniform</label>
+    <description>The uniform of a ship's security guard: a heavy one-piece suit under an armored chest plate, with a belt for everything a guard has to carry. It protects the whole body a little, and the chest rather better.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardUniform/CLE_GuardUniform</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1</drawSize>
+      <color>(63, 76, 96)</color>
+    </graphicData>
+    <uiIconScale>1.1</uiIconScale>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+      <MarketValue>320</MarketValue>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>5</Mass>
+      <Flammability>0.6</Flammability>
+      <ArmorRating_Sharp>0.70</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+      <Insulation_Cold>14</Insulation_Cold>
+      <Insulation_Heat>5</Insulation_Heat>
+      <EquipDelay>5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.10</MoveSpeed>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelArmor</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/CLE_GuardUniform/CLE_GuardUniform</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>OnSkin</li>
+        <li>Middle</li>
+      </layers>
+      <tags>
+        <li>CLE_ShipGuard</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+  </ThingDef>
+
+  <ThingDef ParentName="HatBase">
+    <defName>CLE_GuardHelmet</defName>
+    <label>ship security helmet</label>
+    <description>A ship security guard's helmet, with goggles that push up out of the way.</description>
+    <techLevel>Industrial</techLevel>
+    <tradeability>Sellable</tradeability>
+    <graphicData>
+      <texPath>Things/Apparel/CLE_GuardHelmet/CLE_GuardHelmet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>1</drawSize>
+      <color>(63, 76, 96)</color>
+    </graphicData>
+    <statBases>
+      <WorkToMake>7000</WorkToMake>
+      <MarketValue>140</MarketValue>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>1.2</Mass>
+      <Flammability>0.4</Flammability>
+      <ArmorRating_Sharp>0.65</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.28</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+      <Insulation_Cold>4</Insulation_Cold>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Apparel/CLE_GuardHelmet/CLE_GuardHelmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>CLE_ShipGuard</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <tradeTags>
+      <li>Armor</li>
+    </tradeTags>
+  </ThingDef>
+
+</Defs>

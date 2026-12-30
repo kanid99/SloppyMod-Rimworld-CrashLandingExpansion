@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI.Group;
 
@@ -72,12 +73,17 @@ namespace CrashLandingExpansion
         public static void StockArmor(Map map, List<IntVec3> spots)
         {
             List<ThingDef> armor = Find_(new[] { "Apparel_FlakVest", ShipType == PassengerType.Military ? "Apparel_AdvancedHelmet" : "Apparel_SimpleHelmet" });
+            armor.AddRange(Find_(new[] { "CLE_GuardUniform", "CLE_GuardHelmet" }));
             foreach (ThingDef d in armor)
             {
-                for (int i = 0; i < Rand.RangeInclusive(1, 3); i++)
+                int n = d.defName.StartsWith("CLE_") ? 1 : Rand.RangeInclusive(1, 3);
+                for (int i = 0; i < n; i++)
                 {
+                    Thing piece = Make(d);
+                    if (d.defName.StartsWith("CLE_"))
+                        Dress(piece, ShipType);
                     Thing placed;
-                    if (GenPlace.TryPlaceThing(Make(d), spots.RandomElement(), map, ThingPlaceMode.Near, out placed))
+                    if (GenPlace.TryPlaceThing(piece, spots.RandomElement(), map, ThingPlaceMode.Near, out placed))
                         placed.SetForbidden(true, false);
                 }
             }
@@ -92,14 +98,36 @@ namespace CrashLandingExpansion
             return t;
         }
 
+        /// <summary>The line's colors. A ship of settlers keeps the navy it was made in.</summary>
+        static void Dress(Thing uniform, PassengerType type)
+        {
+            Color c;
+            switch (type)
+            {
+                case PassengerType.Commercial: c = new Color(0.69f, 0.36f, 0.16f); break;   // work orange
+                case PassengerType.Liner: c = new Color(0.49f, 0.15f, 0.20f); break;        // burgundy
+                case PassengerType.Military: c = new Color(0.36f, 0.38f, 0.26f); break;     // olive
+                case PassengerType.Pirates: c = new Color(0.20f, 0.20f, 0.21f); break;      // black
+                case PassengerType.Travellers: c = new Color(0.47f, 0.53f, 0.56f); break;   // pale blue-grey
+                default: return;
+            }
+            CompColorable paint = uniform.TryGetComp<CompColorable>();
+            if (paint != null)
+                paint.SetColor(c);
+        }
+
         static void Arm(Pawn p, PassengerType type)
         {
-            // A warship's guards in full flak; most others make do with a vest.
-            string[] worn = type == PassengerType.Military ? new[] { "Apparel_FlakVest", "Apparel_FlakPants", "Apparel_AdvancedHelmet" }
-                : Rand.Bool ? new[] { "Apparel_FlakVest", "Apparel_SimpleHelmet" } : new[] { "Apparel_FlakVest" };
+            // The ship's own uniform; a warship's guards always have the helmet on.
+            string[] worn = type == PassengerType.Military || Rand.Chance(0.6f) ? new[] { "CLE_GuardUniform", "CLE_GuardHelmet" } : new[] { "CLE_GuardUniform" };
             foreach (ThingDef d in Find_(worn))
-                if (p.apparel != null && ApparelUtility.HasPartsToWear(p, d))
-                    p.apparel.Wear((Apparel)Make(d), false);
+            {
+                if (p.apparel == null || !ApparelUtility.HasPartsToWear(p, d))
+                    continue;
+                Apparel a = (Apparel)Make(d);
+                Dress(a, type);
+                p.apparel.Wear(a, false);
+            }
             List<ThingDef> guns = Find_(Issue[type]);
             if (guns.Count == 0 || p.equipment == null)
                 return;
