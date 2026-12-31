@@ -162,11 +162,11 @@ Gather what falls. Wake people as you can feed them.</CLE_ColonyStartDialog>
   <CLE_SalvagerCraftBoarding>Salvagers boarding: {0} aboard</CLE_SalvagerCraftBoarding>
   <CLE_EditMarines>Marines answer an outbreak: {0}%</CLE_EditMarines>
   <CLE_MarinesLabel>Marines landed</CLE_MarinesLabel>
-  <CLE_MarinesText>A marine landing craft has answered the {0}'s distress call. Three marines are aboard, in full armor and heavily armed.\n\nThey're here for whatever got loose, and they'll fight beside you until it's dealt with. They won't join you: when the work's done they'll go back to their craft and fly out.</CLE_MarinesText>
+  <CLE_MarinesText>A marine landing craft has answered the {0}'s distress call. Three marines are aboard, in full armor and heavily armed.\n\nThey're here for whatever got loose, and they'll fight beside you until it's dealt with. They'll patrol round you and the wreck for at least a day, even if it looks quiet. They won't join you: when the work's done they'll go back to their craft and fly out.</CLE_MarinesText>
   <CLE_MarinesOut>The marines have finished here and lifted off.</CLE_MarinesOut>
   <CLE_MarinesBoarding>The marines are done here, and are heading back to their craft.</CLE_MarinesBoarding>
   <CLE_MarinesLost>None of the marines are left to fly their landing craft. It's yours to claim.</CLE_MarinesLost>
-  <CLE_MarineCraftHunting>Its marines are out hunting</CLE_MarineCraftHunting>
+  <CLE_MarineCraftHunting>Its marines are out on patrol</CLE_MarineCraftHunting>
   <CLE_MarineCraftWaiting>Marines boarding: {0} aboard</CLE_MarineCraftWaiting>
   <CLE_LifeboatLabel>Lifeboat landed</CLE_LifeboatLabel>
   <CLE_LifeboatEmpty>The {0}'s lifeboat has come down under its own power, whole, but there's no one aboard: it launched itself, or its crew never reached it.</CLE_LifeboatEmpty>

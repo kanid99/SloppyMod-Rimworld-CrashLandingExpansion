@@ -420,12 +420,12 @@ namespace CrashLandingExpansion
     }
 
     /// <summary>
-    /// Hunt until the ship is all down and nothing hostile is about (never longer than two days), then back to the
-    /// craft; on foot off the map if it's gone.
+    /// Hunt, and patrol between fights, for a day at least: longer while anything hostile is about, seen or not (never
+    /// longer than three days). Then back to the craft; on foot off the map if it's gone.
     /// </summary>
     public class LordJob_Marines : LordJob
     {
-        const int AtLeast = 15000, HiddenThreat = 60000, AtMost = 120000;
+        const int AtLeast = 60000, HiddenThreat = 90000, AtMost = 180000;
 
         Building_MarineCraft craft;
         IntVec3 spot;
@@ -454,7 +454,19 @@ namespace CrashLandingExpansion
 
         bool Threat
         {
-            get { return GenHostility.AnyHostileActiveThreatToPlayer(Map); }
+            get
+            {
+                if (GenHostility.AnyHostileActiveThreatToPlayer(Map))
+                    return true;
+                // The game doesn't count what nobody can see: a sightstealer, or anything still in the dark.
+                Faction entities = ModsConfig.AnomalyActive ? Faction.OfEntities : null;
+                if (entities == null)
+                    return false;
+                foreach (Pawn p in Map.mapPawns.AllPawnsSpawned)
+                    if (p.Faction == entities && !p.Dead && !p.Downed && p.HostileTo(Faction.OfPlayer))
+                        return true;
+                return false;
+            }
         }
 
         int Age
@@ -467,7 +479,7 @@ namespace CrashLandingExpansion
             if (Age > AtMost)
                 return true;
             GameComponent_ShipWreck w = GameComponent_ShipWreck.Get();
-            // A metalhorror takes its time to show itself: they stay a day for it.
+            // A metalhorror takes its time to show itself: they stay a day and a half for it.
             int stay = w != null && w.reason == CrashReason.AnomalyOutbreak && w.Outbreak == OutbreakKind.Metalhorror ? HiddenThreat : AtLeast;
             return Age > stay && (w == null || w.ours.Count == 0) && !Threat;
         }
@@ -475,7 +487,7 @@ namespace CrashLandingExpansion
         public override StateGraph CreateGraph()
         {
             StateGraph graph = new StateGraph();
-            LordToil hunt = new LordToil_MarinesHunt(spot);
+            LordToil hunt = new LordToil_MarinesPatrol(spot);
             graph.AddToil(hunt);
             graph.StartingToil = hunt;
             LordToil board = new LordToil_MarinesBoard(spot);
@@ -529,6 +541,69 @@ namespace CrashLandingExpansion
             foreach (Pawn p in lord.ownedPawns)
                 if (p.mindState != null)
                     p.mindState.duty = new PawnDuty(hunt, spot);
+        }
+    }
+
+    /// <summary>With nothing to fight they walk the place: from colonist to colonist, round the wreck, and by their craft.</summary>
+    public class LordToil_MarinesPatrol : LordToil_MarinesHunt
+    {
+        const int Leg = 2000;
+        readonly IntVec3 home;
+        IntVec3 next;
+        int since;
+
+        public LordToil_MarinesPatrol(IntVec3 home) : base(home)
+        {
+            this.home = home;
+            next = home;
+        }
+
+        public override IntVec3 FlagLoc
+        {
+            get { return next; }
+        }
+
+        public override void LordToilTick()
+        {
+            base.LordToilTick();
+            int now = Find.TickManager.TicksGame;
+            if (since == 0)
+                since = now;
+            if (now - since < Leg || lord.ownedPawns.Count == 0)
+                return;
+            since = now;
+            next = Pick(lord.ownedPawns[0]);
+            UpdateAllDuties();
+        }
+
+        IntVec3 Pick(Pawn leader)
+        {
+            Map map = leader.Map;
+            if (map == null)
+                return home;
+            for (int i = 0; i < 20; i++)
+            {
+                IntVec3 c;
+                Pawn friend;
+                float roll = Rand.Value;
+                if (roll < 0.5f && map.mapPawns.FreeColonistsSpawned.TryRandomElement(out friend))
+                    c = friend.Position;
+                else if (roll < 0.9f)
+                    c = home + GenRadial.RadialPattern[Rand.Range(0, GenRadial.NumCellsInRadius(40f))];
+                else
+                    c = home;
+                if (c.InBounds(map) && c.Standable(map) && leader.CanReach(c, PathEndMode.OnCell, Danger.Deadly))
+                    return c;
+            }
+            return home;
+        }
+
+        public override void UpdateAllDuties()
+        {
+            DutyDef hunt = DefDatabase<DutyDef>.GetNamed("CLE_MarineHunt");
+            foreach (Pawn p in lord.ownedPawns)
+                if (p.mindState != null)
+                    p.mindState.duty = new PawnDuty(hunt, next);
         }
     }
 
