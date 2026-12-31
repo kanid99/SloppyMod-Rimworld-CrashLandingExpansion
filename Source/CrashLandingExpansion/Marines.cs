@@ -212,6 +212,9 @@ namespace CrashLandingExpansion
         protected virtual int WaitForWounded { get { return 15000; } }
         protected virtual int WaitForStragglers { get { return 10000; } }
 
+        /// <summary>Its people join the colony if it saves their lives.</summary>
+        protected virtual bool CanBeSaved { get { return true; } }
+
         /// <summary>What its people do once they're out.</summary>
         protected virtual LordJob Orders(IntVec3 spot, bool stands)
         {
@@ -302,12 +305,13 @@ namespace CrashLandingExpansion
         /// <summary>Alive somewhere on this map and still one of them: on foot, in a bed, or being carried to one.</summary>
         bool StillHere(Pawn p)
         {
-            return p != null && !p.Dead && !p.Destroyed && p.MapHeld == Map && !aboard.Contains(p) && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer;
+            return p != null && !p.Dead && !p.Destroyed && p.MapHeld == Map && !aboard.Contains(p) && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer
+                && !GameComponent_FallenMarines.Patient(p);
         }
 
         static bool OnMap(Pawn p)
         {
-            return p != null && !p.Dead && p.Spawned && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer;
+            return p != null && !p.Dead && p.Spawned && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer && !GameComponent_FallenMarines.Patient(p);
         }
 
         int Aboard
@@ -333,11 +337,27 @@ namespace CrashLandingExpansion
             if (!Spawned || !out_ || Faction == null || Find.TickManager.TicksGame % 45 != 0)
                 return;
             int now = Find.TickManager.TicksGame;
+            if (CanBeSaved)
+                GameComponent_FallenMarines.Track(people);
             List<Pawn> up = Loose(true);
             bool wounded = people.Exists(delegate (Pawn p) { return StillHere(p) && (p.Downed || !p.Spawned); });
             int inside = Aboard;
             if (up.Count == 0 && inside == 0 && (!wounded || WaitForWounded <= 0))
             {
+                // Only somebody in the colony's care: it stands and waits to see how that ends.
+                if (people.Exists(delegate (Pawn p) { return p != null && !p.Dead && p.MapHeld == Map && GameComponent_FallenMarines.Patient(p); }))
+                {
+                    boardingSince = -1;
+                    return;
+                }
+                // The last of them has joined the colony, and brings the craft along.
+                if (CanBeSaved && people.Exists(delegate (Pawn p) { return p != null && !p.Dead && p.Faction == Faction.OfPlayer; }))
+                {
+                    SetFaction(Faction.OfPlayer);
+                    if (Shuttle == null)
+                        Messages.Message("CLE_MarineCraftOurs".Translate(), this, MessageTypeDefOf.PositiveEvent);
+                    return;
+                }
                 // Nobody left to fly it.
                 SetFaction(null);
                 Abandoned();

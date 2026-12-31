@@ -263,6 +263,7 @@ namespace CrashLandingExpansion
         int idleSince = -1, loads, pieces;
 
         protected override ThingDef Shuttle { get { return null; } }
+        protected override bool CanBeSaved { get { return false; } }
         protected override int WaitForWounded { get { return 0; } }
         protected override int WaitForStragglers { get { return 3000; } }
 
