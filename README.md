@@ -4,6 +4,8 @@ An add-on for [Crash Landing](https://steamcommunity.com/sharedfiles/filedetails
 and Katavrik) for RimWorld 1.6 and 1.7. Load it after Crash Landing. It patches Crash Landing and never edits its
 files.
 
+Ideas, their status, the rules agreed so far and progress: [claude/](claude/README.md).
+
 ## Vanilla or Deluxe
 
 The mod options choose what this runs as (`ModMode.cs`; read while loading, so it takes a restart):

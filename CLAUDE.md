@@ -60,6 +60,13 @@ DLL into `Assemblies/` itself.
   Assembly-CSharp: same names and signatures, since a changed return type is a
   MissingMethodException at run time.
 
+## Notes and progress (the owner's standing instruction)
+
+- `claude/` holds the ideas with their status, the rules the owner has decided, where the project is, what's next, a log and the tools. Read
+  `claude/README.md` first in a new session.
+- Keep it up to date without being asked: write down the owner's ideas and answers in the same turn, and update STATUS.md and LOG.md before finishing. Push,
+  because the workspace can disappear. The repository is public: nothing personal goes in.
+
 ## This mod
 
 An add-on for Crash Landing (Katavrik.CrashLanding, workshop 2289694750). It
