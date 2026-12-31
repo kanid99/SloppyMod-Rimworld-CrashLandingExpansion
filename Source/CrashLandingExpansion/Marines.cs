@@ -299,6 +299,12 @@ namespace CrashLandingExpansion
             return found;
         }
 
+        /// <summary>Alive somewhere on this map and still one of them: on foot, in a bed, or being carried to one.</summary>
+        bool StillHere(Pawn p)
+        {
+            return p != null && !p.Dead && !p.Destroyed && p.MapHeld == Map && !aboard.Contains(p) && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer;
+        }
+
         static bool OnMap(Pawn p)
         {
             return p != null && !p.Dead && p.Spawned && !p.IsPrisoner && p.Faction != null && p.Faction != Faction.OfPlayer;
@@ -328,7 +334,7 @@ namespace CrashLandingExpansion
                 return;
             int now = Find.TickManager.TicksGame;
             List<Pawn> up = Loose(true);
-            bool wounded = people.Exists(delegate (Pawn p) { return OnMap(p) && p.Downed; });
+            bool wounded = people.Exists(delegate (Pawn p) { return StillHere(p) && (p.Downed || !p.Spawned); });
             int inside = Aboard;
             if (up.Count == 0 && inside == 0 && (!wounded || WaitForWounded <= 0))
             {
