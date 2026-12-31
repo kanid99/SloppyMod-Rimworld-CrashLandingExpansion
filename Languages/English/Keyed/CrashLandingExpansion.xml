@@ -131,6 +131,7 @@
 
   <!-- Game start dialogs -->
   <CLE_EasyStartDialog>Your escape pods come down safely, but the sky is full of burning wreckage.\n\nThe rest of your crew is still in cryptosleep blocks falling hard nearby, and cargo is coming down with them. Get to the survivors and the supplies before the fires do.</CLE_EasyStartDialog>
+  <!-- Hard and Custom are gone from the menu; scenarios that players saved from them still use these two. -->
   <CLE_HardStartDialog>The cryptosleep block slams into the ground. Some of your crew may not wake up.\n\nThe ship's engines and reactor are coming down too. Drag the wounded clear, fight the fires and grab what you can.</CLE_HardStartDialog>
   <CLE_CustomStartDialog>The ship is breaking apart over this world. What comes down, and what survives, is up to you.</CLE_CustomStartDialog>
   <CLE_LoneStartDialog>You wake alone in a smashed cryptosleep block. Smoke, fire, and silence.\n\nA few pieces of the ship came down nearby. Find them before you need them.</CLE_LoneStartDialog>

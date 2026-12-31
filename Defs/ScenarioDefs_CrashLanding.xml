@@ -3,23 +3,21 @@
 <Defs>
 
   <ScenarioDef ParentName="CrashLandingScenarioBase">
+    <!-- "Escape Pods" was called "Easy" up to 0.9.112; the defName stays. -->
     <defName>CLE_CrashLanding_Easy</defName>
-    <label>Crash Landing: Easy</label>
-    <description>Your colonists woke to blaring sirens and reached the escape pods just before the ship tore itself apart. They come down safely; the rest of the ship does not.\n\nThe other crew are still in cryptosleep blocks falling hard nearby, and the cargo is raining down with them. Get to them before the fires do.</description>
+    <label>Crash Landing: Escape Pods</label>
+    <description>Your colonists woke to blaring sirens and reached the escape pods just before the ship tore itself apart. They come down safely; the rest of the ship does not.\n\nThe other crew are still in cryptosleep blocks falling hard nearby, and the cargo is raining down with them. Get to them before the fires do.\n\nThis is essentially Crash Landing Classic: the original mod's start, and the gentlest one here. Before you choose your colonists, choose the ship, why it came down and who was aboard, or leave them as they are.</description>
     <scenario>
-      <summary>Three survivors land safely by pod. Plenty of cargo, few hazards.</summary>
+      <summary>Crash Landing Classic. Three survivors land safely by pod while the ship comes down around them.</summary>
       <playerFaction>
         <def>PlayerFaction</def>
         <factionDef>PlayerColony</factionDef>
       </playerFaction>
       <parts>
-        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
-          <def>ConfigPage_ConfigureStartingPawns</def>
-          <pawnCount>3</pawnCount>
-          <pawnChoiceCount>12</pawnChoiceCount>
-        </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
           <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
+          <setupPage>true</setupPage>
+          <crashReason>PowerFailure</crashReason>
           <mainFrames>1~2</mainFrames>
           <scrapRate>0.5</scrapRate>
           <def>CLE_CrashLanding</def>
@@ -67,6 +65,11 @@
           <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           </random>
         </li>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>3</pawnCount>
+          <pawnChoiceCount>12</pawnChoiceCount>
+        </li>
         <li Class="ScenPart_ForcedHediff">
           <def>ForcedHediff</def>
           <visible>false</visible>
@@ -86,177 +89,9 @@
 
 
   <ScenarioDef ParentName="CrashLandingScenarioBase">
-    <defName>CLE_CrashLanding_Hard</defName>
-    <label>Crash Landing: Hard</label>
-    <description>Nobody reached the escape pods. Your whole crew comes down inside a cryptosleep block that hits the ground hard.\n\nSome of you may not survive the landing. The reactor and engines are coming down too, and there is little time to save what you can.</description>
-    <scenario>
-      <summary>Everyone crashes hard. Hazards fall with the cargo.</summary>
-      <playerFaction>
-        <def>PlayerFaction</def>
-        <factionDef>PlayerColony</factionDef>
-      </playerFaction>
-      <parts>
-        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
-          <def>ConfigPage_ConfigureStartingPawns</def>
-          <pawnCount>5</pawnCount>
-          <pawnChoiceCount>30</pawnChoiceCount>
-        </li>
-        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
-          <mainFrames>1~2</mainFrames>
-          <scrapRate>1.25</scrapRate>
-          <fragments>0.5</fragments>
-          <def>CLE_CrashLanding</def>
-          <arrival>CryptosleepBay</arrival>
-          <injury>35</injury>
-          <randomParts>5~10</randomParts>
-          <guaranteed>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><count>1</count></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><count>1</count></li>
-          <li><part>CLE_MedicalBayCrashIncident</part><count>1</count></li>
-          <li><part>CLE_PowerModuleCrashIncident</part><count>1</count></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><count>2</count></li>
-          <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
-          <li><part>CLE_HabitatCrashIncident</part><count>1</count></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
-          </guaranteed>
-          <random>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>150</weight><limit>3</limit></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><weight>90</weight><limit>3</limit></li>
-          <li><part>CLE_ResourceHoldCrashIncident</part><weight>90</weight><limit>2</limit></li>
-          <li><part>CLE_MedicalBayCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_ContrabandHoldCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_ArtHoldCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_FurnitureHoldCrashIncident</part><weight>20</weight><limit>2</limit></li>
-          <li><part>CLE_ApparelHoldCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
-          <li><part>CLE_NeuroVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
-          <li><part>CLE_LivestockHoldCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>40</weight><limit>1</limit></li>
-          <li><part>CLE_ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_FabricationModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_GalleyCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_AICoreCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_InfestedHoldCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
-          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          </random>
-        </li>
-        <li Class="ScenPart_ForcedHediff">
-          <def>ForcedHediff</def>
-          <visible>false</visible>
-          <context>PlayerStarter</context>
-          <chance>0.5</chance>
-          <hediff>CryptosleepSickness</hediff>
-          <severityRange>1~1</severityRange>
-        </li>
-        <li Class="ScenPart_GameStartDialog">
-          <def>GameStartDialog</def>
-          <textKey>CLE_HardStartDialog</textKey>
-          <closeSound>GameStartSting</closeSound>
-        </li>
-      </parts>
-    </scenario>
-  </ScenarioDef>
-
-
-  <ScenarioDef ParentName="CrashLandingScenarioBase">
-    <defName>CLE_CrashLanding_Custom</defName>
-    <label>Crash Landing: Custom</label>
-    <description>A crash landing built your way. Before starting, choose Edit scenario: the crash landing part sets how your colonists arrive, how badly they are hurt, which ship parts come down and how many, and whether whoever shot you down comes for the wreck.\n\nAs it comes, this is Crash Landing's standard crash.</description>
-    <scenario>
-      <summary>Crash Landing's standard crash, with every setting open in the scenario editor.</summary>
-      <playerFaction>
-        <def>PlayerFaction</def>
-        <factionDef>PlayerColony</factionDef>
-      </playerFaction>
-      <parts>
-        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
-          <def>ConfigPage_ConfigureStartingPawns</def>
-          <pawnCount>5</pawnCount>
-          <pawnChoiceCount>30</pawnChoiceCount>
-        </li>
-        <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
-          <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
-          <mainFrames>1~2</mainFrames>
-          <def>CLE_CrashLanding</def>
-          <arrival>CryptosleepBay</arrival>
-          <injury>20</injury>
-          <randomParts>7~15</randomParts>
-          <guaranteed>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><count>2</count></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><count>1</count></li>
-          <li><part>CLE_MedicalBayCrashIncident</part><count>1</count></li>
-          <li><part>CLE_PowerModuleCrashIncident</part><count>1</count></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><count>2</count></li>
-          <li><part>CLE_ReactorRoomCrashIncident</part><count>1</count></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><count>1</count></li>
-          </guaranteed>
-          <random>
-          <li><part>CLE_CryptosleepBayCrashIncident</part><weight>150</weight><limit>3</limit></li>
-          <li><part>CLE_FoodStoreCrashIncident</part><weight>90</weight><limit>3</limit></li>
-          <li><part>CLE_ResourceHoldCrashIncident</part><weight>90</weight><limit>2</limit></li>
-          <li><part>CLE_MedicalBayCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_ContrabandHoldCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_ArtHoldCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_FurnitureHoldCrashIncident</part><weight>20</weight><limit>2</limit></li>
-          <li><part>CLE_ApparelHoldCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_CargoHoldCrashIncident</part><weight>120</weight><limit>4</limit></li>
-          <li><part>CLE_NeuroVaultCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_ArmoryCrashIncident</part><weight>60</weight><limit>2</limit></li>
-          <li><part>CLE_BridgeCrashIncident</part><weight>25</weight><limit>1</limit></li>
-          <li><part>CLE_LivestockHoldCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonBlockCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_ProductionModuleCrashIncident</part><weight>30</weight><limit>2</limit></li>
-          <li><part>CLE_FabricationModuleCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_GalleyCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_AICoreCrashIncident</part><weight>5</weight><limit>1</limit></li>
-          <li><part>CLE_HabitatCrashIncident</part><weight>80</weight><limit>1</limit></li>
-          <li><part>CLE_LargeSectionCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          <li><part>CLE_HugeSectionCrashIncident</part><weight>10</weight><limit>1</limit></li>
-          <li><part>CLE_EngineSectionCrashIncident</part><weight>50</weight><limit>1</limit></li>
-          <li><part>CLE_StarshipCrashIncident</part><weight>4</weight><limit>1</limit></li>
-          <li><part>CLE_PrisonCryptosleepCrashIncident</part><weight>20</weight><limit>1</limit></li>
-          <li><part>CLE_DiningModuleCrashIncident</part><weight>50</weight><limit>1</limit></li>
-          <li><part>CLE_FuelModuleCrashIncident</part><weight>50</weight><limit>2</limit></li>
-          <li><part>CLE_TreasureVaultCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_AnomalyModuleCrashIncident</part><weight>15</weight><limit>1</limit></li>
-          <li><part>CLE_VehicleBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
-          </random>
-        </li>
-        <li Class="ScenPart_ForcedHediff">
-          <def>ForcedHediff</def>
-          <visible>false</visible>
-          <context>PlayerStarter</context>
-          <chance>0.5</chance>
-          <hediff>CryptosleepSickness</hediff>
-          <severityRange>1~1</severityRange>
-        </li>
-        <li Class="ScenPart_GameStartDialog">
-          <def>GameStartDialog</def>
-          <textKey>CLE_CustomStartDialog</textKey>
-          <closeSound>GameStartSting</closeSound>
-        </li>
-      </parts>
-    </scenario>
-  </ScenarioDef>
-
-
-  <ScenarioDef ParentName="CrashLandingScenarioBase">
     <defName>CLE_CrashLanding_LoneSurvivor</defName>
     <label>Crash Landing: Lone Survivor</label>
-    <description>One cryptosleep block survived the breakup. Its occupant wakes in the wreck, alone, with whatever scraps fell nearby.</description>
+    <description>One cryptosleep block survived the breakup. Its occupant wakes in the wreck, alone, with whatever scraps fell nearby.\n\nBefore you choose your survivor, choose the ship, why it came down and who else was aboard, or leave them as they are.</description>
     <scenario>
       <summary>One colonist, a burning wreck and very little else.</summary>
       <playerFaction>
@@ -264,13 +99,10 @@
         <factionDef>PlayerColony</factionDef>
       </playerFaction>
       <parts>
-        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
-          <def>ConfigPage_ConfigureStartingPawns</def>
-          <pawnCount>1</pawnCount>
-          <pawnChoiceCount>8</pawnChoiceCount>
-        </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
           <designs><li>CLE_Design_ColonyShip</li><li>CLE_Design_Freighter</li><li>CLE_Design_Warship</li><li>CLE_Design_Explorer</li><li>CLE_Design_Tanker</li><li>CLE_Design_TroopTransport</li><li>CLE_Design_Battlecruiser</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
+          <setupPage>true</setupPage>
+          <crashReason>PowerFailure</crashReason>
           <mainFrames>1~1</mainFrames>
           <def>CLE_CrashLanding</def>
           <arrival>CryptosleepBay</arrival>
@@ -290,6 +122,11 @@
           <li><part>CLE_MedicalBayCrashIncident</part><weight>30</weight><limit>1</limit></li>
           <li><part>CLE_CargoHoldCrashIncident</part><weight>20</weight><limit>1</limit></li>
           </random>
+        </li>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>1</pawnCount>
+          <pawnChoiceCount>8</pawnChoiceCount>
         </li>
         <li Class="ScenPart_ForcedHediff">
           <def>ForcedHediff</def>
@@ -412,11 +249,6 @@
         <factionDef>PlayerColony</factionDef>
       </playerFaction>
       <parts>
-        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
-          <def>ConfigPage_ConfigureStartingPawns</def>
-          <pawnCount>5</pawnCount>
-          <pawnChoiceCount>30</pawnChoiceCount>
-        </li>
         <li Class="CrashLandingExpansion.ScenPart_CrashLanding">
           <designs><li>CLE_Design_Freighter</li><li>CLE_Design_Explorer</li><li>CLE_Design_ColonyShip</li><li>CLE_Design_Tanker</li><li>CLE_Design_PrisonTransport</li><li>CLE_Design_LivestockArk</li><li>CLE_Design_Liner</li><li>CLE_Design_OreHauler</li><li>CLE_Design_Smuggler</li><li>CLE_Design_HospitalShip</li><li>BTD:any</li></designs>
           <enemyDesigns><li>CLE_Design_EnemyWarship</li><li>CLE_Design_EnemyGunship</li></enemyDesigns>
@@ -482,6 +314,11 @@
           <attackDelayDays>2~4</attackDelayDays>
           <attacker>Either</attacker>
           <attackStrength>1.3</attackStrength>
+        </li>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>5</pawnCount>
+          <pawnChoiceCount>30</pawnChoiceCount>
         </li>
         <li Class="ScenPart_ForcedHediff">
           <def>ForcedHediff</def>

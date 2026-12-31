@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<!-- This mod's Crash Landing: Easy and Hard replace Crash Landing's own. --><Patch>
+<!-- Deluxe: Escape Pods replaces Crash Landing's own Easy, and Ship Crash its Hard. --><Patch>
   <Operation Class="CrashLandingExpansion.PatchOperationWhen">
     <when>Deluxe</when>
     <match Class="PatchOperationFindMod">

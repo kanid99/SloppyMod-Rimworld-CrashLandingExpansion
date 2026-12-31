@@ -28,7 +28,7 @@ The build where each first appeared is in brackets.
 | Later crashes, each its own ship (0.9.106) | built |
 | The marine craft as an Odyssey shuttle (0.9.109) | built |
 | Saving a downed marine (0.9.111) | built |
-| A shorter scenario menu; Easy becomes Escape Pods | offered, waiting for the owner |
-| The setup page for Escape Pods and Lone Survivor | offered, waiting for the owner |
+| A shorter scenario menu: no Custom or Hard; Easy becomes Escape Pods, "essentially Crash Landing Classic" (0.9.113) | built |
+| The setup page for Escape Pods and Lone Survivor (0.9.113) | built |
 | Marines leaving or selling their shuttle | dropped: the owner chose his own rules |
 | A lifeboat that is a small walled room (0.9.45) | dropped for the craft in 0.9.81 |

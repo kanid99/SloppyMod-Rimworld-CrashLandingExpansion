@@ -2,6 +2,11 @@
 
 **Decided** by the owner unless marked *(proposed)*, which is Claude's choice that he hasn't objected to.
 
+## The scenario menu (DELUXE)
+Escape Pods, Lone Survivor, Ship Crash, Shot Down, Gravship Down, and the original's Tribal Slaves. No Custom (the scenario editor opens any of them) and no Hard
+(Ship Crash does more). Escape Pods is described as essentially Crash Landing Classic. Lone Survivor stays because Ship Crash always starts with eight colonists.
+The first three let the player choose ship and reason. *(Proposed: Escape Pods and Lone Survivor open on "power failure", the calmest; Ship Crash on "any reason".)*
+
 ## Marines
 Three of them, when something got loose aboard: 35% chance, set in the scenario editor. If they come, no lifeboat does.
 - They're allies and hunt whatever got loose. They stay at least a day *(1.5 for a metalhorror, 3 at most: proposed)* and patrol by the colonists, the wreck and their craft.

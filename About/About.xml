@@ -3,7 +3,7 @@
   <name>SloppyMods Crash Landing Expansion</name>
   <author>SloppyMod</author>
   <packageId>sloppymod.crashlandingexpansion</packageId>
-  <modVersion>0.9.112</modVersion>
+  <modVersion>0.9.113</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
@@ -25,7 +25,7 @@
     <li>brrainz.harmony</li>
     <li>Katavrik.CrashLanding</li>
   </loadAfter>
-  <description>Build 0.9.112
+  <description>Build 0.9.113
 
 An add-on for Crash Landing (by GwinnBleidd and Katavrik) that keeps it working on RimWorld 1.7, trims it down and adds new ways to crash. Load it after Crash Landing.
 
@@ -35,13 +35,12 @@ Two versions in one, chosen in the mod options (a restart applies the choice):
 In both, crashed reactors can pollute (Biotech) or keep the original radiation; that is a separate option.
 
 Scenarios:
-- Crash Landing: Easy - three survivors land safely by pod; plenty of cargo, few hazards.
-- Crash Landing: Hard - everyone crashes hard; the reactor and engines come down with you.
-- Crash Landing: Custom - every setting open in the scenario editor: how you arrive, how badly you are hurt, which ship parts fall and how many, and whether someone comes for the wreck.
+- Escape Pods - essentially Crash Landing Classic: three survivors land safely by pod while the ship comes down around them.
 - Lone Survivor - one colonist and a few scraps.
-- Colony Ship - a big crew, a huge debris field and fire everywhere.
-- Shot Down - whoever shot you down comes to strip the wreck a few days later.
+- Ship Crash - a huge piece of hull comes down with you aboard, and the rest of the ship follows.
+- Shot Down - two ships down after a battle; whoever shot you down comes to strip the wreck a few days later.
 - Gravship Down (Odyssey) - your gravship crash-lands wrecked and burning; repair it and fly again.
+In the first four you choose your ship and who was aboard before you choose your colonists, and in all of those but Shot Down, why it came down. Every setting can also be changed in the scenario editor.
 
 Later in the game, any ship can fall: each has its own design, crew and reason, or lost a battle in orbit. It nearly always misses your settlement, and its survivors are strangers who may or may not ask to join.
 

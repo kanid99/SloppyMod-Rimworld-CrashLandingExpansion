@@ -35,9 +35,11 @@ Fixes to the original, in both (`OriginalFixes.cs` unless noted):
 
 Scenarios (each one is a single "crash landing" scenario part, editable in the scenario editor):
 
-- **Crash Landing: Easy / Hard / Custom** (Easy and Hard replace Crash Landing's own).
-- **Lone Survivor**, **Ship Crash** (choose the ship and its passengers before choosing colonists), **Shot Down** (a follow-up attack on the wreck) and **Gravship Down**
-  (Odyssey: your gravship lands wrecked, using the game's own gravship start).
+- **Escape Pods** (essentially Crash Landing Classic; its defName is still `CLE_CrashLanding_Easy`), **Lone Survivor** and **Ship Crash**: choose the
+  ship, why it came down and its passengers on the setup page (`ShipSetupPage.cs`, `setupPage`) before choosing colonists.
+- **Shot Down** (a battle and a follow-up attack on the wreck; the setup page asks for the attacker instead) and **Gravship Down** (Odyssey: your gravship lands
+  wrecked, using the game's own gravship start).
+- The original's Easy and Hard are removed; its Tribal Slaves stays.
 
 With Biotech:
 
@@ -69,7 +71,7 @@ themselves (`Survivors.cs`).
 `Defs/ModuleCrashes.xml` defines crash parts that land as structures. Each is an IncidentDef run by
 `IncidentWorker_ModuleCrash`, with a `ModuleCrashExtension` naming the falling skyfaller, the PrefabDef it
 lands as (Odyssey only; otherwise a pile of wreckage) and its contents (`ModuleContentsMaker`). The defNames
-end in `CrashIncident`, so the Custom scenario lists them, and `Patches/ModuleCrashes.xml` adds them to Crash
+end in `CrashIncident`, so the scenario editor lists them, and `Patches/ModuleCrashes.xml` adds them to Crash
 Landing's own crash templates when the mods they need are active.
 
 After a module's PrefabDef is spawned, `HullShaper` reshapes its box of hull into a piece of a ship:

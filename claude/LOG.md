@@ -1,6 +1,7 @@
 # Log, newest first. Each build's changes are in Changelog/.
 
 ## 2026-12-30
+- 0.9.113: the scenario menu, as the owner decided.
 - Set up this folder.
 - 0.9.107 to 0.9.111, from the owner's play: the escape pod error, marines who left too soon, the marine shuttle, and what happens to downed marines.
 - 0.9.104 to 0.9.106: Vanilla or DELUXE, fixes to the original, later crashes with their own story.
