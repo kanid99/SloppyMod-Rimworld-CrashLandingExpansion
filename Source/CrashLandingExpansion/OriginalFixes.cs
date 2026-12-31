@@ -21,12 +21,42 @@ namespace CrashLandingExpansion
         static FactionDef tribe;
         static bool prisonBlock;
 
+        /// <summary>
+        /// Vanilla Gravship Expanded - Chapter 2: selecting an escape pod that is empty and nobody's is an error, because it
+        /// asks who is inside without checking that anybody is. Wrecked gravships leave just such pods lying about.
+        /// </summary>
+        static void EmptyEscapePods(Harmony harmony)
+        {
+            try
+            {
+                Type pod = AccessTools.TypeByName("VanillaGravshipExpanded2.CompEscapePod");
+                MethodInfo claim = pod != null ? AccessTools.DeclaredMethod(pod, "CompPreventClaimingBy") : null;
+                if (claim != null)
+                    harmony.Patch(claim, prefix: new HarmonyMethod(typeof(OriginalFixes), "EmptyPodCanBeClaimed"));
+            }
+            catch (Exception e)
+            {
+                Log.Warning(Tag + "Couldn't guard the empty escape pods: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        static bool EmptyPodCanBeClaimed(object __instance, ref bool __result)
+        {
+            IThingHolder pod = __instance as IThingHolder;
+            ThingOwner held = pod != null ? pod.GetDirectlyHeldThings() : null;
+            if (held == null || held.Count > 0)
+                return true;
+            __result = false;
+            return false;
+        }
+
         public static void Apply(Harmony harmony)
         {
             settings = AccessTools.TypeByName("CrashLanding.CLSettings");
             Type ticker = AccessTools.TypeByName("CrashLanding.Ticker_MTcounter");
             delayCoefficient = ticker != null ? AccessTools.Field(ticker, "timeDelayCoefficient") : null;
 
+            EmptyEscapePods(harmony);
             // Settings read once when the game loads, and never again.
             Patch(harmony, "ScenPart_PlayerPawnsArriveMethodCrash", "GenerateIntoMap", "FreshSettings", null, null);
             Patch(harmony, "IncidentWorker_Main_BigShipCrash", "TryExecuteWorker", "FreshSettings", null, null);
