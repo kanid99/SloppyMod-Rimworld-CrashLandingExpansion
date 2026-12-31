@@ -322,6 +322,8 @@ namespace CrashLandingExpansion
         protected override void Tick()
         {
             base.Tick();
+            if (Spawned && Faction == Faction.OfPlayer && Find.TickManager.TicksGame % 45 == 0 && Refit())
+                return;
             if (!Spawned || !out_ || Faction == null || Find.TickManager.TicksGame % 45 != 0)
                 return;
             int now = Find.TickManager.TicksGame;
@@ -376,6 +378,38 @@ namespace CrashLandingExpansion
             int waited = now - boardingSince;
             if (inside > 0 && (up.Count == 0 || waited > WaitForStragglers) && (!wounded || waited > WaitForWounded))
                 LiftOff();
+        }
+
+        /// <summary>What it becomes in the colony's hands (Odyssey), or null to stay as it is.</summary>
+        protected virtual ThingDef Shuttle
+        {
+            get { return ModsConfig.OdysseyActive ? DefDatabase<ThingDef>.GetNamedSilentFail("CLE_MarineShuttle") : null; }
+        }
+
+        /// <summary>Claimed by the colony: from now on it's a shuttle like the game's own, with some fuel left in it.</summary>
+        bool Refit()
+        {
+            ThingDef def = Shuttle;
+            if (def == null)
+                return false;
+            Map map = Map;
+            IntVec3 at = Position;
+            Rot4 rot = Rotation;
+            float health = (float)HitPoints / MaxHitPoints;
+            aboard.TryDropAll(CellOutside(), map, ThingPlaceMode.Near);
+            bool selected = Find.Selector.IsSelected(this);
+            Destroy(DestroyMode.Vanish);
+            Thing shuttle = ThingMaker.MakeThing(def);
+            shuttle.SetFaction(Faction.OfPlayer);
+            GenSpawn.Spawn(shuttle, at, map, rot);
+            shuttle.HitPoints = UnityEngine.Mathf.Max(1, UnityEngine.Mathf.RoundToInt(shuttle.MaxHitPoints * health));
+            CompRefuelable fuel = shuttle.TryGetComp<CompRefuelable>();
+            if (fuel != null)
+                fuel.Refuel(fuel.Props.fuelCapacity * Rand.Range(0.3f, 0.6f));
+            if (selected)
+                Find.Selector.Select(shuttle, false, false);
+            Messages.Message("CLE_MarineShuttleReady".Translate(), shuttle, MessageTypeDefOf.PositiveEvent);
+            return true;
         }
 
         void LiftOff()
