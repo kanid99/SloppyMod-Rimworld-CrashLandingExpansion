@@ -1,5 +1,7 @@
 # Log, newest first. Each build's changes are in Changelog/.
 
+## 2027-01-02
+- 0.9.114: falling pieces crush whoever is under them. Before, only the skyfaller's small blast (30-40% of a bomb) did any harm.
 ## 2026-12-30
 - 0.9.113: the scenario menu, as the owner decided.
 - Set up this folder.

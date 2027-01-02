@@ -198,9 +198,12 @@ namespace CrashLandingExpansion
                 }
             }
             int firstNew = Find.UniqueIDsManager.GetNextThingID();
-            if (def == null || !SaveOurShipBridge.Generate(def, map, southWest, Rand.RangeInclusive(3, 4)))
+            if (def == null)
                 return;
             IntVec2 size = SaveOurShipBridge.Size(def);
+            Crushed.Under(map, new CellRect(southWest.x, southWest.z, size.x, size.z));
+            if (!SaveOurShipBridge.Generate(def, map, southWest, Rand.RangeInclusive(3, 4)))
+                return;
             CellRect rect = new CellRect(southWest.x, southWest.z, size.x, size.z);
             for (int i = 0; i < 6; i++)
             {

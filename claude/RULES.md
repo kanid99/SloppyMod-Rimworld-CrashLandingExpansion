@@ -35,6 +35,11 @@ Called escaped convicts, not pirates; orange clothes; prisoner beds in the cell 
 - Colonists don't rush to repair cryptosleep caskets for the first five days; it can still be ordered.
 - One or two weapons lockers for the whole ship.
 
+## Under a falling piece
+Anyone directly under a piece of ship when it lands is crushed, not just bruised: the owner saw a colonist walk away from a whole room landing on him.
+*(Proposed: about two in three die, and nearly all the rest are badly hurt; whoever is right beside it gets one to three lighter blows. It goes for
+everyone: colonists, strangers, animals and mechs. The crew inside the piece aren't touched. People don't yet run from a falling piece; offered.)*
+
 ## Something got loose
 One threat per crash: shamblers, a metalhorror, sightstealers, gorehulks or fleshbeasts.
 

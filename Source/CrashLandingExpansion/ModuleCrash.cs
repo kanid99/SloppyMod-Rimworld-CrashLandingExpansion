@@ -207,10 +207,13 @@ namespace CrashLandingExpansion
             IncidentDef landed = module;
             Faction faction = shipFaction;
             ModuleContentsMaker.StartingCrew crew = carriesStart ? StartImpact.TakeCrew(innerContainer, injury) : null;
+            IntVec2 size = Footprint;
+            int side = Math.Min(size.x, size.z);   // it may come to rest turned any way: what's under it whichever way that is
+            if (landed != null)
+                Crushed.Under(map, new CellRect(cell.x - side / 2, cell.z - side / 2, side, side));
             base.Impact();
             if (map == null || landed == null)
                 return;
-            IntVec2 size = Footprint;
             CrashFall.Impact(map, new CellRect(cell.x - size.x / 2, cell.z - size.z / 2, size.x, size.z));
             ShipStyle.Override = kind == ShipKind.Random ? (ShipKind?)null : kind;
             ModuleContentsMaker.Starting = crew;
