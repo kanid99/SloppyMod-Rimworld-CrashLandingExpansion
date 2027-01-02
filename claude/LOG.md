@@ -18,6 +18,7 @@
 - Started: reactor pollution, scenarios, the first modules, ship sections.
 
 ## Lessons
+- A push from Claude's workspace doesn't start the release workflow: 0.9.107 to 0.9.113 reached `main` but never became releases. `claude/tools/ship.sh` now starts it and checks.
 - The game kills many strangers the moment they're downed, by a hidden roll: set `pawn.health.overrideDeathOnDownedChance`.
 - A stranger back on their feet may leave the map, so let them join at that moment and not when fully healed.
 - Shuttle code asks for the class `Building_PassengerShuttle` and `CompShuttle`'s `shipDef`; landing uses the shuttle def's own size.
